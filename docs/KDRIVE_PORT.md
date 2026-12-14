@@ -227,3 +227,21 @@ Noch offen für Phase 2 (2b), bewusst nicht begonnen:
 3. Umstellung des Repository-Layers (`DrivePhotoRepository`) auf `CloudBackend`: Cloud-Timeline, Backup-Worker, Papierkorb-Ansicht.
 4. Metadaten-Datenbank in `.kphotos/` (7.1).
 5. Erster Test gegen ein echtes kDrive mit einem Wegwerf-Token.
+
+## 10. Phase 2b – Zwischenstand: Konto-Naht
+
+Fertig und per Build belegt (`./gradlew :app:assembleDebug :app:compileDebugUnitTestKotlin`, BUILD SUCCESSFUL, vollständige Debug-APK):
+- `data/account/AppAccounts.kt`: schmale Schnittstelle (`getPrimaryUserId`, `disableAccount`) und `ProtonAppAccounts`, das an Protons `AccountManager` durchreicht. `di/AccountsModule.kt` bindet sie.
+- 126 Dateien (Main, Test, Debug) injizieren jetzt `AppAccounts` statt `AccountManager`. Die Property heißt weiter `accountManager`, deshalb blieben die 349 Aufrufstellen von `getPrimaryUserId()` unverändert. `MainHostActivity`, `HiddenDriveCopyCheck` und `AccountChoiceStash` behalten den Proton-Typ (Proton-Login, Konto-Zustand).
+- Vier Hilt-Entry-Points heißen jetzt `appAccounts()`, weil ein Proton-Entry-Point denselben Namen mit dem Proton-Typ hat.
+- Verhalten unverändert: Die Proton-Implementierung reicht nur durch. **Nicht geprüft**: das Laufzeitverhalten auf einem Gerät oder Emulator (in dieser Umgebung nicht möglich) und die Tests der geänderten Klassen (Robolectric-Download weiter 429).
+
+### Umfang des Repository-Umbaus (gemessen)
+- `DrivePhotoRepository`: 83 abstrakte Methoden, **77 Dateien** injizieren es.
+- Proton-Dienste dahinter: `PhotoStreamService` 2282, `PhotoUploadService` 1759, `PhotoDownloadService` 1042, `ThumbnailDecryptScheduler` 1215, `CloudTrashService` 796, `DrivePhotoRepositoryImpl` 769 Zeilen (zusammen rund 7 900), dazu 11 weitere Dateien in `data/repository`.
+- Thumbnails laufen über `CloudPhoto.thumbnailUrl` und den Entschlüsselungs-Zeitplaner. Für kDrive bleibt die URL ein eigenes Schema (z. B. `kdrive-thumb://<id>`), das ein Bild-Lader über `KDriveBackend.thumbnail` auflöst und auf der Platte zwischenspeichert.
+
+### Plan für den Rest von 2b
+1. kDrive-Einstellungen (Token verschlüsselt per Android Keystore, `drive_id`, Überordner) und `KDriveAppAccounts` (synthetische `UserId` `kdrive:<drive_id>`), dazu ein umschaltendes `AppAccounts`.
+2. kDrive-Anmeldung in der Oberfläche (Token einfügen, Drive wählen, Ordner wählen) statt des Proton-Logins.
+3. `KDrivePhotoRepository` in Scheiben: erst Cloud-Timeline mit Thumbnails, dann Download, Upload (Backup-Worker), Papierkorb. Alles ohne kDrive-Pendant (Freigaben, Einladungen, Cloud-Alben mit Rollen) meldet „nicht unterstützt", die jeweilige Oberfläche wird ausgeblendet.
