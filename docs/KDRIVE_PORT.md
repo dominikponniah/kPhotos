@@ -1,0 +1,184 @@
+# kDrive-Port – Phase 0: Analyse
+
+Status: Analyse, keine Codeänderung. Aktualisiert mit der offiziellen OpenAPI-Spec. Phase 1 beginnt erst nach Freigabe.
+
+## 1. Quellenlage der kDrive-API
+
+Primärquelle ist jetzt die **offizielle OpenAPI-Spec** (OpenAPI 3.1, „API Reference - Developer tools 1.0.0", 278 Pfade, davon 151 unter `/drive/`), die du hochgeladen hast. Ergänzend gilt der Quellcode des rclone-kDrive-Backends als Gegenprobe (Drittquelle):
+
+- https://rclone.org/kdrive/ sowie `backend/kdrive/{kdrive.go, api/types.go, multipart.go}` im rclone-Repo
+- Nicht gelesen: https://developer.infomaniak.com/getting-started (Portal rendert clientseitig, per Abruf nur leerer Text). Deshalb bleibt offen, wie ein Token oder eine OAuth-App im Manager angelegt wird.
+
+Legende: **[Spec]** = in der OpenAPI-Spec belegt. **[rclone]** = nur im rclone-Code gesehen. **[unverifiziert]** = in keiner der beiden Quellen belegt. Die Spec beschreibt Parameter, aber nicht, wie sich die Endpunkte in der Praxis verhalten (Qualität, Limits). Das ist beim ersten Test gegen ein echtes kDrive zu prüfen.
+
+### 1.1 Authentifizierung
+
+| Punkt | Befund |
+| --- | --- |
+| Zwei Sicherheitsschemata: `oAuth` (Authorization Code) und `bearerAuth` (HTTP Bearer, Format JWT) | [Spec] |
+| Authorize-URL `https://login.infomaniak.com/authorize`, Token-URL `https://login.infomaniak.com/token` | [Spec], [rclone] |
+| PKCE, kein Client-Secret, Scope `drive` | [rclone]. Die Spec nennt weder PKCE noch Scopes (keine Scope-Angaben pro Operation) |
+| Alle Drive-Endpunkte akzeptieren `bearerAuth` | [Spec] |
+| Redirect-URI für Android, Registrierung einer eigenen OAuth-Client-ID | [unverifiziert] (rclones Client-ID darf nicht wiederverwendet werden) |
+| Persönlicher API-Token (Bearer) anlegen, Scopes und Laufzeit | [unverifiziert] (Seite „getting-started" nicht lesbar) |
+| Token-Laufzeit, Refresh-Token | [unverifiziert] |
+
+### 1.2 Endpunkte
+
+Basis: `https://api.infomaniak.com` [Spec]. IDs sind Integer. Der Root-Ordner hat die file_id `1` [Spec]. Versionsprefixe (/2/ oder /3/) variieren je Endpunkt, so wie unten angegeben.
+
+| Funktion | Methode und Pfad | Status |
+| --- | --- | --- |
+| kDrives auflisten | `GET /2/drive?account_id=*` oder `GET /2/drive/users/{user_id}/drives` | [Spec]. **Woher `account_id`/`user_id` kommt, ist nicht belegt** (kein Profil-Endpunkt in der Spec) → [unverifiziert]. Fallback: `drive_id` manuell eingeben (steht in der kDrive-Web-URL), wie bei rclone |
+| Drive-Info, Quota | `GET /2/drive/{drive_id}` | [Spec], [rclone] |
+| Datei/Ordner lesen | `GET /3/drive/{d}/files/{id}` | [Spec] |
+| Ordner auflisten | `GET /3/drive/{d}/files/{id}/files`, Query: `cursor`, `limit`, `with`, `order_by` (`added_at`, `last_modified_at`, `mime_type`, `name`, `revised_at`, `size`, `type`, `updated_at`), `order`, `depth` (`child`\|`unlimited`), `type` (`dir`\|`file`\|`vault`) | [Spec]. Höchstwert von `limit`: [unverifiziert] (rclone nutzt 1000) |
+| Zuletzt geändert (ganzes Drive) | `GET /3/drive/{d}/files/last_modified` (cursor, limit, order) | [Spec] |
+| Suche | `GET /3/drive/{d}/files/search`, Query u. a.: `query`, `query_scope`, `types` (u. a. `image`), `extensions`, `modified_after`/`modified_before`, `directory_id`, `depth`, `cursor`, `limit`, `order_by` (`last_modified_at`\|`relevance`) | [Spec]. Ob `types` auch `video` kennt, ist nicht geprüft |
+| Existenzprüfung | `POST /2/drive/{d}/files/exists` | [Spec]. Eignet sich für Duplikaterkennung, Body nicht geprüft |
+| Kind per Name | `GET /3/drive/{d}/files/{id}/name` | [Spec], [rclone] |
+| Ordner anlegen | `POST /3/drive/{d}/files/{id}/directory` | [Spec], [rclone] |
+| Upload direkt | `POST /3/drive/{d}/upload`, Body `application/octet-stream`. Query: `total_size`* (Pflicht), `file_name`, `directory_id` oder `directory_path`, `conflict`, `created_at`, `last_modified_at`, `total_chunk_hash`, `file_id` (Ersetzen), `client_token`, Header `If-Match` | [Spec]. Bis zu welcher Größe direkt: [rclone] = bis zur Chunkgröße |
+| Upload per Session | `POST /3/drive/{d}/upload/session/start` (JSON; Pflicht: `total_chunks`, `total_size`; optional `conflict`, `created_at`, `last_modified_at`, `directory_id`/`directory_path`, `file_id`, `file_name`) → danach `POST …/session/{token}/chunk` (Query `chunk_number`, `chunk_size`, `chunk_hash`) → `POST …/session/{token}/finish`. Abbruch: `DELETE /3/drive/{d}/upload/session/{token}`. Es gibt auch Batch-Varianten (`…/batch/start`, `…/batch/finish`) | [Spec]. `upload_url` in der Start-Antwort und XXH3-Hash: [rclone] |
+| Download | `GET /2/drive/{d}/files/{id}/download` (200 oder 416, also Range-Requests). Zusätzlich `GET …/temporary_url` | [Spec] |
+| **Thumbnail** | `GET /2/drive/{d}/files/{id}/thumbnail?width=&height=` → `image/*` (Fehler 403, 503). Dazu `GET …/preview` (width, height, quality) | [Spec] |
+| Papierkorb: in den Papierkorb | `DELETE /2/drive/{d}/files/{id}` | [Spec], [rclone] |
+| **Papierkorb listen** | `GET /3/drive/{d}/trash` (cursor, limit, `order_by` inkl. `deleted_at`, `type`); Unterordner `GET …/trash/{id}/files`; Thumbnail `GET /2/…/trash/{id}/thumbnail` | [Spec] |
+| **Wiederherstellen** | `POST /2/drive/{d}/trash/{id}/restore`, Body: `destination_directory_id` (Pflicht) | [Spec] |
+| Endgültig löschen / leeren | `DELETE /2/drive/{d}/trash/{id}` / `DELETE /2/drive/{d}/trash` | [Spec] |
+| **Änderungen (Events)** | `GET /3/drive/{d}/activities` (cursor, `has_more`, `response_at`, `from`/`until`, `actions`, `depth`, `files`, `order`, `lang`* Pflicht). Aktionen u. a. `file_create`, `file_update`, `file_trash`, `file_restore`, `file_move`, `file_rename`, `trash_empty`. Pro Datei: `GET /3/drive/{d}/files/{id}/activities` | [Spec] |
+| Verschieben, Kopieren, Umbenennen | `POST /3/drive/{d}/files/{id}/move/{dest}`, `…/copy/{dest}`, `POST /2/drive/{d}/files/{id}/rename` | [Spec] |
+| Datum setzen | `POST /3/drive/{d}/files/{id}/last-modified`, `…/created-at` | [Spec] |
+| Hash | `GET /2/drive/{d}/files/{id}/hash` | [Spec] |
+| Favoriten | `POST`/`DELETE /2/drive/{d}/files/{id}/favorite`, Liste `GET /3/drive/{d}/files/favorites` | [Spec] |
+| Kategorien (drive-weit, mit Rechten) | `GET/POST /2/drive/{d}/categories`, `POST /2/drive/{d}/files/{id}/categories/{cid}` | [Spec]. Als Ersatz für Labels möglich, aber nicht erprobt |
+| Versionen | `GET /3/drive/{d}/files/{id}/versions`, Wiederherstellen `…/versions/{vid}/restore` | [Spec] |
+| Öffentliche Links | `GET/POST/PUT/DELETE /2/drive/{d}/files/{id}/link` | [Spec], [rclone] |
+| ZIP mehrerer Dateien | `POST /3/drive/{d}/files/archives`, Abruf `GET /2/drive/{d}/files/archives/{uuid}` | [Spec] |
+| Schlafendes Drive wecken | `POST /3/drive/{d}/wake` | [Spec]. Ein Backup-Client sollte das beachten |
+
+Datei-Objekt [Spec]: Feld `size`, `mime_type`, `hash`, `has_thumbnail`, `conversion_capabilities` stehen im Dateischema (`File`). Allgemein: `id`, `name`, `type`, `path`, `status`, `parent_id`, `created_at`, `added_at`, `last_modified_at`, `revised_at`, `updated_at`, `is_favorite`, `categories`, `etag`. Welche Felder die Listenantwort ohne `with=…` tatsächlich mitliefert, nennt die Spec nicht (die erlaubten `with`-Werte sind nicht aufgezählt; rclone nutzt `with=path,hash`). → beim ersten Test prüfen.
+
+Antwort-Hülle [Spec]: `result` (`success`, `error`, `asynchronous`) und `data`. Listen und Activities tragen `cursor`, `has_more`, `response_at`. Die Drive-Liste ist dagegen seitenbasiert (`total`, `page`, `pages`, `items_per_page`).
+
+Limits [rclone]: Chunk 1 MB bis 1 GB, höchstens 10 000 Chunks, Datei bis 1 TiB. Hash XXH3 (`total_chunk_hash`/`chunk_hash`). In der Spec: Schrägstriche in `file_name` werden durch Doppelpunkte ersetzt, `conflict` hat den Standard `error`.
+
+Fehler/Rate-Limit: `429` ist in der Spec bei 15 Operationen dokumentiert, aber **ohne Zahlenwerte und ohne `Retry-After`** → Backoff selbst festlegen. rclone wiederholt bei 408, 429, 500, 502, 503, 504, 509 [rclone].
+
+### 1.3 Folgen für die Planung
+
+1. **Thumbnails sind belegt** (`/thumbnail?width&height`). Offen sind nur Qualität, Latenz und Rate-Limit bei einer Timeline mit Tausenden Kacheln. Ein lokaler Thumbnail-Cache (Datei oder Room) bleibt nötig.
+2. **Kein Foto-Konzept in der API**: kein Photos-Volume, keine Alben, kein EXIF-Feld im Dateischema, kein Aufnahmedatum. Die Timeline wird aus dem Ordnerbaum plus `created_at`/`last_modified_at` und lokaler Room-Datenbank aufgebaut. Beim Upload lassen sich `created_at` und `last_modified_at` setzen, damit das Aufnahmedatum erhalten bleibt.
+3. **Events sind belegt** über `activities` mit Cursor. Das ersetzt das Polling nicht komplett (Cursor-Gültigkeit und Aufbewahrungsdauer sind unbekannt), reicht aber für inkrementelle Synchronisierung. Fallback: `files/last_modified` oder Listing.
+4. **Papierkorb ist vollständig** (listen, wiederherstellen, endgültig löschen). Das README-Feature „Cloud-Papierkorb" ist also abbildbar.
+5. **Drive-Auswahl**: Ohne belegte Quelle für `account_id` startet die App mit manueller `drive_id`-Eingabe.
+
+## 2. Verschlüsselungs-Entscheidung (Freigabe nötig)
+
+kDrive speichert Dateien nicht Ende-zu-Ende-verschlüsselt. Proton tut das. Ich implementiere erst nach deiner Wahl.
+
+| | (a) Klartext-Upload | (b) Clientseitige Verschlüsselung (AES-GCM, Schlüssel im Android Keystore) |
+| --- | --- | --- |
+| Aufwand | gering | hoch |
+| Thumbnails in der Cloud-Timeline | serverseitig über `/thumbnail` möglich | nicht möglich, nur lokal erzeugt nach Download |
+| Cloud-Suche, Web-/Desktop-Ansicht in kDrive | funktioniert | nicht lesbar (Dateien sind Binärdaten) |
+| Andere Geräte | funktioniert | Schlüssel muss übertragen werden. Verlust des Schlüssels heißt Datenverlust (deine Verantwortung) |
+| UI-Hinweis | „Fotos liegen unverschlüsselt bei Infomaniak" | Schlüsselsicherung/-export nötig |
+
+Empfehlung: **(a)** als Standard, (b) später optional. Begründung: Du nutzt kDrive vermutlich auch über Web, Desktop und Synchronisierung, und (b) bricht genau das.
+
+## 3. Proton-Funktion → kDrive
+
+| Proton-Funktion (README) | kDrive-Äquivalent | Bewertung |
+| --- | --- | --- |
+| Konto-Login (ProtonCore Account Manager, Human Verification, Plan, Payment) | OAuth2/PKCE Login oder API-Token | ersetzbar, UI neu |
+| Foto-Backup (Wi-Fi-only, fortlaufend, parallel, fortsetzbar) | Direct- und Session-Upload [Spec] | ersetzbar, Worker/Queue bleiben |
+| Duplikaterkennung beim Upload | `files/exists`, Hash (XXH3), Name+Größe | ersetzbar |
+| Lighter uploads (Kompression), Metadaten-Stripping | rein lokal | unverändert |
+| Cloud-Timeline | Listing (`…/files`, cursor) + Datenbank-Cache | ersetzbar |
+| Cloud-Thumbnails (verschlüsselt, CDN-Blöcke) | `GET …/thumbnail?width&height` [Spec] | ersetzbar. Latenz/Rate-Limit testen, lokaler Cache nötig |
+| Download, Offline-Speichern | `GET …/download` (Range, 416) [Spec] | ersetzbar |
+| Cloud-Papierkorb (anzeigen, wiederherstellen, endgültig löschen) | `GET /3/…/trash`, `POST …/restore`, `DELETE …/trash/{id}` [Spec] | ersetzbar |
+| Alben (cloud-native, verschlüsselt, Rollen) | kein Pendant | lokal in Room oder Unterordner. **Nicht nachbauen** |
+| Geteilte Alben, Einladungen, Viewer/Editor-Rollen | kein Pendant (nur öffentliche Links [rclone]) | nicht unterstützt |
+| Öffentliche Links mit Ablaufdatum | `…/link` [Spec] | ersetzbar (Ablauffeld im Body nicht geprüft) |
+| Labels (bis 5 pro Foto) | drive-weite Kategorien [Spec], mit Rechten und nicht erprobt | Vorschlag: lokal in Room, kDrive-Kategorien nicht anfassen |
+| Favoriten | `…/favorite` [Spec] | ersetzbar (kDrive-native Favoriten) |
+| Hidden (Cloud-Teil) | kein Pendant | lokal ausblenden, Dateien nicht verschieben |
+| ML-/Gesichts-/Such-Snapshots in Drive (data/mlsync) | als normale Dateien in einem App-Ordner ablegbar | ersetzbar, ohne Proton-Kryptografie (Klartext, siehe Abschnitt 2) |
+| Einstellungs-Sync (data/settingssync), Album-Reihenfolge (data/albumorder) | wie oben | ersetzbar |
+| Revisionen / Datei ersetzen | `conflict`, `file_id`, `…/versions` [Spec] | ersetzbar |
+| Event-Feed (SdkEventOps) | `GET /3/…/activities` mit Cursor [Spec] | ersetzbar. Polling als Fallback |
+| EXIF-Aufnahmedatum/Ort aus der Cloud | kDrive liefert nur Datei-Metadaten (last_modified_at) | App liest EXIF nach Download oder legt es lokal ab |
+| Zertifikats-Pinning auf Proton-Hosts (di/CoreModule.kt) | Pinning auf `api.infomaniak.com`, `login.infomaniak.com` und Upload-Hosts | ersetzbar (Hosts und Pins zu ermitteln) |
+| Rein lokale Funktionen (Editor, Gesichter, OCR, Karte, Duplikatfinder, Lock, Widget, Updater, News) | – | unverändert |
+
+## 4. Kopplungspunkte
+
+213 Dateien importieren `me.proton.*`. Aufschlüsselung nach Paket (Importzeilen): core.domain 140, core.accountmanager 112, drive.sdk 84, core.network 37, core.user 30, core.key 26, core.crypto 24, core.payment 23, core.auth 13, core.account 13, übrige je ≤ 11.
+
+| Datei/Verzeichnis (unter `app/src/main/kotlin/eu/akoos/photos/`) | Was ersetzt wird |
+| --- | --- |
+| `data/sdk/*` (15 Dateien, ca. 2 900 Zeilen: `SdkDriveClientProvider`, `Sdk{Listing,PhotoUpload,PhotoDownload,Trash,Album,Shared,Event,NodeDetails,PhotoTag}Ops`, `SdkRouting`, `SdkGate`, `SdkHttpApi`, `CoreSdkHttpClient`, `CoreAddressResolvers`) | Proton Drive SDK. Entfällt, ersetzt durch `KDriveBackend` |
+| `data/api/DriveApiService.kt` (ca. 520 Zeilen), `PhotosApiClient.kt`, `dto/`, `model/` | Proton-REST (Volumes, Shares, Links, Revisionen, Alben, Einladungen). Entfällt |
+| `data/repository/drive/*` (28 Dateien: `PhotoUploadService`, `PhotoDownloadService`, `PhotoStreamService`, `CloudTrashService`, `AlbumService`, `AlbumSharingService`, `AlbumCryptoChain`, `OwnerAlbumKeyCache`, `SharedAlbumKeyStore`, `PhotosVolumeBootstrap`, `PhotosShareService`, `CdnBlockFetcher`, `Thumbnail*`, …) | Ordner-/Foto-Logik gegen `CloudBackend`. Krypto-Dateien (`AlbumCryptoChain`, Key-Caches) entfallen |
+| `data/repository/DrivePhotoRepositoryImpl.kt`, `DriveReplaceFollowSource.kt` | Repository-Kern, Umbau auf `CloudBackend` |
+| `data/mlsync/*` (u. a. `AddressKeyEnvelopeCrypto`, `MlDriveStore`, `*Sealing`) | Snapshot-Sync in Drive. Speicherort neu, Verschlüsselung gemäß Abschnitt 2 |
+| `data/settingssync/*`, `data/albumorder/*`, `data/sharedbackup/*` | Snapshot-Sync und Drive-Kopienspeicher |
+| `domain/usecase/*` (40 Dateien mit `me.proton`-Imports, vor allem `UserId` aus `core.domain`) | Typen und Aufrufe auf das Interface umstellen |
+| `worker/*` (10 Dateien mit Proton-Imports: `SyncWorker`, `PhotoSaveWorker`, `MlSyncWorker`, `LabelSyncWorker`, `ImportWorker`, …) | Aufrufe am Interface. Logik bleibt |
+| `di/CoreModule.kt` (u. a. `CertificatePinner`), `di/NetworkModule.kt`, `di/RepositoryModule.kt`, `di/StubModule.kt` | Hilt-Bindings und OkHttp-Client mit neuem Auth/Pinning |
+| `presentation/settings/*` (13 Dateien), `presentation/common`, `presentation/people`, `presentation/albums`, `widget/*`, `service/*`, `util/*` | Login-/Konto-UI, Albums-Ansichten, Widget (Cloud-Modus), Hilfsfunktionen |
+| `app/build.gradle.kts` (ca. Zeilen 179–201), `gradle/libs.versions.toml` (`protonCore = 36.8.1`, `proton-*`, `*-dagger`), `app/proguard-rules.pro` und `app/proguard-strip-logs.pro` (enthalten Proton-Verweise) | Abhängigkeiten, Phase 3 |
+| Room: `data/db/*`, `app/schemas/…/63.json` | Proton-IDs (linkId/shareId/volumeId) in mehreren DAOs und Entities (z. B. `ImportUploadedDao`, `AlbumOrderDao`, `ListingSweepSnapshotDao`). Migration nötig. Nutzerdaten bleiben |
+
+Hinweis: Die Proton-Account-Verwaltung (`core.accountmanager`, `core.user`, `core.key`, `core.payment`, `core.humanverification`) ist stark verzahnt. Phase 1 muss diese Typen hinter das Interface ziehen, bevor etwas entfernt wird.
+
+## 5. Phasenplan
+
+| Phase | Inhalt | Ergebnis / Prüfung |
+| --- | --- | --- |
+| 0 | Diese Analyse | `docs/KDRIVE_PORT.md`. **Freigabe durch dich** |
+| 1 | `CloudBackend`-Interface (Auth, Listing, Upload, Download, Thumbnail, Trash, Events). Proton-Logik dahinter (`ProtonBackend`) | `assembleDebug` und `testDebugUnitTest` grün, Verhalten unverändert |
+| 2 | `KDriveBackend`: OAuth/PKCE-Login, Drive- und Zielordner-Auswahl, Backup, Timeline, Download, Papierkorb. Neue Login-UI | MockWebServer-Tests (Upload, Listing, 401, 429, Chunk-Abbruch), Build grün |
+| 3 | Proton-Abhängigkeiten, -Texte, -Pinning entfernen. Neuer applicationId, Name, Icon. README, Lizenzhinweise, Credit | `grep -ri "me.proton\|protonmail\|proton.me"` ohne Treffer außer Credit/Lizenz |
+
+Annahme für Phase 2: Dieses Repo hat ein Proton-Konto-freies Szenario bereits („No account needed", README). Die lokale Seite der App läuft also ohne Cloud-Backend und bleibt dadurch auch bei Teilausfällen nutzbar.
+
+## 6. Offene Entscheidungen und Blocker
+
+1. **Verschlüsselung** (a) oder (b), Empfehlung (a).
+2. **Offene API-Fragen** (Spec ist da, beantwortet aber nicht alles): Woher kommt `account_id`/`user_id` für die Drive-Liste? Wie legt man Token oder OAuth-App an (Redirect-URI, Scopes, Laufzeit)? Welche Felder liefert die Listenantwort ohne `with=…` (z. B. `has_thumbnail`)? Konkrete Rate-Limits? Eine Kopie der Seite „getting-started" als Text würde die ersten beiden klären.
+3. **Auth-Weg**: Eigene OAuth-Client-ID bei Infomaniak registrieren (Redirect-URI der App nötig) oder persönlichen API-Token einfügen. Empfehlung für Phase 2: API-Token zum Start, OAuth danach.
+4. **Zielordner und Struktur**: Vorschlag `/Photos/YYYY/MM` im gewählten kDrive.
+5. **Thumbnail-Größen**: Vorschlag: Kacheln mit `width=height=256`, Viewer mit Original-Download. Lokaler Cache bleibt Pflicht.
+6. **applicationId/Paketname** für Phase 3 (aktuell `eu.akoos.photos`).
+
+## 7. Entscheidungen (vom Nutzer bestätigt)
+
+1. **Verschlüsselung:** Option (a), Klartext-Upload mit Hinweis in der UI. Kein Krypto-Code für kDrive. Eine spätere Option (b) bleibt möglich, ist aber nicht geplant.
+2. **Login in Phase 2:** eingefügter API-Token (`bearerAuth`), OAuth danach.
+3. **Zielordner:** Der Überordner wird vom Nutzer selbst gewählt (Ordner-Picker im kDrive, Standard-Vorschlag `/Photos`). Darunter legt die App `YYYY/MM` an.
+4. **applicationId und Paketname:** `ch.eigerone.kphotos` (Phase 3). Der Kotlin-Namespace `eu.akoos.photos` wird dann mit umgezogen. Das ist ein großer Umbau und bekommt einen eigenen Schritt.
+5. **Doku-Datei:** wird mit `git add -f` committet (`.gitignore` schließt `docs/*.md` sonst aus).
+
+### 7.1 Metadaten-Datenbank im kDrive (Alben, Labels, Einstellungen)
+
+Das ist machbar und folgt dem vorhandenen Muster: `data/mlsync/*`, `data/settingssync/*` und `data/albumorder/*` laden schon heute Snapshots als Dateien in einen App-Ordner im Drive und gleichen mehrere Geräte ab (`MlDriveStore` mit `list`, `upload`, `download`, `trash`; Konflikt- und Merge-Logik in `FaceSnapshotMerge` und `FaceSetConvergence`). Die Proton-Variante ist verschlüsselt (`*Sealing`, `AddressKeyEnvelopeCrypto`). Für kDrive entfällt das Sealing (Entscheidung 1).
+
+Vorschlag:
+- Ordner `<Überordner>/.kphotos/` (versteckt benannt, im Drive normal sichtbar) mit je einer Datei pro Gerät und Art, z. B. `albums.<deviceId>.json`, `labels.<deviceId>.json`, `settings.<deviceId>.json`, `faces.<deviceId>.bin`.
+- Alben und Labels als eigene Datei (Album-ID, Name, Cover, Reihenfolge, Mitglieder als Datei-ID plus Pfad), Zusammenführung per Zeitstempel/Tombstone.
+- **Nicht** als eine einzige SQLite-Datei, die alle Geräte beschreiben: kDrive kennt kein Locking für gleichzeitige Schreiber. Pro Gerät eine Datei plus Merge beim Lesen vermeidet Konflikte.
+- Datei-Referenzen: Datei-IDs sind stabil, solange die Datei nicht ersetzt wird. Zusätzlich den Pfad (und optional den Hash) speichern, um nach Verschieben oder Neuanlegen zuzuordnen. Ob `file_id` beim Ersetzen per `conflict=version` stabil bleibt, ist [unverifiziert] und wird in Phase 2 getestet.
+- Änderungen erkennt jedes Gerät über `activities` (Datei im Ordner `.kphotos` geändert).
+- Alben bleiben dabei **App-intern**. In kDrive selbst erscheinen sie nicht als Ordner. Alternative (später): echte Unterordner/Verknüpfungen, aber kDrive hat keine Verweise, nur Kopien.
+
+### 7.2 EXIF-Metadaten
+
+- Die Spec enthält **kein EXIF-, GPS- oder Orientierungs-Feld** und keinen Hinweis, dass kDrive hochgeladene Dateien verändert, neu kodiert oder Metadaten entfernt. Beim Upload werden die Bytes als `application/octet-stream` übertragen. Der Hash (XXH3) des Originals wird bei Abschluss geprüft. Verändert kDrive die Datei, würde dieser Hash nicht passen.
+- Daraus folgt, **ist aber nicht belegt**: Das Original bleibt unverändert, EXIF ist im Download enthalten. Das prüfe ich in Phase 2 mit einem Test: Foto mit GPS hochladen, per `…/download` laden, Hash und EXIF vergleichen.
+- Die App liest EXIF ohnehin selbst (`ExifInterface`, `CloudContentGpsBackfill`, `LocalExifBackfillScheduler`) und speichert Datum und Ort in Room. Das heißt: Karte, Kalender und Suche nach Ort funktionieren auch ohne EXIF-Felder in der API, aber nur für Fotos, deren Bytes die App einmal gelesen hat (Download oder lokale Datei).
+- Eigenes Metadaten-Stripping der App (README: Upload ohne GPS/Kamera) bleibt eine **Nutzer-Option** und ist lokal. Im Standard bleibt EXIF im Upload erhalten.
+- Für die Cloud-Timeline eines frischen Geräts gilt: Das Aufnahmedatum kommt aus `created_at`/`last_modified_at`, die wir beim Upload aus EXIF setzen. Der Ort ist erst nach dem ersten Lesen der Datei verfügbar. Ein Abgleich über die Metadaten-Datenbank (7.1) kann ihn mitnehmen (Ort pro Datei im Snapshot).
+
