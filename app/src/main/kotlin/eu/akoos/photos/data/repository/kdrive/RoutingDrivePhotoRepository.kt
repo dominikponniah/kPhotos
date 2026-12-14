@@ -21,6 +21,15 @@
 package eu.akoos.photos.data.repository.kdrive
 
 import eu.akoos.photos.data.repository.DrivePhotoRepositoryImpl
+import eu.akoos.photos.data.repository.drive.CloudDeleteOutcome
+import eu.akoos.photos.data.repository.drive.CloudRestoreOutcome
+import eu.akoos.photos.data.repository.drive.CloudTrashOutcome
+import eu.akoos.photos.data.repository.drive.UploadPhase
+import eu.akoos.photos.data.repository.drive.UploadXAttrMetadata
+import eu.akoos.photos.data.localcrypto.CachedOriginal
+import eu.akoos.photos.data.api.dto.BatchLinkDto
+import eu.akoos.photos.domain.entity.CloudPhoto
+import eu.akoos.photos.domain.entity.LocalMediaItem
 import eu.akoos.photos.domain.entity.Album
 import eu.akoos.photos.domain.entity.CloudTrashItem
 import eu.akoos.photos.domain.entity.PendingInvitation
@@ -33,14 +42,15 @@ import javax.inject.Singleton
 /**
  * The repository the app injects. Every call goes to the Proton implementation unless the account is the signed-in
  * kDrive (id "kdrive:<drive id>"): for that account the methods below answer from kDrive. The kDrive slice so far
- * covers the timeline and its thumbnails. What kDrive has no counterpart for (cloud albums, sharing, invitations)
+ * covers the timeline, thumbnails, full-size download, upload and delete/restore by id. What kDrive has no counterpart for (cloud albums, sharing, invitations)
  * answers "none" and its screens stay empty. Everything not listed here still reaches the Proton implementation
- * and is not yet ported (download, upload, trash, delete, favorites): see docs/KDRIVE_PORT.md.
+ * and is not yet ported (favorites, tags, listing the cloud trash, share links): see docs/KDRIVE_PORT.md.
  */
 @Singleton
 class RoutingDrivePhotoRepository @Inject constructor(
     private val proton: DrivePhotoRepositoryImpl,
     private val kdrive: KDriveTimelineService,
+    private val transfer: KDriveTransferService,
 ) : DrivePhotoRepository by proton {
 
     private fun UserId.isKDrive() = kdrive.configFor(id) != null
@@ -126,4 +136,60 @@ class RoutingDrivePhotoRepository @Inject constructor(
     // Trash comes with the trash slice; until then an empty list rather than a Proton call with a kDrive id.
     override suspend fun getCloudTrash(userId: UserId): List<CloudTrashItem> =
         if (userId.isKDrive()) emptyList() else proton.getCloudTrash(userId)
+
+    override suspend fun downloadFullResPhoto(
+        userId: UserId,
+        photo: CloudPhoto,
+        preResolvedLinkDetail: BatchLinkDto?,
+        onProgress: ((doneBytes: Long, totalBytes: Long) -> Unit)?,
+    ): CachedOriginal =
+        if (userId.isKDrive()) transfer.download(userId.id, photo, onProgress)
+        else proton.downloadFullResPhoto(userId, photo, preResolvedLinkDetail, onProgress)
+
+    override fun discardPartialDownload(photo: CloudPhoto) {
+        proton.discardPartialDownload(photo)
+        transfer.discardPartialDownload(photo)
+    }
+
+    // A kDrive file carries no Proton xAttr, so the metadata argument is not used; a replaced photo is a new file.
+    override suspend fun uploadFile(
+        userId: UserId,
+        item: LocalMediaItem,
+        sha1HexContentDigest: String,
+        uploadUri: String,
+        xAttrMetadata: UploadXAttrMetadata,
+        onProgress: ((phase: UploadPhase, doneBytes: Long, totalBytes: Long) -> Unit)?,
+    ): String =
+        if (userId.isKDrive()) {
+            transfer.upload(userId.id, item, sha1HexContentDigest, uploadUri) { done, total ->
+                onProgress?.invoke(UploadPhase.Uploading, done, total)
+            }
+        } else {
+            proton.uploadFile(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, onProgress)
+        }
+
+    override suspend fun uploadFileLinked(
+        userId: UserId,
+        item: LocalMediaItem,
+        sha1HexContentDigest: String,
+        uploadUri: String,
+        xAttrMetadata: UploadXAttrMetadata,
+        mainPhotoLinkId: String?,
+        extraTags: Set<Int>,
+        onProgress: ((phase: UploadPhase, doneBytes: Long, totalBytes: Long) -> Unit)?,
+    ): String =
+        if (userId.isKDrive()) {
+            uploadFile(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, onProgress)
+        } else {
+            proton.uploadFileLinked(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, mainPhotoLinkId, extraTags, onProgress)
+        }
+
+    override suspend fun deleteFiles(userId: UserId, linkIds: List<String>): CloudTrashOutcome =
+        if (userId.isKDrive()) transfer.trash(userId.id, linkIds) else proton.deleteFiles(userId, linkIds)
+
+    override suspend fun deleteFromCloudForever(userId: UserId, linkIds: List<String>): CloudDeleteOutcome =
+        if (userId.isKDrive()) transfer.deleteForever(userId.id, linkIds) else proton.deleteFromCloudForever(userId, linkIds)
+
+    override suspend fun restoreFromCloudTrash(userId: UserId, linkIds: List<String>): CloudRestoreOutcome =
+        if (userId.isKDrive()) transfer.restore(userId.id, linkIds) else proton.restoreFromCloudTrash(userId, linkIds)
 }

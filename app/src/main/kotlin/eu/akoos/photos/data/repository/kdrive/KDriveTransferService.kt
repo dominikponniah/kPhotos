@@ -1,0 +1,215 @@
+/*
+ * kPhotos, a fork of Photos for Proton (Copyright (C) 2026 Akoos <https://akoos.eu>,
+ * https://github.com/gitakoos/proton-photos).
+ *
+ * This file is part of kPhotos.
+ *
+ * kPhotos is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+
+package eu.akoos.photos.data.repository.kdrive
+
+import android.content.Context
+import android.net.Uri
+import dagger.hilt.android.qualifiers.ApplicationContext
+import eu.akoos.photos.data.cloud.CloudThumbnailSize
+import eu.akoos.photos.data.cloud.CloudUploadRequest
+import eu.akoos.photos.data.cloud.kdrive.KDriveBackend
+import eu.akoos.photos.data.cloud.kdrive.KDriveConfig
+import eu.akoos.photos.data.db.dao.PhotoListingDao
+import eu.akoos.photos.data.db.entity.PhotoListingEntity
+import eu.akoos.photos.data.localcrypto.CachedOriginal
+import eu.akoos.photos.data.localcrypto.LocalFiles
+import eu.akoos.photos.data.localcrypto.PlainContent
+import eu.akoos.photos.data.repository.drive.CloudDeleteOutcome
+import eu.akoos.photos.data.repository.drive.CloudRestoreOutcome
+import eu.akoos.photos.data.repository.drive.CloudTrashOutcome
+import eu.akoos.photos.domain.entity.CloudPhoto
+import eu.akoos.photos.domain.entity.LocalMediaItem
+import eu.akoos.photos.util.SQL_CHUNK_SIZE
+import eu.akoos.photos.util.cachedBlobFile
+import eu.akoos.photos.util.safeFileId
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.time.Instant
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** Download, upload and trash for the signed-in kDrive; the timeline rows stay in step with each. */
+@Singleton
+class KDriveTransferService @Inject constructor(
+    private val backend: KDriveBackend,
+    private val timeline: KDriveTimelineService,
+    private val dao: PhotoListingDao,
+    @ApplicationContext private val context: Context,
+) {
+    private val downloadLocks = ConcurrentHashMap<String, Mutex>()
+
+    private fun configOf(userId: String): KDriveConfig =
+        timeline.configFor(userId) ?: error("not the signed-in kDrive account")
+
+    /**
+     * The full-size file of [photo] in the app cache, the same `cache/fullres` place and name the Proton path uses.
+     * A cached copy of the right size is reused; the download goes to a `.tmp` file that is renamed only when whole.
+     */
+    suspend fun download(userId: String, photo: CloudPhoto, onProgress: ((Long, Long) -> Unit)?): CachedOriginal {
+        val config = configOf(userId)
+        val lock = downloadLocks.computeIfAbsent(photo.linkId) { Mutex() }
+        return lock.withLock {
+            withContext(Dispatchers.IO) {
+                val dir = File(context.cacheDir, "fullres").also { it.mkdirs() }
+                val out = cachedBlobFile(dir, safeFileId(photo.linkId), photo.mimeType)
+                if (out.isFile && out.length() > 0) {
+                    val have = LocalFiles.plainLength(out)
+                    if (have > 0 && (photo.sizeBytes == 0L || have == photo.sizeBytes)) {
+                        onProgress?.invoke(have, have)
+                        return@withContext CachedOriginal(out)
+                    }
+                    out.delete()
+                }
+                val tmp = File(dir, "${out.name}.tmp")
+                tmp.delete()
+                try {
+                    backend.downloadToFile(config.account, config.scope, photo.linkId, tmp, onProgress, photo.sizeBytes)
+                    if (!tmp.renameTo(out)) {
+                        tmp.inputStream().use { src -> out.outputStream().use { dst -> src.copyTo(dst) } }
+                        tmp.delete()
+                    }
+                } catch (e: Throwable) {
+                    tmp.delete()
+                    throw e
+                }
+                CachedOriginal(out)
+            }
+        }.also { downloadLocks.remove(photo.linkId, lock) }
+    }
+
+    /**
+     * Uploads [item] (the bytes at [uploadUri]) under the library folder and returns the kDrive file id. The row is added
+     * to the timeline right away from what is known here; the next refresh replaces it with what kDrive reports.
+     */
+    suspend fun upload(
+        userId: String,
+        item: LocalMediaItem,
+        sha1Hex: String,
+        uploadUri: String,
+        onProgress: ((doneBytes: Long, totalBytes: Long) -> Unit)?,
+    ): String {
+        val config = configOf(userId)
+        // Local-encrypted bytes must never go up as they are.
+        PlainContent.requirePlain(context, uploadUri)
+        val size = measure(uploadUri) ?: item.sizeBytes
+        val takenMs = item.dateTaken.takeIf { it > 0 }
+        val result = backend.upload(
+            config.account,
+            config.scope,
+            CloudUploadRequest(
+                uploadUri = uploadUri,
+                name = item.displayName,
+                mediaType = item.mimeType,
+                fileSize = size,
+                capturedAt = takenMs?.let { Instant.ofEpochMilli(it) },
+                livePhotoMainNodeId = null,
+                tagIds = emptyList(),
+                extraMetadata = emptyMap(),
+                thumbnails = emptyMap<CloudThumbnailSize, ByteArray>(),
+                sha1 = hexToBytes(sha1Hex),
+                onProgress = onProgress,
+            ),
+        )
+        dao.upsertAll(
+            listOf(
+                PhotoListingEntity(
+                    linkId = result.nodeId,
+                    shareId = config.driveId.toString(),
+                    volumeId = config.driveId.toString(),
+                    userId = userId,
+                    captureTime = (takenMs ?: System.currentTimeMillis()) / 1000,
+                    displayName = item.displayName,
+                    mimeType = item.mimeType,
+                    sizeBytes = size,
+                    revisionId = result.revisionId,
+                ),
+            ),
+        )
+        return result.nodeId
+    }
+
+    suspend fun trash(userId: String, linkIds: List<String>): CloudTrashOutcome {
+        val config = configOf(userId)
+        val done = LinkedHashSet<String>()
+        val refused = backend.trash(config.account, config.scope, linkIds) { done += it }
+        forget(userId, done)
+        return CloudTrashOutcome(trashedLinkIds = done, failedLinkIds = refused)
+    }
+
+    suspend fun deleteForever(userId: String, linkIds: List<String>): CloudDeleteOutcome {
+        val config = configOf(userId)
+        val done = LinkedHashSet<String>()
+        val refused = backend.deleteForever(config.account, config.scope, linkIds) { done += it }
+        return CloudDeleteOutcome(deletedLinkIds = done, failedLinkIds = refused)
+    }
+
+    suspend fun restore(userId: String, linkIds: List<String>): CloudRestoreOutcome {
+        val config = configOf(userId)
+        val restored = LinkedHashSet<String>()
+        val failed = LinkedHashSet<String>()
+        for (id in linkIds) {
+            try {
+                backend.restore(config.account, config.scope, listOf(id))
+                restored += id
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                failed += id
+            }
+        }
+        val refreshFailed = try {
+            timeline.refresh(userId)
+            false
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            true
+        }
+        return CloudRestoreOutcome(restoredLinkIds = restored, failedLinkIds = failed, galleryRefreshFailed = refreshFailed)
+    }
+
+    /** Clears a cached original left by a stopped download. */
+    fun discardPartialDownload(photo: CloudPhoto) {
+        val dir = File(context.cacheDir, "fullres")
+        val blob = cachedBlobFile(dir, safeFileId(photo.linkId), photo.mimeType)
+        if (downloadLocks[photo.linkId]?.isLocked == true) return
+        File(dir, "${blob.name}.tmp").delete()
+    }
+
+    private suspend fun forget(userId: String, ids: Collection<String>) {
+        if (ids.isEmpty()) return
+        ids.toList().chunked(SQL_CHUNK_SIZE).forEach { dao.deleteByLinkIds(userId, it) }
+    }
+
+    private fun measure(uri: String): Long? = runCatching {
+        context.contentResolver.openAssetFileDescriptor(Uri.parse(uri), "r")?.use { it.length }?.takeIf { it >= 0 }
+    }.getOrNull()
+
+    private fun hexToBytes(hex: String): ByteArray {
+        if (hex.length % 2 != 0) return ByteArray(0)
+        return ByteArray(hex.length / 2) { i -> hex.substring(2 * i, 2 * i + 2).toInt(16).toByte() }
+    }
+}

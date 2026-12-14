@@ -269,3 +269,11 @@ Fertig und per Build belegt (`./gradlew :app:assembleDebug :app:compileDebugUnit
 - Alben, Freigaben, Einladungen: für kDrive leer (kein Gegenstück). Papierkorb-Liste: leer bis zum Trash-Schritt.
 - **Noch Proton-Pfad (nicht portiert, für kDrive-Konto nicht funktionsfähig):** Vollbild-Download, Upload/Backup, Löschen, Favoriten/Tags, Papierkorb-Aktionen, Share-Links, Hintergrund-Worker mit Proton-Annahmen.
 - Offen: ungetestet gegen echtes kDrive (Antwortformen von `files/{id}/files`, Felder `last_modified_at`/`mime_type` ohne `with=`).
+
+## 14. Phase 2b Schritt 3b: Download, Upload, Löschen, Wiederherstellen (Stand: gebaut, nicht getestet)
+
+- `KDriveTransferService`: Vollbild-Download nach `cache/fullres` (gleicher Name wie der Proton-Pfad, `.tmp` + Rename, Größenprüfung); Upload über `KDriveBackend.upload` (lehnt lokal verschlüsselte Bytes ab, Länge wird am Upload-URI gemessen, Zeile landet sofort in der Timeline); Löschen = kDrive-Papierkorb; endgültig löschen; Wiederherstellen (danach Refresh).
+- Die Anmeldung legt die Bibliothek jetzt in einem Ordner `Photos` im gewählten Ordner an (bzw. nutzt einen vorhandenen); darunter `YYYY/MM`.
+- Nicht portiert: Favoriten/Tags (kDrive hat Favoriten, noch nicht angebunden), Liste des Cloud-Papierkorbs (`getCloudTrash` bleibt leer, daher ist Wiederherstellen in der UI noch nicht erreichbar), Share-Links, `findUploadedPhoto` (immer null: Doppelte werden nicht erkannt, `conflict=rename` legt ein Duplikat mit neuem Namen an).
+- Die Rückgabe von `uploadFile` ist die kDrive-Datei-ID; Upload-Metadaten (xAttr: Kamera/Ort) entfallen, weil EXIF in der Datei selbst steht.
+- Ungeprüft: alles gegen echtes kDrive, das Verhalten der Upload-Worker mit kDrive-Konto, Einzeltests der neuen Services.
