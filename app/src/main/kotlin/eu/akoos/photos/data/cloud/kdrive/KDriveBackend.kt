@@ -117,7 +117,7 @@ class KDriveBackend(
             CloudThumbnailSize.LARGE -> LARGE_THUMBNAIL_PX
         }.toString()
         val url = api.baseUrl.newBuilder()
-            .addPathSegments("2/drive/${s.driveId}/files/$nodeId/thumbnail")
+            .addPathSegments("2/drive/${s.driveId}/files/${nodeSegment(nodeId)}/thumbnail")
             .addQueryParameter("width", px)
             .addQueryParameter("height", px)
             .build()
@@ -260,7 +260,7 @@ class KDriveBackend(
         fallbackTotal: Long,
     ): Long {
         val s = KDriveScope.parse(scope)
-        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/files/$nodeId/download").build()
+        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/files/${nodeSegment(nodeId)}/download").build()
         try {
             return api.send(account, KDriveRetry.ANY, { Request.Builder().url(url).get().build() }) { response ->
                 val body = response.body ?: throw CloudBackendException("kDrive sent no content")
@@ -291,12 +291,12 @@ class KDriveBackend(
 
     override suspend fun trash(account: CloudAccountId, scope: CloudScope, nodeIds: List<String>, onDone: (String) -> Unit): Set<String> {
         val s = KDriveScope.parse(scope)
-        return deleteEach(account, nodeIds, onDone) { id -> "2/drive/${s.driveId}/files/$id" }
+        return deleteEach(account, nodeIds, onDone) { id -> "2/drive/${s.driveId}/files/${nodeSegment(id)}" }
     }
 
     override suspend fun deleteForever(account: CloudAccountId, scope: CloudScope, nodeIds: List<String>, onDone: (String) -> Unit): Set<String> {
         val s = KDriveScope.parse(scope)
-        return deleteEach(account, nodeIds, onDone) { id -> "2/drive/${s.driveId}/trash/$id" }
+        return deleteEach(account, nodeIds, onDone) { id -> "2/drive/${s.driveId}/trash/${nodeSegment(id)}" }
     }
 
     private suspend fun deleteEach(
@@ -323,7 +323,7 @@ class KDriveBackend(
     override suspend fun restore(account: CloudAccountId, scope: CloudScope, nodeIds: List<String>) {
         val s = KDriveScope.parse(scope)
         for (id in nodeIds) {
-            val trashedUrl = api.baseUrl.newBuilder().addPathSegments("3/drive/${s.driveId}/trash/$id").build()
+            val trashedUrl = api.baseUrl.newBuilder().addPathSegments("3/drive/${s.driveId}/trash/${nodeSegment(id)}").build()
             val trashed = api.getJson(account, trashedUrl) { kDriveJson.decodeFromString<KEnvelope<KFile>>(it) }
             val destinations = listOfNotNull(trashed.data?.parentId, s.folderId).distinct()
             var last: KDriveHttpException? = null
@@ -342,7 +342,7 @@ class KDriveBackend(
     }
 
     private suspend fun postRestore(account: CloudAccountId, s: KDriveScope, id: String, destination: Long) {
-        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/trash/$id/restore").build()
+        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/trash/${nodeSegment(id)}/restore").build()
         val body = "{\"destination_directory_id\":$destination}".toRequestBody(JSON)
         val reply = api.send(account, KDriveRetry.REFUSED_ONLY, { Request.Builder().url(url).post(body).build() }) {
             kDriveJson.decodeFromString<KEnvelope<kotlinx.serialization.json.JsonElement>>(it.text())
@@ -352,7 +352,7 @@ class KDriveBackend(
 
     override suspend fun latestCursor(account: CloudAccountId, scope: CloudScope): String {
         val s = KDriveScope.parse(scope)
-        val page = fetchActivities(account, s, from = null, cursor = null, descending = true, limit = 1)
+        val page = fetchActivities(account, s, from = null, cursor = null, descending = true, limit = 5)
         requireSuccess(page.result, page.error, "activities")
         return (page.responseAt ?: Instant.now().epochSecond).toString()
     }
@@ -404,9 +404,7 @@ class KDriveBackend(
         val url = api.baseUrl.newBuilder()
             .addPathSegments("3/drive/${s.driveId}/activities")
             .addQueryParameter("lang", "en")
-            .addQueryParameter("depth", "unlimited")
             .addQueryParameter("files[]", s.folderId.toString())
-            .addQueryParameter("order_by", "created_at")
             .addQueryParameter("order", if (descending) "desc" else "asc")
             .addQueryParameter("limit", limit.toString())
             .apply {
@@ -417,10 +415,21 @@ class KDriveBackend(
         return api.getJson(account, url) { kDriveJson.decodeFromString<KEnvelope<List<KActivity>>>(it) }
     }
 
+    /**
+     * A kDrive file id as a path segment. Only a positive number passes: an empty id would turn
+     * `DELETE trash/<id>` into `DELETE trash/`, which empties the whole trash.
+     */
+    private fun nodeSegment(id: String): String {
+        require(id.toLongOrNull()?.let { it > 0 } == true) { "not a kDrive file id" }
+        return id
+    }
+
     private fun childrenUrl(s: KDriveScope, directory: Long, cursor: String?): HttpUrl =
         api.baseUrl.newBuilder()
             .addPathSegments("3/drive/${s.driveId}/files/$directory/files")
             .addQueryParameter("depth", "child")
+            // is_favorite is only part of the answer when asked for.
+            .addQueryParameter("with", "is_favorite")
             .addQueryParameter("limit", LIST_LIMIT.toString())
             .apply { if (cursor != null) addQueryParameter("cursor", cursor) }
             .build()
@@ -449,7 +458,7 @@ class KDriveBackend(
     /** Marks or unmarks a file as a favorite. */
     suspend fun setFavorite(account: CloudAccountId, scope: CloudScope, nodeId: String, favorite: Boolean) {
         val s = KDriveScope.parse(scope)
-        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/files/$nodeId/favorite").build()
+        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/files/${nodeSegment(nodeId)}/favorite").build()
         val request = { Request.Builder().url(url).apply { if (favorite) post("".toRequestBody(JSON)) else delete() }.build() }
         val reply = api.send(account, KDriveRetry.ANY, request) {
             kDriveJson.decodeFromString<KEnvelope<kotlinx.serialization.json.JsonElement>>(it.text())

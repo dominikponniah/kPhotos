@@ -72,7 +72,7 @@ class KDriveSetup(private val client: OkHttpClient, private val baseUrl: String 
             val url = api.baseUrl.newBuilder()
                 .addPathSegments("3/drive/$driveId/files/$parentId/files")
                 .addQueryParameter("limit", "200")
-                .addQueryParameter("type", "dir")
+                .addQueryParameter("type[]", "dir")
                 .apply { cursor?.let { addQueryParameter("cursor", it) } }
                 .build()
             val page = api.getJson(accountOf(driveId), url) { kDriveJson.decodeFromString<KEnvelope<List<KFile>>>(it) }

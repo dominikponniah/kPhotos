@@ -178,7 +178,7 @@ private fun ColumnScope.Folders(state: KDriveSignInState, vm: KDriveSignInViewMo
     PrimaryButton(
         label = stringResource(R.string.kdrive_signin_use_folder),
         onClick = vm::finish,
-        enabled = !state.busy,
+        enabled = !state.busy && state.path.isNotEmpty(),
         modifier = Modifier.fillMaxWidth(),
     )
 }

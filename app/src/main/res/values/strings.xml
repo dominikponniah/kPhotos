@@ -2928,7 +2928,7 @@
     <string name="kdrive_signin_error_input">Enter a token and a numeric drive id.</string>
     <string name="kdrive_signin_error_token">kDrive did not accept this token for this drive.</string>
     <string name="kdrive_signin_error_failed">kDrive could not be reached or answered with an error. Try again.</string>
-    <string name="kdrive_signin_folder_help">Choose the folder under which the app keeps its Photos folder.</string>
+    <string name="kdrive_signin_folder_help">Open the folder under which the app keeps its Photos folder (for example inside Private). The drive root itself cannot be used.</string>
     <string name="kdrive_signin_up">Up one level</string>
     <string name="kdrive_signin_new_folder">New folder</string>
     <string name="kdrive_signin_create">Create</string>

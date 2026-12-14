@@ -110,9 +110,16 @@ class KDriveSignInViewModel @Inject constructor(
      * Keeps the library in a folder named "Photos" inside the folder being looked at (the drive root when none is
      * open): an existing one is used, otherwise it is created. The photos' year/month folders go below it.
      */
-    fun finish() = run {
-        val parent = _state.value.path.lastOrNull()
-        val parentId = parent?.id ?: ROOT
+    fun finish() {
+        // kDrive's root only holds the "Private" and shared spaces and takes no new folders: a folder must be open.
+        if (_state.value.path.isEmpty()) {
+            _state.update { it.copy(error = KDriveSignInError.BAD_INPUT) }
+            return
+        }
+        run { finishIn(_state.value.path.last().id) }
+    }
+
+    private suspend fun finishIn(parentId: Long) {
         val library = _state.value.folders.firstOrNull { it.name.equals(LIBRARY_FOLDER, ignoreCase = true) }
             ?: setup.createFolder(driveId, token, parentId, LIBRARY_FOLDER)
         settings.signIn(token, KDriveConfig(driveId, library.id, library.name))

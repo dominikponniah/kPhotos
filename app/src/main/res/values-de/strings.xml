@@ -2889,7 +2889,7 @@
     <string name="kdrive_signin_error_input">Gib ein Token und eine numerische Drive-ID ein.</string>
     <string name="kdrive_signin_error_token">kDrive hat dieses Token für dieses Laufwerk nicht akzeptiert.</string>
     <string name="kdrive_signin_error_failed">kDrive war nicht erreichbar oder antwortete mit einem Fehler. Versuche es erneut.</string>
-    <string name="kdrive_signin_folder_help">Wähle den Ordner, unter dem die App ihren Fotos-Ordner anlegt.</string>
+    <string name="kdrive_signin_folder_help">Öffne den Ordner, unter dem die App ihren Fotos-Ordner anlegt (zum Beispiel in Private). Die Wurzel des Laufwerks selbst geht nicht.</string>
     <string name="kdrive_signin_up">Eine Ebene höher</string>
     <string name="kdrive_signin_new_folder">Neuer Ordner</string>
     <string name="kdrive_signin_create">Erstellen</string>

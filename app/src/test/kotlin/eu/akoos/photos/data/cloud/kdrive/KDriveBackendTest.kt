@@ -469,7 +469,7 @@ class KDriveBackendTest {
         val fake = FakeKDrive { Reply(200, """{"result":"success","response_at":1234,"data":[]}""") }
         assertEquals("1234", backend(fake).latestCursor(account, scope))
         assertEquals("desc", fake.requests.single().query("order"))
-        assertEquals("1", fake.requests.single().query("limit"))
+        assertEquals("5", fake.requests.single().query("limit"))
     }
 
     // download
