@@ -193,7 +193,12 @@ Geschrieben (noch **nicht gebaut**, siehe Blocker):
 
 Bewusst nicht in Phase 1: die bestehenden Aufrufer (`PhotoUploadService`, `CloudTrashService`, `AlbumService`, …) auf das Interface umstellen. Die Services mischen SDK-Aufrufe, REST-Fallback (`SdkRouting`) und Room-Schreibzugriffe. Eine Umstellung ohne Gegenprobe im laufenden Build wäre ein Risiko für das Verhalten. Der Umstellungspunkt für kDrive ist in Phase 2 der Repository-Layer (`DrivePhotoRepository`), nicht jeder einzelne Service.
 
-### Blocker beim Build in dieser Umgebung
-- Kein Android-SDK war installiert. Installiert nach `~/android-sdk` (Plattform 37.0, Build-Tools 37.0.0), Gradle 9.8.2 lädt sich selbst.
-- Der unveränderte Stand (vor meinen Änderungen) bricht in `:app:compileDebugAidl` ab: `Dependency verification failed … guava-parent-33.8.0-android.pom`. In `gradle/verification-metadata.xml` fehlt dafür ein Eintrag. Die Datei aus Maven Central hat den SHA-256 `dcd808309558428fb671c61615f6085c70d80c79c3018ba8cd66d46b98b59742`, identisch mit dem von Central veröffentlichten `.sha256`. Es handelt sich also um einen fehlenden Eintrag, nicht um eine manipulierte Datei. Weitere fehlende Einträge sind möglich.
-- Ich habe die Prüfung nicht abgeschaltet und die Metadaten-Datei nicht geändert. Beides braucht deine Entscheidung.
+### Build-Stand (geprüft)
+- `./gradlew :app:compileDebugKotlin --dependency-verification=lenient`: **BUILD SUCCESSFUL** (4 min 29 s, 119 Warnungen, keine Fehler). Die neuen Dateien in `data/cloud/` und `di/CloudModule.kt` kompilieren, die Hilt-Bindung inklusive.
+- Die Test-Quellen kompilieren ebenfalls (`:app:compileDebugUnitTestKotlin` lief durch, bevor der Lauf abbrach).
+- **Unit-Tests nicht ausgeführt.** Beide Läufe von `:app:testDebugUnitTest --tests 'eu.akoos.photos.data.cloud.*'` brachen ab, weil `nativeruntime-dist-compat-1.0.20.jar` (Robolectric) von Maven Central mit HTTP 429 abgelehnt wurde. Das gilt auch für `curl` auf `repo1.maven.org`, es liegt also nicht an Gradle. Das ist ein Netzwerkproblem dieser Umgebung, kein Codefehler. Erneut versuchen, sobald das Limit fällt.
+
+### Abhängigkeitsprüfung
+- Der Lauf ohne `lenient` bricht schon vor jedem Code von mir bei `guava-parent-33.8.0-android.pom` ab (kein Eintrag in `gradle/verification-metadata.xml`). Die Datei stimmt mit dem von Maven Central veröffentlichten SHA-256 `dcd808309558428fb671c61615f6085c70d80c79c3018ba8cd66d46b98b59742` überein.
+- Im `lenient`-Lauf stand keine weitere Beanstandung im Log. Ob `lenient` mit dieser Gradle-Version alle Fälle ins Log schreibt, ist **nicht belegt**. Eine vollständige Liste fehlender Einträge liegt deshalb nicht vor.
+- `gradle/verification-metadata.xml` ist unverändert. Ergänzen wäre dein Entscheid.
