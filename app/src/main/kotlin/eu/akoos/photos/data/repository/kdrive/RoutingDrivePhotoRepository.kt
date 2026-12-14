@@ -133,9 +133,14 @@ class RoutingDrivePhotoRepository @Inject constructor(
         if (!userId.isKDrive()) proton.prefetchSharedAlbumCovers(userId, albums)
     }
 
-    // Trash comes with the trash slice; until then an empty list rather than a Proton call with a kDrive id.
     override suspend fun getCloudTrash(userId: UserId): List<CloudTrashItem> =
-        if (userId.isKDrive()) emptyList() else proton.getCloudTrash(userId)
+        if (userId.isKDrive()) transfer.trashItems(userId.id) else proton.getCloudTrash(userId)
+
+    override suspend fun setCloudFavorite(userId: UserId, photo: CloudPhoto, favorite: Boolean): Boolean =
+        if (userId.isKDrive()) transfer.setFavorite(userId.id, photo, favorite) else proton.setCloudFavorite(userId, photo, favorite)
+
+    override suspend fun setCloudTag(userId: UserId, photo: CloudPhoto, tagId: Int, add: Boolean): Boolean =
+        if (userId.isKDrive()) transfer.setTag(userId.id, photo, tagId, add) else proton.setCloudTag(userId, photo, tagId, add)
 
     override suspend fun downloadFullResPhoto(
         userId: UserId,

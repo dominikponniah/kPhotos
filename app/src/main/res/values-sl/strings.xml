@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- machine-translated -->
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <!-- Onboarding wizard (first-launch, post-sign-in) -->
     <string name="onboarding_back">Nazaj</string>
@@ -78,10 +77,6 @@
     <string name="onboarding_done_lock">Zaklep aplikacije: vklopljen</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Zasebno varnostno kopiranje fotografij, šifrirano od konca do konca.</string>
-    <string name="sign_in_unofficial_tag">Neuradna aplikacija tretje osebe, ni povezana s Proton AG</string>
-    <string name="sign_in_button">Prijava</string>
-    <string name="sign_in_footer">Varna prijava z vašim računom Proton</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Še ni fotografij</string>
@@ -474,7 +469,6 @@
     <string name="settings_free_up_interval">Obdržite v napravi</string>
     <string name="settings_free_up_interval_desc">Kako dolgo fotografija po varnostnem kopiranju ostane v tej napravi.</string>
     <string name="settings_account_section">Račun</string>
-    <string name="settings_sign_in_to_proton">Prijava v Proton</string>
     <string name="settings_sign_out">Odjava</string>
     <string name="settings_sign_out_desc">Končajte to sejo v tej napravi.</string>
     <string name="sign_out_dialog_title">Odjava?</string>

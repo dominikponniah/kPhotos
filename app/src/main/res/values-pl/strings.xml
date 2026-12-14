@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <!-- Onboarding wizard (first-launch, post-sign-in) -->
     <string name="onboarding_back">Wstecz</string>
@@ -77,10 +76,6 @@
     <string name="onboarding_done_lock">Blokada aplikacji: włączona</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Prywatna, szyfrowana od końca do końca kopia zdjęć.</string>
-    <string name="sign_in_unofficial_tag">Nieoficjalna aplikacja innej firmy, niepowiązana z Proton AG</string>
-    <string name="sign_in_button">Zaloguj się</string>
-    <string name="sign_in_footer">Bezpieczne logowanie przy użyciu konta Proton</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Brak zdjęć</string>
@@ -473,7 +468,6 @@
     <string name="settings_free_up_interval">Przechowuj na urządzeniu przez</string>
     <string name="settings_free_up_interval_desc">Jak długo zdjęcie pozostaje na tym urządzeniu po skopiowaniu.</string>
     <string name="settings_account_section">Konto</string>
-    <string name="settings_sign_in_to_proton">Zaloguj się do Protona</string>
     <string name="settings_sign_out">Wyloguj się</string>
     <string name="settings_sign_out_desc">Zakończ tę sesję na tym urządzeniu.</string>
     <string name="sign_out_dialog_title">Wylogować się?</string>

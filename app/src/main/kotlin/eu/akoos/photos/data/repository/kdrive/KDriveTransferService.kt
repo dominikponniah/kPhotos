@@ -36,6 +36,7 @@ import eu.akoos.photos.data.repository.drive.CloudDeleteOutcome
 import eu.akoos.photos.data.repository.drive.CloudRestoreOutcome
 import eu.akoos.photos.data.repository.drive.CloudTrashOutcome
 import eu.akoos.photos.domain.entity.CloudPhoto
+import eu.akoos.photos.domain.entity.CloudTrashItem
 import eu.akoos.photos.domain.entity.LocalMediaItem
 import eu.akoos.photos.util.SQL_CHUNK_SIZE
 import eu.akoos.photos.util.cachedBlobFile
@@ -211,5 +212,53 @@ class KDriveTransferService @Inject constructor(
     private fun hexToBytes(hex: String): ByteArray {
         if (hex.length % 2 != 0) return ByteArray(0)
         return ByteArray(hex.length / 2) { i -> hex.substring(2 * i, 2 * i + 2).toInt(16).toByte() }
+    }
+
+    /** The favorite goes to kDrive; the row follows only when kDrive took it. */
+    suspend fun setFavorite(userId: String, photo: CloudPhoto, favorite: Boolean): Boolean {
+        val config = configOf(userId)
+        try {
+            backend.setFavorite(config.account, config.scope, photo.linkId, favorite)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return false
+        }
+        writeTag(photo.linkId, FAVORITE_TAG, favorite)
+        return true
+    }
+
+    /**
+     * Tag 0 is the favorite. Other tags (screenshot, video type, ...) have no kDrive field, so they are kept in this
+     * device's table only and do not travel to another phone.
+     */
+    suspend fun setTag(userId: String, photo: CloudPhoto, tagId: Int, add: Boolean): Boolean {
+        if (tagId == FAVORITE_TAG) return setFavorite(userId, photo, add)
+        writeTag(photo.linkId, tagId, add)
+        return true
+    }
+
+    private suspend fun writeTag(linkId: String, tagId: Int, add: Boolean) {
+        val csv = dao.getTagsCsv(linkId).orEmpty()
+        val tags = csv.split(',').mapNotNull { it.toIntOrNull() }.toMutableSet()
+        if (add) tags += tagId else tags -= tagId
+        dao.setTagsCsv(linkId, tags.sorted().joinToString(","))
+    }
+
+    /** What is in the kDrive trash, as the trash screen lists it. */
+    suspend fun trashItems(userId: String): List<CloudTrashItem> {
+        val config = configOf(userId)
+        return backend.listTrash(config.account, config.scope).map {
+            CloudTrashItem(
+                linkId = it.id.toString(), captureTime = it.captureTimeSec, thumbnailUrl = null, thumbnailToken = null,
+                encNodeKey = null, encNodePassphrase = null, contentKeyPacket = null, parentLinkId = null,
+                volumeId = config.driveId.toString(), shareId = config.driveId.toString(), revisionId = it.revision,
+                mimeType = it.mimeType, sizeBytes = it.sizeBytes, name = it.name,
+            )
+        }
+    }
+
+    private companion object {
+        const val FAVORITE_TAG = 0
     }
 }

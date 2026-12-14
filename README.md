@@ -1,3 +1,31 @@
+# kPhotos
+
+Photo backup and browsing for **Infomaniak kDrive**. kPhotos is a fork of
+[Photos for Proton](https://github.com/gitakoos/proton-photos) by Akoos (GPL-3.0): the gallery, editor, face
+recognition, OCR, map, duplicate finder and lock features are theirs and work on the photos on your phone. What
+changed is the cloud: your photos go to a folder in **your kDrive** instead of Proton Drive.
+Unofficial; not affiliated with Infomaniak or Proton.
+
+## Status: work in progress
+
+Built, not yet tested against a real kDrive account. See [docs/KDRIVE_PORT.md](docs/KDRIVE_PORT.md) for the
+mapping, what is verified and what is not.
+
+- **Sign-in:** an API token (Infomaniak Manager, scope `drive`) and your drive id (the number in the kDrive web address), then a parent folder; the app keeps its library in `Photos/YYYY/MM` below it. The token is stored encrypted with an Android Keystore key.
+- **Works (built):** timeline and thumbnails, full-size download, backup upload (large files in chunks), delete to the kDrive trash, restore, favorites (kDrive favorites).
+- **No encryption in the cloud:** files are stored as normal files, readable in the kDrive app and web. Only the on-device features keep their local encryption.
+- **Not available with kDrive:** cloud albums, sharing by email and invitations, public share links, the "back up app data to Drive" sync (faces, search index), duplicate detection of what is already in the cloud. Their screens stay empty. Tags other than the favorite stay on this phone.
+- **Still in the code:** the Proton login libraries and code are still built in and are unused when you sign in with kDrive. The Kotlin package is still `eu.akoos.photos`; the installed app id is `ch.eigerone.kphotos`. Release signing, CI and the in-app updater still point at the upstream project and are not adapted.
+
+## Credits and license
+
+GPL-3.0, see [LICENSE](LICENSE). Original work by Akoos and contributors of Photos for Proton; the kDrive port keeps
+that license and all original copyright notices.
+
+---
+
+*The rest of this file is the upstream README for Photos for Proton and still describes the Proton behaviour.*
+
 <p align="center">
   <img src="docs/logo.png" alt="Photos for Proton" width="96" />
 </p>

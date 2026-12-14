@@ -106,9 +106,17 @@ class KDriveTimelineService @Inject constructor(
             sizeBytes = file.sizeBytes,
             revisionId = file.revision,
             thumbnailUrl = if (unchanged) old?.thumbnailUrl else null,
-            tagsCsv = old?.tagsCsv.orEmpty(),
+            tagsCsv = tagsOf(old?.tagsCsv.orEmpty(), file.isFavorite),
             durationMs = old?.durationMs,
         )
+    }
+
+    /** The tag list with the favorite tag (0) set from kDrive when it said; other tags are kept on this device only. */
+    private fun tagsOf(csv: String, favorite: Boolean?): String {
+        if (favorite == null) return csv
+        val tags = csv.split(',').mapNotNull { it.toIntOrNull() }.toMutableSet()
+        if (favorite) tags += FAVORITE_TAG else tags -= FAVORITE_TAG
+        return tags.sorted().joinToString(",")
     }
 
     /** Fetches the thumbnail of [linkId] in the background; a thumbnail already on disk is not fetched again. */
@@ -151,6 +159,7 @@ class KDriveTimelineService @Inject constructor(
 
     private companion object {
         const val TAG = "KDriveTimeline"
+        const val FAVORITE_TAG = 0
         const val THUMBNAIL_PARALLELISM = 4
     }
 }

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <!-- Onboarding wizard (first-launch, post-sign-in) -->
     <string name="onboarding_back">Terug</string>
@@ -75,10 +74,6 @@
     <string name="onboarding_done_lock">App-vergrendeling: aan</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Privé, end-to-end versleutelde fotoback-up.</string>
-    <string name="sign_in_unofficial_tag">Onofficiële externe app, niet verbonden met Proton AG</string>
-    <string name="sign_in_button">Aanmelden</string>
-    <string name="sign_in_footer">Veilig aanmelden met je Proton-account</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Nog geen foto\'s</string>
@@ -354,7 +349,6 @@
     <string name="settings_free_up_interval">Op apparaat houden gedurende</string>
     <string name="settings_free_up_interval_desc">Hoe lang een foto na de back-up op dit apparaat blijft.</string>
     <string name="settings_account_section">Account</string>
-    <string name="settings_sign_in_to_proton">Inloggen bij Proton</string>
     <string name="settings_sign_out">Afmelden</string>
     <string name="settings_sign_out_desc">Beëindig deze sessie op dit apparaat.</string>
     <string name="sign_out_dialog_title">Afmelden?</string>

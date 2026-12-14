@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- machine-translated -->
 <resources>
-    <string name="app_name">Photos for Proton</string>
+    <string name="app_name">kPhotos</string>
 
     <!-- Onboarding Assistent -->
     <string name="onboarding_back">Zurück</string>
@@ -76,10 +76,10 @@
     <string name="onboarding_done_lock">App-Sperre: an</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Private, Ende-zu-Ende-verschlüsselte Fotosicherung.</string>
-    <string name="sign_in_unofficial_tag">Inoffizielle Drittanbieter-App, nicht mit Proton AG verbunden</string>
-    <string name="sign_in_button">Anmelden</string>
-    <string name="sign_in_footer">Sichere Anmeldung mit deinem Proton-Konto</string>
+    <string name="sign_in_subtitle">Foto-Backup in dein Infomaniak kDrive.</string>
+    <string name="sign_in_unofficial_tag">Inoffizielle Drittanbieter-App, nicht mit Infomaniak verbunden</string>
+    <string name="sign_in_button">Bei kDrive anmelden</string>
+    <string name="sign_in_footer">Anmeldung mit einem kDrive-API-Token</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Noch keine Fotos</string>
@@ -265,7 +265,7 @@
     <string name="settings_delete_after_backup">Gerätedatei nach Sicherung löschen</string>
     <string name="settings_delete_after_backup_desc">Entfernt die lokale Kopie vom Gerät, sobald Drive den Upload hat. Unter Android 11+ wandert sie zuerst in den Geräte-Papierkorb, wo du sie noch etwa einen Monat wiederherstellen kannst. Ist die Komprimierung beim Hochladen an, bleibt in Drive nur die komprimierte Kopie.</string>
     <string name="settings_account_section">Konto</string>
-    <string name="settings_sign_in_to_proton">Bei Proton anmelden</string>
+    <string name="settings_sign_in_to_proton">Bei kDrive anmelden</string>
     <string name="settings_sign_out">Abmelden</string>
     <string name="settings_sign_out_desc">Sitzung auf diesem Gerät beenden.</string>
     <string name="sign_out_dialog_title">Abmelden?</string>

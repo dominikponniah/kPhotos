@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- machine-translated -->
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <!-- Assistant de configuration -->
     <string name="onboarding_back">Retour</string>
@@ -76,10 +75,6 @@
     <string name="onboarding_done_lock">Verrouillage de l\'app : activé</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Sauvegarde photo privée, chiffrée de bout en bout.</string>
-    <string name="sign_in_unofficial_tag">Application tierce non officielle, non affiliée à Proton AG</string>
-    <string name="sign_in_button">Se connecter</string>
-    <string name="sign_in_footer">Connexion sécurisée avec votre compte Proton</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Aucune photo</string>
@@ -265,7 +260,6 @@
     <string name="settings_delete_after_backup">Supprimer le fichier de l\'appareil après la sauvegarde</string>
     <string name="settings_delete_after_backup_desc">Retire la copie locale dès que Drive a reçu le fichier. Sous Android 11+, elle passe d\'abord dans la corbeille de l\'appareil, où vous pouvez la restaurer pendant environ un mois. Si la compression à l\'envoi est activée, Drive ne garde que la copie compressée.</string>
     <string name="settings_account_section">Compte</string>
-    <string name="settings_sign_in_to_proton">Se connecter à Proton</string>
     <string name="settings_sign_out">Se déconnecter</string>
     <string name="settings_sign_out_desc">Terminer la session sur cet appareil.</string>
     <string name="sign_out_dialog_title">Se déconnecter ?</string>

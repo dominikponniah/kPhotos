@@ -277,3 +277,10 @@ Fertig und per Build belegt (`./gradlew :app:assembleDebug :app:compileDebugUnit
 - Nicht portiert: Favoriten/Tags (kDrive hat Favoriten, noch nicht angebunden), Liste des Cloud-Papierkorbs (`getCloudTrash` bleibt leer, daher ist Wiederherstellen in der UI noch nicht erreichbar), Share-Links, `findUploadedPhoto` (immer null: Doppelte werden nicht erkannt, `conflict=rename` legt ein Duplikat mit neuem Namen an).
 - Die Rückgabe von `uploadFile` ist die kDrive-Datei-ID; Upload-Metadaten (xAttr: Kamera/Ort) entfallen, weil EXIF in der Datei selbst steht.
 - Ungeprüft: alles gegen echtes kDrive, das Verhalten der Upload-Worker mit kDrive-Konto, Einzeltests der neuen Services.
+
+## 15. Umbau ohne Gerätetest (Stand: gebaut, nicht getestet)
+
+- applicationId `ch.eigerone.kphotos` (Namespace/Kotlin-Package bleibt `eu.akoos.photos`: Activity-Aliasse, Hilt und Room hängen daran; Umzug wäre ein separater, riskanter Schritt). App-Name `kPhotos`; Proton-Texte der Anmeldung ersetzt, in allen Sprachen außer en/de fällt es auf Englisch zurück. Der Anmeldebildschirm bietet nur noch kDrive (oder "Ohne Konto fortfahren").
+- Favoriten: `is_favorite` aus der Auflistung, setzen/entfernen über `…/favorite`. Andere Tags nur lokal in Room.
+- Papierkorb-Liste über `GET /3/drive/{d}/trash` (laufwerksweit, ohne Thumbnails).
+- **Nicht gemacht und warum:** (1) Proton-Bibliotheken entfernen: 213 Dateien hängen daran (Konto-Typ `UserId`, SDK, Worker); ohne Gerät kein sicherer Rückbau. (2) Zertifikat-Pinning für Infomaniak: die echten SPKI-Hashes konnten nicht geholt und geprüft werden, ein falscher Pin würde die App sperren; der kDrive-Client nutzt die Systemzertifikate, die Proton-Pins gelten nur für Proton-Hosts. (3) `.kphotos/`-Metadaten-Datenbank für Alben: nicht gebaut, Alben fehlen für kDrive. (4) `findUploadedPhoto`: die Schnittstelle liefert keine Größe, daher keine zuverlässige Doppelerkennung. (5) ML-Sync (Gesichter/Suchindex nach Drive) und Proton-spezifische Worker laufen für ein kDrive-Konto ins Leere. (6) Release-Signing, CI, `.github`, Updater unangetastet.

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <string name="onboarding_back">Geri</string>
     <string name="onboarding_continue">Devam</string>
@@ -93,11 +92,6 @@
     <string name="onboarding_done_backup_nothing">Yedekleme: şimdilik kapalı</string>
     <string name="onboarding_done_ml">Kurulumdan sonra indirilecek: %s</string>
     <string name="onboarding_done_lock">Uygulama kilidi: açık</string>
-
-    <string name="sign_in_subtitle">Özel, uçtan uca şifreli fotoğraf yedekleme.</string>
-    <string name="sign_in_unofficial_tag">Resmi olmayan üçüncü taraf uygulama, Proton AG ile bağlantılı değildir</string>
-    <string name="sign_in_button">Oturum aç</string>
-    <string name="sign_in_footer">Proton hesabınla güvenli giriş</string>
     <string name="sign_in_continue_without_account">Hesapsız devam et</string>
 
     <string name="gallery_empty_title">Henüz fotoğraf yok</string>
@@ -615,7 +609,6 @@
     <string name="settings_free_up_interval">Cihazda tutma süresi</string>
     <string name="settings_free_up_interval_desc">Bir fotoğrafın yedeklendikten sonra bu cihazda ne kadar kalacağı.</string>
     <string name="settings_account_section">Hesap</string>
-    <string name="settings_sign_in_to_proton">Proton\'da oturum aç</string>
     <string name="settings_sign_out">Oturumu kapat</string>
     <string name="settings_sign_out_desc">Bu cihazdaki oturumu sonlandır.</string>
     <string name="sign_out_dialog_title">Oturum kapatılsın mı?</string>

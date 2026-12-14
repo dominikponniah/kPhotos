@@ -81,6 +81,7 @@ internal class KFile(
     @SerialName("revised_at") val revisedAt: Long? = null,
     @SerialName("updated_at") val updatedAt: Long? = null,
     @SerialName("parent_id") val parentId: Long? = null,
+    @SerialName("is_favorite") val isFavorite: Boolean? = null,
 ) {
     val isDirectory: Boolean get() = type == "dir"
 }
@@ -113,4 +114,6 @@ data class KDriveListedFile(
     val sizeBytes: Long,
     val captureTimeSec: Long,
     val revision: String,
+    /** Null when kDrive did not say. */
+    val isFavorite: Boolean? = null,
 )

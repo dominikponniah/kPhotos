@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Photos for Proton</string>
+    <string name="app_name">kPhotos</string>
 
     <!-- Onboarding wizard (first-launch, post-sign-in) -->
     <string name="onboarding_back">Back</string>
@@ -96,10 +96,10 @@
     <string name="onboarding_done_lock">App lock: on</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Private, end-to-end encrypted photo backup.</string>
-    <string name="sign_in_unofficial_tag">Unofficial third-party app, not affiliated with Proton AG</string>
-    <string name="sign_in_button">Sign in</string>
-    <string name="sign_in_footer">Secure login with your Proton account</string>
+    <string name="sign_in_subtitle">Photo backup to your Infomaniak kDrive.</string>
+    <string name="sign_in_unofficial_tag">Unofficial third-party app, not affiliated with Infomaniak</string>
+    <string name="sign_in_button">Sign in to kDrive</string>
+    <string name="sign_in_footer">Sign in with a kDrive API token</string>
     <string name="sign_in_continue_without_account">Continue without account</string>
 
     <!-- Gallery -->
@@ -653,7 +653,7 @@
     <string name="settings_free_up_interval">Keep on device for</string>
     <string name="settings_free_up_interval_desc">How long a photo stays on this device after it is backed up.</string>
     <string name="settings_account_section">Account</string>
-    <string name="settings_sign_in_to_proton">Sign in to Proton</string>
+    <string name="settings_sign_in_to_proton">Sign in to kDrive</string>
     <string name="settings_sign_out">Sign out</string>
     <string name="settings_sign_out_desc">End this session on this device.</string>
     <string name="sign_out_dialog_title">Sign out?</string>

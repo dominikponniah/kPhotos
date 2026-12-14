@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <!-- Onboarding varázsló -->
     <string name="onboarding_back">Vissza</string>
@@ -96,10 +95,6 @@
     <string name="onboarding_done_lock">Alkalmazászár: bekapcsolva</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Privát, végpontok közötti titkosítású fotómentés.</string>
-    <string name="sign_in_unofficial_tag">Nem hivatalos, harmadik féltől származó alkalmazás, nem áll kapcsolatban a Proton AG-vel</string>
-    <string name="sign_in_button">Bejelentkezés</string>
-    <string name="sign_in_footer">Biztonságos belépés Proton-fiókkal</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Még nincsenek fotók</string>
@@ -283,7 +278,6 @@
     <string name="settings_free_up_interval">Megőrzés az eszközön</string>
     <string name="settings_free_up_interval_desc">Meddig marad egy fotó ezen az eszközön a mentés után.</string>
     <string name="settings_account_section">Fiók</string>
-    <string name="settings_sign_in_to_proton">Bejelentkezés a Protonba</string>
     <string name="settings_sign_out">Kijelentkezés</string>
     <string name="settings_sign_out_desc">Munkamenet befejezése ezen az eszközön.</string>
     <string name="sign_out_dialog_title">Kijelentkezés?</string>

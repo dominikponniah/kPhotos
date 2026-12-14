@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- machine-translated -->
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <!-- Asistente de incorporación -->
     <string name="onboarding_back">Atrás</string>
@@ -76,10 +75,6 @@
     <string name="onboarding_done_lock">Bloqueo de la app: activado</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Copia de seguridad de tus fotos, privada y cifrada de extremo a extremo.</string>
-    <string name="sign_in_unofficial_tag">Aplicación no oficial de terceros, no afiliada con Proton AG</string>
-    <string name="sign_in_button">Iniciar sesión</string>
-    <string name="sign_in_footer">Inicio de sesión seguro con tu cuenta de Proton</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Aún no hay fotos</string>
@@ -266,7 +261,6 @@
     <string name="settings_delete_after_backup">Eliminar el archivo del dispositivo tras la copia</string>
     <string name="settings_delete_after_backup_desc">Elimina la copia local del dispositivo cuando Drive ya tiene la subida. En Android 11+ pasa primero a la papelera del dispositivo, donde puedes restaurarla durante un mes aproximadamente. Con la compresión al subir activada, en Drive solo queda la copia comprimida.</string>
     <string name="settings_account_section">Cuenta</string>
-    <string name="settings_sign_in_to_proton">Iniciar sesión en Proton</string>
     <string name="settings_sign_out">Cerrar sesión</string>
     <string name="settings_sign_out_desc">Finalizar la sesión en este dispositivo.</string>
     <string name="sign_out_dialog_title">¿Cerrar sesión?</string>

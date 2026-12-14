@@ -58,7 +58,6 @@ import eu.akoos.photos.presentation.theme.FgPrimary
 fun SignInScreen(
     onSignInClick: () -> Unit = {},
     onContinueWithoutAccount: () -> Unit = {},
-    onKDriveSignIn: () -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -79,7 +78,7 @@ fun SignInScreen(
         // against Proton's public Drive API, paired with the "Unofficial third-party app"
         // line below so a first-time launcher can't mistake it for the official client.
         Text(
-            text = "Photos for Proton",
+            text = "kPhotos",
             color = FgPrimary,
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
@@ -114,17 +113,6 @@ fun SignInScreen(
         )
 
         Spacer(Modifier.height(4.dp))
-
-        TextButton(
-            onClick = onKDriveSignIn,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(
-                text = stringResource(R.string.sign_in_kdrive_button),
-                color = FgPrimary,
-                fontSize = 14.sp,
-            )
-        }
 
         TextButton(
             onClick = onContinueWithoutAccount,

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Photos for Proton</string>
 
     <!-- Onboarding wizard (first-launch, post-sign-in) -->
     <string name="onboarding_back">Zpět</string>
@@ -77,10 +76,6 @@
     <string name="onboarding_done_lock">Zámek aplikace: zapnutý</string>
 
     <!-- Auth / Sign-in landing -->
-    <string name="sign_in_subtitle">Soukromé, koncově šifrované zálohování fotek.</string>
-    <string name="sign_in_unofficial_tag">Neoficiální aplikace třetí strany, není spojena se společností Proton AG</string>
-    <string name="sign_in_button">Přihlásit se</string>
-    <string name="sign_in_footer">Bezpečné přihlášení vaším účtem Proton</string>
 
     <!-- Gallery -->
     <string name="gallery_empty_title">Zatím žádné fotky</string>
@@ -473,7 +468,6 @@
     <string name="settings_free_up_interval">Ponechat v zařízení po dobu</string>
     <string name="settings_free_up_interval_desc">Jak dlouho fotka zůstane v tomto zařízení po zálohování.</string>
     <string name="settings_account_section">Účet</string>
-    <string name="settings_sign_in_to_proton">Přihlásit se k Protonu</string>
     <string name="settings_sign_out">Odhlásit se</string>
     <string name="settings_sign_out_desc">Ukončit toto sezení na tomto zařízení.</string>
     <string name="sign_out_dialog_title">Odhlásit se?</string>

@@ -94,6 +94,7 @@ class KDriveBackend(
                             sizeBytes = file.size ?: 0L,
                             captureTimeSec = file.lastModifiedAt ?: file.createdAt ?: 0L,
                             revision = (file.lastModifiedAt ?: file.updatedAt ?: file.createdAt ?: 0L).toString(),
+                            isFavorite = file.isFavorite,
                         )
                     }
                 }
@@ -443,6 +444,48 @@ class KDriveBackend(
             "jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "avif", "bmp", "dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "jxl",
             "mp4", "mov", "m4v", "3gp", "mkv", "webm", "avi",
         )
+    }
+
+    /** Marks or unmarks a file as a favorite. */
+    suspend fun setFavorite(account: CloudAccountId, scope: CloudScope, nodeId: String, favorite: Boolean) {
+        val s = KDriveScope.parse(scope)
+        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/files/$nodeId/favorite").build()
+        val request = { Request.Builder().url(url).apply { if (favorite) post("".toRequestBody(JSON)) else delete() }.build() }
+        val reply = api.send(account, KDriveRetry.ANY, request) {
+            kDriveJson.decodeFromString<KEnvelope<kotlinx.serialization.json.JsonElement>>(it.text())
+        }
+        requireSuccess(reply.result, reply.error, "favorite")
+    }
+
+    /** The photos and videos in the drive's trash (kDrive's trash list is drive-wide, not per folder). */
+    suspend fun listTrash(account: CloudAccountId, scope: CloudScope): List<KDriveListedFile> {
+        val s = KDriveScope.parse(scope)
+        val items = ArrayList<KDriveListedFile>()
+        var cursor: String? = null
+        do {
+            val url = api.baseUrl.newBuilder()
+                .addPathSegments("3/drive/${s.driveId}/trash")
+                .addQueryParameter("limit", LIST_LIMIT.toString())
+                .apply { if (cursor != null) addQueryParameter("cursor", cursor) }
+                .build()
+            val page = api.getJson(account, url) { kDriveJson.decodeFromString<KEnvelope<List<KFile>>>(it) }
+            requireSuccess(page.result, page.error, "trash listing")
+            for (file in page.data.orEmpty()) {
+                if (!file.isDirectory && isMedia(file)) {
+                    items += KDriveListedFile(
+                        id = file.id,
+                        name = file.name.orEmpty(),
+                        mimeType = file.mimeType ?: mimeFromName(file.name),
+                        sizeBytes = file.size ?: 0L,
+                        captureTimeSec = file.lastModifiedAt ?: file.createdAt ?: 0L,
+                        revision = (file.lastModifiedAt ?: file.updatedAt ?: file.createdAt ?: 0L).toString(),
+                    )
+                }
+            }
+            if (page.hasMore && page.cursor == null) throw CloudBackendException("kDrive trash listing was cut off")
+            cursor = if (page.hasMore) page.cursor else null
+        } while (cursor != null)
+        return items
     }
 
     private fun mimeFromName(name: String?): String = when (name?.substringAfterLast('.', "")?.lowercase()) {

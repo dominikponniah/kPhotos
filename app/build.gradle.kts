@@ -34,7 +34,7 @@ android {
         // unofficial third-party client, not built or endorsed by Proton AG. Using a
         // me.proton.* applicationId would imply association the project doesn't have.
         // The Kotlin/Java package namespace is eu.akoos.photos to match the applicationId.
-        applicationId = "eu.akoos.photos"
+        applicationId = "ch.eigerone.kphotos"
         minSdk = 26
         targetSdk = 35
         // versionCode bumped per release tag — keep monotonically increasing.
