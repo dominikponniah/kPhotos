@@ -2879,4 +2879,20 @@
     <string name="video_tracks_numbered">Spur %1$d</string>
     <string name="video_tracks_mono">Mono</string>
     <string name="video_tracks_stereo">Stereo</string>
+    <string name="kdrive_signin_title">Bei kDrive anmelden</string>
+    <string name="kdrive_signin_help">Erstelle im Infomaniak Manager ein API-Token für kDrive und füge es hier ein. Die Drive-ID ist die Zahl in der Web-Adresse deines kDrive.</string>
+    <string name="kdrive_signin_token">API-Token</string>
+    <string name="kdrive_signin_drive">Drive-ID</string>
+    <string name="kdrive_signin_plain_notice">Fotos liegen unverschlüsselt in deinem kDrive, als normale Dateien, die du auch in der kDrive-App öffnen kannst.</string>
+    <string name="kdrive_signin_connect">Verbinden</string>
+    <string name="kdrive_signin_back">Zurück</string>
+    <string name="kdrive_signin_error_input">Gib ein Token und eine numerische Drive-ID ein.</string>
+    <string name="kdrive_signin_error_token">kDrive hat dieses Token für dieses Laufwerk nicht akzeptiert.</string>
+    <string name="kdrive_signin_error_failed">kDrive war nicht erreichbar oder antwortete mit einem Fehler. Versuche es erneut.</string>
+    <string name="kdrive_signin_folder_help">Wähle den Ordner, unter dem die App ihren Fotos-Ordner anlegt.</string>
+    <string name="kdrive_signin_up">Eine Ebene höher</string>
+    <string name="kdrive_signin_new_folder">Neuer Ordner</string>
+    <string name="kdrive_signin_create">Erstellen</string>
+    <string name="kdrive_signin_use_folder">Diesen Ordner verwenden</string>
+    <string name="sign_in_kdrive_button">Mit kDrive anmelden</string>
 </resources>

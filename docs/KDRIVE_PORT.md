@@ -254,3 +254,10 @@ Fertig und per Build belegt (`./gradlew :app:assembleDebug :app:compileDebugUnit
 - `KDriveModule`: eigener OkHttpClient ohne Interceptors. `CloudBackend` bleibt bis zum kDrive-Repository an Proton gebunden.
 - Nachweis: `assembleDebug` + `compileDebugUnitTestKotlin` erfolgreich; 47 Tests (Einstellungen, Backend, Mapping) und 5 Tests (Konto-Umschaltung) laufen per JUnitCore grün. `KDriveSetup` ist noch ohne Test und nicht gegen echtes kDrive geprüft.
 - Offen: Login-UI (Token einfügen, Drive-ID, Ordner wählen) statt `startLoginWorkflow`, dann kDrive-Repository (Timeline, Thumbnails zuerst).
+
+## 12. Phase 2b Schritt 2: kDrive-Anmeldung (Stand: gebaut, nicht getestet)
+
+- Auf dem Anmeldebildschirm gibt es "Mit kDrive anmelden": Token (maskiert, nicht im Saved-State) und Drive-ID, Prüfung per `GET /2/drive/{id}`, dann Ordnerwahl (navigieren, neuen Ordner anlegen, "Diesen Ordner verwenden"). Danach routet die bestehende Startlogik über `AppAccounts` automatisch weiter.
+- Strings: Englisch und Deutsch; die übrigen Sprachen fallen auf Englisch zurück.
+- **Bekannte Lücke:** Nach der kDrive-Anmeldung laufen Galerie und Worker noch gegen das Proton-Repository und zeigen für das Konto `kdrive:<id>` nichts bzw. Fehler. Das behebt erst das kDrive-Repository (nächster Schritt).
+- Nicht geprüft: `KDriveSignInViewModel` ohne Unit-Test, die Oberfläche nicht auf einem Gerät/Emulator angesehen, `KDriveSetup` nicht gegen echtes kDrive.

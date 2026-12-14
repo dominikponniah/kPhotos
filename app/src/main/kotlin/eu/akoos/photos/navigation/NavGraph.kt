@@ -844,7 +844,16 @@ fun NavGraph(
         }
 
         composable(Screen.Login.route) {
+            var kdriveSignIn by remember { mutableStateOf(false) }
+            if (kdriveSignIn) {
+                eu.akoos.photos.presentation.auth.KDriveSignInScreen(onBack = { kdriveSignIn = false })
+                return@composable
+            }
             SignInScreen(
+                onKDriveSignIn = {
+                    scope.launch { navContext.setContinueWithoutAccount(false) }
+                    kdriveSignIn = true
+                },
                 onSignInClick = {
                     // A prior local-only choice is consumed when the user chooses to sign in, so a
                     // later sign-out returns to this screen rather than back into local-only mode.

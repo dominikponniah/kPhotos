@@ -2918,4 +2918,20 @@
     <string name="video_tracks_numbered">Track %1$d</string>
     <string name="video_tracks_mono">mono</string>
     <string name="video_tracks_stereo">stereo</string>
+    <string name="kdrive_signin_title">Sign in to kDrive</string>
+    <string name="kdrive_signin_help">Create an API token for kDrive in your Infomaniak Manager and paste it here. The drive id is the number in your kDrive web address.</string>
+    <string name="kdrive_signin_token">API token</string>
+    <string name="kdrive_signin_drive">Drive ID</string>
+    <string name="kdrive_signin_plain_notice">Photos are stored unencrypted in your kDrive, as normal files that you can also open in the kDrive app.</string>
+    <string name="kdrive_signin_connect">Connect</string>
+    <string name="kdrive_signin_back">Back</string>
+    <string name="kdrive_signin_error_input">Enter a token and a numeric drive id.</string>
+    <string name="kdrive_signin_error_token">kDrive did not accept this token for this drive.</string>
+    <string name="kdrive_signin_error_failed">kDrive could not be reached or answered with an error. Try again.</string>
+    <string name="kdrive_signin_folder_help">Choose the folder under which the app keeps its Photos folder.</string>
+    <string name="kdrive_signin_up">Up one level</string>
+    <string name="kdrive_signin_new_folder">New folder</string>
+    <string name="kdrive_signin_create">Create</string>
+    <string name="kdrive_signin_use_folder">Use this folder</string>
+    <string name="sign_in_kdrive_button">Sign in with kDrive</string>
 </resources>

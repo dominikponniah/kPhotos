@@ -58,6 +58,7 @@ import eu.akoos.photos.presentation.theme.FgPrimary
 fun SignInScreen(
     onSignInClick: () -> Unit = {},
     onContinueWithoutAccount: () -> Unit = {},
+    onKDriveSignIn: () -> Unit = {},
 ) {
     Column(
         modifier = Modifier
@@ -113,6 +114,17 @@ fun SignInScreen(
         )
 
         Spacer(Modifier.height(4.dp))
+
+        TextButton(
+            onClick = onKDriveSignIn,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = stringResource(R.string.sign_in_kdrive_button),
+                color = FgPrimary,
+                fontSize = 14.sp,
+            )
+        }
 
         TextButton(
             onClick = onContinueWithoutAccount,

@@ -1,0 +1,137 @@
+/*
+ * kPhotos, a fork of Photos for Proton (Copyright (C) 2026 Akoos <https://akoos.eu>,
+ * https://github.com/gitakoos/proton-photos).
+ *
+ * This file is part of kPhotos.
+ *
+ * kPhotos is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+
+package eu.akoos.photos.presentation.auth
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import eu.akoos.photos.data.cloud.CloudAuthException
+import eu.akoos.photos.data.cloud.kdrive.KDriveConfig
+import eu.akoos.photos.data.cloud.kdrive.KDriveFolder
+import eu.akoos.photos.data.cloud.kdrive.KDriveSettings
+import eu.akoos.photos.data.cloud.kdrive.KDriveSetup
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+enum class KDriveSignInError { BAD_INPUT, BAD_TOKEN, FAILED }
+
+data class KDriveSignInState(
+    val step: Step = Step.CREDENTIALS,
+    val busy: Boolean = false,
+    val error: KDriveSignInError? = null,
+    val driveName: String = "",
+    /** The folder being looked at, with the way back to the drive root. */
+    val path: List<KDriveFolder> = emptyList(),
+    val folders: List<KDriveFolder> = emptyList(),
+) {
+    enum class Step { CREDENTIALS, FOLDER }
+}
+
+/**
+ * The kDrive sign-in: token and drive id, then the parent folder for the photo library. The token is held in
+ * memory only until [finish] stores it; it is never logged or put in the UI state.
+ */
+@HiltViewModel
+class KDriveSignInViewModel @Inject constructor(
+    private val setup: KDriveSetup,
+    private val settings: KDriveSettings,
+) : ViewModel() {
+    private val _state = MutableStateFlow(KDriveSignInState())
+    val state: StateFlow<KDriveSignInState> = _state.asStateFlow()
+
+    private var token = ""
+    private var driveId = 0L
+
+    fun connect(tokenInput: String, driveInput: String) {
+        val id = driveInput.trim().toLongOrNull()
+        if (tokenInput.isBlank() || id == null || id <= 0) {
+            _state.update { it.copy(error = KDriveSignInError.BAD_INPUT) }
+            return
+        }
+        run {
+            val info = setup.checkDrive(id, tokenInput.trim())
+            token = tokenInput.trim()
+            driveId = id
+            val root = setup.listFolders(id, token, ROOT)
+            _state.update {
+                it.copy(step = KDriveSignInState.Step.FOLDER, driveName = info.name, path = emptyList(), folders = root)
+            }
+        }
+    }
+
+    fun open(folder: KDriveFolder) = run {
+        val children = setup.listFolders(driveId, token, folder.id)
+        _state.update { it.copy(path = it.path + folder, folders = children) }
+    }
+
+    fun up() {
+        val path = _state.value.path
+        if (path.isEmpty()) return
+        val parent = path.dropLast(1)
+        run {
+            val children = setup.listFolders(driveId, token, parent.lastOrNull()?.id ?: ROOT)
+            _state.update { it.copy(path = parent, folders = children) }
+        }
+    }
+
+    fun createHere(name: String) {
+        val here = _state.value.path.lastOrNull()?.id ?: ROOT
+        run {
+            setup.createFolder(driveId, token, here, name)
+            val children = setup.listFolders(driveId, token, here)
+            _state.update { it.copy(folders = children) }
+        }
+    }
+
+    /** Uses the folder being looked at as the parent of the library; at the root it is the drive root. */
+    fun finish() {
+        val here = _state.value.path.lastOrNull()
+        settings.signIn(token, KDriveConfig(driveId, here?.id ?: ROOT, here?.name ?: ""))
+        token = ""
+    }
+
+    private fun run(block: suspend () -> Unit) {
+        if (_state.value.busy) return
+        _state.update { it.copy(busy = true, error = null) }
+        viewModelScope.launch {
+            try {
+                block()
+                _state.update { it.copy(busy = false) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: CloudAuthException) {
+                _state.update { it.copy(busy = false, error = KDriveSignInError.BAD_TOKEN) }
+            } catch (e: Exception) {
+                _state.update { it.copy(busy = false, error = KDriveSignInError.FAILED) }
+            }
+        }
+    }
+
+    private companion object {
+        /** kDrive's root directory has file id 1. */
+        const val ROOT = 1L
+    }
+}
