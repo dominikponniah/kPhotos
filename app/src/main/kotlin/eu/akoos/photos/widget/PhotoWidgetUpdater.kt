@@ -77,7 +77,7 @@ object PhotoWidgetUpdater {
     interface CloudDeps {
         fun thumbnailScheduler(): ThumbnailDecryptScheduler
         fun photoListingDao(): PhotoListingDao
-        fun accountManager(): AppAccounts
+        fun appAccounts(): AppAccounts
         fun albumPhotoMembershipDao(): AlbumPhotoMembershipDao
         fun syncStateDao(): SyncStateDao
     }
@@ -108,7 +108,7 @@ object PhotoWidgetUpdater {
             val currentIndex    = prefs[PhotoWidgetKeys.CURRENT_INDEX] ?: 0
 
             val deps = EntryPointAccessors.fromApplication(context.applicationContext, CloudDeps::class.java)
-            val userId = deps.accountManager().getPrimaryUserId().first()
+            val userId = deps.appAccounts().getPrimaryUserId().first()
             // A cloud mode draws from the signed-in account's decrypted cache. With no account there
             // is nothing it may draw, whatever a cache left behind still holds.
             if (mode.isCloud && userId == null) {
@@ -170,7 +170,7 @@ object PhotoWidgetUpdater {
             // widgets' bitmaps before it ends: one saved after that sweep would put the departed account's
             // photo back on the launcher. So the account is read once more right before the save, and a
             // changed one draws nothing. A cancelled update stops here too, as the read checks for it.
-            if (deps.accountManager().getPrimaryUserId().first() != userId) {
+            if (deps.appAccounts().getPrimaryUserId().first() != userId) {
                 clearBitmapState(context, glanceId, appWidgetId)
                 return@withContext
             }
@@ -435,7 +435,7 @@ object PhotoWidgetUpdater {
             // Kick off a lazy decrypt and poll for the file. The scheduler dedups
             // concurrent requests for the same linkId, so calling on every widget
             // cycle when the entry is missing is harmless.
-            val userId = runCatching { deps.accountManager().getPrimaryUserId().first() }.getOrNull()
+            val userId = runCatching { deps.appAccounts().getPrimaryUserId().first() }.getOrNull()
                 ?: return null
             val photo = runCatching { deps.photoListingDao().getByLinkId(linkId) }.getOrNull()
                 ?: return null

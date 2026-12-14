@@ -94,7 +94,7 @@ class SdkReadBenchReceiver : BroadcastReceiver() {
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface SdkReadBenchDeps {
-    fun accountManager(): AppAccounts
+    fun appAccounts(): AppAccounts
     fun clientProvider(): SdkDriveClientProvider
     fun shareService(): PhotosShareService
     fun photoListingDao(): PhotoListingDao
@@ -115,7 +115,7 @@ private class SdkReadBench(private val context: Context) {
 
     /** Each read with its own switch, the SDK's way and the app's own way. */
     suspend fun runRoutes(thumbCount: Int) {
-        val userId = deps.accountManager().getPrimaryUserId().first() ?: error("signed out")
+        val userId = deps.appAccounts().getPrimaryUserId().first() ?: error("signed out")
         val volumeId = deps.shareService().getVolumeId(userId)
         Log.i(TAG, "routes start")
 
@@ -183,7 +183,7 @@ private class SdkReadBench(private val context: Context) {
     }
 
     suspend fun run(nodeCount: Int) {
-        val userId = deps.accountManager().getPrimaryUserId().first() ?: error("signed out")
+        val userId = deps.appAccounts().getPrimaryUserId().first() ?: error("signed out")
         val volumeId = deps.shareService().getVolumeId(userId)
         val linkIds = deps.photoListingDao().getAllLinkIds(userId.id).take(nodeCount)
         val uids = linkIds.map { LegacyNodeUid(volumeId = volumeId, linkId = it) }

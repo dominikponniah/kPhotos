@@ -93,7 +93,7 @@ class FaceFileCheckReceiver : BroadcastReceiver() {
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface FaceFileCheckDeps {
-    fun accountManager(): AppAccounts
+    fun appAccounts(): AppAccounts
     fun cryptoHelper(): DriveCryptoHelper
     fun faceDao(): FaceDao
     fun faceScanDao(): FaceScanDao
@@ -112,7 +112,7 @@ private class FaceFileCheck(private val context: Context) {
     private val snapshotFile = File(context.filesDir, "face_file_check_snapshot.json")
 
     suspend fun run(step: String) {
-        val userId = deps.accountManager().getPrimaryUserId().first() ?: error("signed out")
+        val userId = deps.appAccounts().getPrimaryUserId().first() ?: error("signed out")
         when (step) {
             "SNAPSHOT" -> {
                 val snapshot = snapshot(userId.id)

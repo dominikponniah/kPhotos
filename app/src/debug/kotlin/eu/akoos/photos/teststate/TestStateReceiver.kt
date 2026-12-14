@@ -122,7 +122,7 @@ class TestStateReceiver : BroadcastReceiver() {
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface TestStateDeps {
-    fun accountManager(): AppAccounts
+    fun appAccounts(): AppAccounts
     fun database(): AppDatabase
     fun photoListingDao(): PhotoListingDao
     fun syncStateDao(): SyncStateDao
@@ -159,7 +159,7 @@ private class TestStateReader(private val context: Context, private val req: Str
     suspend fun read(intent: Intent): JSONObject {
         val prefix = intent.getStringExtra("prefix").orEmpty()
         requireTestName(prefix, "prefix")
-        val userId = deps.accountManager().getPrimaryUserId().first()
+        val userId = deps.appAccounts().getPrimaryUserId().first()
         if (intent.getBooleanExtra("refresh", false)) refresh(userId)
         // Without the health gate, as the map runs it: a warm test phone would otherwise hold the walk.
         if (intent.getBooleanExtra("exif", false)) deps.localExifBackfill().backfillAll(userId, respectHealthGate = false)
@@ -399,7 +399,7 @@ private class TestStateSetup(private val context: Context, private val req: Stri
     private var failed = 0
 
     suspend fun setup(intent: Intent): JSONObject {
-        val userId = deps.accountManager().getPrimaryUserId().first() ?: error("signed out")
+        val userId = deps.appAccounts().getPrimaryUserId().first() ?: error("signed out")
         val backup = intent.list("backup")
         if (backup.isNotEmpty()) step("backup ${backup.size}") {
             for (uri in backup) requireTestName(deps.localMediaRepository().queryByUri(uri)?.displayName.orEmpty(), "file")
