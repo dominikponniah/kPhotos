@@ -120,7 +120,8 @@ class KDriveSignInViewModel @Inject constructor(
     }
 
     private suspend fun finishIn(parentId: Long) {
-        val library = _state.value.folders.firstOrNull { it.name.equals(LIBRARY_FOLDER, ignoreCase = true) }
+        // Read the folder again: the list on screen can be older than a Photos folder an earlier attempt created.
+        val library = setup.listFolders(driveId, token, parentId).firstOrNull { it.name.equals(LIBRARY_FOLDER, ignoreCase = true) }
             ?: setup.createFolder(driveId, token, parentId, LIBRARY_FOLDER)
         settings.signIn(token, KDriveConfig(driveId, library.id, library.name))
         token = ""

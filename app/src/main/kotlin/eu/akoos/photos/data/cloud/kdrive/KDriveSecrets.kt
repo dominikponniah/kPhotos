@@ -25,7 +25,6 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import java.security.GeneralSecurityException
 import java.security.KeyStore
-import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -40,14 +39,15 @@ interface SecretCipher {
     fun open(sealed: ByteArray): ByteArray
 }
 
-/** AES-256-GCM with a fresh random IV per message: the sealed bytes are IV (12) followed by ciphertext and tag. */
-class AesGcmCipher(
-    private val key: () -> SecretKey,
-    private val random: SecureRandom = SecureRandom(),
-) : SecretCipher {
+/**
+ * AES-256-GCM. The cipher makes the IV itself: the Android Keystore refuses an IV the caller supplies (keys are
+ * created with randomized encryption required). Sealed bytes are IV (12) followed by ciphertext and tag.
+ */
+class AesGcmCipher(private val key: () -> SecretKey) : SecretCipher {
     override fun seal(plain: ByteArray): ByteArray {
-        val iv = ByteArray(IV_BYTES).also(random::nextBytes)
-        val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, key(), GCMParameterSpec(TAG_BITS, iv)) }
+        val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, key()) }
+        val iv = cipher.iv
+        if (iv == null || iv.size != IV_BYTES) throw GeneralSecurityException("unexpected IV length")
         return iv + cipher.doFinal(plain)
     }
 
