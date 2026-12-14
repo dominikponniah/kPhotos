@@ -202,3 +202,28 @@ Bewusst nicht in Phase 1: die bestehenden Aufrufer (`PhotoUploadService`, `Cloud
 - Der Lauf ohne `lenient` bricht schon vor jedem Code von mir bei `guava-parent-33.8.0-android.pom` ab (kein Eintrag in `gradle/verification-metadata.xml`). Die Datei stimmt mit dem von Maven Central veröffentlichten SHA-256 `dcd808309558428fb671c61615f6085c70d80c79c3018ba8cd66d46b98b59742` überein.
 - Im `lenient`-Lauf stand keine weitere Beanstandung im Log. Ob `lenient` mit dieser Gradle-Version alle Fälle ins Log schreibt, ist **nicht belegt**. Eine vollständige Liste fehlender Einträge liegt deshalb nicht vor.
 - `gradle/verification-metadata.xml` ist unverändert. Ergänzen wäre dein Entscheid.
+
+## 9. Phase 2 – Zwischenstand (2a: Client und Backend)
+
+Fertig und geprüft:
+- `data/cloud/kdrive/KDriveApi.kt`: HTTP-Schicht mit Bearer-Token, Retry (408/429/500/502/503/504/509, `Retry-After`), 401 → `CloudAuthException`. Das Token geht nur an den API-Host und an Hosts unterhalb `infomaniak.com` (https). Direkt-Uploads werden nur bei 429 wiederholt, nie nach Netz- oder Serverfehlern (sonst Doppelte durch `conflict=rename`).
+- `data/cloud/kdrive/KDriveBackend.kt`: `CloudBackend` für kDrive. Timeline (Ordner einzeln, `.kphotos` übersprungen, Cursor-Paging, bricht bei abgeschnittener Liste ab statt Teilergebnis), Thumbnails (`/thumbnail`, 256 px und 1280 px), Upload (direkt bis 8 MB, sonst Session mit Chunks, bei Fehler wird die Session abgebrochen), Download (Größenprüfung, Teildatei wird gelöscht), Papierkorb (listen entfällt im Interface, trash/restore/deleteForever), Änderungen über `activities` mit Fallback `continuityLost`.
+- `data/cloud/kdrive/KDriveModels.kt`, `KDriveUploadSource.kt` (Lesen über ContentResolver).
+- Tests: `KDriveBackendTest` (28) und `ProtonCloudBackendMappingTest`: **38 von 38 grün**.
+
+Wie die Tests liefen: **nicht** über `gradlew testDebugUnitTest` (Maven Central liefert für eine Robolectric-Datei dauerhaft 429), sondern mit JUnitCore auf den von Gradle kompilierten Klassen und den Jars aus dem Gradle-Cache. Statt MockWebServer (nicht im Projekt, neue Abhängigkeit) dient ein skriptbarer OkHttp-Interceptor. Er deckt dieselben Fälle ab: Upload (direkt und in Chunks), Listing, 401, 429 mit `Retry-After`, Chunk-Abbruch mit Session-Abbruch, nicht vertrauenswürdiger Upload-Host.
+
+Annahmen, die gegen ein echtes kDrive noch **nicht geprüft** sind:
+- Antwortform von Direkt-Upload (`data` ist das Datei-Objekt) und Session-`finish` (`data.file`): so in rclone gesehen, in der Spec nicht beschrieben.
+- `upload_url` in der Session-Antwort: nur aus rclone.
+- `files[]` und `from` bei `activities`: Parameter-Semantik (Arrayform, ob `from` inklusive ist) ist aus der Spec nicht ableitbar. Bei einem Fehler fällt der Client auf `continuityLost` zurück, damit neu gelistet wird.
+- Ob Chunks bei erneutem Senden idempotent sind.
+- Listenantwort: ob `mime_type` ohne `with=…` mitkommt (Fallback über die Dateiendung ist eingebaut).
+- EXIF bleibt im Original erhalten (siehe 7.2). Der Test mit einem echten Foto steht aus.
+
+Noch offen für Phase 2 (2b), bewusst nicht begonnen:
+1. Einstellungen für Token, `drive_id` und Überordner (verschlüsselt speichern) plus Hilt-Auswahl des Backends.
+2. kDrive-Login-UI statt Proton-Login (Token einfügen, Drive-ID, Ordner wählen).
+3. Umstellung des Repository-Layers (`DrivePhotoRepository`) auf `CloudBackend`: Cloud-Timeline, Backup-Worker, Papierkorb-Ansicht.
+4. Metadaten-Datenbank in `.kphotos/` (7.1).
+5. Erster Test gegen ein echtes kDrive mit einem Wegwerf-Token.
