@@ -104,3 +104,13 @@ internal class KActivity(
     @SerialName("file_id") val fileId: Long? = null,
     @SerialName("created_at") val createdAt: Long? = null,
 )
+
+/** A photo or video the kDrive listing found: [id] is the kDrive file id, [revision] changes when the file does. */
+data class KDriveListedFile(
+    val id: Long,
+    val name: String,
+    val mimeType: String,
+    val sizeBytes: Long,
+    val captureTimeSec: Long,
+    val revision: String,
+)

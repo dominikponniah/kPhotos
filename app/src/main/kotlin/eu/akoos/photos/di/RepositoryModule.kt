@@ -30,7 +30,6 @@ import eu.akoos.photos.data.offline.ReplaceFollowSource
 import eu.akoos.photos.data.preferences.FreeUpUncheckedStoreImpl
 import eu.akoos.photos.data.preferences.ShortCloudCopyStoreImpl
 import eu.akoos.photos.data.repository.XAttrClaimedSizeReader
-import eu.akoos.photos.data.repository.DrivePhotoRepositoryImpl
 import eu.akoos.photos.data.repository.DriveReplaceFollowSource
 import eu.akoos.photos.data.repository.LocalMediaRepositoryImpl
 import eu.akoos.photos.data.repository.SyncStateRepositoryImpl
@@ -54,7 +53,7 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindDrivePhotoRepository(impl: DrivePhotoRepositoryImpl): DrivePhotoRepository
+    abstract fun bindDrivePhotoRepository(impl: eu.akoos.photos.data.repository.kdrive.RoutingDrivePhotoRepository): DrivePhotoRepository
 
     @Binds
     @Singleton

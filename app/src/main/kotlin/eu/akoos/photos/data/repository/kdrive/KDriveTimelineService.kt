@@ -1,0 +1,156 @@
+/*
+ * kPhotos, a fork of Photos for Proton (Copyright (C) 2026 Akoos <https://akoos.eu>,
+ * https://github.com/gitakoos/proton-photos).
+ *
+ * This file is part of kPhotos.
+ *
+ * kPhotos is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+
+package eu.akoos.photos.data.repository.kdrive
+
+import android.content.Context
+import android.util.Log
+import dagger.hilt.android.qualifiers.ApplicationContext
+import eu.akoos.photos.data.cloud.CloudThumbnailSize
+import eu.akoos.photos.data.cloud.kdrive.KDriveBackend
+import eu.akoos.photos.data.cloud.kdrive.KDriveConfig
+import eu.akoos.photos.data.cloud.kdrive.KDriveListedFile
+import eu.akoos.photos.data.cloud.kdrive.KDriveSettings
+import eu.akoos.photos.data.db.dao.PhotoListingDao
+import eu.akoos.photos.data.db.entity.PhotoListingEntity
+import eu.akoos.photos.data.repository.drive.ThumbnailUrlStore
+import eu.akoos.photos.data.repository.drive.cachedThumbnailFile
+import eu.akoos.photos.di.AppScope
+import eu.akoos.photos.util.SQL_CHUNK_SIZE
+import eu.akoos.photos.util.safeFileId
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
+import java.io.File
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * The kDrive timeline: lists the library folder and keeps the same `photo_listing` rows the Proton path
+ * writes, so the gallery reads them unchanged. Thumbnails come from kDrive's own thumbnail endpoint and are kept
+ * as files under `cache/thumbnails`.
+ */
+@Singleton
+class KDriveTimelineService @Inject constructor(
+    private val backend: KDriveBackend,
+    private val settings: KDriveSettings,
+    private val dao: PhotoListingDao,
+    private val thumbnailUrls: ThumbnailUrlStore,
+    @ApplicationContext private val context: Context,
+    @AppScope private val appScope: CoroutineScope,
+) {
+    private val refreshLock = Mutex()
+    private val thumbnailSlots = Semaphore(THUMBNAIL_PARALLELISM)
+    private val inFlight = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    /** The signed-in kDrive when [userId] is its account id, else null (the id belongs to another account). */
+    fun configFor(userId: String): KDriveConfig? = settings.config.value?.takeIf { it.account.value == userId }
+
+    /**
+     * Re-reads the library folder and brings the table in line with it. A listing that fails or is cut off throws
+     * before anything is written, so a failed refresh never deletes rows.
+     */
+    suspend fun refresh(userId: String) {
+        val config = configFor(userId) ?: return
+        refreshLock.withLock {
+            val listed = backend.listFiles(config.account, config.scope)
+            val existing = HashMap<String, PhotoListingEntity>()
+            listed.map { it.id.toString() }.chunked(SQL_CHUNK_SIZE).forEach { chunk ->
+                dao.getByLinkIds(chunk).forEach { existing[it.linkId] = it }
+            }
+            val rows = listed.map { toRow(userId, config, it, existing[it.id.toString()]) }
+            if (rows.isNotEmpty()) rows.chunked(SQL_CHUNK_SIZE).forEach { dao.upsertAll(it) }
+            val keep = listed.mapTo(HashSet()) { it.id.toString() }
+            val gone = dao.getAllLinkIds(userId).filter { it !in keep }
+            if (gone.isNotEmpty()) {
+                gone.chunked(SQL_CHUNK_SIZE).forEach { dao.deleteByLinkIds(userId, it) }
+                thumbnailUrls.remove(gone)
+                gone.forEach { thumbnailFile(it).delete() }
+            }
+        }
+    }
+
+    private fun toRow(userId: String, config: KDriveConfig, file: KDriveListedFile, old: PhotoListingEntity?): PhotoListingEntity {
+        val linkId = file.id.toString()
+        val unchanged = old != null && old.revisionId == file.revision
+        if (old != null && !unchanged) thumbnailFile(linkId).delete()
+        return PhotoListingEntity(
+            linkId = linkId,
+            shareId = config.driveId.toString(),
+            volumeId = config.driveId.toString(),
+            userId = userId,
+            captureTime = file.captureTimeSec,
+            displayName = file.name,
+            mimeType = file.mimeType,
+            sizeBytes = file.sizeBytes,
+            revisionId = file.revision,
+            thumbnailUrl = if (unchanged) old?.thumbnailUrl else null,
+            tagsCsv = old?.tagsCsv.orEmpty(),
+            durationMs = old?.durationMs,
+        )
+    }
+
+    /** Fetches the thumbnail of [linkId] in the background; a thumbnail already on disk is not fetched again. */
+    fun requestThumbnail(userId: String, linkId: String) {
+        val config = configFor(userId) ?: return
+        if (!inFlight.add(linkId)) return
+        appScope.launch {
+            try {
+                thumbnailSlots.withPermit {
+                    val dir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
+                    val url = cachedThumbnailFile(dir, thumbnailFile(linkId).name, linkId) {
+                        backend.thumbnail(config.account, config.scope, linkId, CloudThumbnailSize.SMALL)
+                    }
+                    thumbnailUrls.persist(linkId, url)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A file without a thumbnail, or a network error: the cell keeps its placeholder and asks again later.
+                Log.d(TAG, "thumbnail $linkId not fetched: ${e.javaClass.simpleName}")
+            } finally {
+                inFlight.remove(linkId)
+            }
+        }
+    }
+
+    fun requestThumbnails(userId: String, linkIds: Collection<String>) = linkIds.forEach { requestThumbnail(userId, it) }
+
+    /** Asks for the thumbnail of every row that has none yet. */
+    fun backfillThumbnails(userId: String) {
+        if (configFor(userId) == null) return
+        appScope.launch {
+            val missing = dao.getAllLinkIds(userId).chunked(SQL_CHUNK_SIZE)
+                .flatMap { chunk -> dao.getByLinkIds(chunk).filter { it.thumbnailUrl == null } }
+            missing.forEach { requestThumbnail(userId, it.linkId) }
+        }
+    }
+
+    private fun thumbnailFile(linkId: String) = File(File(context.cacheDir, "thumbnails"), "thumb_${safeFileId(linkId)}.jpg")
+
+    private companion object {
+        const val TAG = "KDriveTimeline"
+        const val THUMBNAIL_PARALLELISM = 4
+    }
+}

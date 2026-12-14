@@ -261,3 +261,11 @@ Fertig und per Build belegt (`./gradlew :app:assembleDebug :app:compileDebugUnit
 - Strings: Englisch und Deutsch; die übrigen Sprachen fallen auf Englisch zurück.
 - **Bekannte Lücke:** Nach der kDrive-Anmeldung laufen Galerie und Worker noch gegen das Proton-Repository und zeigen für das Konto `kdrive:<id>` nichts bzw. Fehler. Das behebt erst das kDrive-Repository (nächster Schritt).
 - Nicht geprüft: `KDriveSignInViewModel` ohne Unit-Test, die Oberfläche nicht auf einem Gerät/Emulator angesehen, `KDriveSetup` nicht gegen echtes kDrive.
+
+## 13. Phase 2b Schritt 3a: Timeline und Thumbnails (Stand: gebaut, Backend-Tests grün, nicht auf Gerät geprüft)
+
+- `RoutingDrivePhotoRepository` (jetzt an `DrivePhotoRepository` gebunden) delegiert alles an die Proton-Implementierung, außer das Konto ist das angemeldete kDrive (`kdrive:<id>`).
+- Für kDrive: `KDriveTimelineService.refresh` listet den Bibliotheksordner (`KDriveBackend.listFiles`) und schreibt dieselben `photo_listing`-Zeilen wie der Proton-Pfad (linkId = kDrive-Datei-ID, revisionId = last_modified_at). Gelöschte Dateien verschwinden; ein fehlgeschlagenes oder abgeschnittenes Listing löscht nichts. Thumbnails: kDrive-Endpunkt, abgelegt in `cache/thumbnails`, 4 parallel.
+- Alben, Freigaben, Einladungen: für kDrive leer (kein Gegenstück). Papierkorb-Liste: leer bis zum Trash-Schritt.
+- **Noch Proton-Pfad (nicht portiert, für kDrive-Konto nicht funktionsfähig):** Vollbild-Download, Upload/Backup, Löschen, Favoriten/Tags, Papierkorb-Aktionen, Share-Links, Hintergrund-Worker mit Proton-Annahmen.
+- Offen: ungetestet gegen echtes kDrive (Antwortformen von `files/{id}/files`, Felder `last_modified_at`/`mime_type` ohne `with=`).

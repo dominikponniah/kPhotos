@@ -68,9 +68,13 @@ class KDriveBackend(
 
     override val id: CloudBackendId = CloudBackendId.KDRIVE
 
-    override suspend fun listTimeline(account: CloudAccountId, scope: CloudScope): List<CloudListedPhoto> {
+    override suspend fun listTimeline(account: CloudAccountId, scope: CloudScope): List<CloudListedPhoto> =
+        listFiles(account, scope).map { CloudListedPhoto(it.id.toString(), it.captureTimeSec) }
+
+    /** Every photo and video below the scope folder, with what the timeline table keeps about it. */
+    suspend fun listFiles(account: CloudAccountId, scope: CloudScope): List<KDriveListedFile> {
         val s = KDriveScope.parse(scope)
-        val photos = ArrayList<CloudListedPhoto>()
+        val photos = ArrayList<KDriveListedFile>()
         val pending = ArrayDeque<Long>().apply { add(s.folderId) }
         while (pending.isNotEmpty()) {
             val dir = pending.removeFirst()
@@ -83,7 +87,14 @@ class KDriveBackend(
                 for (file in page.data.orEmpty()) {
                     when {
                         file.isDirectory -> if (file.name != METADATA_DIR) pending.add(file.id)
-                        isMedia(file) -> photos += CloudListedPhoto(file.id.toString(), file.lastModifiedAt ?: file.createdAt ?: 0L)
+                        isMedia(file) -> photos += KDriveListedFile(
+                            id = file.id,
+                            name = file.name.orEmpty(),
+                            mimeType = file.mimeType ?: mimeFromName(file.name),
+                            sizeBytes = file.size ?: 0L,
+                            captureTimeSec = file.lastModifiedAt ?: file.createdAt ?: 0L,
+                            revision = (file.lastModifiedAt ?: file.updatedAt ?: file.createdAt ?: 0L).toString(),
+                        )
                     }
                 }
                 if (page.hasMore && page.cursor == null) throw CloudBackendException("kDrive listing was cut off")
@@ -432,6 +443,22 @@ class KDriveBackend(
             "jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "avif", "bmp", "dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "jxl",
             "mp4", "mov", "m4v", "3gp", "mkv", "webm", "avi",
         )
+    }
+
+    private fun mimeFromName(name: String?): String = when (name?.substringAfterLast('.', "")?.lowercase()) {
+        "jpg", "jpeg" -> "image/jpeg"
+        "png" -> "image/png"
+        "gif" -> "image/gif"
+        "webp" -> "image/webp"
+        "heic" -> "image/heic"
+        "heif" -> "image/heif"
+        "avif" -> "image/avif"
+        "mp4", "m4v" -> "video/mp4"
+        "mov" -> "video/quicktime"
+        "webm" -> "video/webm"
+        "mkv" -> "video/x-matroska"
+        "3gp" -> "video/3gpp"
+        else -> "application/octet-stream"
     }
 
     private fun isMedia(file: KFile): Boolean {
