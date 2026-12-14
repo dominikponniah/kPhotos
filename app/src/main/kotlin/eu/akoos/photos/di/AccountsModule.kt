@@ -24,14 +24,14 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import eu.akoos.photos.data.account.AppAccounts
-import eu.akoos.photos.data.account.ProtonAppAccounts
+import eu.akoos.photos.data.account.SwitchingAppAccounts
 import javax.inject.Singleton
 
-/** Binds the account view the app uses. Today it is Proton's; a kDrive account replaces or joins it later. */
+/** Binds the account view the app uses: a signed-in kDrive wins, otherwise the Proton account. */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class AccountsModule {
     @Binds
     @Singleton
-    abstract fun bindAppAccounts(impl: ProtonAppAccounts): AppAccounts
+    abstract fun bindAppAccounts(impl: SwitchingAppAccounts): AppAccounts
 }

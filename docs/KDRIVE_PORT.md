@@ -245,3 +245,12 @@ Fertig und per Build belegt (`./gradlew :app:assembleDebug :app:compileDebugUnit
 1. kDrive-Einstellungen (Token verschlüsselt per Android Keystore, `drive_id`, Überordner) und `KDriveAppAccounts` (synthetische `UserId` `kdrive:<drive_id>`), dazu ein umschaltendes `AppAccounts`.
 2. kDrive-Anmeldung in der Oberfläche (Token einfügen, Drive wählen, Ordner wählen) statt des Proton-Logins.
 3. `KDrivePhotoRepository` in Scheiben: erst Cloud-Timeline mit Thumbnails, dann Download, Upload (Backup-Worker), Papierkorb. Alles ohne kDrive-Pendant (Freigaben, Einladungen, Cloud-Alben mit Rollen) meldet „nicht unterstützt", die jeweilige Oberfläche wird ausgeblendet.
+
+## 11. Phase 2b Schritt 1 und 2: Konto, Einstellungen, Setup-Client (Stand: gebaut und getestet)
+
+- `KDriveSettings`: Token AES-256-GCM-verschlüsselt (Android-Keystore-Schlüssel), Drive-ID und Überordner im Klartext. Ist das Token nicht mehr entschlüsselbar (z. B. Schlüssel nach Restore weg), gilt der Nutzer als abgemeldet.
+- `KDriveAppAccounts`: synthetische Konto-ID `kdrive:<driveId>`. `SwitchingAppAccounts` (jetzt in `AccountsModule` gebunden): angemeldetes kDrive hat Vorrang, sonst Proton.
+- `KDriveSetup`: `checkDrive`, `listFolders`, `createFolder` (nutzt das Kandidaten-Token, bevor es gespeichert wird).
+- `KDriveModule`: eigener OkHttpClient ohne Interceptors. `CloudBackend` bleibt bis zum kDrive-Repository an Proton gebunden.
+- Nachweis: `assembleDebug` + `compileDebugUnitTestKotlin` erfolgreich; 47 Tests (Einstellungen, Backend, Mapping) und 5 Tests (Konto-Umschaltung) laufen per JUnitCore grün. `KDriveSetup` ist noch ohne Test und nicht gegen echtes kDrive geprüft.
+- Offen: Login-UI (Token einfügen, Drive-ID, Ordner wählen) statt `startLoginWorkflow`, dann kDrive-Repository (Timeline, Thumbnails zuerst).

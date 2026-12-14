@@ -416,12 +416,6 @@ class KDriveBackend(
     private fun dates(capturedAt: Instant?): List<Pair<String, String>> =
         capturedAt?.epochSecond?.let { listOf("created_at" to it.toString(), "last_modified_at" to it.toString()) }.orEmpty()
 
-    private fun requireSuccess(result: String?, error: KError?, what: String) {
-        if (result != "success") {
-            throw CloudBackendException("kDrive $what failed: ${error?.description ?: error?.code ?: result ?: "no result"}")
-        }
-    }
-
     companion object {
         /** 8 MB: above the 1 MB minimum, small enough to hold in memory for a re-send. */
         const val DEFAULT_CHUNK_SIZE = 8_000_000
@@ -463,4 +457,10 @@ class KDriveBackend(
     }
 
     private fun jsonString(value: String): String = kDriveJson.encodeToString(kotlinx.serialization.serializer<String>(), value)
+}
+
+internal fun requireSuccess(result: String?, error: KError?, what: String) {
+    if (result != "success") {
+        throw CloudBackendException("kDrive $what failed: ${error?.description ?: error?.code ?: result ?: "no result"}")
+    }
 }
