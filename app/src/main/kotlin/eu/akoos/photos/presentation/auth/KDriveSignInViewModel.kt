@@ -42,6 +42,8 @@ data class KDriveSignInState(
     val step: Step = Step.CREDENTIALS,
     val busy: Boolean = false,
     val error: KDriveSignInError? = null,
+    /** The kind and message of an unexpected failure, for the user to read out; never holds the token. */
+    val detail: String? = null,
     val driveName: String = "",
     /** The folder being looked at, with the way back to the drive root. */
     val path: List<KDriveFolder> = emptyList(),
@@ -129,7 +131,7 @@ class KDriveSignInViewModel @Inject constructor(
 
     private fun run(block: suspend () -> Unit) {
         if (_state.value.busy) return
-        _state.update { it.copy(busy = true, error = null) }
+        _state.update { it.copy(busy = true, error = null, detail = null) }
         viewModelScope.launch {
             try {
                 block()
@@ -139,7 +141,9 @@ class KDriveSignInViewModel @Inject constructor(
             } catch (e: CloudAuthException) {
                 _state.update { it.copy(busy = false, error = KDriveSignInError.BAD_TOKEN) }
             } catch (e: Exception) {
-                _state.update { it.copy(busy = false, error = KDriveSignInError.FAILED) }
+                android.util.Log.w("KDriveSignIn", "sign-in step failed", e)
+                val detail = (e.javaClass.simpleName + ": " + e.message.orEmpty() + (e.cause?.let { " / " + it.javaClass.simpleName + ": " + it.message.orEmpty() } ?: "")).take(300)
+                _state.update { it.copy(busy = false, error = KDriveSignInError.FAILED, detail = detail) }
             }
         }
     }

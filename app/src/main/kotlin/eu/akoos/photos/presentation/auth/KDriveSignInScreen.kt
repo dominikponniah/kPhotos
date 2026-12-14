@@ -94,6 +94,7 @@ fun KDriveSignInScreen(onBack: () -> Unit, viewModel: KDriveSignInViewModel = hi
                 color = FgPrimary,
                 fontSize = 13.sp,
             )
+            state.detail?.let { d -> Text(d, color = FgDim, fontSize = 11.sp, lineHeight = 15.sp) }
         }
     }
 }
