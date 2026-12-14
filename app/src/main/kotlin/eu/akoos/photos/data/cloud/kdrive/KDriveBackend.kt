@@ -111,7 +111,7 @@ class KDriveBackend(
             .build()
         return try {
             api.send(account, KDriveRetry.ANY, { Request.Builder().url(url).get().build() }) { response ->
-                val type = response.header("Content-Type").orEmpty()
+                val type = response.body?.contentType()?.toString().orEmpty()
                 val bytes = response.body?.bytes() ?: ByteArray(0)
                 if (bytes.isEmpty() || !type.startsWith("image/")) throw CloudThumbnailMissingException("kDrive sent no thumbnail")
                 bytes
