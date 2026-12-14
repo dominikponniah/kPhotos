@@ -182,3 +182,18 @@ Vorschlag:
 - Eigenes Metadaten-Stripping der App (README: Upload ohne GPS/Kamera) bleibt eine **Nutzer-Option** und ist lokal. Im Standard bleibt EXIF im Upload erhalten.
 - Für die Cloud-Timeline eines frischen Geräts gilt: Das Aufnahmedatum kommt aus `created_at`/`last_modified_at`, die wir beim Upload aus EXIF setzen. Der Ort ist erst nach dem ersten Lesen der Datei verfügbar. Ein Abgleich über die Metadaten-Datenbank (7.1) kann ihn mitnehmen (Ort pro Datei im Snapshot).
 
+
+## 8. Phase 1 – Stand
+
+Geschrieben (noch **nicht gebaut**, siehe Blocker):
+- `data/cloud/CloudBackend.kt`: schmales Interface mit neutralen Typen (`CloudAccountId`, `CloudScope`, `CloudListedPhoto`, `CloudUploadRequest`, `CloudChangeBatch`, `CloudBackendException`). Operationen: Timeline listen, Thumbnail, Upload, `findUploaded`, Download in Datei, Papierkorb (trash/restore/deleteForever), Änderungs-Cursor.
+- `data/cloud/ProtonCloudBackend.kt`: Adapter über die vorhandenen `Sdk*Ops`, ohne eigenes Verhalten. Er deckt **nur den SDK-Pfad** ab. Der eigene REST-Fallback der App und die Datenbank-Schreibzugriffe bleiben in den bestehenden Services (`data/repository/drive/*`) und laufen noch nicht über das Interface.
+- `data/cloud/CloudAccountSource.kt` plus `di/CloudModule.kt`: Konto-Quelle und Hilt-Bindung (Proton).
+- `ProtonCloudBackendMappingTest`: Unit-Tests für die Abbildungen und die Fehlerübersetzung.
+
+Bewusst nicht in Phase 1: die bestehenden Aufrufer (`PhotoUploadService`, `CloudTrashService`, `AlbumService`, …) auf das Interface umstellen. Die Services mischen SDK-Aufrufe, REST-Fallback (`SdkRouting`) und Room-Schreibzugriffe. Eine Umstellung ohne Gegenprobe im laufenden Build wäre ein Risiko für das Verhalten. Der Umstellungspunkt für kDrive ist in Phase 2 der Repository-Layer (`DrivePhotoRepository`), nicht jeder einzelne Service.
+
+### Blocker beim Build in dieser Umgebung
+- Kein Android-SDK war installiert. Installiert nach `~/android-sdk` (Plattform 37.0, Build-Tools 37.0.0), Gradle 9.8.2 lädt sich selbst.
+- Der unveränderte Stand (vor meinen Änderungen) bricht in `:app:compileDebugAidl` ab: `Dependency verification failed … guava-parent-33.8.0-android.pom`. In `gradle/verification-metadata.xml` fehlt dafür ein Eintrag. Die Datei aus Maven Central hat den SHA-256 `dcd808309558428fb671c61615f6085c70d80c79c3018ba8cd66d46b98b59742`, identisch mit dem von Central veröffentlichten `.sha256`. Es handelt sich also um einen fehlenden Eintrag, nicht um eine manipulierte Datei. Weitere fehlende Einträge sind möglich.
+- Ich habe die Prüfung nicht abgeschaltet und die Metadaten-Datei nicht geändert. Beides braucht deine Entscheidung.
