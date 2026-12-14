@@ -84,6 +84,9 @@ data class CloudChangeBatch(
 /** The backend cannot do this on this device or account right now. The caller may fall back or tell the user. */
 open class CloudBackendException(message: String, cause: Throwable? = null) : IllegalStateException(message, cause)
 
+/** The backend refused the stored credentials (expired, revoked or wrong). Sign in again; retrying will not help. */
+class CloudAuthException(message: String) : CloudBackendException(message)
+
 /** The backend has no thumbnail of this size for the node. This is not an error to retry. */
 class CloudThumbnailMissingException(message: String) : CloudBackendException(message)
 
