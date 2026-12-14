@@ -487,6 +487,7 @@ class KDriveBackendTest {
         assertEquals(200_000L, progress.last())
         assertEquals("/2/drive/5/files/100/download", fake.requests.single().path)
         dir.deleteRecursively()
+        Unit
     }
 
     @Test
