@@ -40,7 +40,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -109,7 +109,7 @@ class ImportAlbumModeDefaultTest {
     }
 
     private fun viewModel(pendingZips: List<String>): ImportViewModel {
-        val accounts = mockk<AccountManager>(relaxed = true)
+        val accounts = mockk<AppAccounts>(relaxed = true)
         every { accounts.getPrimaryUserId() } returns flowOf<UserId?>(null)
         val history = mockk<ImportHistoryDao>(relaxed = true)
         every { history.observeAll() } returns flowOf(emptyList())

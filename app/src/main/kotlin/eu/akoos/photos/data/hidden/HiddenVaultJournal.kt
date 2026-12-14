@@ -50,7 +50,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
@@ -76,7 +76,7 @@ class HiddenVaultJournal @Inject constructor(
     private val localTagDao: LocalTagDao,
     private val uploadAlbumTargetDao: UploadAlbumTargetDao,
     private val syncStateRepo: SyncStateRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val photoLabels: PhotoLabelRepository,
     private val facePhotoRemoval: FacePhotoRemoval,
 ) {

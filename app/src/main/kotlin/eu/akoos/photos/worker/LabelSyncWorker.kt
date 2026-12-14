@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
@@ -84,7 +84,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class LabelSyncWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val sdkGate: SdkGate,
     private val runner: LabelBackupRunner,
     private val signOut: MlSyncSignOut,

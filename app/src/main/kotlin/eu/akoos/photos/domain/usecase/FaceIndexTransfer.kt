@@ -53,7 +53,7 @@ import eu.akoos.photos.data.preferences.settingsDataStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import java.io.BufferedInputStream
 import java.io.ByteArrayInputStream
 import java.io.DataInputStream
@@ -429,7 +429,7 @@ internal fun FaceSnapshotImportResult.toFaceIndexImportOutcome(): FaceIndexImpor
  */
 class ImportFaceIndexUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val cryptoHelper: DriveCryptoHelper,
     private val faceDao: FaceDao,
     private val faceScanDao: FaceScanDao,

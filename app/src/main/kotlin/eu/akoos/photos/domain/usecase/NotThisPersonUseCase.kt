@@ -36,7 +36,7 @@ import eu.akoos.photos.data.face.FaceCurationLog
 import eu.akoos.photos.data.face.FaceEditCounter
 import eu.akoos.photos.data.face.FaceIndexingScheduler
 import eu.akoos.photos.presentation.person.personPhotoCount
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
@@ -53,7 +53,7 @@ import javax.inject.Inject
  * the photos added to that name by hand still come off it.
  */
 class NotThisPersonUseCase @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val faceDao: FaceDao,
     private val personDao: PersonDao,
     private val personManualPhotoDao: PersonManualPhotoDao,

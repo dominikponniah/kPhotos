@@ -41,7 +41,7 @@ import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 
 private const val TAG = "CompressCloudPhoto"
 
@@ -60,7 +60,7 @@ private const val TAG = "CompressCloudPhoto"
 class CompressCloudPhotoUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
     cloudRepo: DrivePhotoRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val exifRewriter: CloudPhotoExifRewriter,
     private val compressionStep: UploadCompressionStep,
     carryOver: CarryOverToReplacement,

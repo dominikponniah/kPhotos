@@ -70,7 +70,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -120,7 +120,7 @@ internal class UserEditWatch(private val userEdits: () -> Long) {
 class SharedBackupScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
     private val store: SharedBackupStore,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val database: AppDatabase,
     private val autoSave: AutoSaveCoordinator,
     private val autoSaveStore: AutoSaveStore,

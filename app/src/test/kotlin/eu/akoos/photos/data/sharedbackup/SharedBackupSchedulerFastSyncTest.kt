@@ -57,7 +57,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -91,7 +91,7 @@ class SharedBackupSchedulerFastSyncTest {
     private val primary = MutableStateFlow<UserId?>(user)
     private val online = MutableStateFlow(true)
     private val unmetered = MutableStateFlow(true)
-    private val accountManager = mockk<AccountManager>()
+    private val accountManager = mockk<AppAccounts>()
     private val network = mockk<NetworkObserver>()
     private val sdkGate = mockk<SdkGate>()
     private val signOut = mockk<MlSyncSignOut>()

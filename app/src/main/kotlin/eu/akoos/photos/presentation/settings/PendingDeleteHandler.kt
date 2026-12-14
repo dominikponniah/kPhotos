@@ -59,7 +59,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 
@@ -126,7 +126,7 @@ class PendingDeleteViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val syncStateRepo: SyncStateRepository,
     private val verifier: PendingDeleteVerifier,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : ViewModel() {
 
     val pendingUris: StateFlow<Set<String>> = context.settingsDataStore.data

@@ -40,7 +40,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.db.dao.AlbumPhotoMembershipDao
 import eu.akoos.photos.data.db.dao.PhotoListingDao
 import eu.akoos.photos.data.db.dao.SyncStateDao
@@ -77,7 +77,7 @@ object PhotoWidgetUpdater {
     interface CloudDeps {
         fun thumbnailScheduler(): ThumbnailDecryptScheduler
         fun photoListingDao(): PhotoListingDao
-        fun accountManager(): AccountManager
+        fun accountManager(): AppAccounts
         fun albumPhotoMembershipDao(): AlbumPhotoMembershipDao
         fun syncStateDao(): SyncStateDao
     }

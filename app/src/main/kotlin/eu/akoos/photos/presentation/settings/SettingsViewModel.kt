@@ -61,7 +61,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.launch
 import eu.akoos.photos.util.SignOutCleanup
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.telemetry.domain.usecase.IsTelemetryEnabled
 import me.proton.core.user.domain.usecase.GetUser
 import me.proton.core.user.domain.usecase.ObserveUser
@@ -207,7 +207,7 @@ class SettingsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val workManager: WorkManager,
     private val freeUpSpace: FreeUpSpaceUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val reconcile: ReconcileSyncStateUseCase,
     private val upload: UploadPendingUseCase,
     private val observeUser: ObserveUser,

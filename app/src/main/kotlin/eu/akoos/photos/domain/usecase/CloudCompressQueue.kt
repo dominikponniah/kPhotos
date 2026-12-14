@@ -39,7 +39,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 
 /**
  * Queues photos and videos on Drive for compression in place and hands them to [CloudCompressWorker]. The
@@ -50,7 +50,7 @@ import me.proton.core.accountmanager.domain.AccountManager
 class CloudCompressQueue @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dao: PendingCloudCompressDao,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     @AppScope private val appScope: CoroutineScope,
     private val network: NetworkObserver,
 ) {

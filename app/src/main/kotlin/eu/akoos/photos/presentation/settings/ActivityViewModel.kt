@@ -43,7 +43,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.db.dao.SyncStateLite
 import eu.akoos.photos.data.repository.SyncStateSnapshot
 import eu.akoos.photos.data.transfer.TransferCenter
@@ -76,7 +76,7 @@ class ActivityViewModel @Inject constructor(
     private val upload: UploadPendingUseCase,
     private val syncStateSnapshot: SyncStateSnapshot,
     private val transferCenter: TransferCenter,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : ViewModel() {
 
     /** One running album download, from the [AlbumDownloadWorker]'s WorkManager progress. [id] is

@@ -38,7 +38,7 @@ import eu.akoos.photos.domain.repository.DrivePhotoRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import java.io.File
 import javax.inject.Inject
 
@@ -52,7 +52,7 @@ import javax.inject.Inject
 class OutgoingPhotoUris @Inject constructor(
     @ApplicationContext private val context: Context,
     private val cloudRepo: DrivePhotoRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val hiddenStorage: HiddenStorageManager,
     private val offlineStore: OfflineStorageManager,
 ) {

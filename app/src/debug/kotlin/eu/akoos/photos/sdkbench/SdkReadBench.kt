@@ -48,7 +48,7 @@ import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.network.data.ApiProvider
 import me.proton.drive.sdk.entity.LegacyNodeUid
 import me.proton.drive.sdk.entity.ThumbnailType
@@ -94,7 +94,7 @@ class SdkReadBenchReceiver : BroadcastReceiver() {
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface SdkReadBenchDeps {
-    fun accountManager(): AccountManager
+    fun accountManager(): AppAccounts
     fun clientProvider(): SdkDriveClientProvider
     fun shareService(): PhotosShareService
     fun photoListingDao(): PhotoListingDao

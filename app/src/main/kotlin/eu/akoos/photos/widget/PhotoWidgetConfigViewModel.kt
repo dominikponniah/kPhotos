@@ -46,7 +46,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.data.db.dao.CloudAlbumDao
 import eu.akoos.photos.data.db.dao.PhotoListingDao
@@ -108,7 +108,7 @@ class PhotoWidgetConfigViewModel @Inject constructor(
     private val cloudAlbumDao: CloudAlbumDao,
     private val hiddenSource: HiddenSetsSource,
     private val driveRepo: DrivePhotoRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(WidgetConfigUiState())

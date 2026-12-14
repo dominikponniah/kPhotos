@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.data.repository.drive.UploadXAttrMetadata
 import eu.akoos.photos.domain.entity.CloudPhoto
@@ -76,7 +76,7 @@ class WriteSyncedPhotoMetadataUseCaseTest {
     private lateinit var context: Context
     private lateinit var cloud: FakeDrivePhotoRepository
     private lateinit var sync: FakeSyncStateRepository
-    private lateinit var accountManager: AccountManager
+    private lateinit var accountManager: AppAccounts
     private lateinit var rewriter: FakeExifRewriter
     private lateinit var useCase: WriteSyncedPhotoMetadataUseCase
     private val faces: RekeyPhotoFacesUseCase = mockk(relaxed = true)

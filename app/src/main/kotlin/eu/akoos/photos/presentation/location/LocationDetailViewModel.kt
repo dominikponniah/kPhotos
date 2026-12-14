@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.R
 import eu.akoos.photos.data.db.dao.PhotoLocationDao
@@ -101,7 +101,7 @@ data class LocationDetailUiState(
 @HiltViewModel
 class LocationDetailViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val photoLocationDao: PhotoLocationDao,
     private val getGalleryItems: GetGalleryItemsUseCase,
     private val driveRepo: DrivePhotoRepository,

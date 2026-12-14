@@ -50,7 +50,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.R
 import eu.akoos.photos.data.hidden.HiddenCloudPhotos
@@ -123,7 +123,7 @@ class GalleryItemSelectionController @AssistedInject constructor(
     private val hiddenStorage: HiddenStorageManager,
     private val hiddenVaultJournal: HiddenVaultJournal,
     private val undoController: UndoController,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val favoriteWriter: FavoriteWriter,
     private val albumListEvents: AlbumListEventBus,
     @ApplicationContext private val context: Context,

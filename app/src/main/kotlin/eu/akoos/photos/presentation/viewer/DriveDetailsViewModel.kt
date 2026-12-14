@@ -46,7 +46,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /** What the details sheet knows of a Drive photo's own facts. */
@@ -74,7 +74,7 @@ internal fun driveDetailsKey(volumeId: String, linkId: String): String = "$volum
 @HiltViewModel
 class DriveDetailsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val sdkNodeDetails: SdkNodeDetailsOps,
     private val linkDetails: LinkDetailHelpers,
 ) : ViewModel() {

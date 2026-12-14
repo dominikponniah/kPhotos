@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 
@@ -79,7 +79,7 @@ internal sealed interface MlRestoreSheet {
  * The "Face and search data on Drive" section's state and actions, over [MlSyncController]. Kept apart from
  * [SettingsViewModel] so the settings hub does not carry the Drive flow.
  *
- * The account is read from [AccountManager.getPrimaryUserId] as the outer flow, so a sign-in shows the
+ * The account is read from [AppAccounts.getPrimaryUserId] as the outer flow, so a sign-in shows the
  * section in place and a sign-out hides it; it starts hidden, so it never flashes before the account is
  * known. The save and restore themselves run as the controller's one background job, which outlives this
  * screen; a result that lands while the screen is closed waits in [syncState] until the user sees it.
@@ -87,7 +87,7 @@ internal sealed interface MlRestoreSheet {
 @HiltViewModel
 class MlDriveSyncViewModel @Inject constructor(
     private val controller: MlSyncController,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : ViewModel() {
 
     internal val access: StateFlow<MlDriveAccess> = accountManager.getPrimaryUserId()

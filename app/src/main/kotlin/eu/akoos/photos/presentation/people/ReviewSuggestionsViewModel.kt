@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.R
 import eu.akoos.photos.data.db.AppDatabase
 import eu.akoos.photos.data.db.dao.FaceDao
@@ -73,7 +73,7 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class ReviewSuggestionsViewModel @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val observePeopleUseCase: ObservePeopleUseCase,
     private val getGalleryItems: GetGalleryItemsUseCase,
     private val appDatabase: AppDatabase,

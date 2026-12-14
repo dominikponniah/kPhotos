@@ -73,7 +73,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -917,7 +917,7 @@ class FaceSnapshotRoundTripTest {
 
     @Test
     fun `the settings import still reads a v3 file and hands a sealed snapshot to the new engine`() = runTest {
-        val accountManager = mockk<AccountManager>()
+        val accountManager = mockk<AppAccounts>()
         every { accountManager.getPrimaryUserId() } returns flowOf(user)
         val cryptoHelper = mockk<DriveCryptoHelper>()
         coEvery { cryptoHelper.getAddressSigningKey(user) } returns

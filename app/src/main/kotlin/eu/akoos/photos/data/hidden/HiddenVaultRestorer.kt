@@ -45,7 +45,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.util.HiddenCaptureTime
 import java.io.File
@@ -109,7 +109,7 @@ class HiddenVaultRestorer @Inject constructor(
     private val hiddenStorage: HiddenStorageManager,
     private val journal: HiddenVaultJournal,
     private val syncStateRepo: SyncStateRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val localTagDao: LocalTagDao,
     private val uploadAlbumTargetDao: UploadAlbumTargetDao,
     private val photoLocationDao: PhotoLocationDao,
@@ -890,7 +890,7 @@ enum class HiddenPairingMove {
  */
 suspend fun transplantHiddenSyncState(
     syncStateRepo: SyncStateRepository,
-    accountManager: AccountManager,
+    accountManager: AppAccounts,
     cloudLinkId: String?,
     restoredUri: String?,
 ): HiddenPairingMove {

@@ -58,7 +58,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import me.proton.core.network.data.ApiProvider
 import org.json.JSONArray
@@ -122,7 +122,7 @@ class TestStateReceiver : BroadcastReceiver() {
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface TestStateDeps {
-    fun accountManager(): AccountManager
+    fun accountManager(): AppAccounts
     fun database(): AppDatabase
     fun photoListingDao(): PhotoListingDao
     fun syncStateDao(): SyncStateDao

@@ -47,7 +47,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 
@@ -95,7 +95,7 @@ data class AddToPersonFaceUiState(
  */
 @HiltViewModel
 class AddToPersonFaceViewModel @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val faceDao: FaceDao,
     private val personDao: PersonDao,
     private val faceIndexingScheduler: FaceIndexingScheduler,

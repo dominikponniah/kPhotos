@@ -77,7 +77,7 @@ import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import androidx.datastore.preferences.core.edit
 import eu.akoos.photos.data.preferences.SettingsKeys
 import eu.akoos.photos.data.preferences.settingsDataStore
@@ -338,7 +338,7 @@ private data class MetadataEditorRequest(
 
 @HiltViewModel
 class NavViewModel @Inject constructor(
-    accountManager: AccountManager,
+    accountManager: AppAccounts,
     @ApplicationContext context: Context,
 ) : ViewModel() {
     val isLoggedIn: StateFlow<Boolean?> = accountManager.getPrimaryUserId()
@@ -378,7 +378,7 @@ class NavViewModel @Inject constructor(
 class ThumbnailUrlsViewModel @Inject constructor(
     store: ThumbnailUrlStore,
     private val thumbnailDecryptScheduler: ThumbnailDecryptScheduler,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val drivePhotoRepository: eu.akoos.photos.domain.repository.DrivePhotoRepository,
 ) : ViewModel() {
     val urls: StateFlow<Map<String, String>> = store.urls

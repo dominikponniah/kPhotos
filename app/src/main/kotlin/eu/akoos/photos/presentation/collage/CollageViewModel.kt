@@ -57,7 +57,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.util.Collections
 import javax.inject.Inject
@@ -241,7 +241,7 @@ data class CollageUiState(
 class CollageViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val bitmapSource: CollageBitmapSource,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(CollageUiState())

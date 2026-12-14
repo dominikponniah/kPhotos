@@ -52,7 +52,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
@@ -113,7 +113,7 @@ object LargeLibrarySim {
 @Singleton
 class LargeLibrarySimulator @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val photoListingDao: PhotoListingDao,
     private val cdnBlockFetcher: CdnBlockFetcher,
     private val thumbnailDecryptScheduler: ThumbnailDecryptScheduler,

@@ -36,7 +36,7 @@ import eu.akoos.photos.domain.usecase.ForceUploadLocalUrisUseCase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -48,7 +48,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class ShareBackupActivity : ComponentActivity() {
 
-    @Inject lateinit var accountManager: AccountManager
+    @Inject lateinit var accountManager: AppAccounts
     @Inject lateinit var forceUpload: ForceUploadLocalUrisUseCase
     @Inject lateinit var syncStateRepo: SyncStateRepository
     @Inject @AppScope lateinit var appScope: CoroutineScope

@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.db.dao.DayMetaDao
 import eu.akoos.photos.data.db.entity.DayMetaEntity
 import eu.akoos.photos.data.db.entity.PhotoLocationEntity
@@ -80,7 +80,7 @@ import javax.inject.Inject
 @HiltViewModel
 class CalendarViewModel @Inject constructor(
     private val getGalleryItems: GetGalleryItemsUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val dayMetaDao: DayMetaDao,
     private val thumbnailUrlStore: ThumbnailUrlStore,
     @ApplicationContext private val context: Context,

@@ -70,7 +70,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.io.File
 import java.util.UUID
@@ -170,7 +170,7 @@ data class ImportDetailData(
 @HiltViewModel
 class ImportViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val importStagedDao: ImportStagedDao,
     private val importHistoryDao: ImportHistoryDao,
     private val importUploadedDao: ImportUploadedDao,

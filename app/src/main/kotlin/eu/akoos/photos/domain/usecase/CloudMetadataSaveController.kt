@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -72,7 +72,7 @@ data class CloudWorkItem(
 class CloudMetadataSaveController @Inject constructor(
     @ApplicationContext private val context: Context,
     private val dao: PendingMetadataEditDao,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     @eu.akoos.photos.di.AppScope private val appScope: CoroutineScope,
 ) {
 

@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -60,7 +60,7 @@ class FreeUpSpaceViewModel @Inject constructor(
     private val freeUpSpace: FreeUpSpaceUseCase,
     private val syncStateRepo: SyncStateRepository,
     private val localRepo: eu.akoos.photos.domain.repository.LocalMediaRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : ViewModel() {
 
     data class UiState(

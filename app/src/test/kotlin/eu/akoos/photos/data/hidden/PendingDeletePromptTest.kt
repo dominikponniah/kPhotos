@@ -40,7 +40,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -111,7 +111,7 @@ class PendingDeletePromptTest {
         coEvery { albumTargets.getAll() } returns emptyList()
         val tags = mockk<LocalTagDao>()
         coEvery { tags.getUserTagsCsv(any()) } returns null
-        val accounts = mockk<AccountManager>()
+        val accounts = mockk<AppAccounts>()
         every { accounts.getPrimaryUserId() } returns flowOf(null)
         return HiddenVaultJournal(
             context = context,

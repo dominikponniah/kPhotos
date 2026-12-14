@@ -38,7 +38,7 @@ import androidx.work.WorkerParameters
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.preferences.SettingsKeys
 import eu.akoos.photos.data.preferences.settingsDataStore
 import eu.akoos.photos.domain.usecase.FreeUpSpaceUseCase
@@ -50,7 +50,7 @@ class FreeUpSpaceWorker @AssistedInject constructor(
     @Assisted private val context: Context,
     @Assisted params: WorkerParameters,
     private val freeUpSpace: FreeUpSpaceUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val deviceHealth: DeviceHealthPolicy,
 ) : CoroutineWorker(context, params) {
 

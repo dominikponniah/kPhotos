@@ -30,7 +30,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.data.db.dao.TestDatabase
 import eu.akoos.photos.data.label.PhotoLabelRepository
@@ -68,7 +68,7 @@ class WriteCloudPhotoMetadataUseCaseTest {
 
     private lateinit var context: Context
     private lateinit var cloud: FakeDrivePhotoRepository
-    private lateinit var accountManager: AccountManager
+    private lateinit var accountManager: AppAccounts
     private lateinit var rewriter: RecordingExifRewriter
     private lateinit var useCase: WriteCloudPhotoMetadataUseCase
     private lateinit var labelDb: TestDatabase

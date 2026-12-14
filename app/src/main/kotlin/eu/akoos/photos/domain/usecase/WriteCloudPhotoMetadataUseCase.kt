@@ -35,7 +35,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -123,7 +123,7 @@ interface CloudPhotoExifRewriter {
 class WriteCloudPhotoMetadataUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
     private val cloudRepo: DrivePhotoRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val exifRewriter: CloudPhotoExifRewriter,
     private val carryOver: CarryOverToReplacement,
     private val linkCheck: CloudLinkCheck,

@@ -72,7 +72,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -102,7 +102,7 @@ class ModelDownloadService : Service() {
     @Inject lateinit var faceIndexingScheduler: FaceIndexingScheduler
     @Inject lateinit var firstScanGate: FirstScanDriveGate
     @Inject lateinit var semanticIndexingScheduler: SemanticIndexingScheduler
-    @Inject lateinit var accountManager: AccountManager
+    @Inject lateinit var accountManager: AppAccounts
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 

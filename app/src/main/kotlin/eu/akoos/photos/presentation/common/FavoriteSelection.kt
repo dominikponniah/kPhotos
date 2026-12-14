@@ -37,7 +37,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -107,7 +107,7 @@ sealed class FavoriteActionState {
 class FavoriteWriter @Inject constructor(
     @ApplicationContext private val context: Context,
     private val driveRepo: DrivePhotoRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) {
     /** The device-side favourite set, for a surface that has to decide which way its button goes. */
     val favoriteIds: Flow<Set<String>> = context.settingsDataStore.data

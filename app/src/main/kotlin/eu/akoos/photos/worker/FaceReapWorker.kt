@@ -42,7 +42,7 @@ import eu.akoos.photos.data.repository.drive.CloudTrashService
 import eu.akoos.photos.domain.repository.LocalMediaRepository
 import eu.akoos.photos.util.DeviceHealthPolicy
 import kotlinx.coroutines.flow.first
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import java.util.concurrent.TimeUnit
 
 /**
@@ -60,7 +60,7 @@ class FaceReapWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
     private val deviceHealth: DeviceHealthPolicy,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val faceDao: FaceDao,
     private val facePhotoRemoval: FacePhotoRemoval,
     private val photoListingDao: PhotoListingDao,

@@ -59,7 +59,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import androidx.datastore.preferences.core.edit
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.hidden.HiddenCloudPhotos
 import eu.akoos.photos.R
 import eu.akoos.photos.data.preferences.SettingsKeys
@@ -296,7 +296,7 @@ class PhotoViewerViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val peopleVisibility: eu.akoos.photos.presentation.people.PeopleVisibility,
     private val cloudRepo: DrivePhotoRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val deletePhotoUseCase: DeletePhotoUseCase,
     private val galleryDownloads: eu.akoos.photos.presentation.common.GalleryDownloads,
     private val hiddenStorage: HiddenStorageManager,

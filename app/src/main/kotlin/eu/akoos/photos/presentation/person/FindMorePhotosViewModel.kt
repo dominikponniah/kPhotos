@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.db.dao.FaceDao
 import eu.akoos.photos.data.db.dao.PersonDao
 import eu.akoos.photos.data.db.dao.PersonManualPhotoDao
@@ -81,7 +81,7 @@ data class FindMoreUiState(
  */
 @HiltViewModel
 class FindMorePhotosViewModel @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val faceDao: FaceDao,
     private val personDao: PersonDao,
     private val personManualPhotoDao: PersonManualPhotoDao,

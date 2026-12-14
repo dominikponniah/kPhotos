@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
@@ -62,7 +62,7 @@ import javax.inject.Singleton
 @Singleton
 class PhotoLabelRepository @Inject constructor(
     private val dao: PhotoLabelDao,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val gate: LabelWriteGate = LabelWriteGate.Open,
 ) {
     private val adoptLock = Mutex()

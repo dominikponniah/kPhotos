@@ -47,7 +47,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -72,7 +72,7 @@ enum class AutoSaveRunResult { SAVED, FAILED, NEITHER }
 class AutoSaveCoordinator @Inject constructor(
     @ApplicationContext private val context: Context,
     private val store: AutoSaveStore,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val mlSyncController: MlSyncController,
     private val labelBackupController: LabelBackupController,
     private val sharedBackupStore: eu.akoos.photos.data.sharedbackup.SharedBackupStore,

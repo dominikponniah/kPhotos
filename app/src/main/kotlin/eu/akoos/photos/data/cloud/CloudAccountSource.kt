@@ -21,7 +21,7 @@ package eu.akoos.photos.data.cloud
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -36,7 +36,7 @@ interface CloudAccountSource {
 /** The primary Proton account of the app's account manager. */
 @Singleton
 class ProtonCloudAccountSource @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : CloudAccountSource {
     override val backendId: CloudBackendId = CloudBackendId.PROTON
 

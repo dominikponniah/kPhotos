@@ -55,7 +55,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -112,7 +112,7 @@ class GalleryDownloadsResumeTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val userA = UserId("user-a")
-    private val accountManager = mockk<AccountManager> { every { getPrimaryUserId() } returns MutableStateFlow(userA) }
+    private val accountManager = mockk<AppAccounts> { every { getPrimaryUserId() } returns MutableStateFlow(userA) }
     private val downloadPhotos = mockk<DownloadPhotosUseCase>()
     /** The library as a new process reads it back: every photo but one deleted since. */
     private val library = listOf("a", "b").map(::photo)

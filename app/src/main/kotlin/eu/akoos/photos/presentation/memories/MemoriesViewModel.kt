@@ -60,7 +60,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.util.Calendar
 import javax.inject.Inject
@@ -101,7 +101,7 @@ class MemoriesViewModel @Inject constructor(
     observePeopleUseCase: ObservePeopleUseCase,
     observePlacesUseCase: ObservePlacesUseCase,
     private val themeIndex: ThemeIndex,
-    accountManager: AccountManager,
+    accountManager: AppAccounts,
     private val thumbnailDecryptScheduler: ThumbnailDecryptScheduler,
     private val thumbnailUrlStore: ThumbnailUrlStore,
     private val peopleVisibility: PeopleVisibility,

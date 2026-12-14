@@ -66,7 +66,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 
 /**
@@ -92,7 +92,7 @@ class GalleryDownloads @Inject constructor(
     private val driveRepo: DrivePhotoRepository,
     private val offlineStore: OfflineStorageManager,
     private val transferCenter: TransferCenter,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     @ApplicationContext private val context: Context,
 ) {
     sealed interface Outcome {

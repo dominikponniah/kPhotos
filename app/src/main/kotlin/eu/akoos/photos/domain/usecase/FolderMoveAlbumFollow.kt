@@ -28,7 +28,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -122,7 +122,7 @@ internal fun folderAlbumToRename(
  */
 @Singleton
 class FolderMoveAlbumFollow @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val upload: UploadPendingUseCase,
     private val drivePairs: DrivePairLookup,
     private val localRepo: eu.akoos.photos.domain.repository.LocalMediaRepository,

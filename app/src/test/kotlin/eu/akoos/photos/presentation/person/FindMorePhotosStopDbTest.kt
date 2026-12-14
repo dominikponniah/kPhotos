@@ -53,7 +53,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -110,7 +110,7 @@ class FindMorePhotosStopDbTest {
     }
 
     private fun viewModel(sweep: Flow<FaceSweepEvent>): FindMorePhotosViewModel {
-        val accounts = mockk<AccountManager>(relaxed = true)
+        val accounts = mockk<AppAccounts>(relaxed = true)
         coEvery { accounts.getPrimaryUserId() } returns flowOf(UserId(acct))
         val scheduler = mockk<FaceIndexingScheduler>(relaxed = true)
         every { scheduler.sweepFacelessForPerson(any(), any(), any()) } returns sweep

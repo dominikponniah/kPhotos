@@ -85,7 +85,7 @@ import kotlinx.coroutines.sync.Semaphore
 import eu.akoos.photos.util.flatMapSqlChunks
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.crypto.DecryptPriority
 import eu.akoos.photos.crypto.DecryptPriorityContext
@@ -645,7 +645,7 @@ class FaceIndexingScheduler @Inject constructor(
     // one transaction that also asks [writeFence], so no import can commit between that check and the write.
     private val appDatabase: AppDatabase,
     // Read only when a walk's tail is about to start another pass, to check the account is still signed in.
-    private val accountManager: Provider<AccountManager>,
+    private val accountManager: Provider<AppAccounts>,
     private val cloudVideoOriginals: eu.akoos.photos.data.ml.CloudVideoOriginals,
 ) {
     /** Own scope so an unpause kick and the settings watcher outlive the caller that triggered them. */

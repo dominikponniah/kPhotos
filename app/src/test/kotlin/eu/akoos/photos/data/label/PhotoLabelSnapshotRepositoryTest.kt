@@ -31,7 +31,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -60,7 +60,7 @@ class PhotoLabelSnapshotRepositoryTest {
             .setQueryExecutor { it.run() }
             .build()
         dao = db.photoLabelDao()
-        val accountManager = mockk<AccountManager>()
+        val accountManager = mockk<AppAccounts>()
         every { accountManager.getPrimaryUserId() } returns primary
         repo = PhotoLabelRepository(dao, accountManager)
     }

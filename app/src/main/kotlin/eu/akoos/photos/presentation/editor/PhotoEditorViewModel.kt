@@ -65,7 +65,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import androidx.datastore.preferences.core.edit
 import eu.akoos.photos.data.preferences.SettingsKeys
 import eu.akoos.photos.data.preferences.settingsDataStore
@@ -506,7 +506,7 @@ internal suspend fun recordCopyCaptureDate(context: Context, uri: Uri, dateTaken
 @HiltViewModel
 class PhotoEditorViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val cloudRepo: DrivePhotoRepository,
     private val syncStateRepo: eu.akoos.photos.domain.repository.SyncStateRepository,
     // Reports the background edit-upload to the Activity monitor + avatar ring, the same surface the

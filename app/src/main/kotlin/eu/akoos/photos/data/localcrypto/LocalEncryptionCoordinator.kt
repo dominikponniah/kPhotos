@@ -56,7 +56,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
@@ -101,7 +101,7 @@ object LocalEncryptionEvents {
 @Singleton
 class LocalEncryptionCoordinator @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val envelopeCrypto: AddressKeyEnvelopeCrypto,
     private val passwordStore: VaultPasswordStore,
 ) {

@@ -40,7 +40,7 @@ import io.mockk.spyk
 import io.mockk.verify
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -60,7 +60,7 @@ class NotThisPersonUseCaseTest {
 
     private val acct = "acct"
     private val scheduler = mockk<FaceIndexingScheduler>(relaxed = true)
-    private val accounts = mockk<AccountManager>(relaxed = true)
+    private val accounts = mockk<AppAccounts>(relaxed = true)
     private val edits = FaceEditCounter()
     private lateinit var db: AppDatabase
 

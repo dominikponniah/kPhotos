@@ -40,7 +40,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -69,7 +69,7 @@ class HiddenVaultRescueTest {
     private val storage = mockk<HiddenStorageManager>()
     private val journal = mockk<HiddenVaultJournal>(relaxed = true)
     private val syncRepo = mockk<SyncStateRepository>(relaxed = true)
-    private val accountManager = mockk<AccountManager>()
+    private val accountManager = mockk<AppAccounts>()
     private val password = mockk<VaultPasswordStore>()
     private val publisher = mockk<VaultZipPublisher>()
     private val drive = mockk<HiddenDriveCopyCheck>()

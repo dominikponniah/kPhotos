@@ -47,7 +47,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /** Longest GIF window the exporter samples; a drag beyond this pins the span rather than growing it. */
@@ -122,7 +122,7 @@ class GifMakerViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     // Cloud entry point mirrors the video editor: the same account gate and the same repo download
     // turn a cloud-only video into an on-disk file the local GIF pipeline can read.
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val cloudRepo: DrivePhotoRepository,
 ) : ViewModel() {
 

@@ -44,7 +44,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.R
 import eu.akoos.photos.data.importer.ImportSourceFactory
 import eu.akoos.photos.data.notification.NotificationIds
@@ -76,7 +76,7 @@ class StageImportWorker @AssistedInject constructor(
     @Assisted private val params: WorkerParameters,
     private val stageImportUseCase: StageImportUseCase,
     private val importSourceFactory: ImportSourceFactory,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : CoroutineWorker(context, params) {
 
     // Wall-clock of the last progress publish, so the per-entry ticks are throttled instead of hammering

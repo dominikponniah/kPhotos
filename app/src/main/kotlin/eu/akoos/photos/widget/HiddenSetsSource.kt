@@ -40,7 +40,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 
@@ -52,7 +52,7 @@ import javax.inject.Inject
 @OptIn(ExperimentalCoroutinesApi::class)
 class HiddenSetsSource @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val albumPhotoMembershipDao: AlbumPhotoMembershipDao,
     private val syncStateDao: SyncStateDao,
     private val syncStateSnapshot: SyncStateSnapshot,

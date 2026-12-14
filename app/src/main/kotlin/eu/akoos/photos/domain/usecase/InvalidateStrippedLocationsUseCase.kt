@@ -29,7 +29,7 @@ import eu.akoos.photos.util.MetadataStripConfig
 import eu.akoos.photos.util.forEachSqlChunk
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -62,7 +62,7 @@ fun strippedLocationIds(config: MetadataStripConfig, strippedUris: Collection<St
 @Singleton
 class InvalidateStrippedLocationsUseCase @Inject constructor(
     private val photoLocationDao: PhotoLocationDao,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) {
 
     suspend operator fun invoke(config: MetadataStripConfig, strippedUris: Collection<String>) {

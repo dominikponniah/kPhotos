@@ -56,7 +56,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.transfer.TransferCenter
 import eu.akoos.photos.domain.entity.CloudPhoto
 import eu.akoos.photos.domain.entity.LocalMediaItem
@@ -580,7 +580,7 @@ private data class EditSnapshot(
 @HiltViewModel
 class VideoEditorViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val cloudRepo: DrivePhotoRepository,
     private val syncStateRepo: eu.akoos.photos.domain.repository.SyncStateRepository,
     // Reports the background edit-upload to the Activity monitor + avatar ring, the same surface the

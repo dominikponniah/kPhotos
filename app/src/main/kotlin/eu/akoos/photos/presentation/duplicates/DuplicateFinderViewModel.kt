@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.data.db.dao.PerceptualHashDao
 import eu.akoos.photos.data.db.dao.PerceptualHashLite
@@ -150,7 +150,7 @@ class DuplicateFinderViewModel @Inject constructor(
     private val getGalleryItems: GetGalleryItemsUseCase,
     private val findDuplicates: FindDuplicatesUseCase,
     private val deletePhotoUseCase: DeletePhotoUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val cloudRepo: DrivePhotoRepository,
     private val perceptualHashDao: PerceptualHashDao,
     private val perceptualHashScheduler: PerceptualHashScheduler,

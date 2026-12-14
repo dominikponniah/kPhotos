@@ -52,7 +52,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.hidden.HiddenCloudPhotos
 import eu.akoos.photos.R
 import eu.akoos.photos.data.preferences.SettingsKeys
@@ -183,7 +183,7 @@ data class AlbumsUiState(
 class AlbumsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     peopleVisibility: eu.akoos.photos.presentation.people.PeopleVisibility,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val driveRepo: DrivePhotoRepository,
     private val localMediaRepo: LocalMediaRepository,
     private val moveToFolder: MoveToFolderUseCase,

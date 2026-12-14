@@ -31,7 +31,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -43,7 +43,7 @@ class FolderAlbumBackfillTest {
 
     @Test
     fun `the photos on Drive are read inside the backfill, not before it waits for the lock`() = runTest {
-        val accounts = mockk<AccountManager> { coEvery { getPrimaryUserId() } returns flowOf(userId) }
+        val accounts = mockk<AppAccounts> { coEvery { getPrimaryUserId() } returns flowOf(userId) }
         val item = LocalMediaItem(
             uri = "content://media/1", dateTaken = 1L, displayName = "a.jpg", mimeType = "image/jpeg",
             sizeBytes = 1L, bucketName = "PfpTest", width = 1, height = 1,

@@ -60,7 +60,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.datastore.preferences.core.edit
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.user.domain.usecase.GetUser
 import eu.akoos.photos.R
 import eu.akoos.photos.data.hidden.HiddenCloudPhotos
@@ -329,7 +329,7 @@ data class SaveToLibraryResult(
 @HiltViewModel
 class AlbumDetailViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val driveRepo: DrivePhotoRepository,
     private val albumSharingService: AlbumSharingService,
     private val syncStateSnapshot: SyncStateSnapshot,

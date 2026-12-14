@@ -52,7 +52,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /** What the list of files that could not be read says about one file. */
@@ -152,7 +152,7 @@ internal fun unreadableFiles(
  */
 @HiltViewModel
 class UnreadableFilesViewModel @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val galleryItems: GetGalleryItemsUseCase,
     private val faceScanDao: FaceScanDao,
     private val faces: FaceIndexingScheduler,

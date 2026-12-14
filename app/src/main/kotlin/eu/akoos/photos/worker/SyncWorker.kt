@@ -53,7 +53,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import me.proton.core.domain.entity.UserId
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.R
 import eu.akoos.photos.data.notification.NotificationIds
 import eu.akoos.photos.data.notification.ensureNotificationChannel
@@ -74,7 +74,7 @@ class SyncWorker @AssistedInject constructor(
     @Assisted params: WorkerParameters,
     private val reconcile: ReconcileSyncStateUseCase,
     private val upload: UploadPendingUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val cloudRepo: DrivePhotoRepository,
     private val networkObserver: NetworkObserver,
 ) : CoroutineWorker(context, params) {

@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -64,7 +64,7 @@ import javax.inject.Singleton
 @Singleton
 class ObservePlacesUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val photoLocationDao: PhotoLocationDao,
     private val getGalleryItems: GetGalleryItemsUseCase,
     private val thumbnailUrlStore: ThumbnailUrlStore,

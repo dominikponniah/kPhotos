@@ -39,7 +39,7 @@ import eu.akoos.photos.domain.repository.SyncStateRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -131,7 +131,7 @@ internal data class PairRepairCandidate(
 @Singleton
 class DisplayPairRepair internal constructor(
     private val context: Context?,
-    private val accountManager: AccountManager?,
+    private val accountManager: AppAccounts?,
     private val localRepo: LocalMediaRepository,
     private val cloudRepo: DrivePhotoRepository,
     private val syncStateRepo: SyncStateRepository,
@@ -141,7 +141,7 @@ class DisplayPairRepair internal constructor(
 ) {
     @Inject constructor(
         @ApplicationContext context: Context,
-        accountManager: AccountManager,
+        accountManager: AppAccounts,
         localRepo: LocalMediaRepository,
         cloudRepo: DrivePhotoRepository,
         syncStateRepo: SyncStateRepository,

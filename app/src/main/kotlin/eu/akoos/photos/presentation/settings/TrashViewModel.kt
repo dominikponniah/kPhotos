@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.R
 import eu.akoos.photos.util.sanitizeErrorMessage
 import eu.akoos.photos.data.repository.drive.CloudTrashService
@@ -57,7 +57,7 @@ class TrashViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val localMediaRepo: LocalMediaRepository,
     private val cloudTrashService: CloudTrashService,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val thumbnailScheduler: ThumbnailDecryptScheduler,
 ) : ViewModel() {
 

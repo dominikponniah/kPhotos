@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -158,7 +158,7 @@ data class DeviceFolderDeleteRequest(
  * path's own.
  */
 class DeviceFolderDeleteController @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val localMediaRepo: LocalMediaRepository,
     private val syncStateRepo: SyncStateRepository,
     private val driveRepo: DrivePhotoRepository,

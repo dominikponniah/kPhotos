@@ -46,7 +46,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 
@@ -80,7 +80,7 @@ internal sealed interface LabelRestoreSheet {
 class LabelsSettingsViewModel @Inject constructor(
     private val labelRepo: PhotoLabelRepository,
     private val backup: LabelBackupController,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : ViewModel() {
 
     /** The labels in manager order, null until the first read lands. */

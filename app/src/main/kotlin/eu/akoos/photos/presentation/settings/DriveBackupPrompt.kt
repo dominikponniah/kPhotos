@@ -43,7 +43,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 
 /** What the question after What's New lists as going to Drive. */
 internal enum class DriveBackupItem { FACES, SEARCH, REST }
@@ -65,7 +65,7 @@ internal fun driveBackupPromptItems(prefs: Preferences, capable: Boolean, signed
 class DriveBackupPromptViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val scheduler: SharedBackupScheduler,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val sdkGate: SdkGate,
 ) : ViewModel() {
 

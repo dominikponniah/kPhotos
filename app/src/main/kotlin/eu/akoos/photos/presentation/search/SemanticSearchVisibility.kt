@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -47,7 +47,7 @@ import javax.inject.Inject
  * itself keeps following [indexingHere].
  */
 class SemanticSearchVisibility @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val imageEmbeddingDao: ImageEmbeddingDao,
     @ApplicationContext private val context: Context,
 ) {

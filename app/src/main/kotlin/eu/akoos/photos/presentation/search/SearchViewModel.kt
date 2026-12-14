@@ -65,7 +65,7 @@ import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.hidden.HiddenStorageManager
 import eu.akoos.photos.data.offline.OfflineStorageManager
 import eu.akoos.photos.data.preferences.SettingsKeys
@@ -178,7 +178,7 @@ internal fun Pair<Boolean, List<String>>.after(step: RankStep): Pair<Boolean, Li
 @HiltViewModel
 class SearchViewModel @Inject constructor(
     private val getGalleryItems: GetGalleryItemsUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val selectionFactory: GalleryItemSelectionController.Factory,
     private val observePeopleUseCase: ObservePeopleUseCase,
     private val semanticSearchUseCase: SemanticSearchUseCase,

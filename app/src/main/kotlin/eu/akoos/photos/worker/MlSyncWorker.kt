@@ -117,7 +117,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.io.File
 import java.io.FileInputStream
@@ -163,7 +163,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class MlSyncWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val sdkGate: SdkGate,
     private val driveStore: MlDriveStore,
     private val faceExporter: FaceSnapshotExporter,

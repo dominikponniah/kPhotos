@@ -30,7 +30,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.io.File
 import javax.inject.Inject
@@ -54,7 +54,7 @@ import javax.inject.Singleton
 @Singleton
 class PhotoWidgetSignOut @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) {
 
     /** Drops the widgets' photos for [userId]'s sign-out, and gives the updates back once it has left. */

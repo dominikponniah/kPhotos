@@ -26,7 +26,7 @@ import eu.akoos.photos.data.db.dao.FaceCurationTimeDao
 import eu.akoos.photos.data.face.FaceCurationLog
 import eu.akoos.photos.data.face.FaceEditCounter
 import kotlinx.coroutines.flow.first
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.db.dao.FaceDao
 import eu.akoos.photos.data.db.dao.PersonDao
 import eu.akoos.photos.data.db.dao.PersonManualPhotoDao
@@ -41,7 +41,7 @@ import javax.inject.Inject
  * person is a no-op. [photoKeys] are item stableIds, the same keyspace the face index and library use.
  */
 class AddPhotosToPersonUseCase @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val personDao: PersonDao,
     private val personManualPhotoDao: PersonManualPhotoDao,
     private val faceDao: FaceDao,

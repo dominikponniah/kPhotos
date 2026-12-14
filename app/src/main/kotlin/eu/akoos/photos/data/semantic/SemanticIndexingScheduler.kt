@@ -127,7 +127,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.data.localcrypto.LocalFiles
 import java.io.BufferedInputStream
@@ -299,7 +299,7 @@ class SemanticIndexingScheduler @Inject constructor(
     private val deviceHealth: DeviceHealthPolicy,
     private val mlWalkGate: MlWalkGate,
     // Read only when a walk's tail is about to start another pass, to check the account is still signed in.
-    private val accountManager: Provider<AccountManager>,
+    private val accountManager: Provider<AppAccounts>,
     private val photoTextDao: PhotoTextDao,
     private val cloudVideoOriginals: CloudVideoOriginals,
 ) {

@@ -40,7 +40,7 @@ import eu.akoos.photos.data.db.dao.AlbumPhotoMembershipLite
 import eu.akoos.photos.domain.repository.DrivePhotoRepository
 import eu.akoos.photos.util.AlbumListEventBus
 import eu.akoos.photos.util.combineSqlChunks
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -56,7 +56,7 @@ import javax.inject.Inject
 class AddToAlbumMembershipViewModel @Inject constructor(
     private val albumPhotoMembershipDao: AlbumPhotoMembershipDao,
     private val cloudRepo: DrivePhotoRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val albumListEvents: AlbumListEventBus,
 ) : ViewModel() {
 

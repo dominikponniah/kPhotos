@@ -107,7 +107,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 
 /** What the shared backup's status line says. */
 internal enum class SharedBackupLine { SYNCING, NEVER, LAST, FAILED }
@@ -144,7 +144,7 @@ class SharedBackupViewModel @Inject constructor(
     private val scheduler: SharedBackupScheduler,
     private val runner: SharedBackupRunner,
     private val driveStore: MlDriveStore,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val copiesMemory: DriveCopiesMemory,
     controller: MlSyncController,
 ) : ViewModel() {

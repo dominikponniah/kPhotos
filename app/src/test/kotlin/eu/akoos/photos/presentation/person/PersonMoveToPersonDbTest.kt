@@ -46,7 +46,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -88,7 +88,7 @@ class PersonMoveToPersonDbTest {
     }
 
     private fun viewModel(): PersonDetailViewModel {
-        val accounts = mockk<AccountManager>(relaxed = true)
+        val accounts = mockk<AppAccounts>(relaxed = true)
         every { accounts.getPrimaryUserId() } returns flowOf(UserId(acct))
         val edits = FaceEditCounter()
         return PersonDetailViewModel(

@@ -50,7 +50,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -69,7 +69,7 @@ class GalleryDownloadsTest {
 
     private val userA = UserId("user-a")
     private val primaryUser = MutableStateFlow<UserId?>(userA)
-    private val accountManager = mockk<AccountManager> { every { getPrimaryUserId() } returns primaryUser }
+    private val accountManager = mockk<AppAccounts> { every { getPrimaryUserId() } returns primaryUser }
     private val downloadPhotos = mockk<DownloadPhotosUseCase>()
     private val driveRepo = mockk<DrivePhotoRepository> {
         coEvery { getAlbumMemberships(any()) } returns emptyMap()

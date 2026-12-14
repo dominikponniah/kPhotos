@@ -55,7 +55,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -167,7 +167,7 @@ class GalleryViewModelStartTest {
         // A live library, as the real one is: the timeline samples it, and a finished flow would drop its value.
         library: kotlinx.coroutines.flow.Flow<List<GalleryItem>> = MutableStateFlow(listOf<GalleryItem>(favourite, other)),
     ): GalleryViewModel {
-        val accounts = mockk<AccountManager>(relaxed = true)
+        val accounts = mockk<AppAccounts>(relaxed = true)
         every { accounts.getPrimaryUserId() } returns flowOf<UserId?>(null)
         val gallery = mockk<GetGalleryItemsUseCase>(relaxed = true)
         every { gallery.invokeLocalOnly() } returns library

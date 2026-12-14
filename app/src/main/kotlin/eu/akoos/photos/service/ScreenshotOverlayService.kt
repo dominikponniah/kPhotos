@@ -95,7 +95,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -129,7 +129,7 @@ class ScreenshotOverlayService : Service() {
     @Inject lateinit var forceUpload: ForceUploadLocalUrisUseCase
     @Inject lateinit var driveRepo: DrivePhotoRepository
     @Inject lateinit var syncStateRepo: SyncStateRepository
-    @Inject lateinit var accountManager: AccountManager
+    @Inject lateinit var accountManager: AppAccounts
 
     // Service-lifetime scope for the upload/link polls so they stop with the service instead of
     // outliving it on the application scope. Cancelled in onDestroy.

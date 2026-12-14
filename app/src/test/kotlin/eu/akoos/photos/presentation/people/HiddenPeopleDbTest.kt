@@ -55,7 +55,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -86,7 +86,7 @@ class HiddenPeopleDbTest {
     private lateinit var db: AppDatabase
     private lateinit var hide: HidePersonUseCase
     private lateinit var show: ShowPersonUseCase
-    private lateinit var accounts: AccountManager
+    private lateinit var accounts: AppAccounts
 
     @Before
     fun setUp() {

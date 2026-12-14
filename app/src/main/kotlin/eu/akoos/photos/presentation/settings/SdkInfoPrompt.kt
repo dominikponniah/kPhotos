@@ -46,7 +46,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 
 /** Due once after What's New: signed in, a device the Drive library runs on, never shown, and a switch of the library on. */
 internal fun sdkInfoDue(prefs: Preferences, capable: Boolean, signedIn: Boolean, debug: Boolean): Boolean {
@@ -60,7 +60,7 @@ internal enum class SdkInfoNext { NOW, AFTER_SETTINGS }
 @HiltViewModel
 class SdkInfoPromptViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val sdkGate: SdkGate,
 ) : ViewModel() {
 

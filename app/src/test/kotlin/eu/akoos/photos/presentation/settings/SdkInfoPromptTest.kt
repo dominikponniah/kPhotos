@@ -42,7 +42,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -174,7 +174,7 @@ class SdkInfoPromptTest {
     }
 
     private fun viewModel(signedIn: Boolean): SdkInfoPromptViewModel {
-        val accounts = mockk<AccountManager> {
+        val accounts = mockk<AppAccounts> {
             every { getPrimaryUserId() } returns flowOf(if (signedIn) UserId("user") else null)
         }
         val gate = mockk<SdkGate> { every { isCapable } returns true }

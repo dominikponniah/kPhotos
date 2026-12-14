@@ -63,7 +63,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /**
@@ -78,7 +78,7 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class NameOrMergeViewModel @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     observePeopleUseCase: ObservePeopleUseCase,
     getGalleryItems: GetGalleryItemsUseCase,
     private val assignFacesToPerson: AssignFacesToPersonUseCase,

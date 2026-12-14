@@ -40,7 +40,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -62,7 +62,7 @@ import javax.inject.Singleton
 @Singleton
 class LabelBackupController @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val sdkGate: SdkGate,
     private val driveStore: MlDriveStore,
     private val runner: LabelBackupRunner,

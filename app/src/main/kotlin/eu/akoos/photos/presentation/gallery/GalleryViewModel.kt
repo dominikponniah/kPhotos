@@ -76,7 +76,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import androidx.datastore.preferences.core.edit
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.user.domain.usecase.ObserveUser
 import eu.akoos.photos.R
 import eu.akoos.photos.data.hidden.HiddenCloudPhotos
@@ -339,7 +339,7 @@ class GalleryViewModel @Inject constructor(
     private val cloudRepo: DrivePhotoRepository,
     private val thumbnailUrlStore: eu.akoos.photos.data.repository.drive.ThumbnailUrlStore,
     private val localRepo: LocalMediaRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val observeUser: ObserveUser,
     private val deletePhotoUseCase: DeletePhotoUseCase,
     private val galleryDownloads: GalleryDownloads,

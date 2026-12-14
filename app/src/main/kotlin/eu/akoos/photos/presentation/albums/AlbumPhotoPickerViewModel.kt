@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.R
 import eu.akoos.photos.data.db.dao.AlbumPhotoMembershipDao
 import eu.akoos.photos.data.repository.SyncStateSnapshot
@@ -78,7 +78,7 @@ sealed class PickerAddState {
 @HiltViewModel
 class AlbumPhotoPickerViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val getGalleryItems: GetGalleryItemsUseCase,
     private val syncStateSnapshot: SyncStateSnapshot,
     private val driveRepo: DrivePhotoRepository,

@@ -38,7 +38,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -228,7 +228,7 @@ class DeviceFolderDeletionTest {
     fun `the sync record's pairing decides, never a same-named Drive photo`() = runTest {
         val userId = UserId("user1")
         val rows = listOf(local("uri://a"), local("uri://b"))
-        val accountManager = mockk<AccountManager> { every { getPrimaryUserId() } returns flowOf(userId) }
+        val accountManager = mockk<AppAccounts> { every { getPrimaryUserId() } returns flowOf(userId) }
         val localRepo = mockk<LocalMediaRepository> { coEvery { queryByBucket("Camera") } returns rows }
         val syncRepo = mockk<SyncStateRepository> {
             coEvery { cloudPairedLinkIds(userId, any()) } returns mapOf("uri://b" to "link-b")
@@ -252,7 +252,7 @@ class DeviceFolderDeletionTest {
     @Test
     fun `without an account every row is device-only and no pairing is read`() = runTest {
         val rows = listOf(local("uri://a"))
-        val accountManager = mockk<AccountManager> { every { getPrimaryUserId() } returns flowOf(null) }
+        val accountManager = mockk<AppAccounts> { every { getPrimaryUserId() } returns flowOf(null) }
         val localRepo = mockk<LocalMediaRepository> { coEvery { queryByBucket("Camera") } returns rows }
         val syncRepo = mockk<SyncStateRepository>()
         val controller = DeviceFolderDeleteController(accountManager, localRepo, syncRepo, mockk())

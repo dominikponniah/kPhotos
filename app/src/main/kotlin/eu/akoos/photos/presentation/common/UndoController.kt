@@ -54,7 +54,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -75,7 +75,7 @@ class UndoController @Inject constructor(
     private val hiddenVaultRestorer: HiddenVaultRestorer,
     private val cloudRepo: DrivePhotoRepository,
     private val syncStateRepo: SyncStateRepository,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val hidePerson: HidePersonUseCase,
     private val showPerson: ShowPersonUseCase,
     private val faceIndexingScheduler: FaceIndexingScheduler,

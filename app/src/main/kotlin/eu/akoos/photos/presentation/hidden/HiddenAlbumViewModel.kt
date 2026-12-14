@@ -60,7 +60,7 @@ import eu.akoos.photos.presentation.common.message
 import eu.akoos.photos.presentation.common.withFavoriteSettled
 import eu.akoos.photos.domain.entity.SyncStatus
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.R
 import eu.akoos.photos.data.db.dao.SyncStateLite
@@ -200,7 +200,7 @@ internal fun hiddenAlbumCards(
 @HiltViewModel
 class HiddenAlbumViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val localMediaRepo: LocalMediaRepository,
     private val hiddenVaultJournal: HiddenVaultJournal,
     private val hiddenVaultRestorer: HiddenVaultRestorer,

@@ -68,7 +68,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import javax.inject.Inject
 
 /** Which source the shown capture date is read from, so the screen can label it. The display basis
@@ -304,7 +304,7 @@ internal fun dateOverridesAfterEdit(
 class MetadataEditorViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val writeMetadata: WriteLocalPhotoMetadataUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val photoLocationDao: PhotoLocationDao,
     private val localExifCheckDao: LocalExifCheckDao,
     private val hiddenStorage: HiddenStorageManager,

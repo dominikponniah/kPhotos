@@ -35,7 +35,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -56,7 +56,7 @@ class HiddenVaultDriveCopiesTest {
 
     private lateinit var context: Context
     private lateinit var db: TestDatabase
-    private val accounts = mockk<AccountManager>()
+    private val accounts = mockk<AppAccounts>()
 
     @Before
     fun setUp(): Unit = runBlocking {

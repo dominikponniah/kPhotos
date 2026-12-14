@@ -50,7 +50,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import eu.akoos.photos.data.preferences.SettingsKeys
 import eu.akoos.photos.data.preferences.albumMirrorFolders
@@ -119,7 +119,7 @@ import javax.inject.Inject
 class DeviceFolderDetailViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val getGalleryItems: GetGalleryItemsUseCase,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val forceUploadLocalUris: ForceUploadLocalUrisUseCase,
     private val invalidateStrippedLocations: InvalidateStrippedLocationsUseCase,
     private val deletePhotoUseCase: DeletePhotoUseCase,

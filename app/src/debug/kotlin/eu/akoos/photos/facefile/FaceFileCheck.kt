@@ -53,7 +53,7 @@ import eu.akoos.photos.domain.usecase.writeBody
 import eu.akoos.photos.domain.usecase.writeFaceIndexEnvelope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedOutputStream
@@ -93,7 +93,7 @@ class FaceFileCheckReceiver : BroadcastReceiver() {
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface FaceFileCheckDeps {
-    fun accountManager(): AccountManager
+    fun accountManager(): AppAccounts
     fun cryptoHelper(): DriveCryptoHelper
     fun faceDao(): FaceDao
     fun faceScanDao(): FaceScanDao

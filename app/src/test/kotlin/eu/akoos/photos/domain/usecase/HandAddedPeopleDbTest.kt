@@ -40,7 +40,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -68,7 +68,7 @@ class HandAddedPeopleDbTest {
     private val acct = "acct"
     private val user = UserId(acct)
     private val scheduler = mockk<FaceIndexingScheduler>(relaxed = true)
-    private val accounts = mockk<AccountManager>(relaxed = true)
+    private val accounts = mockk<AppAccounts>(relaxed = true)
     private lateinit var db: AppDatabase
 
     @Before

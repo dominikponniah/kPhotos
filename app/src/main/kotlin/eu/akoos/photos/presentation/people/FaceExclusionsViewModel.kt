@@ -38,7 +38,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.data.db.dao.FaceDao
 import eu.akoos.photos.data.db.dao.NotPersonDao
 import eu.akoos.photos.data.db.entity.PhotoLocationEntity
@@ -82,7 +82,7 @@ data class FaceExclusionsUiState(
  */
 @HiltViewModel
 class FaceExclusionsViewModel @Inject constructor(
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     private val faceDao: FaceDao,
     private val notPersonDao: NotPersonDao,
     private val faceCurationTimeDao: FaceCurationTimeDao,

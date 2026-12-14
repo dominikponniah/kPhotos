@@ -45,7 +45,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext
-import me.proton.core.accountmanager.domain.AccountManager
+import eu.akoos.photos.data.account.AppAccounts
 import eu.akoos.photos.R
 import eu.akoos.photos.data.db.dao.ImportStagedDao
 import eu.akoos.photos.data.importer.ImportSourceFactory
@@ -85,7 +85,7 @@ class ImportWorker @AssistedInject constructor(
     private val importTakeoutUseCase: ImportTakeoutUseCase,
     private val importSourceFactory: ImportSourceFactory,
     private val importStagedDao: ImportStagedDao,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
 ) : CoroutineWorker(context, params) {
 
     // Wall-clock of the last progress publish, throttling any mid-upload byte tick so it does not hammer
