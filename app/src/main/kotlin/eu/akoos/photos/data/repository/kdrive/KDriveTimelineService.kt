@@ -29,7 +29,10 @@ import eu.akoos.photos.data.cloud.kdrive.KDriveConfig
 import eu.akoos.photos.data.cloud.kdrive.KDriveListedFile
 import eu.akoos.photos.data.cloud.kdrive.KDriveSettings
 import eu.akoos.photos.data.db.dao.PhotoListingDao
+import androidx.datastore.preferences.core.edit
 import eu.akoos.photos.data.db.entity.PhotoListingEntity
+import eu.akoos.photos.data.preferences.SettingsKeys
+import eu.akoos.photos.data.preferences.settingsDataStore
 import eu.akoos.photos.data.repository.drive.ThumbnailUrlStore
 import eu.akoos.photos.data.repository.drive.cachedThumbnailFile
 import eu.akoos.photos.di.AppScope
@@ -88,6 +91,9 @@ class KDriveTimelineService @Inject constructor(
                 thumbnailUrls.remove(gone)
                 gone.forEach { thumbnailFile(it).delete() }
             }
+            // The whole library was listed: tell the backup that the cloud side is complete. Without this flag the
+            // upload waits for a listing it never gets and no photo is ever sent (the Proton walk sets it the same way).
+            context.settingsDataStore.edit { it[SettingsKeys.photoListingEverCompleteKey(userId, config.driveId.toString())] = true }
         }
     }
 

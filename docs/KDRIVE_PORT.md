@@ -297,3 +297,9 @@ Geprüft mit `LiveKDriveCheck` (nur mit `KDRIVE_LIVE_DRIVE` gesetzt aktiv; Token
 
 - Ursache (wahrscheinlich, per Code und kDrive-Antworten ermittelt, nicht per Logcat bestätigt): `AesGcmCipher` gab beim Verschlüsseln eine eigene IV vor. Der Android-Keystore lehnt das ab (Schlüssel verlangen zufällige IV), die JVM-Tests mit einem normalen AES-Schlüssel haben es nicht gezeigt. Der Ordner `Photos` war da schon angelegt, das Speichern des Tokens schlug fehl, die App meldete nur "nicht erreichbar".
 - Behoben: Das Cipher erzeugt die IV selbst. Außerdem wird der Ordner `Photos` beim Abschluss frisch gelesen und wiederverwendet statt erneut angelegt (kDrive: `destination_already_exists`).
+
+## 18. Fehler aus dem Gerätetest: Backup lud nichts hoch
+
+- Ursache (aus dem Code ermittelt, nicht per Logcat bestätigt): Der automatische Upload wartet, bis die Cloud-Auflistung einmal vollständig gelesen wurde (`photo_listing_ever_complete_<user>_<volume>`), um nach einer Neuinstallation keine Duplikate hochzuladen. Diese Marke setzte nur der Proton-Listing-Lauf; die kDrive-Auflistung setzte sie nie, der Upload blieb auf "Cloud listing/pairing not settled yet" stehen.
+- Behoben: `KDriveTimelineService.refresh` setzt die Marke nach einer vollständigen, erfolgreichen Auflistung. "Jetzt sichern" (manuell) umging die Sperre ohnehin.
+- Ungeprüft: der Upload selbst auf dem Gerät (Worker, Fortschritt, SyncState nach dem Upload), Ordner-Spiegelung in Alben (für kDrive nicht vorhanden).
