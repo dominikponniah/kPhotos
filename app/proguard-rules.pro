@@ -23,7 +23,7 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 # All Drive DTOs are in this package — keep them whole.
--keep class eu.akoos.photos.data.api.dto.** { *; }
+-keep class ch.eigerone.kphotos.data.api.dto.** { *; }
 
 # ── Retrofit ──────────────────────────────────────────────────────────────
 -keepattributes Signature,Exceptions
@@ -99,7 +99,7 @@
 -keep class com.awxkee.jxlcoder.** { *; }
 
 # ── App-side: Workers (HiltWorker reflection) + Application class ────────
--keep class eu.akoos.photos.App { *; }
+-keep class ch.eigerone.kphotos.App { *; }
 -keep class * extends androidx.work.ListenableWorker { <init>(...); }
 -keep @androidx.hilt.work.HiltWorker class * { *; }
 

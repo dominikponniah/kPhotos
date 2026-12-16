@@ -15,7 +15,7 @@ mapping, what is verified and what is not.
 - **Works (built):** timeline and thumbnails, full-size download, backup upload (large files in chunks), delete to the kDrive trash, restore, favorites (kDrive favorites).
 - **No encryption in the cloud:** files are stored as normal files, readable in the kDrive app and web. Only the on-device features keep their local encryption.
 - **Not available with kDrive:** shared albums, sharing by email and invitations, public share links, the "back up app data to Drive" sync (faces, search index). Their screens stay empty. Albums work, but they are the app's own: stored as small JSON files in the `.kphotos` folder of your library (kDrive has no albums). Tags other than the favorite stay on this phone.
-- **Still in the code:** the Proton login libraries and code are still built in and are unused when you sign in with kDrive. The Kotlin package is still `eu.akoos.photos`; the installed app id is `ch.eigerone.kphotos`. Release signing, CI and the in-app updater still point at the upstream project and are not adapted.
+- **Still in the code:** the Proton login libraries and code are still built in and are unused when you sign in with kDrive. The Kotlin package and the app id are both `ch.eigerone.kphotos`. The in-app updater asks this fork's GitHub releases (there are none yet, so it stays quiet). Pinning of the Infomaniak certificate is not built in.
 
 ## Credits and license
 
@@ -104,7 +104,7 @@ Hilt binds the Data implementations to the Domain interfaces; every Proton Drive
 ## Project structure
 
 ```
-app/src/main/kotlin/eu/akoos/photos/
+app/src/main/kotlin/ch/eigerone/kphotos/
 ├── presentation/     UI: Composables + ViewModels
 │   ├── auth/         Sign-in
 │   ├── onboarding/   First-launch wizard (about, backup mode, folder pick, privacy, metadata mirror, lock, appearance, permissions)
@@ -210,7 +210,7 @@ This project **uses the published `me.proton.core:*` libraries as-is** (no forks
 
 Telemetry / observability modules are pulled in (transitively required by some dagger modules) but **the app does not emit any telemetry events**; there is no analytics call site anywhere in the codebase.
 
-**What this app implements on top** (`app/src/main/kotlin/eu/akoos/photos/data/repository/drive/`):
+**What this app implements on top** (`app/src/main/kotlin/ch/eigerone/kphotos/data/repository/drive/`):
 
 | File | Responsibility |
 |---|---|

@@ -26,7 +26,7 @@ plugins {
 }
 
 android {
-    namespace = "eu.akoos.photos.baselineprofile"
+    namespace = "ch.eigerone.kphotos.baselineprofile"
     compileSdk = 36
 
     defaultConfig {

@@ -462,7 +462,7 @@
             android:exported="false"
             android:enabled="true">
             <intent-filter>
-                <action android:name="eu.akoos.photos.action.CANCEL_CLOUD_COMPRESS" />
+                <action android:name="ch.eigerone.kphotos.action.CANCEL_CLOUD_COMPRESS" />
             </intent-filter>
         </receiver>
         <receiver
@@ -470,7 +470,7 @@
             android:exported="false"
             android:enabled="true">
             <intent-filter>
-                <action android:name="eu.akoos.photos.action.CANCEL_METADATA_EDIT" />
+                <action android:name="ch.eigerone.kphotos.action.CANCEL_METADATA_EDIT" />
             </intent-filter>
         </receiver>
 
@@ -479,7 +479,7 @@
             android:exported="false"
             android:enabled="true">
             <intent-filter>
-                <action android:name="eu.akoos.photos.action.STOP_UPLOAD" />
+                <action android:name="ch.eigerone.kphotos.action.STOP_UPLOAD" />
             </intent-filter>
         </receiver>
 

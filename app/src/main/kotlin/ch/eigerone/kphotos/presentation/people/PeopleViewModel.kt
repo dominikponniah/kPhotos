@@ -1,0 +1,90 @@
+/*
+ * Photos for Proton
+ * Copyright (C) 2026 Akoos <https://akoos.eu>
+ *
+ * Source:  https://github.com/gitakoos/proton-photos
+ * Website: https://www.photosforproton.eu
+ *
+ * This file is part of Photos for Proton.
+ *
+ * Photos for Proton is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
+package ch.eigerone.kphotos.presentation.people
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import ch.eigerone.kphotos.data.account.AppAccounts
+import ch.eigerone.kphotos.domain.usecase.GetGalleryItemsUseCase
+import ch.eigerone.kphotos.domain.usecase.ObservePeopleUseCase
+import ch.eigerone.kphotos.domain.usecase.PeopleListCache
+import ch.eigerone.kphotos.presentation.gallery.PersonUi
+import ch.eigerone.kphotos.presentation.gallery.toPersonUi
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/**
+ * Backs the full People screen. Resolves the active account's clustered people to face-crop tiles,
+ * ordered most-photographed first and empty when signed out, from the same [ObservePeopleUseCase]
+ * against the shared library the People preview and rail read, so all three surfaces show the same
+ * faces; it re-resolves on an account switch. No filtering happens here: the screen drops one-off
+ * detections when it renders.
+ */
+@HiltViewModel
+class PeopleViewModel @Inject constructor(
+    private val accountManager: AppAccounts,
+    private val observePeopleUseCase: ObservePeopleUseCase,
+    private val getGalleryItems: GetGalleryItemsUseCase,
+    private val peopleListCache: PeopleListCache,
+    private val hiddenPeopleSource: HiddenPeople,
+    private val peopleVisibility: PeopleVisibility,
+) : ViewModel() {
+
+    // People resolve while this phone scans for faces or the account already holds people (see
+    // [PeopleVisibility]); otherwise the screen shows nothing and reads no face data. The null seed marks
+    // the load before the first emission, so the screen shows a skeleton instead of the empty state.
+    val people: StateFlow<List<PersonUi>?> = combine(
+        peopleVisibility.visible(),
+        accountManager.getPrimaryUserId(),
+    ) { faceOn, userId -> faceOn to userId }
+        .flatMapLatest { (faceOn, userId) ->
+            if (!faceOn) flowOf(emptyList())
+            else peopleListCache.remembered(
+                userId,
+                observePeopleUseCase(
+                    userId,
+                    if (userId == null) getGalleryItems.invokeLocalOnly() else getGalleryItems.invoke(userId),
+                ),
+            ).map { list -> list.mapNotNull { it.toPersonUi() } }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), null)
+
+    /** The people the user hid, for the collapsible Hidden section. */
+    val hiddenPeople: StateFlow<List<PersonUi>> = hiddenPeopleSource.observe()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), emptyList())
+
+    /** Show a hidden person again, offering the undo ([HiddenPeople.show]). */
+    fun showPerson(personId: Long) {
+        viewModelScope.launch { hiddenPeopleSource.show(personId) }
+    }
+}

@@ -325,3 +325,15 @@ kDrive kennt keine Alben. Sie sind jetzt ein eigenes, kleines Datenmodell:
 - Nicht unterstützt: geteilte Alben, Einladungen, Sortierreihenfolge innerhalb des Albums (`album_photo_order`), Albenordner-Spiegelung.
 
 Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand, Wiederanlegen, Müll-Eingabe). **Nicht gegen echtes kDrive und nicht auf dem Gerät geprüft**: das Anlegen von `.kphotos`, Schreiben mit `conflict=version` und das Lesen der Dateien folgen den live geprüften Endpunkten (Ordner anlegen, Upload, Download), die Kombination ist aber ungetestet.
+
+## 21. Labels, Papierkorb-Vorschau, Paketumzug, Updater
+
+- **Labels** (alle außer Favorit) werden wie die Alben über eine kleine Datei pro Gerät synchronisiert: `.kphotos/tags.<geräte-id>.json`, Merge nach neuestem Eintrag, Entfernen gewinnt bei Gleichstand (`TagDoc`, `KDriveTagService`, 2 Tests). Lokal schon gesetzte Labels werden beim ersten Sync übernommen. Die Spalte `tagsCsv` bleibt, was die Oberfläche liest. Ungetestet gegen echtes kDrive (gleiche Endpunkte wie die Alben).
+- **Papierkorb-Vorschaubilder:** `trashThumbnailUri` holt das kDrive-Vorschaubild für Papierkorb-Einträge. Ob kDrive für gelöschte Dateien ein Vorschaubild liefert, ist ungeprüft; ohne Antwort bleibt der Platzhalter.
+- **Paketumzug:** Kotlin-Paket, Namespace, Manifest, AIDL, Proguard, Baseline-Profile und das Room-Schema-Verzeichnis heißen jetzt `ch.eigerone.kphotos` (Maven-Gruppe `eu.akoos.sqlcipher` bleibt, das ist eine fremde Abhängigkeit). Sauberer Build und alle 53 Tests laufen. Die applicationId war schon `ch.eigerone.kphotos`, die Daten bleiben bei einem Update erhalten; nur von WorkManager gemerkte Worker-Klassennamen sind alt und werden beim Start neu eingeplant bzw. verworfen.
+- **Updater:** fragt `dominikponniah/kphotos` statt des Upstream-Projekts (sonst würde ein Upstream-Release als Update angeboten). Solange es dort kein Release gibt, bleibt er still.
+- **Bewusst nicht gemacht:**
+  - Proton-Bibliotheken entfernen: 213 Dateien importieren `me.proton.*` (Konto, Datenbank-Schlüssel, Krypto). Das ist ein eigener Umbau mit hohem Risiko für die lokalen Funktionen und bringt keine neue Funktion.
+  - Zertifikats-Pinning für Infomaniak: die Hash-Werte lassen sich in dieser Umgebung nicht prüfen (TLS läuft über einen Proxy); falsche Pins würden die App aussperren.
+  - Signing/CI: `keystore.properties` ist lokal und ignoriert, die CI baut generisch (Debug, Tests, Lint) und braucht keine Anpassung. Offen: `gradle/verification-metadata.xml` kennt `guava-parent` nicht, CI mit strikter Prüfung könnte daran scheitern.
+  - Sync von Gesichtern/Suchindex auf kDrive: die lokalen Funktionen laufen weiter, nur das geräteübergreifende "App-Daten sichern" tut mit kDrive nichts.

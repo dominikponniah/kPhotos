@@ -26,14 +26,14 @@ base {
 }
 
 android {
-    namespace = "eu.akoos.photos"
+    namespace = "ch.eigerone.kphotos"
     compileSdk = 37
 
     defaultConfig {
         // applicationId is intentionally OUTSIDE the me.proton.* namespace — this is an
         // unofficial third-party client, not built or endorsed by Proton AG. Using a
         // me.proton.* applicationId would imply association the project doesn't have.
-        // The Kotlin/Java package namespace is eu.akoos.photos to match the applicationId.
+        // The Kotlin/Java package namespace is ch.eigerone.kphotos to match the applicationId.
         applicationId = "ch.eigerone.kphotos"
         minSdk = 26
         targetSdk = 35
@@ -323,7 +323,7 @@ dependencies {
 
     // On-device ML: ONNX Runtime. Fully local inference, no network at run time.
     // Ships in release builds because the viewer's read-the-text-on-a-photo gesture runs the
-    // text-detection model through it (eu.akoos.photos.data.ocr). The native libraries cost
+    // text-detection model through it (ch.eigerone.kphotos.data.ocr). The native libraries cost
     // ~10 MB per ABI, which per-ABI splits keep off every device but its own arch. The CLIP
     // proof-of-concept in src/debug uses the same dependency.
     implementation(libs.onnxruntime.android)
