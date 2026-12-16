@@ -931,9 +931,11 @@ class UploadPendingUseCase @Inject constructor(
      * short, one a backed-up device file is already linked to, or one a vaulted photo holds. The file then
      * uploads as before.
      */
-    private suspend fun driveCopyOf(userId: UserId, localUri: String, name: String, sha1: String): String? {
+    private suspend fun driveCopyOf(userId: UserId, localUri: String, name: String, sha1: String, sizeBytes: Long): String? {
         val linkId = try {
             cloudRepo.findUploadedPhoto(userId, name, sha1)
+                ?.takeIf { it.isNotBlank() }
+                ?: cloudRepo.findUploadedByContent(userId, name, sizeBytes, localUri)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -1190,7 +1192,7 @@ class UploadPendingUseCase @Inject constructor(
             // Another app's backup (or an earlier upload whose row was lost) may already hold this file on
             // Drive under its own name and bytes: the file is linked to that photo instead of sent again.
             val driveCopy: String? = deviceSha1?.let {
-                driveCopyOf(userId, state.localUri, replacing?.name ?: rawLocalItem.displayName, it)
+                driveCopyOf(userId, state.localUri, replacing?.name ?: rawLocalItem.displayName, it, rawLocalItem.sizeBytes)
             }
             if (driveCopy != null) mirrorRenameTarget = null
 

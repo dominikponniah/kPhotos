@@ -189,6 +189,10 @@ class RoutingDrivePhotoRepository @Inject constructor(
             proton.uploadFileLinked(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, mainPhotoLinkId, extraTags, onProgress)
         }
 
+    override suspend fun findUploadedByContent(userId: UserId, name: String, sizeBytes: Long, localUri: String): String? =
+        if (userId.isKDrive()) transfer.findByContent(userId.id, sizeBytes, localUri)
+        else proton.findUploadedByContent(userId, name, sizeBytes, localUri)
+
     override suspend fun deleteFiles(userId: UserId, linkIds: List<String>): CloudTrashOutcome =
         if (userId.isKDrive()) transfer.trash(userId.id, linkIds) else proton.deleteFiles(userId, linkIds)
 

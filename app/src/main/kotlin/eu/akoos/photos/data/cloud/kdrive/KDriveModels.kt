@@ -117,3 +117,7 @@ data class KDriveListedFile(
     /** Null when kDrive did not say. */
     val isFavorite: Boolean? = null,
 )
+
+/** The content hash of a file, "xxh3:" and 16 hex digits. */
+@Serializable
+internal class KHash(val hash: String? = null)

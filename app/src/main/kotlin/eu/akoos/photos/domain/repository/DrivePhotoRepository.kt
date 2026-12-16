@@ -205,6 +205,13 @@ interface DrivePhotoRepository {
      */
     suspend fun findUploadedPhoto(userId: UserId, name: String, sha1Hex: String): String? = null
 
+    /**
+     * The cloud file that holds exactly the bytes at [localUri], found by comparing a content hash rather than a name
+     * ([name] and [sizeBytes] only narrow the candidates); null when there is none or the backend cannot say. The
+     * upload then links to it instead of sending the file again. Backends without a content hash keep the default.
+     */
+    suspend fun findUploadedByContent(userId: UserId, name: String, sizeBytes: Long, localUri: String): String? = null
+
     /** Carries what an upload would (the device heart and labels) from [item] to [linkId], a photo
      *  [findUploadedPhoto] found already on Drive. Never throws. */
     suspend fun carryToExistingPhoto(userId: UserId, item: LocalMediaItem, linkId: String) {}

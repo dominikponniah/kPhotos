@@ -376,6 +376,10 @@ interface PhotoListingDao {
     )
     suspend fun ownStreamByLowerNames(userId: String, lowerNames: List<String>): List<LinkIdName>
 
+    /** Rows of [userId]'s own photos with exactly [sizeBytes] bytes: the candidates for a same-content check. */
+    @Query("SELECT * FROM photo_listing WHERE userId = :userId AND isChildOfAlbum = 0 AND sizeBytes = :sizeBytes")
+    suspend fun ownStreamBySize(userId: String, sizeBytes: Long): List<PhotoListingEntity>
+
     /** At most [limit] own-stream photos of this user captured in the second [captureSec], whatever their name. */
     @Query(
         "SELECT linkId FROM photo_listing WHERE userId = :userId AND isChildOfAlbum = 0 " +

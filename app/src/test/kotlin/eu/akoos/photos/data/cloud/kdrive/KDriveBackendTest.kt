@@ -376,6 +376,31 @@ class KDriveBackendTest {
     // trash
 
     @Test
+    fun contentHashReadsKDrivesHashAndAnswersNullWhenThereIsNone() = runBlocking {
+        val fake = FakeKDrive { r ->
+            when (r.path.substringAfterLast("/files/").substringBefore('/')) {
+                "11" -> ok("{\"hash\":\"xxh3:00ec7bec63e548df\",\"chunk_size\":null}")
+                "12" -> ok("{\"hash\":null}")
+                else -> error(404, "object_not_found")
+            }
+        }
+        val b = backend(fake)
+        assertEquals("xxh3:00ec7bec63e548df", b.contentHash(account, scope, "11"))
+        assertNull(b.contentHash(account, scope, "12"))
+        assertNull(b.contentHash(account, scope, "13"))
+        assertTrue(fake.requests.all { it.path == "/3/drive/5/files/${it.path.substringAfter("/files/").substringBefore('/')}/hash" })
+    }
+
+    @Test
+    fun anEmptyFileIdIsRefusedBeforeAnyRequestIsSent() = runBlocking {
+        val fake = FakeKDrive { ok("true") }
+        val b = backend(fake)
+        assertTrue(runCatching { b.deleteForever(account, scope, listOf("")) }.exceptionOrNull() is IllegalArgumentException)
+        assertTrue(runCatching { b.trash(account, scope, listOf("12/../x")) }.exceptionOrNull() is IllegalArgumentException)
+        assertTrue(fake.requests.isEmpty())
+    }
+
+    @Test
     fun trashReportsRefusedIdsAndTreatsGoneNodesAsDone() = runBlocking {
         val fake = FakeKDrive { r ->
             when (r.path.substringAfterLast('/')) {

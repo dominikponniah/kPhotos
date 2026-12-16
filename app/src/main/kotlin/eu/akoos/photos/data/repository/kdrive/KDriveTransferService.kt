@@ -27,6 +27,7 @@ import eu.akoos.photos.data.cloud.CloudThumbnailSize
 import eu.akoos.photos.data.cloud.CloudUploadRequest
 import eu.akoos.photos.data.cloud.kdrive.KDriveBackend
 import eu.akoos.photos.data.cloud.kdrive.KDriveConfig
+import eu.akoos.photos.data.cloud.kdrive.Xxh3Hasher
 import eu.akoos.photos.data.db.dao.PhotoListingDao
 import eu.akoos.photos.data.db.entity.PhotoListingEntity
 import eu.akoos.photos.data.localcrypto.CachedOriginal
@@ -214,6 +215,42 @@ class KDriveTransferService @Inject constructor(
         return ByteArray(hex.length / 2) { i -> hex.substring(2 * i, 2 * i + 2).toInt(16).toByte() }
     }
 
+    /**
+     * The kDrive file that holds exactly the bytes at [localUri]: only files of the same size are looked at, and each is
+     * compared by kDrive's own content hash against the xxh3 of the local file. Null when none matches or when kDrive
+     * cannot give a hash, so a doubtful case is uploaded, never skipped.
+     */
+    suspend fun findByContent(userId: String, sizeBytes: Long, localUri: String): String? {
+        val config = configOf(userId)
+        if (sizeBytes <= 0) return null
+        val candidates = dao.ownStreamBySize(userId, sizeBytes)
+        if (candidates.isEmpty()) return null
+        val local = localHash(localUri) ?: return null
+        for (candidate in candidates.take(MAX_HASH_CANDIDATES)) {
+            val remote = backend.contentHash(config.account, config.scope, candidate.linkId) ?: continue
+            if (remote.equals(local, ignoreCase = true)) return candidate.linkId
+        }
+        return null
+    }
+
+    private suspend fun localHash(uri: String): String? = withContext(Dispatchers.IO) {
+        try {
+            val input = context.contentResolver.openInputStream(Uri.parse(uri)) ?: return@withContext null
+            input.use {
+                val hasher = Xxh3Hasher()
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val n = it.read(buffer)
+                    if (n < 0) break
+                    hasher.update(buffer, 0, n)
+                }
+                Xxh3Hasher.format(hasher.digest())
+            }
+        } catch (e: java.io.IOException) {
+            null
+        }
+    }
+
     /** The favorite goes to kDrive; the row follows only when kDrive took it. */
     suspend fun setFavorite(userId: String, photo: CloudPhoto, favorite: Boolean): Boolean {
         val config = configOf(userId)
@@ -260,5 +297,6 @@ class KDriveTransferService @Inject constructor(
 
     private companion object {
         const val FAVORITE_TAG = 0
+        const val MAX_HASH_CANDIDATES = 8
     }
 }

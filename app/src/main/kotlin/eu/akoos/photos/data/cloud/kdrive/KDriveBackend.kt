@@ -455,6 +455,18 @@ class KDriveBackend(
         )
     }
 
+    /** kDrive's content hash of a file ("xxh3:" and 16 hex digits), or null when it has none or cannot say. */
+    suspend fun contentHash(account: CloudAccountId, scope: CloudScope, nodeId: String): String? {
+        val s = KDriveScope.parse(scope)
+        val url = api.baseUrl.newBuilder().addPathSegments("3/drive/${s.driveId}/files/${nodeSegment(nodeId)}/hash").build()
+        return try {
+            val reply = api.getJson(account, url) { kDriveJson.decodeFromString<KEnvelope<KHash>>(it) }
+            if (reply.result == "success") reply.data?.hash?.takeIf { it.startsWith("xxh3:") } else null
+        } catch (e: KDriveHttpException) {
+            null
+        }
+    }
+
     /** Marks or unmarks a file as a favorite. */
     suspend fun setFavorite(account: CloudAccountId, scope: CloudScope, nodeId: String, favorite: Boolean) {
         val s = KDriveScope.parse(scope)

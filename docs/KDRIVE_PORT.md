@@ -303,3 +303,10 @@ Geprüft mit `LiveKDriveCheck` (nur mit `KDRIVE_LIVE_DRIVE` gesetzt aktiv; Token
 - Ursache (aus dem Code ermittelt, nicht per Logcat bestätigt): Der automatische Upload wartet, bis die Cloud-Auflistung einmal vollständig gelesen wurde (`photo_listing_ever_complete_<user>_<volume>`), um nach einer Neuinstallation keine Duplikate hochzuladen. Diese Marke setzte nur der Proton-Listing-Lauf; die kDrive-Auflistung setzte sie nie, der Upload blieb auf "Cloud listing/pairing not settled yet" stehen.
 - Behoben: `KDriveTimelineService.refresh` setzt die Marke nach einer vollständigen, erfolgreichen Auflistung. "Jetzt sichern" (manuell) umging die Sperre ohnehin.
 - Ungeprüft: der Upload selbst auf dem Gerät (Worker, Fortschritt, SyncState nach dem Upload), Ordner-Spiegelung in Alben (für kDrive nicht vorhanden).
+
+## 19. Doppelte Dateien: Inhaltsprüfung über kDrives Hash
+
+- kDrive liefert pro Datei einen Inhalts-Hash `xxh3:<16 Hex>` (`GET /3/drive/{d}/files/{id}/hash`). `Xxh3Hasher` rechnet XXH3-64 lokal (streamend, ohne neue Bibliothek); der Test vergleicht 42 Längen und zufällige Chunk-Aufteilungen mit der Referenzimplementierung (python-xxhash) und stimmt überall überein.
+- Neue Repository-Methode `findUploadedByContent`. Der Upload fragt sie nach `findUploadedPhoto`: Es werden nur Dateien gleicher Größe aus der Timeline-Tabelle betrachtet (höchstens 8), deren kDrive-Hash mit dem lokalen xxh3 verglichen wird. Gleich = die Datei wird verknüpft statt hochgeladen (der bestehende Pfad "linked instead of uploaded"). Kein Treffer, kein Hash oder Fehler = es wird hochgeladen, nie fälschlich übersprungen.
+- Greift auch nach einer Neuinstallation (die Timeline-Zeilen kommen aus dem Listing, nicht aus einer lokalen Zuordnung).
+- Ungeprüft gegen echtes kDrive: ob der Hash bei per Chunk hochgeladenen Dateien (Videos über 8 MB) derselbe ist wie über die ganze Datei; falls nicht, wird solche Datei weiter doppelt hochgeladen (Status quo). Ob die Hash-Antwort sofort nach dem Upload verfügbar ist, ebenfalls ungeprüft. Ist die Strip-/Kompressionsoption an, unterscheiden sich die Bytes bewusst und es gibt keinen Treffer.
