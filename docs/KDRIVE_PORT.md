@@ -310,3 +310,18 @@ Geprüft mit `LiveKDriveCheck` (nur mit `KDRIVE_LIVE_DRIVE` gesetzt aktiv; Token
 - Neue Repository-Methode `findUploadedByContent`. Der Upload fragt sie nach `findUploadedPhoto`: Es werden nur Dateien gleicher Größe aus der Timeline-Tabelle betrachtet (höchstens 8), deren kDrive-Hash mit dem lokalen xxh3 verglichen wird. Gleich = die Datei wird verknüpft statt hochgeladen (der bestehende Pfad "linked instead of uploaded"). Kein Treffer, kein Hash oder Fehler = es wird hochgeladen, nie fälschlich übersprungen.
 - Greift auch nach einer Neuinstallation (die Timeline-Zeilen kommen aus dem Listing, nicht aus einer lokalen Zuordnung).
 - Ungeprüft gegen echtes kDrive: ob der Hash bei per Chunk hochgeladenen Dateien (Videos über 8 MB) derselbe ist wie über die ganze Datei; falls nicht, wird solche Datei weiter doppelt hochgeladen (Status quo). Ob die Hash-Antwort sofort nach dem Upload verfügbar ist, ebenfalls ungeprüft. Ist die Strip-/Kompressionsoption an, unterscheiden sich die Bytes bewusst und es gibt keinen Treffer.
+
+## 20. Alben (eigene Speicherung in `.kphotos/`)
+
+kDrive kennt keine Alben. Sie sind jetzt ein eigenes, kleines Datenmodell:
+
+- Jedes Gerät schreibt **nur seine eigene** Datei `albums.<geräte-id>.json` in den Ordner `.kphotos` der Bibliothek (wird bei Bedarf angelegt; die Timeline überspringt ihn). Ein Gerät überschreibt also nie die Datei eines anderen.
+- Inhalt: Alben (`name`, `cover`, `t`, `deleted`) und Zugehörigkeiten je Album und Foto (`t`, `inAlbum`). Beim Sync werden alle Dateien gelesen und je Album und je Foto gewinnt der **neueste** Eintrag; bei Gleichstand gewinnt Löschen/Entfernen (reihenfolgeunabhängig, getestet). Löschungen bleiben als Markierung erhalten, damit ein älteres "hinzugefügt" auf einem anderen Gerät sie nicht zurückholt.
+- Album-IDs werden auf dem Gerät erzeugt (`kalbum-<uuid>`), kollidieren also nie mit numerischen kDrive-Datei-IDs.
+- Lokal ist die Arbeitskopie (`filesDir/kdrive_albums_<drive>.json`) maßgeblich: Änderungen wirken sofort, werden danach zu kDrive geschrieben (`conflict=version`, die Datei-ID bleibt); ist kDrive nicht erreichbar, geht die Änderung beim nächsten Sync hinaus.
+- Die Alben werden in dieselben Room-Tabellen gespiegelt, die die Proton-Alben nutzen (`cloud_albums`, `album_photo_membership`), die Album-Oberfläche liest sie daher unverändert. Anzahl und Cover zählen nur Fotos, die in der Timeline-Tabelle vorhanden sind. Kein Schema-Wechsel, keine Migration.
+- Sync läuft nach jeder Timeline-Aktualisierung und beim Laden der Albenliste; ein fehlgeschlagener Album-Sync lässt die Aktualisierung nicht scheitern.
+- "Album löschen samt Fotos" schiebt die Fotos in den kDrive-Papierkorb.
+- Nicht unterstützt: geteilte Alben, Einladungen, Sortierreihenfolge innerhalb des Albums (`album_photo_order`), Albenordner-Spiegelung.
+
+Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand, Wiederanlegen, Müll-Eingabe). **Nicht gegen echtes kDrive und nicht auf dem Gerät geprüft**: das Anlegen von `.kphotos`, Schreiben mit `conflict=version` und das Lesen der Dateien folgen den live geprüften Endpunkten (Ordner anlegen, Upload, Download), die Kombination ist aber ungetestet.
