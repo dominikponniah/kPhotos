@@ -149,6 +149,23 @@ class KDriveTimelineService @Inject constructor(
         }
     }
 
+    /** A thumbnail for a trashed file, kept as a file; null when kDrive has none. Not tied to a timeline row. */
+    suspend fun trashThumbnail(userId: String, linkId: String): String? {
+        val config = configFor(userId) ?: return null
+        return try {
+            thumbnailSlots.withPermit {
+                val dir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
+                cachedThumbnailFile(dir, thumbnailFile(linkId).name, linkId) {
+                    backend.thumbnail(config.account, config.scope, linkId, CloudThumbnailSize.SMALL)
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     fun requestThumbnails(userId: String, linkIds: Collection<String>) = linkIds.forEach { requestThumbnail(userId, it) }
 
     /** Asks for the thumbnail of every row that has none yet. */

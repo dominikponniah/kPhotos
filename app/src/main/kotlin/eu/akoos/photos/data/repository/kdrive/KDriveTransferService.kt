@@ -59,6 +59,7 @@ class KDriveTransferService @Inject constructor(
     private val backend: KDriveBackend,
     private val timeline: KDriveTimelineService,
     private val dao: PhotoListingDao,
+    private val tagSync: KDriveTagService,
     @ApplicationContext private val context: Context,
 ) {
     private val downloadLocks = ConcurrentHashMap<String, Mutex>()
@@ -267,11 +268,12 @@ class KDriveTransferService @Inject constructor(
 
     /**
      * Tag 0 is the favorite. Other tags (screenshot, video type, ...) have no kDrive field, so they are kept in this
-     * device's table only and do not travel to another phone.
+     * device's table and travel to other devices through a small file in ".kphotos" ([KDriveTagService]).
      */
     suspend fun setTag(userId: String, photo: CloudPhoto, tagId: Int, add: Boolean): Boolean {
         if (tagId == FAVORITE_TAG) return setFavorite(userId, photo, add)
         writeTag(photo.linkId, tagId, add)
+        tagSync.record(userId, photo.linkId, tagId, add)
         return true
     }
 

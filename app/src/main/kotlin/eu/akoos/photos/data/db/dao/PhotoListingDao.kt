@@ -281,6 +281,10 @@ interface PhotoListingDao {
     @Query("SELECT linkId, tagsCsv FROM photo_listing WHERE linkId IN (:linkIds)")
     suspend fun getTags(linkIds: List<String>): List<LinkTags>
 
+    /** The rows of [userId] that carry any tag. */
+    @Query("SELECT linkId, tagsCsv FROM photo_listing WHERE userId = :userId AND tagsCsv != ''")
+    suspend fun getTaggedRows(userId: String): List<LinkTags>
+
     /** Rewrites one row's tags, the column every tag write mirrors into. */
     @Query("UPDATE photo_listing SET tagsCsv = :tagsCsv WHERE linkId = :linkId")
     suspend fun setTagsCsv(linkId: String, tagsCsv: String)

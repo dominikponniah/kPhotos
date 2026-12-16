@@ -53,6 +53,7 @@ class RoutingDrivePhotoRepository @Inject constructor(
     private val kdrive: KDriveTimelineService,
     private val transfer: KDriveTransferService,
     private val albums: KDriveAlbumService,
+    private val tagSync: KDriveTagService,
 ) : DrivePhotoRepository by proton {
 
     private fun UserId.isKDrive() = kdrive.configFor(id) != null
@@ -75,6 +76,14 @@ class RoutingDrivePhotoRepository @Inject constructor(
     /** The timeline first, then the albums: their counts and covers come from the timeline rows. A failed album sync never fails the refresh. */
     private suspend fun refreshKDrive(userId: UserId) {
         kdrive.refresh(userId.id)
+        // Labels first: they only touch rows the refresh just wrote.
+        try {
+            tagSync.sync(userId.id)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            android.util.Log.w("KDriveTags", "label sync failed: ${e.javaClass.simpleName}")
+        }
         syncAlbums(userId)
     }
 
@@ -249,6 +258,9 @@ class RoutingDrivePhotoRepository @Inject constructor(
         } else {
             proton.uploadFileLinked(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, mainPhotoLinkId, extraTags, onProgress)
         }
+
+    override suspend fun trashThumbnailUri(userId: UserId, linkId: String): String? =
+        if (userId.isKDrive()) kdrive.trashThumbnail(userId.id, linkId) else proton.trashThumbnailUri(userId, linkId)
 
     override suspend fun findUploadedByContent(userId: UserId, name: String, sizeBytes: Long, localUri: String): String? =
         if (userId.isKDrive()) transfer.findByContent(userId.id, sizeBytes, localUri)

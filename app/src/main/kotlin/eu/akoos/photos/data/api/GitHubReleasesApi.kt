@@ -29,6 +29,6 @@ import retrofit2.http.GET
 interface GitHubReleasesApi {
 
     /** Returns the most recent NON-pre-release release. Pre-releases need a different endpoint. */
-    @GET("repos/gitakoos/proton-photos/releases/latest")
+    @GET("repos/dominikponniah/kphotos/releases/latest")
     suspend fun getLatestRelease(): GitHubRelease
 }

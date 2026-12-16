@@ -59,6 +59,7 @@ class TrashViewModel @Inject constructor(
     private val cloudTrashService: CloudTrashService,
     private val accountManager: AppAccounts,
     private val thumbnailScheduler: ThumbnailDecryptScheduler,
+    private val drivePhotoRepository: eu.akoos.photos.domain.repository.DrivePhotoRepository,
 ) : ViewModel() {
 
     data class UiState(
@@ -361,6 +362,21 @@ class TrashViewModel @Inject constructor(
         val state = _uiState.value.cloud
         if (state.decryptedThumbnails.containsKey(item.linkId)) return
         if (inFlightThumbnailJobs.containsKey(item.linkId)) return
+        if (item.thumbnailUrl == null && item.encNodeKey == null) {
+            // No server URL and no keys: not a Proton item. A backend that serves thumbnails by id (kDrive) can still answer.
+            inFlightThumbnailJobs[item.linkId] = viewModelScope.launch {
+                try {
+                    val userId = accountManager.getPrimaryUserId().first() ?: return@launch
+                    val fileUrl = runCatching { drivePhotoRepository.trashThumbnailUri(userId, item.linkId) }.getOrNull() ?: return@launch
+                    _uiState.update { st ->
+                        st.copy(cloud = st.cloud.copy(decryptedThumbnails = st.cloud.decryptedThumbnails + (item.linkId to fileUrl)))
+                    }
+                } finally {
+                    inFlightThumbnailJobs.remove(item.linkId)
+                }
+            }
+            return
+        }
         val serverUrl = item.thumbnailUrl ?: return
         val ckp = item.contentKeyPacket ?: return
         val encNodeKey = item.encNodeKey ?: return

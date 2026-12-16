@@ -210,6 +210,9 @@ interface DrivePhotoRepository {
      * ([name] and [sizeBytes] only narrow the candidates); null when there is none or the backend cannot say. The
      * upload then links to it instead of sending the file again. Backends without a content hash keep the default.
      */
+    /** A `file://` thumbnail for an item in the cloud trash, for backends that serve thumbnails by id; null when there is none. */
+    suspend fun trashThumbnailUri(userId: UserId, linkId: String): String? = null
+
     suspend fun findUploadedByContent(userId: UserId, name: String, sizeBytes: Long, localUri: String): String? = null
 
     /** Carries what an upload would (the device heart and labels) from [item] to [linkId], a photo
