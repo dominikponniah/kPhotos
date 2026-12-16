@@ -14,7 +14,7 @@ mapping, what is verified and what is not.
 - **Sign-in:** an API token (Infomaniak Manager, scope `drive`) and your drive id (the number in the kDrive web address), then a parent folder; the app keeps its library in `Photos/YYYY/MM` below it. The token is stored encrypted with an Android Keystore key.
 - **Works (built):** timeline and thumbnails, full-size download, backup upload (large files in chunks), delete to the kDrive trash, restore, favorites (kDrive favorites).
 - **No encryption in the cloud:** files are stored as normal files, readable in the kDrive app and web. Only the on-device features keep their local encryption.
-- **Not available with kDrive:** shared albums, sharing by email and invitations, public share links, the "back up app data to Drive" sync (faces, search index), Their screens stay empty. Albums work, but they are the app's own: stored as small JSON files in the `.kphotos` folder of your library (kDrive has no albums). Tags other than the favorite stay on this phone.
+- **Not available with kDrive:** shared albums, sharing by email and invitations, public share links, the "back up app data to Drive" sync (faces, search index). Their screens stay empty. Albums work, but they are the app's own: stored as small JSON files in the `.kphotos` folder of your library (kDrive has no albums). Tags other than the favorite stay on this phone.
 - **Still in the code:** the Proton login libraries and code are still built in and are unused when you sign in with kDrive. The Kotlin package is still `eu.akoos.photos`; the installed app id is `ch.eigerone.kphotos`. Release signing, CI and the in-app updater still point at the upstream project and are not adapted.
 
 ## Credits and license
