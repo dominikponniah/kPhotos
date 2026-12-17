@@ -120,7 +120,7 @@ class WhatsNewViewModel @Inject constructor(
 /** Height of a [WhatsNewCard] around its text: the 14dp padding above and below and the 2dp title gap. */
 private val WhatsNewCardChrome: Dp = 30.dp
 
-private const val FEATURES_PAGE_URL = "https://www.photosforproton.eu/features/"
+private const val FEATURES_PAGE_URL = "https://github.com/dominikponniah/kphotos#readme"
 
 /** The features link atop the first page and under the last page's cards, at a text button's minimum height. */
 private val WhatsNewFeaturesLinkHeight: Dp = 40.dp
@@ -463,7 +463,7 @@ private fun WhatsNewSectionHeader(text: String) {
     )
 }
 
-/** Opens the website's full feature list in the browser. */
+/** Opens the project page (README with the feature list and limits) in the browser. */
 @Composable
 private fun WhatsNewFeaturesLink() {
     val context = LocalContext.current

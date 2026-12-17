@@ -112,6 +112,8 @@ internal fun AlbumActionsSheet(
     onDismiss: () -> Unit,
     onAddPhotos: () -> Unit,
     onShareOrInfo: () -> Unit,
+    /** False for albums that exist only in the app (kDrive has no sharing for them): the share row is left out. */
+    canShare: Boolean = true,
     onCopy: () -> Unit,
     onEditMetadata: () -> Unit,
     onRename: () -> Unit,
@@ -183,15 +185,17 @@ internal fun AlbumActionsSheet(
 
             // A guest's row is an info row about the share they were given, so the tick is the
             // owner's alone: it says this album is one they have already shared.
-            ActionSheetRow(
-                icon = if (isSharedWithMe) Icons.Default.Info else Icons.Default.Share,
-                title = stringResource(
-                    if (isSharedWithMe) R.string.share_shared_with else R.string.albums_share_button,
-                ),
-                onClick = { close(onShareOrInfo) },
-                showCheck = isShared && !isSharedWithMe,
-            )
-            Spacer(Modifier.height(8.dp))
+            if (canShare) {
+                ActionSheetRow(
+                    icon = if (isSharedWithMe) Icons.Default.Info else Icons.Default.Share,
+                    title = stringResource(
+                        if (isSharedWithMe) R.string.share_shared_with else R.string.albums_share_button,
+                    ),
+                    onClick = { close(onShareOrInfo) },
+                    showCheck = isShared && !isSharedWithMe,
+                )
+                Spacer(Modifier.height(8.dp))
+            }
 
             // The owner downloads the album; a guest copies it into their own library. MoveToInbox,
             // not LibraryAdd: the latter draws a plus on a stack, which reads as "add photos here"

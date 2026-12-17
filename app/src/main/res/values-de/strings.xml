@@ -2453,7 +2453,7 @@
     <string name="whats_new_searchperson_title">Aus der Suche zu einer Person hinzufügen</string>
     <string name="whats_new_searchperson_body">Wähle Fotos in den Suchergebnissen und füge sie einer Person hinzu; das Suchfeld behält dabei den Fokus beim Tippen.</string>
     <string name="whats_new_diag_title">Testest du diese Vorschau?</string>
-    <string name="whats_new_diag_body">Danke, dass du eine Vorschauversion ausprobierst. Wenn etwas nicht stimmt, sende bitte die Diagnosedaten, damit sich ein Dateiproblem von etwas anderem unterscheiden lässt: Kopiere sie in den Einstellungen und schreibe an support@photosforproton.eu, oder poste auf Discord oder GitHub.</string>
+    <string name="whats_new_diag_body">Danke, dass du eine Vorschauversion ausprobierst. Wenn etwas nicht stimmt, sende bitte die Diagnosedaten, damit sich ein Dateiproblem von etwas anderem unterscheiden lässt: Kopiere sie in den Einstellungen und eröffne ein Issue auf github.com/dominikponniah/kphotos.</string>
     <string name="whats_new_section_new">Neu</string>
     <string name="whats_new_section_improved">Verbesserungen</string>
     <string name="whats_new_250_faces_title">Gesichtserkennung</string>

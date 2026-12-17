@@ -356,3 +356,11 @@ Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand,
 - **Andere Sprachen:** Texte mit "Proton" (und die oben geänderten) wurden aus den übrigen Sprachdateien entfernt, dort erscheint Englisch, bis sie neu übersetzt werden.
 - **Proton-SDK:** `SdkGate.isCapable` ist fest aus. Damit verschwinden die Proton-Drive-SDK-Einstellungen, der SDK-Hinweis und das SDK-gestützte "App-Daten sichern"; jeder Aufruf nimmt den eigenen Weg.
 - **Noch offen:** Neuigkeiten-Seite, "Danke"-Dialog und Diagnose-Hinweise verweisen auf photosforproton.eu, Discord und support@photosforproton.eu des Upstream-Projekts; Teilen-per-E-Mail-Texte (nicht unterstützt) und Quelltext-Kommentare mit Proton. Proton-Bibliotheken im Build.
+
+## 25. Proton aufräumen, zweiter Schritt
+
+- **Upstream-Kanäle abgeschaltet:** Der Nachrichten-Feed von photosforproton.eu wird nicht mehr geladen (`FETCH_UPSTREAM_NEWS = false`), die Zeile "Neuigkeiten" und der Sucheintrag sind weg; "Alles, was die App kann" öffnet die README dieses Forks; der Diagnose-Hinweis nennt GitHub-Issues statt E-Mail/Discord. Der "Danke"-Dialog erscheint nur in Version 2.5.0 und damit nie.
+- **Teilen:** Die Zeile "Album teilen" fehlt bei Alben der App (`kalbum-…`), weil kDrive dafür keinen Weg hat.
+- **Noch im Build (bewusst):**
+  - Proton Drive SDK (`me.proton.drive`, 20 Dateien in `main`, 15 Testdateien): seit `SdkGate.isCapable = false` ohne Wirkung, aber die Aufrufe `sdkRouting.run(...)` stehen noch in `AlbumService`, `PhotoStreamService`, `PhotoUploadService`, `ThumbnailDecryptScheduler`, `MlDriveStore`, `UploadPendingUseCase`. Entfernen spart vermutlich viele MB nativer Bibliotheken. Nächster Schritt.
+  - Proton Core (388 Importe in 157 Dateien): Konto, Netzwerk, Krypto, Datenbank-Schlüssel. Danach, in kleinen Schritten.

@@ -287,11 +287,6 @@ fun settingsSearchIndex(): List<SettingsSearchEntry> = listOf(
         Screen.WhatsNewHistory.route,
     ),
     SettingsSearchEntry(
-        R.string.news_title, R.string.settings_help_about_section,
-        listOf("news", "announcements", "hírek"),
-        Screen.News.route,
-    ),
-    SettingsSearchEntry(
         R.string.faq_settings_entry, R.string.settings_help_about_section,
         listOf("faq", "help", "questions", "support", "súgó"),
         Screen.Faq.route,

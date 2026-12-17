@@ -556,6 +556,7 @@ fun AlbumDetailScreen(
             onDismiss = { showAlbumOverflow = false },
             onAddPhotos = { addPhotos() },
             onShareOrInfo = { showShareSheet = true },
+            canShare = !state.albumLinkId.startsWith(ch.eigerone.kphotos.data.repository.kdrive.KDriveAlbumService.ALBUM_PREFIX),
             onCopy = {
                 if (state.isSharedWithMe) showSaveToLibraryConfirm = true
                 else showDownloadAllConfirm = true

@@ -763,13 +763,6 @@ fun SettingsScreen(
             Spacer(Modifier.height(12.dp))
             SettingsCard {
                 NavRow(
-                    label = stringResource(R.string.news_title),
-                    onClick = onNewsClick,
-                )
-            }
-            Spacer(Modifier.height(12.dp))
-            SettingsCard {
-                NavRow(
                     label = stringResource(R.string.about_title),
                     description = stringResource(R.string.settings_about_desc),
                     onClick = onAboutClick,

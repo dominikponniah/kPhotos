@@ -54,8 +54,14 @@ class NewsRepositoryImpl @Inject constructor(
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
+    private companion object {
+        const val FETCH_UPSTREAM_NEWS = false
+    }
+
     override suspend fun refresh() {
-        if (!newsEnabled()) return
+        // The feed comes from the upstream project's website, which has nothing to say about kPhotos. It is
+        // not fetched, so the app contacts no server of that project and the unread dot never lights.
+        if (!FETCH_UPSTREAM_NEWS || !newsEnabled()) return
         try {
             val feed = api.getFeed()
             context.settingsDataStore.edit { it[SettingsKeys.NEWS_CACHE_JSON] = json.encodeToString(feed) }

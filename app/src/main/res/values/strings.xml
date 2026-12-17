@@ -2599,7 +2599,7 @@
     <string name="whats_new_searchperson_title">Add to a person from search</string>
     <string name="whats_new_searchperson_body">Select photos in search results and add them to a person, and the search field keeps focus as you type.</string>
     <string name="whats_new_diag_title">Testing this preview?</string>
-    <string name="whats_new_diag_body">Thanks for trying a preview build. If anything looks wrong, please send the diagnostics so a file problem can be told apart from something else: copy them from Settings, then email support@photosforproton.eu, or post on Discord or GitHub.</string>
+    <string name="whats_new_diag_body">Thanks for trying a preview build. If anything looks wrong, please send the diagnostics so a file problem can be told apart from something else: copy them from Settings, then open an issue at github.com/dominikponniah/kphotos.</string>
     <string name="whats_new_section_new">New</string>
     <string name="whats_new_section_improved">Improved</string>
     <string name="whats_new_more_240">Plus copied links stay hidden in the clipboard preview, file sizes match everywhere they appear, automatic free-up checks with Drive before removing a copy from your phone, and large albums and selections hold together better.</string>
