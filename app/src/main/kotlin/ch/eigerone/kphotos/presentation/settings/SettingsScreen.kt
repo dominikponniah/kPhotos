@@ -2532,25 +2532,6 @@ fun PrivacySecuritySettingsScreen(
             // Offline photos and the telemetry mirror are both Proton-account concepts, so the whole
             // group is hidden without a signed-in account, and its leading divider with it so guest
             // mode does not end this section on a dangling separator.
-            if (state.isSignedIn) {
-                RowDivider()
-                // Telemetry events fired by the embedded ProtonCore stack are gated by
-                // IsTelemetryEnabledImpl, which reads the server side `Telemetry`
-                // preference. This is surfaced as a read-only mirror so the control's
-                // location is discoverable; the actual switch lives in the Proton
-                // account settings.
-                InfoRow(
-                    label = stringResource(R.string.settings_telemetry),
-                    description = stringResource(R.string.settings_telemetry_desc),
-                    value = when (state.telemetryEnabled) {
-                        true -> stringResource(R.string.settings_telemetry_on)
-                        false -> stringResource(R.string.settings_telemetry_off)
-                        // Unresolved stays neutral: the gate defaults to enabled when the
-                        // account setting is unreadable, so "Off" would be a false assurance.
-                        null -> stringResource(R.string.settings_telemetry_checking)
-                    },
-                )
-            }
         }
         // Footnote: the map draws its background from a public tile endpoint, which is the
         // one place the app reaches a server outside Proton.

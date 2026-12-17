@@ -10,8 +10,6 @@
     <string name="onboarding_open_settings">Instellingen openen</string>
     <string name="onboarding_finish">Mijn galerij openen</string>
 
-    <string name="onboarding_welcome_title">Welkom bij Photos for Proton</string>
-    <string name="onboarding_welcome_subtitle">Je foto\'s en video\'s, end-to-end versleuteld op Proton Drive. Stel een paar voorkeuren in zodat de app past bij hoe jij hem wilt gebruiken.</string>
 
     <string name="onboarding_backup_title">Kies wat je wilt back-uppen</string>
     <string name="onboarding_backup_subtitle">Je kunt dit altijd wijzigen in Instellingen.</string>
@@ -20,10 +18,8 @@
     <string name="onboarding_backup_folders">Specifieke mappen kiezen</string>
     <string name="onboarding_backup_folders_desc">Alleen de mappen die je op het volgende scherm kiest.</string>
     <string name="onboarding_backup_nothing">Voorlopig niets</string>
-    <string name="onboarding_backup_nothing_desc">Bekijk wat al op Proton Drive staat zonder nieuwe foto\'s te back-uppen.</string>
 
     <string name="onboarding_privacy_title">Privacyinstellingen</string>
-    <string name="onboarding_privacy_subtitle">Kies hoe je foto\'s van je apparaat naar Drive gaan. Daar bovenop wordt alles versleuteld.</string>
     <string name="onboarding_privacy_strip">Metadata verwijderen bij uploaden</string>
     <string name="onboarding_privacy_strip_desc">Verwijder de GPS-locatie uit foto\'s voordat ze de cloud bereiken. Camera-, tijdstempel- en softwaregegevens zijn optioneel. Aanbevolen.</string>
     <string name="onboarding_privacy_rename">Hernoemen naar opnamedatum</string>
@@ -35,7 +31,6 @@
     <string name="onboarding_notif_subtitle">Sta meldingen toe zodat je de voortgang van back-ups en opruimmeldingen kunt zien, ook als de app gesloten is.</string>
 
     <string name="onboarding_photos_title">Toegang tot je foto\'s</string>
-    <string name="onboarding_photos_subtitle">Leestoegang tot je foto\'s en video\'s is nodig om ze te versleutelen en naar Drive te back-uppen.</string>
 
     <string name="onboarding_manage_media_title">Media beheren</string>
     <string name="onboarding_manage_media_subtitle">Sterk aanbevolen. De app kan foto\'s op dit apparaat bewerken, verwijderen en hernoemen zonder elke keer om bevestiging te vragen.</string>
@@ -50,7 +45,6 @@
     <string name="onboarding_album_mirror_add_custom">Eigen mapnaam toevoegen</string>
 
     <string name="onboarding_about_title">Onafhankelijke externe client</string>
-    <string name="onboarding_about_subtitle">Gemaakt door één ontwikkelaar. Niet verbonden met Proton AG. Broncode beschikbaar, GPL-gelicentieerd, geen eigen telemetrie.</string>
     <string name="onboarding_about_github_subtitle">Volledige broncode op GitHub.</string>
 
     <string name="onboarding_appearance_title">Maak het je eigen</string>
@@ -124,14 +118,12 @@
         <item quantity="one">%1$d verborgen foto heeft haar bestand nog in de telefoongalerij, waar andere apps het zien.</item>
         <item quantity="other">%1$d verborgen foto\'s hebben hun bestanden nog in de telefoongalerij, waar andere apps ze zien.</item>
     </plurals>
-    <string name="hidden_password_tip">Stel een wachtwoord in, zodat foto\'s die alleen op deze telefoon verborgen zijn beschermd blijven als Proton je afmeldt.</string>
     <string name="hidden_folders_section">Verborgen mappen</string>
     <string name="hidden_cloud_photos_section">Verborgen cloudfoto\'s</string>
     <string name="hidden_photos_auth_prompt">Verifieer je identiteit om je verborgen foto\'s te bekijken</string>
     <string name="hidden_photos_unlock">Ontgrendelen</string>
     <string name="app_lock_authenticate_prompt">Verifieer om door te gaan</string>
     <string name="hidden_no_device_lock_notice">Geen schermvergrendeling ingesteld. Het onderdeel Verborgen foto\'s is niet beschermd.</string>
-    <string name="hide_cloud_copy_notice">Er is niets uit Proton Drive verwijderd. De kopieën in de cloud blijven precies zoals ze zijn.</string>
     <string name="gallery_cancel_selection">Selectie annuleren</string>
     <string name="share_action">Delen</string>
     <string name="share_chooser_title">Delen via</string>
@@ -279,7 +271,6 @@
 
     <!-- Sync worker foreground notification -->
     <string name="sync_worker_channel_name">Fotoback-up</string>
-    <string name="sync_worker_channel_desc">Toont de voortgang tijdens het back-uppen van foto\'s naar Proton Drive.</string>
     <string name="sync_worker_notification_title">Foto\'s worden geback-upt…</string>
     <string name="sync_worker_notification_progress">%1$d van %2$d geüpload</string>
     <string name="sync_worker_notification_checking">Zoeken naar nieuwe foto\'s…</string>
@@ -309,22 +300,18 @@
     <string name="model_download_preparing">Voorbereiden…</string>
     <string name="model_download_stop">Stoppen</string>
     <string name="ml_sync_channel_name">Gezichts- en zoekgegevens</string>
-    <string name="ml_sync_channel_desc">Toont de voortgang tijdens het opslaan van gezichts- en zoekgegevens naar Proton Drive of het herstellen ervan.</string>
     <string name="ml_sync_save_title">Gezichts- en zoekgegevens worden opgeslagen in Drive…</string>
     <string name="ml_sync_restore_title">Gezichts- en zoekgegevens worden hersteld uit Drive…</string>
 
     <!-- Delete bottom sheet -->
-    <string name="delete_album_container_warning">Hiermee verwijder je het album, maar je foto\'s blijven in Proton Drive.</string>
     <string name="delete_button_permanently">Definitief verwijderen</string>
     <string name="delete_multi_mixed_msg">Kies welke kopieën je wilt verwijderen.</string>
     <string name="delete_multi_remove_device">Van apparaat verwijderen</string>
-    <string name="delete_multi_remove_device_desc">De Proton Drive-back-up blijft behouden</string>
     <string name="delete_multi_move_trash">Naar prullenbak verplaatsen</string>
     <string name="delete_multi_move_trash_desc">Verplaatst naar Recent verwijderd, 30 dagen herstelbaar</string>
     <string name="delete_multi_remove_cloud">Uit de cloud verwijderen</string>
     <string name="delete_multi_remove_cloud_desc">Bewaart het op dit apparaat, verplaatst de back-up naar de Drive-prullenbak</string>
     <string name="delete_multi_move_trash_everywhere">Overal naar prullenbak verplaatsen</string>
-    <string name="delete_multi_move_trash_everywhere_desc">Verplaatst naar de apparaatprullenbak &amp; Proton Drive-prullenbak</string>
     <string name="delete_frees_note">(maakt ~%1$s vrij)</string>
     <string name="delete_multi_drive_trash">Naar Drive-prullenbak verplaatsen</string>
     <string name="delete_multi_drive_trash_desc">Verplaatst naar Drive Recent verwijderd, herstelbaar</string>
@@ -389,10 +376,6 @@
     <string name="sign_out_vault_move_zip_desc">Ze komen in een met een wachtwoord beveiligde zip in de map Downloads en blijven op deze telefoon.</string>
     <string name="settings_account_storage">Drive-opslag</string>
     <string name="settings_account_links">Snelkoppelingen</string>
-    <string name="settings_account_link_manage">Account beheren</string>
-    <string name="settings_account_link_manage_desc">Abonnement, facturatie, privacy en telemetrie op proton.me.</string>
-    <string name="settings_account_link_drive_web">Proton Drive op het web openen</string>
-    <string name="settings_account_link_drive_web_desc">Bekijk je foto\'s en bestanden op drive.proton.me.</string>
     <string name="cancel">Annuleren</string>
     <string name="settings_language_system">Systeemstandaard</string>
     <string name="settings_fullres_wifi_only">Volle resolutie alleen via wifi</string>
@@ -428,15 +411,10 @@
     <string name="settings_recently_deleted_empty">Leeg</string>
     <!-- Cloud trash -->
     <string name="trash_section_device">Op dit apparaat</string>
-    <string name="trash_section_cloud">Op Proton Drive</string>
     <string name="trash_cloud_empty">Cloudprullenbak is leeg</string>
     <string name="trash_cloud_error">Kon cloudprullenbak niet laden</string>
     <string name="trash_cloud_retry">Opnieuw proberen</string>
     <string name="trash_cloud_empty_confirm_title">Cloudprullenbak legen?</string>
-    <plurals name="trash_cloud_empty_confirm_message">
-        <item quantity="one">%1$d foto wordt definitief verwijderd van Proton Drive. Dit kan niet ongedaan worden gemaakt.</item>
-        <item quantity="other">%1$d foto\'s worden definitief verwijderd van Proton Drive. Dit kan niet ongedaan worden gemaakt.</item>
-    </plurals>
     <string name="trash_cloud_empty_confirm_action">Legen</string>
     <plurals name="trash_cloud_restore_done">
         <item quantity="one">%1$d foto hersteld</item>
@@ -456,7 +434,6 @@
     <string name="settings_recently_deleted_subtitle_device_cloud">%1$d op apparaat · %2$d op Drive</string>
     <string name="settings_backup_size">%s gesynchroniseerd vanaf dit apparaat</string>
     <!-- Storage card, Proton / Device / App-cache sub-sections -->
-    <string name="settings_storage_proton">Proton Drive</string>
     <string name="settings_storage_device">Op dit apparaat</string>
     <string name="settings_storage_app_cache">App-cache</string>
     <string name="settings_storage_device_free">%1$s vrij / %2$s totaal</string>
@@ -466,7 +443,6 @@
     <string name="settings_offline_storage_title">Offline foto\'s</string>
     <string name="settings_offline_storage_subtitle">Privé bewaard in deze app, niet in je galerij</string>
     <string name="settings_offline_storage_clear_dialog_title">Offline foto\'s wissen?</string>
-    <string name="settings_offline_storage_clear_dialog_message">Hiermee verwijder je %s aan offline foto\'s van dit apparaat. Ze blijven in Proton Drive staan.</string>
     <string name="settings_storage_refresh">Opslag vernieuwen</string>
     <string name="settings_section_settings">Instellingen</string>
     <string name="settings_section_extras">Extra\'s</string>
@@ -558,7 +534,6 @@
     <string name="timeline_filter_albums_header">Drive-albums</string>
     <string name="timeline_filter_more_settings">Meer instellingen</string>
     <string name="settings_telemetry">Telemetrie</string>
-    <string name="settings_telemetry_desc">Geregeld door je Proton-accountinstellingen. Open account.proton.me om te wijzigen.</string>
     <string name="settings_telemetry_on">Aan</string>
     <string name="settings_telemetry_off">Uit</string>
     <string name="settings_telemetry_checking">Controleren…</string>
@@ -655,21 +630,17 @@
 
     <!-- About -->
     <string name="about_title">Over</string>
-    <string name="about_app_title_quoted">Photos for Proton</string>
     <string name="about_section_author">Auteur</string>
     <string name="about_section_source">Broncode</string>
     <string name="about_section_built_with">Gebouwd met</string>
     <string name="about_section_disclaimer">Disclaimer</string>
     <string name="about_version">Versie %1$s (build %2$d)</string>
-    <string name="about_description">Onofficiële Proton Drive Photos-client voor Android. Opensource en end-to-end versleuteld.</string>
-    <string name="about_disclaimer">Niet verbonden met Proton AG. Proton, Proton Drive en Proton Photos zijn handelsmerken van Proton AG. Photos for Proton is een onofficiële externe client, gebouwd op de openbaar gedocumenteerde Drive-API.</string>
     <string name="about_author_subtitle">Maker en beheerder</string>
     <string name="about_source_subtitle">Broncode bekijken op GitHub</string>
     <string name="about_section_license">Licentie</string>
     <string name="about_license_title">GPL-3.0-licentie</string>
     <string name="about_license_subtitle">Vrije software onder de GNU GPL v3, zie het LICENSE-bestand</string>
     <string name="about_lib_android_drive">Referentie-implementatie van de Drive-API</string>
-    <string name="about_lib_protoncore">Authenticatie-, crypto- en netwerk-SDK</string>
     <string name="about_lib_compose">Declaratieve UI-toolkit van Google</string>
     <string name="about_lib_hilt">Afhankelijkheidsinjectie</string>
     <string name="about_lib_coil">Bibliotheek voor afbeeldingen laden</string>
@@ -697,12 +668,10 @@
     <string name="album_download_notification_progress">%1$d van %2$d</string>
     <!-- Background metadata-edit notification. -->
     <string name="metadata_edit_channel_name">Wijzigingen in fotodetails</string>
-    <string name="metadata_edit_channel_desc">Toont de voortgang tijdens het opslaan van wijzigingen in fotodetails naar Proton Drive.</string>
     <string name="metadata_edit_notification_title">Fotodetails worden opgeslagen…</string>
     <string name="metadata_edit_notification_progress">%1$d van %2$d</string>
     <!-- Google Takeout import notification. -->
     <string name="import_channel_name">Foto-import</string>
-    <string name="import_channel_desc">Toont de voortgang tijdens het importeren van foto\'s naar Proton Drive.</string>
     <string name="import_notification_title">Foto\'s worden geïmporteerd…</string>
     <string name="import_notification_progress">%1$d van %2$d</string>
     <string name="import_notification_done_title">Import voltooid</string>
@@ -712,8 +681,6 @@
     <string name="import_stage_progress">%1$d van %2$d</string>
     <!-- Google Takeout import screen. -->
     <string name="import_title">Foto\'s importeren</string>
-    <string name="import_row_desc">Breng een Google Photos- of Ente-export, of elke zip met foto\'s, naar Proton Drive</string>
-    <string name="import_explainer">Importeer een Google Takeout- of Ente-export, of elke .zip of map met foto\'s, zoals een Dropbox-download. Je foto\'s worden met hun oorspronkelijke datum en locatie direct naar Proton Drive geüpload, zonder dat ze in je galerij komen.</string>
     <string name="import_choose_zip">.zip kiezen</string>
     <string name="import_choose_folder">Map kiezen</string>
     <string name="import_scanning">De export wordt gelezen…</string>
@@ -794,10 +761,6 @@
     <string name="import_history_delete_title">Importrecord verwijderen</string>
     <string name="import_history_delete_message">Hiermee wordt het record uit Recente imports verwijderd, samen met de optie om het ongedaan te maken. De geïmporteerde foto\'s en eventuele albums blijven in je Drive.</string>
     <string name="import_history_delete_confirm">Verwijderen</string>
-    <plurals name="import_confirm_message">
-        <item quantity="one">%1$d foto wordt naar jouw Proton Drive geüpload.</item>
-        <item quantity="other">%1$d foto\'s worden naar jouw Proton Drive geüpload.</item>
-    </plurals>
     <plurals name="import_album_photo_count">
         <item quantity="one">%1$d foto</item>
         <item quantity="other">%1$d foto\'s</item>
@@ -931,7 +894,6 @@
     <string name="viewer_pause_slideshow">Diavoorstelling pauzeren</string>
 
     <!-- Widget -->
-    <string name="widget_description">Photos for Proton, toont je foto\'s op het startscherm</string>
     <string name="widget_setup_title">Fotowidget</string>
     <string name="widget_setup_subtitle">Stel in hoe foto\'s op je startscherm worden weergegeven.</string>
     <string name="widget_section_choose_album">Album kiezen</string>
@@ -1135,8 +1097,6 @@
     <string name="update_verification_failed">De update kon niet worden geverifieerd en is niet geïnstalleerd. Probeer het opnieuw.</string>
     <string name="network_error_offline">Je bent offline. Probeer het opnieuw zodra je weer verbinding hebt.</string>
     <string name="network_error_transient">Verbinding mislukt. Probeer het later opnieuw.</string>
-    <string name="cd_status_backed_up_device">Proton Drive en apparaat</string>
-    <string name="cd_status_cloud_only">Alleen Proton Drive</string>
     <string name="cd_status_hidden_local">Verborgen op dit apparaat</string>
     <string name="cd_status_backed_up">Geback-upt</string>
     <string name="cd_status_all_selected_in_album">Alle geselecteerde foto\'s zijn in dit album</string>
@@ -1182,7 +1142,6 @@
     <string name="device_folder_exclude_from_backup">Uitsluiten van back-up</string>
     <string name="device_folder_hide_from_timeline">Verbergen uit tijdlijn</string>
     <string name="device_folder_hide_card">Map verbergen</string>
-    <string name="device_folder_hide_card_sub">Haalt de map weg uit Albums en verplaatst de foto\'s naar Verborgen foto\'s, uit de galerij van het apparaat, zodat andere apps ze niet meer tonen. Eventuele Proton Drive-kopieën blijven precies zoals ze zijn.</string>
     <string name="device_folder_unhide">Map zichtbaar maken</string>
     <string name="device_folder_delete">Map verwijderen</string>
     <string name="device_folder_delete_confirm_title">Deze map verwijderen?</string>
@@ -1275,18 +1234,12 @@
     <string name="people_display_settings">Weergave</string>
     <string name="people_follow_albums">Zoals het tabblad Albums</string>
     <string name="people_follow_albums_desc">Toont personen met de weergave en omslaggrootte van het tabblad Albums</string>
-    <string name="drive_backup_section">Back-up naar Proton Drive</string>
-    <string name="drive_backup_switch_title">Back-up naar Proton Drive</string>
     <string name="drive_backup_switch_desc">Slaat gezichten, zoeken, labels, verborgen items en instellingen op in Drive en haalt binnen wat je computer of andere telefoons hebben opgeslagen, zodat gezichtsherkenning of zoeken op een ander apparaat ook hier verschijnt. Draait vanzelf.</string>
     <string name="drive_backup_sync_now">Nu synchroniseren</string>
-    <string name="drive_backup_turn_on_title">Back-up naar Proton Drive aanzetten?</string>
-    <string name="drive_backup_turn_on_msg">Op een andere telefoon is hiervoor Photos for Proton 2.6.0 of nieuwer nodig, en op een computer Photos for Proton desktop 1.3.0 of nieuwer. Een oudere versie laat met rust wat deze telefoon opslaat en houdt zijn eigen gegevens zoals ze zijn.</string>
     <string name="drive_backup_turn_on">Aanzetten</string>
-    <string name="drive_backup_prompt_title">Back-up maken naar Proton Drive?</string>
     <string name="drive_backup_prompt_faces">Gezichtsgroepen en namen</string>
     <string name="drive_backup_prompt_search">De zoekindex en de tekst op foto\'s</string>
     <string name="drive_backup_prompt_rest">Labels, verborgen items en instellingen</string>
-    <string name="drive_backup_prompt_note">Versleuteld en alleen op je eigen Drive. Je kunt het uitzetten in Instellingen.</string>
     <string name="drive_backup_prompt_not_now">Niet nu</string>
     <string name="drive_copies_row">Back-ups op Drive</string>
     <string name="drive_copies_row_desc">Welk apparaat wat heeft bewaard, en wanneer</string>
@@ -1296,13 +1249,10 @@
     <string name="drive_copies_stale">Al meer dan 30 dagen niet bijgewerkt</string>
     <string name="drive_copies_trash">Naar prullenbak</string>
     <string name="drive_copies_trash_title">De back-up van dit apparaat naar de prullenbak?</string>
-    <string name="drive_copies_trash_msg">%s: de gezichten, zoekindex, labels en verborgen lijst op Proton Drive gaan naar de prullenbak van Drive, waar ze teruggezet kunnen worden. Maakt dat apparaat opnieuw een back-up, dan bewaart het een nieuwe kopie.</string>
     <string name="drive_copies_loading">Back-ups op Drive worden gelezen…</string>
     <string name="drive_copies_failed">Kon de back-ups op Drive niet lezen</string>
     <string name="drive_copies_empty">Nog niets bewaard op Drive</string>
     <string name="drive_copies_trash_failed">Kon niet naar de prullenbak verplaatsen</string>
-    <string name="sign_out_dialog_drive_kept">Met automatische back-up blijven gezichten, namen, labels en verborgen items op Proton Drive en komen ze terug als je weer inlogt.</string>
-    <string name="shared_backup_syncing">Synchroniseren met Proton Drive</string>
     <string name="shared_backup_last">Laatst gesynchroniseerd: %1$s</string>
     <string name="shared_backup_never">Nog niet gesynchroniseerd</string>
     <string name="shared_backup_failed">Synchronisatie mislukt, later opnieuw geprobeerd</string>
@@ -1324,7 +1274,6 @@
     <string name="viewer_meta_row_date">Datum</string>
     <string name="viewer_meta_row_size">Grootte</string>
     <string name="viewer_meta_row_size_device">Grootte op apparaat</string>
-    <string name="viewer_meta_row_size_drive">Grootte in Proton Drive</string>
     <string name="viewer_meta_row_type">Type</string>
     <string name="viewer_meta_row_resolution">Resolutie</string>
     <string name="viewer_meta_row_duration">Duur</string>
@@ -1359,8 +1308,6 @@
     <string name="viewer_meta_orientation_90_cw">90° met de klok mee gedraaid</string>
     <string name="viewer_meta_orientation_90_ccw">90° tegen de klok in gedraaid</string>
     <string name="viewer_meta_source_device_only">Alleen op dit apparaat</string>
-    <string name="viewer_meta_source_backed_up">Proton Drive en apparaat</string>
-    <string name="viewer_meta_source_cloud">Alleen Proton Drive</string>
     <string name="viewer_meta_strip">Verwijderen</string>
     <string name="viewer_meta_all_details">Alle details</string>
     <string name="details_adjust">Aanpassen</string>
@@ -1404,8 +1351,6 @@
     <!-- Viewer delete sheet + add-to-album sheet -->
     <string name="viewer_delete_title_local">Foto verwijderen?</string>
     <string name="viewer_delete_title_synced">Foto verwijderen?</string>
-    <string name="viewer_delete_title_cloud">Verwijderen uit Proton Drive?</string>
-    <string name="viewer_delete_vault_body">Verwijderen wist de verborgen kopie voorgoed van dit apparaat. Een eventuele Proton Drive-kopie blijft zoals hij is.</string>
     <string name="viewer_delete_vault_failed">Kon deze foto niet verwijderen</string>
 
     <!-- Viewer image/video states -->
@@ -1520,8 +1465,6 @@
         <item quantity="one">%d album verbergen?</item>
         <item quantity="other">%d albums verbergen?</item>
     </plurals>
-    <string name="albums_bulk_hide_message">De albums en de foto’s erin verdwijnen uit elke andere weergave en openen alleen nog vanuit Verborgen. Op Proton Drive verandert niets.</string>
-    <string name="albums_bulk_hide_message_one">Het album en de foto’s erin verdwijnen uit elke andere weergave en openen alleen nog vanuit Verborgen. Op Proton Drive verandert niets.</string>
     <string name="albums_bulk_hide_label">Verbergen</string>
     <plurals name="albums_bulk_hidden">
         <item quantity="one">%d album verborgen</item>
@@ -1546,7 +1489,6 @@
     <string name="trash_restore_device_message">Ze worden hersteld in de galerij van je apparaat.</string>
     <string name="trash_delete_forever_message">Kan niet ongedaan worden gemaakt. Foto\'s worden permanent van dit apparaat verwijderd.</string>
     <string name="trash_delete_forever_confirm">Permanent verwijderen</string>
-    <string name="trash_restore_cloud_message">Ze worden teruggezet in je Proton Drive-fotostroom.</string>
     <plurals name="trash_restore_title">
         <item quantity="one">%1$d foto herstellen?</item>
         <item quantity="other">%1$d foto\'s herstellen?</item>
@@ -1558,7 +1500,6 @@
 
     <!-- Backup folders (SyncFolders) screen -->
     <string name="sync_folders_title">Back-upmappen</string>
-    <string name="sync_folders_description">Kies welke mappen naar Proton Drive worden geback-upt. Geselecteerde mappen worden bij het synchroniseren automatisch geüpload.</string>
     <string name="sync_folders_count_selected">%1$d van %2$d mappen geselecteerd</string>
     <string name="sync_folders_add_action">Map toevoegen</string>
     <string name="sync_folders_add_row_subtitle">Geef vooraf een map op zodat toekomstige foto\'s erin automatisch worden geback-upt</string>
@@ -1604,7 +1545,6 @@
     <string name="upload_status_failed">Mislukt</string>
     <string name="sync_deferred_waiting_wifi">Wachten op wifi</string>
     <string name="sync_deferred_preparing">Back-up voorbereiden…</string>
-    <string name="sync_deferred_storage_full">Proton Drive is vol. De back-up staat stil totdat er ruimte vrijkomt.</string>
 
     <!-- Shared albums error snackbars -->
     <string name="shared_decline_failed">Weigeren mislukt: %1$s</string>
@@ -1624,16 +1564,7 @@
         <item quantity="one">%1$d foto gaat naar Verborgen foto\'s en verdwijnt uit de galerij van het apparaat, zodat andere apps hem niet meer tonen.</item>
         <item quantity="other">%1$d foto\'s gaan naar Verborgen foto\'s en verdwijnen uit de galerij van het apparaat, zodat andere apps ze niet meer tonen.</item>
     </plurals>
-    <plurals name="hide_confirm_cloud_copy">
-        <item quantity="one">De Proton Drive-kopie van %1$d foto blijft zoals hij is, en bij het terughalen wordt de foto weer aan die kopie gekoppeld.</item>
-        <item quantity="other">De Proton Drive-kopieën van %1$d foto\'s blijven zoals ze zijn, en bij het terughalen worden de foto\'s weer aan die kopieën gekoppeld.</item>
-    </plurals>
-    <plurals name="hide_confirm_cloud_only">
-        <item quantity="one">%1$d foto staat alleen in Proton Drive, dus op de telefoon valt er niets te verplaatsen. Hij wordt binnen deze app verborgen.</item>
-        <item quantity="other">%1$d foto\'s staan alleen in Proton Drive, dus op de telefoon valt er niets te verplaatsen. Ze worden binnen deze app verborgen.</item>
-    </plurals>
     <string name="hide_confirm_counting">De inhoud van deze map wordt gecontroleerd.</string>
-    <string name="hidden_delete_selected_body">Verwijderen wist de verborgen kopieën voorgoed van dit apparaat. Eventuele Proton Drive-kopieën blijven zoals ze zijn.</string>
     <plurals name="hidden_delete_failed_some">
         <item quantity="one">%1$d foto kon niet worden verwijderd. Die blijft verborgen.</item>
         <item quantity="other">%1$d foto\'s konden niet worden verwijderd. Die blijven verborgen.</item>
@@ -1650,7 +1581,6 @@
     <string name="share_backup_some_unreadable">Bezig met uploaden naar Drive. %1$d van %2$d konden niet worden gelezen en zijn overgeslagen</string>
     <string name="share_backup_saved_to_phone">Opgeslagen op de telefoon, bezig met uploaden naar Drive</string>
     <string name="upload_confirm_title">Uploaden naar Drive?</string>
-    <string name="upload_confirm_message">%1$d geselecteerde uploaden naar je Proton Drive?</string>
     <string name="upload_action_short">Uploaden</string>
 
     <!-- Grid layout (Appearance) -->
@@ -1661,13 +1591,10 @@
     <string name="faq_title">Veelgestelde vragen</string>
     <string name="faq_settings_entry">Veelgestelde vragen</string>
     <string name="faq_q_cloud_icons">Wat betekenen de wolkpictogrammen?</string>
-    <string name="faq_a_cloud_icons">Een groene wolk betekent dat de foto is geback-upt naar Proton Drive en nog op dit apparaat staat. Een witte wolk betekent dat hij alleen in Proton Drive staat, niet op dit apparaat. Geen pictogram betekent dat hij alleen op dit apparaat staat en nog niet is geback-upt.</string>
     <string name="faq_q_backup">Hoe werkt de back-up?</string>
     <string name="faq_a_backup">Nieuwe foto\'s en video\'s worden automatisch geback-upt zodra back-up aanstaat. Tik rechtsboven op het tabblad \"%3$s\" op de ronde knop en open \"%1$s\" om het aan te passen, bijvoorbeeld met \"%2$s\".</string>
     <string name="faq_q_albums">Wat zijn albums, en wat doet mapspiegeling?</string>
-    <string name="faq_a_albums">Albums groeperen foto\'s op Proton Drive. In \"%1$s\" heeft onder \"%2$s\" elke map een vakje \"%3$s\". Vink het aan en de map krijgt tijdens de back-up een bijpassend album op Drive.</string>
     <string name="faq_q_mirror_local">Wat doet \"%1$s\"?</string>
-    <string name="faq_a_mirror_local">Wanneer de app metadata verwijdert of een foto hernoemt tijdens de back-up, past hij diezelfde wijzigingen ook toe op het origineel op je telefoon, zodat het lokale bestand en de geback-upte kopie identiek blijven. Dit geldt alleen voor foto\'s die deze app back-upt, vanaf nu, en het haalt wijzigingen die je op het Proton Drive-web maakt niet terug naar je telefoon.</string>
     <string name="faq_q_existing">Wijzigt de app mijn bestaande foto\'s?</string>
     <string name="faq_a_existing">Nee. Metadatawijzigingen gebeuren alleen wanneer de app een foto back-upt, en alleen als je het verwijderen van metadata of lokale spiegeling inschakelt. Foto\'s die al op je telefoon staan, blijven ongewijzigd, tenzij je een actie per foto kiest.</string>
     <string name="faq_section_backup">Back-up</string>
@@ -1676,27 +1603,19 @@
     <string name="faq_q_folders">Hoe kies ik welke mappen worden geback-upt?</string>
     <string name="faq_a_folders">Tik rechtsboven op het tabblad \"%4$s\" op de ronde knop en open \"%1$s\". Zet \"%2$s\" aan of kies de mappen één voor één onder \"%3$s\".</string>
     <string name="faq_q_free_space">Hoe maak ik ruimte vrij op mijn telefoon?</string>
-    <string name="faq_a_free_space">Foto\'s die al op Proton Drive staan, kunnen van deze telefoon af. Zet \"%1$s\" aan in \"%2$s\", of selecteer foto\'s, tik op verwijderen en kies \"%3$s\". De kopie op Drive blijft.</string>
     <string name="faq_q_album_create">Hoe maak ik een album en voeg ik foto\'s toe?</string>
     <string name="faq_a_album_create">Tik op het tabblad \"%1$s\" op \"%2$s\" (de map met een plus). Om foto\'s toe te voegen selecteer je ze in de tijdlijn en tik je op \"%3$s\", of open je het album en kies je \"%4$s\" in het menu.</string>
     <string name="faq_q_album_share">Hoe deel ik een album?</string>
-    <string name="faq_a_album_share">Open het album, tik op het menu en kies \"%1$s\". Nodig mensen per e-mail uit als kijker of bewerker. Wie geen Proton-account heeft, krijgt een uitnodiging per e-mail. Albums die met je gedeeld zijn, staan onder \"%2$s\" op het tabblad \"%3$s\".</string>
     <string name="faq_q_album_contribute">Kan ik foto\'s toevoegen aan een album dat iemand met me deelde?</string>
     <string name="faq_a_album_contribute">Ja, als je het mag bewerken. Voeg foto\'s toe zoals bij je eigen album. Het album krijgt een kopie, die meetelt voor de opslag van de eigenaar, en je origineel blijft waar het is.</string>
     <string name="faq_q_folders_albums">Wat is het verschil tussen mappen en albums?</string>
-    <string name="faq_a_folders_albums">Albums staan op Proton Drive. Mappen zijn de mappen op deze telefoon, zoals Camera of Screenshots, en hebben het label \"%1$s\". Het filter op het tabblad \"%4$s\" toont met \"%2$s\" of \"%3$s\" maar één soort.</string>
     <string name="faq_q_album_delete">Wat gebeurt er als ik foto\'s weghaal of verwijder?</string>
-    <string name="faq_a_album_delete">\"%1$s\" haalt foto\'s alleen uit het album, ze blijven in je tijdlijn. Een verwijderde foto gaat naar \"%2$s\", waar je hem kunt terugzetten. Als je een album verwijdert, blijven de foto\'s op Proton Drive.</string>
     <string name="faq_q_where_ml">Waar zet ik gezichten, zoeken en Tekst kopiëren aan?</string>
     <string name="faq_a_where_ml">Tik rechtsboven op het tabblad \"%3$s\" op de ronde knop, dan op \"%1$s\" > \"%2$s\". Elke functie heeft een eigen schakelaar en downloadt zijn model één keer. Alles draait op deze telefoon.</string>
     <string name="faq_q_where_lock">Waar vind ik de app-vergrendeling en verborgen foto\'s?</string>
     <string name="faq_a_where_lock">Onder \"%1$s\" > \"%2$s\" vind je \"%3$s\" en \"%4$s\". Om foto\'s te verbergen selecteer je ze en kies je \"%5$s\".</string>
     <string name="faq_q_where_drive">Hoe komen gezichten, labels en verborgen items op mijn andere apparaten?</string>
-    <string name="faq_a_where_drive">Zet \"%3$s\" aan in \"%1$s\", onder \"%2$s\". Gezichten en namen, de zoekindex, labels en verborgen items worden dan op Proton Drive bewaard en blijven gelijk op je andere apparaten, ook in de desktop-app. Thema en kleuren zijn overal gelijk, en de overige instellingen worden tussen je telefoons gedeeld en komen terug na een herinstallatie.</string>
     <string name="faq_q_where_trash">Waar gaan verwijderde foto\'s heen?</string>
-    <string name="faq_a_where_trash">Naar \"%1$s\". Je opent het met de ronde knop rechtsboven op het tabblad \"%2$s\". Foto\'s die van deze telefoon en van Proton Drive zijn verwijderd, wachten daar en kunnen worden teruggezet.</string>
-    <string name="faq_q_no_account">Kan ik de app zonder Proton-account gebruiken?</string>
-    <string name="faq_a_no_account">Ja. Kies op het inlogscherm \"%1$s\". Bladeren, bewerken, mappen, verborgen foto\'s, gezichten en zoeken werken allemaal op deze telefoon. Voor een back-up naar Proton Drive heb je een account nodig.</string>
     <string name="settings_copy_diagnostics">Diagnostiek delen</string>
     <string name="settings_copy_diagnostics_desc">Crash-, synchronisatie- en prestatie-info. Geen foto\'s, geen accountgegevens.</string>
     <string name="settings_diagnostics_copied">Diagnostieklogboek gekopieerd</string>
@@ -1728,8 +1647,6 @@
     <string name="whats_new_hide_title">Foto\'s en albums verbergen</string>
     <string name="whats_new_hide_intro">Verberg alles wat je niet in je tijdlijn wilt en maak het op elk moment weer zichtbaar via Verborgen foto\'s. Wat er gebeurt, hangt af van het label van de foto:</string>
     <string name="whats_new_hide_device">Alleen op deze telefoon: hij gaat naar Verborgen foto\'s, vergrendeld binnen de app, en verdwijnt uit de galerij van het apparaat, zodat geen andere app hem nog kan zien.</string>
-    <string name="whats_new_hide_backed">Groene wolk, op je telefoon en met back-up: hij gaat naar Verborgen foto\'s en verdwijnt uit de galerij van het apparaat, zodat andere apps hem niet meer tonen. De Proton Drive-kopie blijft precies zoals hij is, en bij het terughalen wordt de foto weer aan diezelfde kopie gekoppeld.</string>
-    <string name="whats_new_hide_cloud">Witte wolk, alleen in de cloud: op de telefoon valt er niets te verplaatsen, dus hij wordt hier verborgen, achter het slot van Verborgen foto\'s. De Proton Drive-kopie blijft precies zoals hij is.</string>
     <string name="whats_new_hide_albums">Je kunt ook een heel cloudalbum verbergen, en alles is omkeerbaar.</string>
     <string name="whats_new_shared_add_title">Aan een gedeeld album toevoegen</string>
     <string name="whats_new_shared_add_body">Als iemand een album met je deelt en je het mag bewerken, kun je er je eigen foto\'s aan toevoegen en ze weer verwijderen.</string>
@@ -1795,7 +1712,6 @@
 
     <!-- Permissions screen -->
     <string name="permissions_title">Machtigingen</string>
-    <string name="permissions_intro">Beheer waartoe Photos for Proton toegang heeft. Bij elk item lees je waarvoor het wordt gebruikt.</string>
     <string name="permissions_action_allow">Toestaan</string>
     <string name="permissions_state_granted">Verleend</string>
     <string name="permissions_photos_title">Foto\'s &amp; video\'s</string>
@@ -1812,7 +1728,6 @@
     <string name="permissions_allfiles_why">Om verborgen en gedownloade foto\'s terug te zetten in hun oorspronkelijke map (zoals WhatsApp), en foto\'s buiten de standaard mediamappen te bereiken.</string>
     <string name="permissions_install_title">Updates installeren</string>
     <string name="permissions_install_why">Om app-updates te installeren die je binnen de app downloadt.</string>
-    <string name="permissions_network_note">Netwerktoegang staat altijd aan en wordt alleen gebruikt om met Proton Drive te communiceren.</string>
 
     <!-- Settings all-files access -->
 
@@ -1906,14 +1821,12 @@
     <string name="metadata_editor_edit_metadata">Metadata bewerken</string>
     <string name="metadata_editor_date_label">Opnamedatum</string>
     <string name="metadata_editor_source_device">Van dit apparaat</string>
-    <string name="metadata_editor_source_cloud">Van Proton Drive</string>
     <string name="metadata_editor_next">Volgende</string>
     <string name="metadata_editor_place_label">Plaats</string>
     <string name="metadata_editor_place_none">Geen locatie</string>
     <string name="metadata_editor_place_search">Zoek een land of stad</string>
     <string name="metadata_editor_place_remove">Locatie verwijderen</string>
     <string name="metadata_editor_country_search">Landen zoeken</string>
-    <string name="metadata_editor_note_cloud">Deze foto behoudt de datum en plaats waarmee die naar Proton Drive is geüpload, dus ze kunnen hier niet worden gewijzigd.</string>
     <string name="metadata_editor_note_shared">Deze foto staat in een album dat met je is gedeeld, dus de datum en plaats zijn alleen-lezen.</string>
     <string name="metadata_editor_note_video_place">De locatie kan niet worden gewijzigd voor video\'s.</string>
     <string name="metadata_editor_note_place_format">De locatie kan alleen in JPEG-, PNG- en WebP-foto\'s worden opgeslagen.</string>
@@ -1974,7 +1887,6 @@
     <string name="settings_ai_face_remove_confirm">Verwijderen</string>
     <string name="settings_ai_face_remove_keep">Behouden</string>
     <string name="settings_ai_face_remove_confirm_title">Weet je het zeker?</string>
-    <string name="settings_ai_face_remove_confirm_message">Hiermee worden het gezichtsmodel en alle herkende gezichten en namen van dit apparaat verwijderd. Een kopie die op Proton Drive is opgeslagen, blijft bewaard.</string>
     <string name="settings_ai_semantic">Zoeken op wat een foto toont</string>
     <string name="settings_ai_semantic_desc">Vind foto\'s door te beschrijven wat erop staat</string>
     <string name="settings_ai_semantic_downloading">Downloaden…</string>
@@ -2018,11 +1930,6 @@
     <string name="settings_ai_indexing_paused_not_charging">Gepauzeerd, wacht op de oplader</string>
     <string name="settings_ai_indexing_paused_desc">Foto\'s worden niet op gezichten doorzocht totdat je hervat.</string>
     <string name="settings_ai_indexing_wifi_desc">De resterende foto\'s staan alleen in Drive en worden via wifi gedownload. Zet ‘%1$s’ uit om via mobiele data verder te gaan.</string>
-    <string name="sdk_settings_title">Proton Drive SDK</string>
-    <string name="sdk_settings_row_desc">Delen van de app draaien op de Drive SDK van Proton</string>
-    <string name="sdk_settings_intro">Met deze schakelaars draaien delen van de app op de Drive SDK van Proton in plaats van op de eigen code van de app. Als de SDK faalt, doet de app hetzelfde op de gewone manier, dus er gaat niets verloren.</string>
-    <string name="sdk_info_title">Proton Drive SDK staat aan</string>
-    <string name="sdk_info_on">Uploads, downloads, albums, miniaturen en andere delen van de app draaien nu op de officiële Drive SDK van Proton. Deze versie zet hem voor je aan.</string>
     <string name="sdk_info_fallback">Als de SDK iets niet kan, doet de app het op zijn eigen manier, dus er gaat niets verloren.</string>
     <string name="sdk_info_turn_off">Je kunt elk deel uitzetten in “%1$s”.</string>
     <string name="sdk_info_ok">OK</string>
@@ -2064,7 +1971,6 @@
     <string name="settings_ai_clear">Gezichtsgegevens wissen</string>
     <string name="settings_ai_clear_confirm_title">Gezichtsgegevens wissen?</string>
     <string name="settings_ai_clear_confirm_msg">Dit verwijdert alle gevonden personen en alle gezichtsgegevens. Je foto\'s blijven ongemoeid. Gezichten worden opnieuw gedetecteerd bij de volgende indexering.</string>
-    <string name="settings_ai_clear_where_msg">Je gezichtsgegevens staan ook als back-up op Proton Drive.\n\nAlleen op deze telefoon: ze worden hier gewist en komen meteen terug van Drive.\n\nOveral: ze worden hier, op Proton Drive en op je andere apparaten gewist, en gezichtsherkenning gaat op elk apparaat uit. Je foto\'s blijven onaangeroerd.</string>
     <string name="settings_ai_clear_here">Alleen op deze telefoon</string>
     <string name="settings_ai_clear_everywhere">Overal</string>
     <string name="gallery_add_to_person">Aan persoon toevoegen</string>
@@ -2144,7 +2050,6 @@
     <string name="settings_ml_drive_restore">Herstellen uit Drive</string>
     <string name="settings_face_file_link">Gezichten laden die met een eerdere versie zijn opgeslagen</string>
     <string name="settings_face_file_title">Gezichten uit een eerdere versie</string>
-    <string name="settings_face_file_msg">Versie 2.5.0 en eerder sloegen gezichten met ‘Gezichtsindex exporteren’ op in een bestand met de naam photosforproton-faces.ppfi. Heb je dat bestand, kies het dan hier en de gezichten en namen komen terug. Je huidige gezichten blijven behouden. Nieuwere opslagen staan in Drive, onder ‘Herstellen uit Drive’.</string>
     <string name="settings_ai_import_choose">Kiezen</string>
     <string name="settings_ai_import_done">%1$d gezichten, %2$d personen geïmporteerd.</string>
     <string name="settings_ai_import_reattach">Deze index gebruikte een ander model. De %1$d namen erin keren terug naar je foto\'s zodra ze worden gescand.</string>
@@ -2213,7 +2118,6 @@
     <string name="news_read_more">Meer lezen</string>
     <string name="news_feedback_heading">Vragen of een bug?</string>
     <string name="news_feedback_body">Stel een vraag of meld een bug.</string>
-    <string name="news_feedback_note">Opent de Photos for Proton community-Discord, waar je vragen kunt stellen en bugs kunt melden.</string>
     <string name="news_feedback_button">Feedback sturen</string>
     <string name="news_feedback_join">Nog niet op de Discord? Doe eerst mee</string>
     <string name="news_feedback_email">Of mail naar %1$s</string>
@@ -2244,12 +2148,6 @@
         <item quantity="other">%1$d van %2$d geselecteerde foto\'s hebben een datum in de naam</item>
     </plurals>
     <!-- Cloud photo date/place edits -->
-    <string name="metadata_editor_cloud_replace_note">Bij het wijzigen van de datum of plaats wordt een gecorrigeerde kopie naar Proton Drive geüpload en het origineel verwijderd.</string>
-    <string name="metadata_editor_cloud_confirm_title">Bijwerken op Proton Drive?</string>
-    <plurals name="metadata_editor_cloud_confirm_body">
-        <item quantity="one">%1$d foto wordt met de nieuwe datum of plaats opnieuw naar Proton Drive geüpload en het origineel wordt verwijderd.</item>
-        <item quantity="other">%1$d foto\'s worden met de nieuwe datum of plaats opnieuw naar Proton Drive geüpload en de originelen worden verwijderd.</item>
-    </plurals>
     <string name="metadata_editor_cloud_confirm_action">Bijwerken</string>
     <string name="metadata_editor_cloud_progress">%1$d van %2$d wordt bijgewerkt</string>
     <plurals name="metadata_editor_cloud_result_updated">
@@ -2260,8 +2158,6 @@
         <item quantity="one">%1$d bijgewerkt, %2$d konden niet worden gewijzigd</item>
         <item quantity="other">%1$d bijgewerkt, %2$d konden niet worden gewijzigd</item>
     </plurals>
-    <string name="metadata_editor_cloud_staged_hint">Tik op het vinkje om je wijzigingen op Proton Drive toe te passen.</string>
-    <string name="metadata_editor_cloud_saving_title">Bijwerken op Proton Drive</string>
     <string name="metadata_editor_cloud_done_title">Klaar</string>
     <string name="metadata_editor_cloud_phase_preparing">Voorbereiden</string>
     <string name="metadata_editor_cloud_phase_uploading">Uploaden</string>
@@ -2407,7 +2303,6 @@
     <string name="whats_new_map_title">De vernieuwde kaart</string>
     <string name="whats_new_map_body">Een draaibare wereldbol en een opnieuw ontworpen kaart tonen waar je foto\'s zijn gemaakt, met een plaatsverkenner op land en stad. De stijl kies je op de kaart, en tik op een plek om de foto\'s te openen.</string>
     <string name="whats_new_localonly_title">Gebruik het zonder account</string>
-    <string name="whats_new_localonly_body">Sla het inloggen over om de foto\'s die al op je telefoon staan te bekijken, ordenen en bewerken. Voeg later een Proton-account toe wanneer je ze wilt back-uppen.</string>
     <string name="whats_new_dupfinder_title">Een duidelijkere duplicaatzoeker</string>
     <string name="whats_new_dupfinder_body">Elke kopie toont in welk album hij zit, en je kunt sorteren, filteren en er meerdere tegelijk verwijderen.</string>
     <string name="whats_new_albumcover_title">Grootte van albumomslagen</string>
@@ -2415,9 +2310,7 @@
     <string name="whats_new_denser_title">Een dichtere tijdlijn</string>
     <string name="whats_new_denser_body">De tijdlijn zoomt nu naar twee dichtere niveaus, tot acht foto\'s per rij.</string>
     <string name="whats_new_import_title">Importeer uit Google Photos of Ente</string>
-    <string name="whats_new_import_body">Breng een geëxporteerde bibliotheek naar Proton Drive met behoud van datums, plaatsen en bijschriften, bekijk hem eerst en laat het op de achtergrond lopen.</string>
     <string name="whats_new_share_email_title">Deel een album via e-mail</string>
-    <string name="whats_new_share_email_body">Nodig iedereen uit via e-mail, ook zonder Proton-account, en trek de toegang op elk moment in.</string>
     <string name="whats_new_video_faces_title">Gezichten op video\'s</string>
     <string name="whats_new_video_faces_body">Naamlabels verschijnen nu over een video, zodat je kunt zien en openen wie erop staat.</string>
     <string name="whats_new_faces_rework_title">Scherpere gezichtsherkenning</string>
@@ -2471,19 +2364,16 @@
     <string name="whats_new_searchperson_title">Aan een persoon toevoegen vanuit zoeken</string>
     <string name="whats_new_searchperson_body">Selecteer foto\'s in de zoekresultaten en voeg ze toe aan een persoon; het zoekveld houdt de focus terwijl je typt.</string>
     <string name="whats_new_diag_title">Test je deze preview?</string>
-    <string name="whats_new_diag_body">Bedankt voor het testen van een previewversie. Als er iets misgaat, stuur dan de diagnostische gegevens zodat een bestandsprobleem van iets anders te onderscheiden is: kopieer ze in Instellingen en mail naar support@photosforproton.eu, of plaats ze op Discord of GitHub.</string>
     <string name="whats_new_section_new">Nieuw</string>
     <string name="whats_new_section_improved">Verbeteringen</string>
     <string name="whats_new_250_faces_title">Gezichtsherkenning</string>
     <string name="whats_new_250_faces_body">Vind de mensen op je foto\'s en geef ze een naam.</string>
     <string name="whats_new_250_noaccount_title">Geen account nodig</string>
-    <string name="whats_new_250_noaccount_body">Gebruik de hele app zonder Proton-account.</string>
     <string name="whats_new_250_search_title">Semantisch zoeken</string>
     <string name="whats_new_250_search_body">Vind je foto\'s door ze simpelweg te beschrijven.</string>
     <string name="whats_new_250_map_title">Kaart en plaatsen</string>
     <string name="whats_new_250_map_body">Bekijk je foto\'s op een kaart en blader er doorheen op plaats.</string>
     <string name="whats_new_250_import_title">Importeren</string>
-    <string name="whats_new_250_import_body">Breng je Google Photos- of Ente-bibliotheek naar Proton Drive.</string>
     <string name="whats_new_250_editor_title">Foto-editor</string>
     <string name="whats_new_250_editor_body">Meer gereedschappen, plus een collagemaker en een manier om gezichten te verbergen.</string>
     <string name="whats_new_250_video_title">Video-editor</string>
@@ -2598,7 +2488,6 @@
         <item quantity="one">Een foto kan maximaal %1$d label hebben</item>
         <item quantity="other">Een foto kan maximaal %1$d labels hebben</item>
     </plurals>
-    <string name="label_first_use_note">Labels worden alleen in de app opgeslagen. Proton Drive heeft geen eigen labels.</string>
     <string name="label_bulk_action">Labels toevoegen</string>
     <string name="label_bulk_hint">Labels, gescheiden door komma\'s</string>
     <string name="label_bulk_confirm">Toevoegen</string>
@@ -2615,7 +2504,6 @@
     <string name="label_settings_desc">Je labels hernoemen, samenvoegen of verwijderen</string>
     <string name="label_settings_empty">Nog geen labels. Voeg ze toe via de details van een foto.</string>
     <string name="label_sync_channel_name">Labels back-uppen</string>
-    <string name="label_sync_channel_desc">Toont de voortgang terwijl labels in Proton Drive worden opgeslagen of hersteld.</string>
     <string name="label_sync_save_title">Labels opslaan in Drive…</string>
     <string name="label_sync_restore_title">Labels herstellen vanuit Drive…</string>
     <string name="label_backup_step_encrypting">Labels versleutelen…</string>
@@ -2684,11 +2572,9 @@
     <string name="edit_album_add_failed_title">Bewerkte kopie niet aan het album toegevoegd</string>
     <string name="edit_album_add_failed_text">De bewerkte kopie is opgeslagen, maar kon niet aan het album worden toegevoegd. Open de kopie en kies Aan album toevoegen.</string>
     <string name="changed_copy_replaced_title">Vervangen door je bewerking (%1$d)</string>
-    <string name="changed_copy_replaced_text">Het origineel staat in de Proton-prullenbak.</string>
     <string name="changed_copy_kept_title">Bewerking als kopie opgeslagen (%1$d)</string>
     <string name="changed_copy_kept_text">Het origineel kon niet worden vervangen, dus beide staan er.</string>
     <string name="changed_copy_not_uploaded_title">Bewerking niet geüpload (%1$d)</string>
-    <string name="changed_copy_not_uploaded_text">Het gewijzigde bestand blijft op het apparaat; de foto in Proton is ongewijzigd.</string>
     <string name="upload_status_compressing_percent">Comprimeren %1$d%%</string>
     <string name="sync_worker_notification_compressing">Video comprimeren (%1$d%%)</string>
     <string name="compression_badge_hardware">Hardware</string>
@@ -2707,7 +2593,6 @@
     <string name="compression_badge_needs_hardware">Vereist een hardware-encoder</string>
     <string name="compression_badge_not_supported">Niet ondersteund op deze telefoon</string>
     <string name="compression_hint_avc">H.264 speelt overal af: oudere telefoons, tv’s en elke browser.</string>
-    <string name="compression_hint_hevc">H.265 is ongeveer een derde kleiner dan H.264. iPhone, Mac en de meeste Android-telefoons spelen het af; Proton Drive in Firefox, of in Chrome en Edge zonder hardware-ondersteuning, toont mogelijk geen voorbeeld.</string>
     <string name="compression_hint_av1">AV1 levert de kleinste bestanden. Chrome, Firefox en Edge spelen het af; bij Apple alleen iPhone 15 Pro, Macs met M3 en nieuwer.</string>
     <string name="compression_hint_keep">Elke video houdt zijn eigen codec; een codec die deze telefoon niet kan coderen, wordt H.264.</string>
     <string name="compression_codec_info_title">Over videocodecs</string>
@@ -2775,7 +2660,6 @@
     <string name="app_icon_disguise_intro">Ziet eruit als een gewone app. Ook de naam op het startscherm verandert.</string>
     <string name="app_icon_cut_entries">Deel- en kiezerinvoer verbergen</string>
     <string name="app_icon_cut_entries_desc">Als je een van de drie vermommingspictogrammen kiest, worden de deelinvoer Back-up naar Drive en de invoer van de externe fotokiezer uitgezet. Bij elk ander pictogram gaan ze weer aan.</string>
-    <string name="app_icon_disguise_hint">Alleen het pictogram en de naam op je startscherm veranderen. Meldingen, de Android-instellingen en het menu Openen met tonen nog steeds Photos for Proton, en de appvergrendeling vraagt nog steeds eerst.</string>
     <string name="app_icon_variants_hint">De launcher kan enkele seconden nodig hebben om een nieuw pictogram te tonen en mogelijk moet je het opnieuw aan het startscherm toevoegen. Bij thema-pictogrammen op Android 13 of nieuwer zien alle kleuren er hetzelfde uit.</string>
     <string name="app_icon_default">Standaard</string>
     <string name="app_icon_black">Zwart</string>
@@ -2823,12 +2707,9 @@
     <string name="local_encryption_state_locked">Vergrendeld</string>
     <string name="local_encryption_sheet_title">Extra versleuteling op deze telefoon</string>
     <string name="local_encryption_sheet_lead">Android bewaart de gegevens van de app al in privéopslag waar andere apps niet bij kunnen. Daarbovenop versleutelt de app:</string>
-    <string name="local_encryption_sheet_note">Dit is een extra, geen reparatie: ook de officiële Proton Drive-app versleutelt zijn miniaturen, instellingen en offline bestanden op de telefoon niet. De extra laag telt alleen in zeldzame gevallen, bijvoorbeeld als iemand de bestanden van de app van de telefoon kopieert. Zo\'n kopie gaat niet open zonder deze telefoon of je wachtwoord.</string>
     <string name="local_encryption_item_library">Bibliotheekdatabase</string>
     <string name="local_encryption_item_hidden">Verborgen foto\'s</string>
     <string name="local_encryption_item_settings">Instellingen en activiteitsgeschiedenis</string>
-    <string name="local_encryption_item_cache">Miniaturen en foto\'s die vanuit Proton Drive zijn geopend</string>
-    <string name="local_encryption_account_note">De sleutel is gekoppeld aan je Proton-account. Raakt de telefoon hem ooit kwijt, dan opent inloggen op hetzelfde account je gegevens weer.</string>
     <string name="local_encryption_password_note">Je wachtwoord voor verborgen foto\'s opent deze gegevens ook als de telefoon de sleutel ooit kwijtraakt.</string>
     <string name="local_encryption_guest_title">Stel een wachtwoord voor verborgen foto\'s in.</string>
     <string name="local_encryption_guest_note">Zonder account staat de sleutel alleen in de beveiligde opslag van deze telefoon. Raakt de telefoon hem ooit kwijt, dan zijn je verborgen foto\'s niet te herstellen, tenzij je er een wachtwoord voor instelt.</string>

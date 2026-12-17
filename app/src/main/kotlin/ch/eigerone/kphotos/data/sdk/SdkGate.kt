@@ -34,11 +34,10 @@ import javax.inject.Singleton
  */
 @Singleton
 class SdkGate @Inject constructor() {
-    val isCapable: Boolean = isSdkCapable(
-        Build.VERSION.SDK_INT,
-        (if (android.os.Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS else Build.SUPPORTED_32_BIT_ABIS)
-            ?.toList().orEmpty(),
-    )
+    // kPhotos talks to kDrive, never to Proton, so the Proton Drive SDK stays off on every device: its settings,
+    // prompt and the SDK-backed shared backup are hidden and every call takes the app's own path. [isSdkCapable]
+    // is kept for the day the SDK is removed from the build altogether.
+    val isCapable: Boolean = false
 }
 
 /**

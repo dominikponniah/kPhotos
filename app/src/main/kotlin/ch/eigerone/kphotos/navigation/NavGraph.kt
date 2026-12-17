@@ -2500,6 +2500,8 @@ fun NavGraph(
             if (!appLock.isLocked) DriveBackupPrompt(items, onAnswer = driveBackupPromptVm::answer)
         }
 
+        ch.eigerone.kphotos.presentation.common.KDriveSyncBanner(Modifier.align(Alignment.TopCenter))
+
         // One app-wide undo bar: any screen's reversible action shows here, over whatever route is
         // on top, and a route change consumes it so it never lingers or re-appears elsewhere.
         // Above the screen's own bottom bar when it shows one (the viewer's controls, the dock, the

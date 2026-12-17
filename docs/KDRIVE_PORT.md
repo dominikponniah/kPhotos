@@ -348,3 +348,11 @@ Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand,
 - Läuft im Album-Sync nach der Timeline-Aktualisierung und beim Laden der Albenliste. Eine Änderung geht also beim nächsten Aktualisieren hinaus, nicht sofort.
 - Nicht synchronisiert: Sortierung von Geräteordnern (`folder:…`) und von nicht mehr vorhandenen Alben (sie fallen aus der eigenen Datei).
 - Ungetestet auf dem Gerät und gegen echtes kDrive; der Build läuft.
+
+## 24. Sichtbare Sync-Fehler und Proton-Texte
+
+- **Sync-Fehler:** Zeitleiste, Labels, Alben und Album-Sortierung laufen jetzt je für sich; ein Fehler in einem Teil blockiert die anderen nicht. Schlägt ein Teil fehl (auch das Schreiben nach einer Änderung), zeigt ein rotes Banner oben den Teil und den Fehlertext (Fehlerart und kDrive-Meldung, nie ein Token) mit "Schließen". Ein erfolgreicher Lauf nimmt den Eintrag wieder zurück (`KDriveSyncReport`, `KDriveSyncBanner`). Zuvor gingen diese Fehler nur ins Log.
+- **Texte:** In Englisch und Deutsch heißt es jetzt kDrive/kPhotos statt Proton (Onboarding, Einstellungen, Papierkorb, Backup, FAQ). Unwahre Aussagen sind raus: "Ende-zu-Ende-verschlüsselt" (kDrive speichert unverändert), "Schlüssel an dein Proton-Konto gebunden", die Telemetrie-Zeile (ein Proton-Kontowert). Die Links "Konto verwalten" und "kDrive im Web" führen zu manager.infomaniak.com und kdrive.infomaniak.com. Die Über-Seite nennt Photos for Proton als Ursprung (GPL-Pflicht) und grenzt sich von Proton AG und Infomaniak ab.
+- **Andere Sprachen:** Texte mit "Proton" (und die oben geänderten) wurden aus den übrigen Sprachdateien entfernt, dort erscheint Englisch, bis sie neu übersetzt werden.
+- **Proton-SDK:** `SdkGate.isCapable` ist fest aus. Damit verschwinden die Proton-Drive-SDK-Einstellungen, der SDK-Hinweis und das SDK-gestützte "App-Daten sichern"; jeder Aufruf nimmt den eigenen Weg.
+- **Noch offen:** Neuigkeiten-Seite, "Danke"-Dialog und Diagnose-Hinweise verweisen auf photosforproton.eu, Discord und support@photosforproton.eu des Upstream-Projekts; Teilen-per-E-Mail-Texte (nicht unterstützt) und Quelltext-Kommentare mit Proton. Proton-Bibliotheken im Build.

@@ -11,8 +11,6 @@
     <string name="onboarding_open_settings">Abrir ajustes</string>
     <string name="onboarding_finish">Abrir mi galería</string>
 
-    <string name="onboarding_welcome_title">Bienvenido a Photos for Proton</string>
-    <string name="onboarding_welcome_subtitle">Tus fotos y vídeos, cifrados de extremo a extremo en Proton Drive. Ajusta algunas preferencias para que la app se adapte a cómo quieres usarla.</string>
 
     <string name="onboarding_backup_title">Elige qué respaldar</string>
     <string name="onboarding_backup_subtitle">Lo puedes cambiar cuando quieras desde Ajustes.</string>
@@ -21,10 +19,8 @@
     <string name="onboarding_backup_folders">Elegir carpetas concretas</string>
     <string name="onboarding_backup_folders_desc">Solo las carpetas que elijas en la siguiente pantalla.</string>
     <string name="onboarding_backup_nothing">Nada por ahora</string>
-    <string name="onboarding_backup_nothing_desc">Explora lo que ya tienes en Proton Drive sin subir nuevas fotos.</string>
 
     <string name="onboarding_privacy_title">Controles de privacidad</string>
-    <string name="onboarding_privacy_subtitle">Decide cómo viajan tus fotos del dispositivo a Drive. Todo va cifrado por encima de esto.</string>
     <string name="onboarding_privacy_strip">Quitar metadatos al subir</string>
     <string name="onboarding_privacy_strip_desc">Elimina la ubicación GPS de las fotos antes de que lleguen a la nube. Los datos de cámara, fecha y software son opcionales. Recomendado.</string>
     <string name="onboarding_privacy_rename">Renombrar a fecha de captura</string>
@@ -36,7 +32,6 @@
     <string name="onboarding_notif_subtitle">Permite notificaciones para ver el progreso de la copia y las solicitudes de limpieza, incluso con la app cerrada.</string>
 
     <string name="onboarding_photos_title">Acceso a tus fotos</string>
-    <string name="onboarding_photos_subtitle">Se necesita permiso de lectura de tus fotos y vídeos para cifrarlos y respaldarlos en Drive.</string>
 
     <string name="onboarding_manage_media_title">Gestionar medios</string>
     <string name="onboarding_manage_media_subtitle">Muy recomendado. La app puede editar, eliminar y renombrar fotos en este dispositivo sin pedirte confirmación cada vez.</string>
@@ -51,7 +46,6 @@
     <string name="onboarding_album_mirror_add_custom">Añadir nombre personalizado</string>
 
     <string name="onboarding_about_title">Cliente independiente de terceros</string>
-    <string name="onboarding_about_subtitle">Hecho por una sola persona. Sin relación con Proton AG. Código abierto, licencia GPL, sin telemetría propia.</string>
     <string name="onboarding_about_github_subtitle">Código fuente completo en GitHub.</string>
 
     <string name="onboarding_appearance_title">Hazlo tuyo</string>
@@ -224,17 +218,14 @@
     <string name="sync_progress_hide_files">Ocultar archivos</string>
 
     <!-- Delete bottom sheet -->
-    <string name="delete_album_container_warning">Esto elimina el álbum pero mantiene tus fotos en Proton Drive.</string>
     <string name="delete_button_permanently">Eliminar permanentemente</string>
     <string name="delete_multi_mixed_msg">Elige qué copias quitar.</string>
     <string name="delete_multi_remove_device">Quitar del dispositivo</string>
-    <string name="delete_multi_remove_device_desc">La copia de Proton Drive se conserva</string>
     <string name="delete_multi_move_trash">Mover a papelera</string>
     <string name="delete_multi_move_trash_desc">Movido a Eliminados recientemente, recuperable durante 30 días</string>
     <string name="delete_multi_remove_cloud">Eliminar de la nube</string>
     <string name="delete_multi_remove_cloud_desc">Consérvala en este dispositivo, mueve la copia a la papelera de Drive</string>
     <string name="delete_multi_move_trash_everywhere">Mover a papelera en todas partes</string>
-    <string name="delete_multi_move_trash_everywhere_desc">Se mueve a la papelera del dispositivo y de Proton Drive</string>
     <string name="delete_frees_note">(libera ~%1$s)</string>
     <string name="delete_multi_drive_trash">Mover a papelera de Drive</string>
     <string name="delete_multi_drive_trash_desc">Movido a Eliminados recientemente de Drive, recuperable</string>
@@ -301,10 +292,6 @@
     <string name="sign_out_vault_move_zip_desc">Van a un zip protegido con contraseña en la carpeta Descargas y se quedan en este teléfono.</string>
     <string name="settings_account_storage">Almacenamiento de Drive</string>
     <string name="settings_account_links">Accesos rápidos</string>
-    <string name="settings_account_link_manage">Gestionar cuenta</string>
-    <string name="settings_account_link_manage_desc">Plan, facturación, privacidad y telemetría en proton.me.</string>
-    <string name="settings_account_link_drive_web">Abrir Proton Drive en la web</string>
-    <string name="settings_account_link_drive_web_desc">Explora tus fotos y archivos en drive.proton.me.</string>
     <string name="cancel">Cancelar</string>
     <string name="settings_language_system">Predeterminado del sistema</string>
     <string name="settings_fullres_wifi_only">Resolución completa solo por Wi-Fi</string>
@@ -340,16 +327,10 @@
     <string name="settings_recently_deleted_empty">Vacío</string>
     <!-- Cloud trash -->
     <string name="trash_section_device">En este dispositivo</string>
-    <string name="trash_section_cloud">En Proton Drive</string>
     <string name="trash_cloud_empty">La papelera de la nube está vacía</string>
     <string name="trash_cloud_error">No se pudo cargar la papelera</string>
     <string name="trash_cloud_retry">Reintentar</string>
     <string name="trash_cloud_empty_confirm_title">¿Vaciar la papelera de la nube?</string>
-    <plurals name="trash_cloud_empty_confirm_message">
-        <item quantity="one">Se eliminará permanentemente %1$d foto de Proton Drive. No se puede deshacer.</item>
-        <item quantity="many">Se eliminarán permanentemente %1$d fotos de Proton Drive. No se puede deshacer.</item>
-        <item quantity="other">Se eliminarán permanentemente %1$d fotos de Proton Drive. No se puede deshacer.</item>
-    </plurals>
     <string name="trash_cloud_empty_confirm_action">Vaciar</string>
     <plurals name="trash_cloud_restore_done">
         <item quantity="one">%1$d foto restaurada</item>
@@ -371,7 +352,6 @@
     <string name="settings_recently_deleted_subtitle_device_cloud">%1$d en dispositivo · %2$d en Drive</string>
     <string name="settings_backup_size">%s sincronizados desde este dispositivo</string>
     <!-- Storage card, Proton / Device / App-cache sub-sections -->
-    <string name="settings_storage_proton">Proton Drive</string>
     <string name="settings_storage_device">En este dispositivo</string>
     <string name="settings_storage_app_cache">Caché de la app</string>
     <string name="settings_storage_device_free">%1$s libres / %2$s totales</string>
@@ -381,7 +361,6 @@
     <string name="settings_offline_storage_title">Fotos sin conexión</string>
     <string name="settings_offline_storage_subtitle">Se guardan de forma privada en esta app, no en tu galería</string>
     <string name="settings_offline_storage_clear_dialog_title">¿Borrar las fotos sin conexión?</string>
-    <string name="settings_offline_storage_clear_dialog_message">Se eliminarán %s de fotos sin conexión de este dispositivo. Permanecerán en Proton Drive.</string>
     <string name="settings_storage_refresh">Actualizar almacenamiento</string>
     <string name="settings_section_settings">Ajustes</string>
     <string name="settings_section_extras">Extras</string>
@@ -471,7 +450,6 @@
     <string name="timeline_filter_albums_header">Álbumes de Drive</string>
     <string name="timeline_filter_more_settings">Más ajustes</string>
     <string name="settings_telemetry">Telemetría</string>
-    <string name="settings_telemetry_desc">Se controla desde los ajustes de tu cuenta de Proton. Abre account.proton.me para cambiarla.</string>
     <string name="settings_telemetry_on">Activada</string>
     <string name="settings_telemetry_off">Desactivada</string>
     <string name="settings_telemetry_checking">Comprobando…</string>
@@ -532,14 +510,12 @@
         <item quantity="one">%1$d foto oculta sigue con su archivo en la galería del teléfono, donde otras aplicaciones la ven.</item>
         <item quantity="other">%1$d fotos ocultas siguen con sus archivos en la galería del teléfono, donde otras aplicaciones las ven.</item>
     </plurals>
-    <string name="hidden_password_tip">Establece una contraseña para que las fotos ocultas solo en este teléfono sigan protegidas si Proton cierra tu sesión.</string>
     <string name="hidden_folders_section">Carpetas ocultas</string>
     <string name="hidden_cloud_photos_section">Fotos ocultas en la nube</string>
     <string name="hidden_photos_auth_prompt">Autentícate para ver tus fotos ocultas</string>
     <string name="hidden_photos_unlock">Desbloquear</string>
     <string name="app_lock_authenticate_prompt">Autentícate para continuar</string>
     <string name="hidden_no_device_lock_notice">Sin bloqueo de pantalla. La sección Fotos ocultas no está protegida.</string>
-    <string name="hide_cloud_copy_notice">No se ha quitado nada de Proton Drive. Las copias en la nube se quedan exactamente igual.</string>
     <string name="album_rename">Renombrar álbum</string>
     <string name="albums_hide_album">Ocultar álbum</string>
     <string name="albums_reorder">Reordenar álbumes</string>
@@ -613,21 +589,17 @@
 
     <!-- About -->
     <string name="about_title">Acerca de</string>
-    <string name="about_app_title_quoted">Photos for Proton</string>
     <string name="about_section_author">Autor</string>
     <string name="about_section_source">Código fuente</string>
     <string name="about_section_built_with">Construido con</string>
     <string name="about_section_disclaimer">Aviso legal</string>
     <string name="about_version">Versión %1$s (build %2$d)</string>
-    <string name="about_description">Cliente no oficial de Proton Drive Photos para Android. Código abierto, cifrado de extremo a extremo.</string>
-    <string name="about_disclaimer">No afiliado con Proton AG. Proton, Proton Drive y Proton Photos son marcas registradas de Proton AG. Photos for Proton es un cliente no oficial de terceros construido sobre la API de Drive documentada públicamente.</string>
     <string name="about_author_subtitle">Creador y mantenedor</string>
     <string name="about_source_subtitle">Ver el código fuente en GitHub</string>
     <string name="about_section_license">Licencia</string>
     <string name="about_license_title">Licencia GPL-3.0</string>
     <string name="about_license_subtitle">Software libre bajo la GNU GPL v3, consulta el archivo LICENSE</string>
     <string name="about_lib_android_drive">Implementación de referencia de la API de Drive</string>
-    <string name="about_lib_protoncore">SDK de autenticación, criptografía y red</string>
     <string name="about_lib_compose">Kit de herramientas declarativo de Google</string>
     <string name="about_lib_hilt">Inyección de dependencias</string>
     <string name="about_lib_coil">Biblioteca de carga de imágenes</string>
@@ -655,12 +627,10 @@
     <string name="album_download_notification_progress">%1$d de %2$d</string>
     <!-- Background metadata-edit notification. -->
     <string name="metadata_edit_channel_name">Cambios en los detalles de fotos</string>
-    <string name="metadata_edit_channel_desc">Muestra el progreso al guardar cambios en los detalles de fotos en Proton Drive.</string>
     <string name="metadata_edit_notification_title">Guardando detalles de fotos…</string>
     <string name="metadata_edit_notification_progress">%1$d de %2$d</string>
     <!-- Google Takeout import notification. -->
     <string name="import_channel_name">Importación de fotos</string>
-    <string name="import_channel_desc">Muestra el progreso al importar fotos a Proton Drive.</string>
     <string name="import_notification_title">Importando fotos…</string>
     <string name="import_notification_progress">%1$d de %2$d</string>
     <string name="import_notification_done_title">Importación completada</string>
@@ -670,8 +640,6 @@
     <string name="import_stage_progress">%1$d de %2$d</string>
     <!-- Google Takeout import screen. -->
     <string name="import_title">Importar fotos</string>
-    <string name="import_row_desc">Lleva una exportación de Google Photos o Ente, o cualquier zip de fotos, a Proton Drive</string>
-    <string name="import_explainer">Importa una exportación de Google Takeout o Ente, o cualquier .zip o carpeta de fotos, como una descarga de Dropbox. Tus fotos se suben directamente a Proton Drive con su fecha y ubicación originales, sin añadirse a tu galería.</string>
     <string name="import_choose_zip">Elegir .zip</string>
     <string name="import_choose_folder">Elegir carpeta</string>
     <string name="import_scanning">Leyendo la exportación…</string>
@@ -752,10 +720,6 @@
     <string name="import_history_delete_title">Eliminar registro de importación</string>
     <string name="import_history_delete_message">Esto quita el registro de Importaciones recientes, junto con su opción de deshacer. Las fotos importadas y los álbumes permanecen en tu Drive.</string>
     <string name="import_history_delete_confirm">Eliminar</string>
-    <plurals name="import_confirm_message">
-        <item quantity="one">%1$d foto se subirá a tu Proton Drive.</item>
-        <item quantity="other">%1$d fotos se subirán a tu Proton Drive.</item>
-    </plurals>
     <plurals name="import_album_photo_count">
         <item quantity="one">%1$d foto</item>
         <item quantity="other">%1$d fotos</item>
@@ -770,7 +734,6 @@
 
     <!-- Sync worker foreground notification -->
     <string name="sync_worker_channel_name">Copia de fotos</string>
-    <string name="sync_worker_channel_desc">Muestra el progreso al copiar fotos a Proton Drive.</string>
     <string name="sync_worker_notification_title">Copiando fotos…</string>
     <string name="sync_worker_notification_progress">%1$d de %2$d subidas</string>
     <string name="sync_worker_notification_cancel">Cancelar</string>
@@ -884,7 +847,6 @@
     <string name="viewer_pause_slideshow">Pausar pase de diapositivas</string>
 
     <!-- Widget -->
-    <string name="widget_description">Photos for Proton, muestra tus fotos en la pantalla de inicio</string>
     <string name="widget_setup_title">Widget de fotos</string>
     <string name="widget_setup_subtitle">Configura cómo se muestran las fotos en tu pantalla de inicio.</string>
     <string name="widget_section_choose_album">Elegir álbum</string>
@@ -1095,7 +1057,6 @@
     <string name="model_download_preparing">Preparando…</string>
     <string name="model_download_stop">Detener</string>
     <string name="ml_sync_channel_name">Datos de caras y búsqueda</string>
-    <string name="ml_sync_channel_desc">Muestra el progreso al guardar los datos de caras y búsqueda en Proton Drive o al restaurarlos desde allí.</string>
     <string name="ml_sync_save_title">Guardando datos de caras y búsqueda en Drive…</string>
     <string name="ml_sync_restore_title">Restaurando datos de caras y búsqueda desde Drive…</string>
     <string name="search_section_on_this_day">En este día</string>
@@ -1140,8 +1101,6 @@
     <string name="update_verification_failed">No se pudo verificar la actualización, así que no se instaló. Inténtalo de nuevo.</string>
     <string name="network_error_offline">Estás sin conexión. Inténtalo de nuevo cuando vuelvas a conectarte.</string>
     <string name="network_error_transient">Falló la conexión. Inténtalo más tarde.</string>
-    <string name="cd_status_backed_up_device">Proton Drive y dispositivo</string>
-    <string name="cd_status_cloud_only">Solo Proton Drive</string>
     <string name="cd_status_hidden_local">Oculta en este dispositivo</string>
     <string name="cd_status_backed_up">Copia de seguridad realizada</string>
     <string name="cd_status_all_selected_in_album">Todas las fotos seleccionadas están en este álbum</string>
@@ -1185,7 +1144,6 @@
     <string name="device_folder_exclude_from_backup">Excluir de la copia de seguridad</string>
     <string name="device_folder_hide_from_timeline">Ocultar de la línea de tiempo</string>
     <string name="device_folder_hide_card">Ocultar carpeta</string>
-    <string name="device_folder_hide_card_sub">Quita la carpeta de Álbumes y pasa sus fotos a Fotos ocultas, fuera de la galería del dispositivo, así que otras aplicaciones dejan de mostrarlas. Las copias en Proton Drive se quedan exactamente igual.</string>
     <string name="device_folder_unhide">Mostrar carpeta</string>
     <string name="device_folder_delete">Eliminar carpeta</string>
     <string name="device_folder_delete_confirm_title">¿Eliminar esta carpeta?</string>
@@ -1277,18 +1235,12 @@
     <string name="people_display_settings">Visualización</string>
     <string name="people_follow_albums">Igual que la pestaña Álbumes</string>
     <string name="people_follow_albums_desc">Muestra a las personas con la vista y el tamaño de portada de la pestaña Álbumes</string>
-    <string name="drive_backup_section">Copia en Proton Drive</string>
-    <string name="drive_backup_switch_title">Copia de seguridad en Proton Drive</string>
     <string name="drive_backup_switch_desc">Guarda los rostros, la búsqueda, las etiquetas, los elementos ocultos y los ajustes en Drive e incorpora lo que guardaron tu ordenador u otros teléfonos, así el reconocimiento facial o la búsqueda hechos en otro dispositivo aparecen también aquí. Funciona solo.</string>
     <string name="drive_backup_sync_now">Sincronizar ahora</string>
-    <string name="drive_backup_turn_on_title">¿Activar la copia de seguridad en Proton Drive?</string>
-    <string name="drive_backup_turn_on_msg">En otro teléfono necesita Photos for Proton 2.6.0 o posterior, y en un ordenador Photos for Proton desktop 1.3.0 o posterior. Una versión anterior deja en paz lo que guarda este teléfono y mantiene sus propios datos como están.</string>
     <string name="drive_backup_turn_on">Activar</string>
-    <string name="drive_backup_prompt_title">¿Hacer copia de seguridad en Proton Drive?</string>
     <string name="drive_backup_prompt_faces">Los grupos de rostros y los nombres</string>
     <string name="drive_backup_prompt_search">El índice de búsqueda y el texto encontrado en las fotos</string>
     <string name="drive_backup_prompt_rest">Las etiquetas, los elementos ocultos y los ajustes</string>
-    <string name="drive_backup_prompt_note">Cifrado y solo en tu propio Drive. Puedes desactivarlo en Ajustes.</string>
     <string name="drive_backup_prompt_not_now">Ahora no</string>
     <string name="drive_copies_row">Copias en Drive</string>
     <string name="drive_copies_row_desc">Qué dispositivo guardó qué y cuándo</string>
@@ -1298,13 +1250,10 @@
     <string name="drive_copies_stale">Sin actualizar desde hace más de 30 días</string>
     <string name="drive_copies_trash">A la papelera</string>
     <string name="drive_copies_trash_title">¿Mover la copia de este dispositivo a la papelera?</string>
-    <string name="drive_copies_trash_msg">%s: sus caras, índice de búsqueda, etiquetas y lista de ocultos en Proton Drive van a la papelera de Drive, desde donde se pueden restaurar. Si ese dispositivo vuelve a hacer copia, guarda una nueva.</string>
     <string name="drive_copies_loading">Leyendo las copias en Drive…</string>
     <string name="drive_copies_failed">No se pudieron leer las copias en Drive</string>
     <string name="drive_copies_empty">Aún no hay nada guardado en Drive</string>
     <string name="drive_copies_trash_failed">No se pudo mover a la papelera</string>
-    <string name="sign_out_dialog_drive_kept">Con la copia automática, las caras, los nombres, las etiquetas y los elementos ocultos se conservan en Proton Drive y vuelven al iniciar sesión de nuevo.</string>
-    <string name="shared_backup_syncing">Sincronizando con Proton Drive</string>
     <string name="shared_backup_last">Última sincronización: %1$s</string>
     <string name="shared_backup_never">Aún sin sincronizar</string>
     <string name="shared_backup_failed">La sincronización falló, se reintentará más tarde</string>
@@ -1326,7 +1275,6 @@
     <string name="viewer_meta_row_date">Fecha</string>
     <string name="viewer_meta_row_size">Tamaño</string>
     <string name="viewer_meta_row_size_device">Tamaño en el dispositivo</string>
-    <string name="viewer_meta_row_size_drive">Tamaño en Proton Drive</string>
     <string name="viewer_meta_row_type">Tipo</string>
     <string name="viewer_meta_row_resolution">Resolución</string>
     <string name="viewer_meta_row_duration">Duración</string>
@@ -1361,8 +1309,6 @@
     <string name="viewer_meta_orientation_90_cw">Girada 90° a la derecha</string>
     <string name="viewer_meta_orientation_90_ccw">Girada 90° a la izquierda</string>
     <string name="viewer_meta_source_device_only">Solo en este dispositivo</string>
-    <string name="viewer_meta_source_backed_up">Proton Drive y dispositivo</string>
-    <string name="viewer_meta_source_cloud">Solo Proton Drive</string>
     <string name="viewer_meta_strip">Quitar</string>
     <string name="viewer_meta_all_details">Todos los detalles</string>
     <string name="details_adjust">Ajustar</string>
@@ -1406,8 +1352,6 @@
     <!-- Viewer delete sheet + add-to-album sheet -->
     <string name="viewer_delete_title_local">¿Eliminar la foto?</string>
     <string name="viewer_delete_title_synced">¿Quitar la foto?</string>
-    <string name="viewer_delete_title_cloud">¿Eliminar de Proton Drive?</string>
-    <string name="viewer_delete_vault_body">Al eliminar, la copia oculta desaparece de este dispositivo para siempre. La copia en Proton Drive, si la hay, se queda igual.</string>
     <string name="viewer_delete_vault_failed">No se pudo eliminar la foto</string>
 
     <!-- Viewer image/video states -->
@@ -1527,8 +1471,6 @@
         <item quantity="many">¿Ocultar %d álbumes?</item>
         <item quantity="other">¿Ocultar %d álbumes?</item>
     </plurals>
-    <string name="albums_bulk_hide_message">Los álbumes y sus fotos desaparecen de cualquier otra vista y solo se abren desde Ocultas. En Proton Drive no cambia nada.</string>
-    <string name="albums_bulk_hide_message_one">El álbum y sus fotos desaparecen de cualquier otra vista y solo se abren desde Ocultas. En Proton Drive no cambia nada.</string>
     <string name="albums_bulk_hide_label">Ocultar</string>
     <plurals name="albums_bulk_hidden">
         <item quantity="one">%d álbum oculto</item>
@@ -1554,7 +1496,6 @@
     <string name="trash_restore_device_message">Se restaurarán en la galería de tu dispositivo.</string>
     <string name="trash_delete_forever_message">No se puede deshacer. Las fotos se eliminarán permanentemente de este dispositivo.</string>
     <string name="trash_delete_forever_confirm">Eliminar para siempre</string>
-    <string name="trash_restore_cloud_message">Se devolverán a tu galería de fotos de Proton Drive.</string>
     <plurals name="trash_restore_title">
         <item quantity="one">¿Restaurar %1$d foto?</item>
         <item quantity="many">¿Restaurar %1$d fotos?</item>
@@ -1568,7 +1509,6 @@
 
     <!-- Backup folders (SyncFolders) screen -->
     <string name="sync_folders_title">Carpetas de copia de seguridad</string>
-    <string name="sync_folders_description">Elige qué carpetas se respaldan en Proton Drive. Las carpetas seleccionadas se subirán automáticamente al sincronizar.</string>
     <string name="sync_folders_count_selected">%1$d de %2$d carpetas seleccionadas</string>
     <string name="sync_folders_add_action">Añadir carpeta</string>
     <string name="sync_folders_add_row_subtitle">Declara una carpeta por adelantado para que las fotos futuras se respalden automáticamente</string>
@@ -1616,7 +1556,6 @@
     <string name="upload_status_failed">Error</string>
     <string name="sync_deferred_waiting_wifi">Esperando Wi-Fi</string>
     <string name="sync_deferred_preparing">Preparando la copia de seguridad…</string>
-    <string name="sync_deferred_storage_full">Proton Drive está lleno. La copia de seguridad se detuvo hasta que se libere espacio.</string>
 
     <!-- Shared albums error snackbars -->
     <string name="shared_decline_failed">Error al rechazar: %1$s</string>
@@ -1638,18 +1577,7 @@
         <item quantity="many">%1$d fotos pasan a Fotos ocultas y salen de la galería del dispositivo, así que otras aplicaciones dejan de mostrarlas.</item>
         <item quantity="other">%1$d fotos pasan a Fotos ocultas y salen de la galería del dispositivo, así que otras aplicaciones dejan de mostrarlas.</item>
     </plurals>
-    <plurals name="hide_confirm_cloud_copy">
-        <item quantity="one">La copia en Proton Drive de %1$d foto se queda igual, y al recuperarla la foto vuelve a enlazarse con esa copia.</item>
-        <item quantity="many">Las copias en Proton Drive de %1$d fotos se quedan igual, y al recuperarlas las fotos vuelven a enlazarse con esas copias.</item>
-        <item quantity="other">Las copias en Proton Drive de %1$d fotos se quedan igual, y al recuperarlas las fotos vuelven a enlazarse con esas copias.</item>
-    </plurals>
-    <plurals name="hide_confirm_cloud_only">
-        <item quantity="one">%1$d foto está solo en Proton Drive, así que no hay nada que mover en el teléfono. Se oculta dentro de esta aplicación.</item>
-        <item quantity="many">%1$d fotos están solo en Proton Drive, así que no hay nada que mover en el teléfono. Se ocultan dentro de esta aplicación.</item>
-        <item quantity="other">%1$d fotos están solo en Proton Drive, así que no hay nada que mover en el teléfono. Se ocultan dentro de esta aplicación.</item>
-    </plurals>
     <string name="hide_confirm_counting">Comprobando qué hay en esta carpeta.</string>
-    <string name="hidden_delete_selected_body">Al eliminar, las copias ocultas desaparecen de este dispositivo para siempre. Las copias en Proton Drive se quedan igual.</string>
     <plurals name="hidden_delete_failed_some">
         <item quantity="one">No se pudo eliminar %1$d foto. Sigue oculta.</item>
         <item quantity="other">No se pudieron eliminar %1$d fotos. Siguen ocultas.</item>
@@ -1667,7 +1595,6 @@
     <string name="share_backup_some_unreadable">Subiendo a Drive. %1$d de %2$d no se pudieron leer y se omitieron</string>
     <string name="share_backup_saved_to_phone">Guardado en el teléfono, subiendo a Drive</string>
     <string name="upload_confirm_title">¿Subir a Drive?</string>
-    <string name="upload_confirm_message">¿Hacer copia de %1$d seleccionados en tu Proton Drive?</string>
     <string name="upload_action_short">Subir</string>
 
     <!-- Grid layout (Appearance) -->
@@ -1678,13 +1605,10 @@
     <string name="faq_title">Preguntas frecuentes</string>
     <string name="faq_settings_entry">Preguntas frecuentes</string>
     <string name="faq_q_cloud_icons">¿Qué significan los iconos de nube?</string>
-    <string name="faq_a_cloud_icons">Una nube verde significa que la foto está respaldada en Proton Drive y sigue en este dispositivo. Una nube blanca significa que solo está en Proton Drive, no en este dispositivo. Sin icono significa que solo está en este dispositivo y aún no se ha respaldado.</string>
     <string name="faq_q_backup">¿Cómo funciona el respaldo?</string>
     <string name="faq_a_backup">Las fotos y vídeos nuevos se respaldan automáticamente cuando el respaldo está activado. Toca el botón redondo arriba a la derecha de la pestaña \"%3$s\" y abre \"%1$s\" para ajustarlo, por ejemplo con \"%2$s\".</string>
     <string name="faq_q_albums">¿Qué son los álbumes y qué hace la duplicación de carpetas?</string>
-    <string name="faq_a_albums">Los álbumes agrupan fotos en Proton Drive. En \"%1$s\", dentro de \"%2$s\", cada carpeta tiene una casilla \"%3$s\". Si la marcas, la carpeta tiene su álbum en Drive a medida que se respalda.</string>
     <string name="faq_q_mirror_local">¿Qué hace \"%1$s\"?</string>
-    <string name="faq_a_mirror_local">Cuando la app elimina metadatos o cambia el nombre de una foto al respaldarla, aplica esos mismos cambios también al original en tu teléfono, para que el archivo local y la copia respaldada sigan siendo idénticos. Solo se aplica a las fotos que esta app respalda, a partir de ahora, y no trae a tu teléfono las ediciones que hagas en la web de Proton Drive.</string>
     <string name="faq_q_existing">¿La app modifica mis fotos existentes?</string>
     <string name="faq_a_existing">No. Los cambios de metadatos solo ocurren cuando la app respalda una foto, y solo si activas la eliminación de metadatos o la duplicación local. Las fotos que ya están en tu teléfono se dejan tal cual, salvo que elijas una acción para una foto concreta.</string>
     <string name="faq_section_backup">Copia de seguridad</string>
@@ -1693,27 +1617,19 @@
     <string name="faq_q_folders">¿Cómo elijo qué carpetas se respaldan?</string>
     <string name="faq_a_folders">Toca el botón redondo arriba a la derecha de la pestaña \"%4$s\" y abre \"%1$s\". Activa \"%2$s\" o elige las carpetas una a una en \"%3$s\".</string>
     <string name="faq_q_free_space">¿Cómo libero espacio en el teléfono?</string>
-    <string name="faq_a_free_space">Las fotos que ya están en Proton Drive pueden salir del teléfono. Activa \"%1$s\" en \"%2$s\", o selecciona fotos, toca eliminar y elige \"%3$s\". La copia de Drive se conserva.</string>
     <string name="faq_q_album_create">¿Cómo creo un álbum y le añado fotos?</string>
     <string name="faq_a_album_create">En la pestaña \"%1$s\", toca \"%2$s\" (la carpeta con un más). Para añadir fotos, selecciónalas en la cronología y toca \"%3$s\", o abre el álbum y elige \"%4$s\" en su menú.</string>
     <string name="faq_q_album_share">¿Cómo comparto un álbum?</string>
-    <string name="faq_a_album_share">Abre el álbum, toca su menú y elige \"%1$s\". Invita a personas por correo como lectores o editores. Quien no tenga cuenta de Proton recibe una invitación por correo. Los álbumes compartidos contigo están en \"%2$s\", en la pestaña \"%3$s\".</string>
     <string name="faq_q_album_contribute">¿Puedo añadir fotos a un álbum que alguien compartió conmigo?</string>
     <string name="faq_a_album_contribute">Sí, si te dejan editarlo. Añade fotos igual que a tu propio álbum. El álbum recibe una copia, que cuenta para el almacenamiento del propietario, y tu original se queda donde está.</string>
     <string name="faq_q_folders_albums">¿Qué diferencia hay entre carpetas y álbumes?</string>
-    <string name="faq_a_folders_albums">Los álbumes están en Proton Drive. Las carpetas son las del teléfono, como Camera o Screenshots, y llevan la etiqueta \"%1$s\". El filtro de la pestaña \"%4$s\" muestra un solo tipo con \"%2$s\" o \"%3$s\".</string>
     <string name="faq_q_album_delete">¿Qué pasa cuando quito o elimino fotos?</string>
-    <string name="faq_a_album_delete">\"%1$s\" solo saca las fotos del álbum, siguen en tu cronología. Una foto eliminada va a \"%2$s\", donde puedes restaurarla. Al eliminar un álbum, sus fotos se quedan en Proton Drive.</string>
     <string name="faq_q_where_ml">¿Dónde activo las caras, la búsqueda y Copiar texto?</string>
     <string name="faq_a_where_ml">Toca el botón redondo arriba a la derecha de la pestaña \"%3$s\", luego \"%1$s\" > \"%2$s\". Cada función tiene su propio interruptor y descarga su modelo una vez. Todo funciona en este teléfono.</string>
     <string name="faq_q_where_lock">¿Dónde están el bloqueo de la app y las fotos ocultas?</string>
     <string name="faq_a_where_lock">En \"%1$s\" > \"%2$s\" encontrarás \"%3$s\" y \"%4$s\". Para ocultar fotos, selecciónalas y elige \"%5$s\".</string>
     <string name="faq_q_where_drive">¿Cómo llegan las caras, las etiquetas y los elementos ocultos a mis otros dispositivos?</string>
-    <string name="faq_a_where_drive">Activa \"%3$s\" en \"%1$s\", dentro de \"%2$s\". Las caras y los nombres, el índice de búsqueda, las etiquetas y los elementos ocultos se guardan en Proton Drive y se mantienen iguales en tus otros dispositivos, también en la app de escritorio. El tema y los colores son iguales en todos, y los demás ajustes se comparten entre tus teléfonos y vuelven tras una reinstalación.</string>
     <string name="faq_q_where_trash">¿Adónde van las fotos eliminadas?</string>
-    <string name="faq_a_where_trash">A \"%1$s\". Ábrelo con el botón redondo arriba a la derecha de la pestaña \"%2$s\". Las fotos eliminadas del teléfono y de Proton Drive esperan allí y se pueden restaurar.</string>
-    <string name="faq_q_no_account">¿Puedo usar la app sin una cuenta de Proton?</string>
-    <string name="faq_a_no_account">Sí. En la pantalla de inicio de sesión elige \"%1$s\". Navegar, editar, las carpetas, las fotos ocultas, las caras y la búsqueda funcionan en este teléfono. Para respaldar en Proton Drive necesitas una cuenta.</string>
     <string name="settings_copy_diagnostics">Compartir diagnóstico</string>
     <string name="settings_copy_diagnostics_desc">Información de fallos, sincronización y rendimiento. Sin fotos ni datos de la cuenta.</string>
     <string name="settings_diagnostics_copied">Registro de diagnóstico copiado</string>
@@ -1745,8 +1661,6 @@
     <string name="whats_new_hide_title">Ocultar fotos y álbumes</string>
     <string name="whats_new_hide_intro">Oculta lo que no quieras en tu línea de tiempo y muéstralo de nuevo cuando quieras desde Fotos ocultas. Lo que ocurre depende de la insignia de la foto:</string>
     <string name="whats_new_hide_device">Solo en este teléfono: pasa a Fotos ocultas, bloqueada dentro de la aplicación, y sale de la galería del dispositivo, de modo que ninguna otra aplicación puede verla.</string>
-    <string name="whats_new_hide_backed">Nube verde, en tu teléfono y con copia de seguridad: pasa a Fotos ocultas y sale de la galería del dispositivo, así que otras aplicaciones dejan de mostrarla. La copia en Proton Drive se queda exactamente igual, y al recuperarla la foto vuelve a enlazarse con esa misma copia.</string>
-    <string name="whats_new_hide_cloud">Nube blanca, solo en la nube: no hay nada que mover en el teléfono, así que se oculta aquí, tras el bloqueo de Fotos ocultas. La copia en Proton Drive se queda exactamente igual.</string>
     <string name="whats_new_hide_albums">También puedes ocultar un álbum entero de la nube, y todo es reversible.</string>
     <string name="whats_new_shared_add_title">Añadir a un álbum compartido</string>
     <string name="whats_new_shared_add_body">Cuando alguien comparte un álbum contigo y te deja editarlo, puedes añadir tus propias fotos y volver a quitarlas.</string>
@@ -1812,10 +1726,8 @@
 
     <!-- Permissions screen -->
     <string name="permissions_title">Permisos</string>
-    <string name="permissions_intro">Gestiona a qué puede acceder Photos for Proton. Cada elemento explica por qué se usa.</string>
     <string name="permissions_state_granted">Concedido</string>
     <string name="permissions_action_allow">Permitir</string>
-    <string name="permissions_network_note">El acceso a la red está siempre activo y se usa únicamente para comunicarse con Proton Drive.</string>
     <string name="permissions_photos_title">Fotos &amp; vídeos</string>
     <string name="permissions_photos_why">Para mostrar tu galería y respaldar tus fotos y vídeos.</string>
     <string name="permissions_notifications_title">Notificaciones</string>
@@ -1924,14 +1836,12 @@
     <string name="metadata_editor_edit_metadata">Editar metadatos</string>
     <string name="metadata_editor_date_label">Fecha de captura</string>
     <string name="metadata_editor_source_device">Desde este dispositivo</string>
-    <string name="metadata_editor_source_cloud">Desde Proton Drive</string>
     <string name="metadata_editor_next">Siguiente</string>
     <string name="metadata_editor_place_label">Lugar</string>
     <string name="metadata_editor_place_none">Sin ubicación</string>
     <string name="metadata_editor_place_search">Buscar un país o una ciudad</string>
     <string name="metadata_editor_place_remove">Quitar ubicación</string>
     <string name="metadata_editor_country_search">Buscar países</string>
-    <string name="metadata_editor_note_cloud">Esta foto conserva la fecha y el lugar con los que se subió a Proton Drive, así que no se pueden cambiar aquí.</string>
     <string name="metadata_editor_note_shared">Esta foto está en un álbum compartido contigo, por lo que su fecha y lugar son de solo lectura.</string>
     <string name="metadata_editor_note_video_place">La ubicación no se puede cambiar en los vídeos.</string>
     <string name="metadata_editor_note_place_format">La ubicación solo se puede guardar en fotos JPEG, PNG y WebP.</string>
@@ -1993,7 +1903,6 @@
     <string name="settings_ai_face_remove_confirm">Quitar</string>
     <string name="settings_ai_face_remove_keep">Conservar</string>
     <string name="settings_ai_face_remove_confirm_title">¿Estás seguro?</string>
-    <string name="settings_ai_face_remove_confirm_message">Esto elimina de este dispositivo el modelo facial y todas las caras y nombres reconocidos. La copia guardada en Proton Drive se conserva.</string>
     <string name="settings_ai_semantic">Buscar por lo que muestra una foto</string>
     <string name="settings_ai_semantic_desc">Encuentra fotos describiendo lo que aparece en ellas</string>
     <string name="settings_ai_semantic_downloading">Descargando…</string>
@@ -2037,11 +1946,6 @@
     <string name="settings_ai_indexing_paused_not_charging">En pausa, esperando el cargador</string>
     <string name="settings_ai_indexing_paused_desc">Las fotos no se analizan en busca de caras hasta que reanudes.</string>
     <string name="settings_ai_indexing_wifi_desc">Las fotos que quedan solo están en Drive y se descargan por Wi-Fi. Para seguir con datos móviles, desactiva «%1$s».</string>
-    <string name="sdk_settings_title">Proton Drive SDK</string>
-    <string name="sdk_settings_row_desc">Partes de la app funcionan con el Drive SDK de Proton</string>
-    <string name="sdk_settings_intro">Estos interruptores hacen que partes de la app funcionen con el Drive SDK de Proton en lugar del código propio de la app. Si el SDK falla, la app hace lo mismo a su manera habitual, así que no se pierde nada.</string>
-    <string name="sdk_info_title">Proton Drive SDK está activado</string>
-    <string name="sdk_info_on">Las subidas, descargas, álbumes, miniaturas y otras partes de la app ya funcionan con el Drive SDK oficial de Proton. Esta versión lo activa por ti.</string>
     <string name="sdk_info_fallback">Si el SDK no puede hacer algo, la app lo hace a su manera, así que no se pierde nada.</string>
     <string name="sdk_info_turn_off">Puedes desactivar cada parte en “%1$s”.</string>
     <string name="sdk_info_ok">Aceptar</string>
@@ -2083,7 +1987,6 @@
     <string name="settings_ai_clear">Borrar datos faciales</string>
     <string name="settings_ai_clear_confirm_title">¿Borrar datos faciales?</string>
     <string name="settings_ai_clear_confirm_msg">Esto elimina todas las personas encontradas y todos los datos faciales. Tus fotos no se ven afectadas. Los rostros se detectan de nuevo la próxima vez que se ejecute la indexación.</string>
-    <string name="settings_ai_clear_where_msg">Tus datos de caras también tienen copia en Proton Drive.\n\nSolo en este teléfono: se borran aquí y vuelven de Drive al momento.\n\nEn todas partes: se borran aquí, en Proton Drive y en tus otros dispositivos, y el reconocimiento facial se desactiva en cada uno. Tus fotos no se ven afectadas.</string>
     <string name="settings_ai_clear_here">Solo en este teléfono</string>
     <string name="settings_ai_clear_everywhere">En todas partes</string>
     <string name="gallery_add_to_person">Añadir a persona</string>
@@ -2163,7 +2066,6 @@
     <string name="settings_ml_drive_restore">Restaurar desde Drive</string>
     <string name="settings_face_file_link">Cargar caras guardadas con una versión anterior</string>
     <string name="settings_face_file_title">Caras de una versión anterior</string>
-    <string name="settings_face_file_msg">La versión 2.5.0 y anteriores guardaban las caras con «Exportar índice de caras» en un archivo llamado photosforproton-faces.ppfi. Si tienes ese archivo, elígelo aquí y sus caras y nombres volverán. Tus caras actuales se conservan. Las copias más recientes están en Drive, en «Restaurar desde Drive».</string>
     <string name="settings_ai_import_choose">Elegir</string>
     <string name="settings_ai_import_done">Importadas %1$d caras, %2$d personas.</string>
     <string name="settings_ai_import_reattach">Este índice usó un modelo diferente. Sus %1$d nombres volverán a tus fotos a medida que se analicen.</string>
@@ -2232,7 +2134,6 @@
     <string name="news_read_more">Leer más</string>
     <string name="news_feedback_heading">¿Preguntas o un error?</string>
     <string name="news_feedback_body">Haz una pregunta o informa de un error.</string>
-    <string name="news_feedback_note">Abre el Discord de la comunidad de Photos for Proton, donde puedes hacer preguntas y reportar errores.</string>
     <string name="news_feedback_button">Enviar comentarios</string>
     <string name="news_feedback_join">¿Aún no estás en el Discord? Únete primero</string>
     <string name="news_feedback_email">O escribe a %1$s</string>
@@ -2263,13 +2164,6 @@
         <item quantity="other">%1$d de %2$d fotos seleccionadas tienen una fecha en su nombre</item>
     </plurals>
     <!-- Cloud photo date/place edits -->
-    <string name="metadata_editor_cloud_replace_note">Cambiar la fecha o el lugar sube una copia corregida a Proton Drive y elimina el original.</string>
-    <string name="metadata_editor_cloud_confirm_title">¿Actualizar en Proton Drive?</string>
-    <plurals name="metadata_editor_cloud_confirm_body">
-        <item quantity="one">%1$d foto se volverá a subir a Proton Drive con la nueva fecha o lugar, y se eliminará el original.</item>
-        <item quantity="many">%1$d fotos se volverán a subir a Proton Drive con la nueva fecha o lugar, y se eliminarán los originales.</item>
-        <item quantity="other">%1$d fotos se volverán a subir a Proton Drive con la nueva fecha o lugar, y se eliminarán los originales.</item>
-    </plurals>
     <string name="metadata_editor_cloud_confirm_action">Actualizar</string>
     <string name="metadata_editor_cloud_progress">Actualizando %1$d de %2$d</string>
     <plurals name="metadata_editor_cloud_result_updated">
@@ -2282,8 +2176,6 @@
         <item quantity="many">%1$d actualizadas, %2$d no se pudieron cambiar</item>
         <item quantity="other">%1$d actualizadas, %2$d no se pudieron cambiar</item>
     </plurals>
-    <string name="metadata_editor_cloud_staged_hint">Toca la marca de verificación para aplicar los cambios en Proton Drive.</string>
-    <string name="metadata_editor_cloud_saving_title">Actualizando en Proton Drive</string>
     <string name="metadata_editor_cloud_done_title">Hecho</string>
     <string name="metadata_editor_cloud_phase_preparing">Preparando</string>
     <string name="metadata_editor_cloud_phase_uploading">Subiendo</string>
@@ -2427,7 +2319,6 @@
     <string name="whats_new_map_title">El mapa, renovado</string>
     <string name="whats_new_map_body">Un globo terráqueo giratorio y un mapa rediseñado muestran dónde se tomaron tus fotos, con un explorador de lugares por país y ciudad. El estilo se elige en el mapa, y al tocar un punto se abren sus fotos.</string>
     <string name="whats_new_localonly_title">Úsala sin cuenta</string>
-    <string name="whats_new_localonly_body">Omite el inicio de sesión para explorar, organizar y editar las fotos que ya tienes en el teléfono. Añade una cuenta de Proton más adelante, cuando quieras hacer una copia de seguridad.</string>
     <string name="whats_new_dupfinder_title">Un buscador de duplicados más claro</string>
     <string name="whats_new_dupfinder_body">Cada copia muestra en qué álbum está, y puedes ordenar, filtrar y borrar varias a la vez.</string>
     <string name="whats_new_albumcover_title">Tamaño de las portadas</string>
@@ -2435,9 +2326,7 @@
     <string name="whats_new_denser_title">Una línea de tiempo más densa</string>
     <string name="whats_new_denser_body">La línea de tiempo ahora llega a dos niveles más densos, hasta ocho fotos por fila.</string>
     <string name="whats_new_import_title">Importa desde Google Photos o Ente</string>
-    <string name="whats_new_import_body">Trae una biblioteca exportada a Proton Drive sin perder sus fechas, lugares y descripciones, revísala primero y deja que se ejecute en segundo plano.</string>
     <string name="whats_new_share_email_title">Comparte un álbum por correo</string>
-    <string name="whats_new_share_email_body">Invita a cualquiera por correo, incluso sin una cuenta de Proton, y retira el acceso cuando quieras.</string>
     <string name="whats_new_video_faces_title">Caras en los vídeos</string>
     <string name="whats_new_video_faces_body">Las etiquetas con el nombre ahora aparecen sobre un vídeo, así puedes ver y abrir quién sale en él.</string>
     <string name="whats_new_faces_rework_title">Reconocimiento facial más preciso</string>
@@ -2491,19 +2380,16 @@
     <string name="whats_new_searchperson_title">Añadir a una persona desde la búsqueda</string>
     <string name="whats_new_searchperson_body">Selecciona fotos en los resultados de búsqueda y añádelas a una persona; el campo de búsqueda mantiene el foco mientras escribes.</string>
     <string name="whats_new_diag_title">¿Estás probando esta versión preliminar?</string>
-    <string name="whats_new_diag_body">Gracias por probar una versión preliminar. Si algo va mal, envía los diagnósticos para distinguir un problema de archivo de otra cosa: cópialos desde Ajustes y escribe a support@photosforproton.eu, o publica en Discord o GitHub.</string>
     <string name="whats_new_section_new">Novedades</string>
     <string name="whats_new_section_improved">Mejoras</string>
     <string name="whats_new_250_faces_title">Reconocimiento facial</string>
     <string name="whats_new_250_faces_body">Encuentra a las personas de tus fotos y ponles nombre.</string>
     <string name="whats_new_250_noaccount_title">No hace falta cuenta</string>
-    <string name="whats_new_250_noaccount_body">Usa toda la app sin una cuenta de Proton.</string>
     <string name="whats_new_250_search_title">Búsqueda semántica</string>
     <string name="whats_new_250_search_body">Encuentra tus fotos con solo describirlas.</string>
     <string name="whats_new_250_map_title">Mapa y lugares</string>
     <string name="whats_new_250_map_body">Mira tus fotos en un mapa y explóralas por lugar.</string>
     <string name="whats_new_250_import_title">Importación</string>
-    <string name="whats_new_250_import_body">Trae tu biblioteca de Google Photos o Ente a Proton Drive.</string>
     <string name="whats_new_250_editor_title">Editor de fotos</string>
     <string name="whats_new_250_editor_body">Más herramientas, además de un creador de collages y una forma de ocultar caras.</string>
     <string name="whats_new_250_video_title">Editor de vídeo</string>
@@ -2619,7 +2505,6 @@
         <item quantity="one">Una foto puede tener hasta %1$d etiqueta</item>
         <item quantity="other">Una foto puede tener hasta %1$d etiquetas</item>
     </plurals>
-    <string name="label_first_use_note">Las etiquetas se guardan solo en la app. Proton Drive no tiene etiquetas propias.</string>
     <string name="label_bulk_action">Añadir etiquetas</string>
     <string name="label_bulk_hint">Etiquetas separadas por comas</string>
     <string name="label_bulk_confirm">Añadir</string>
@@ -2636,7 +2521,6 @@
     <string name="label_settings_desc">Cambia el nombre, combina o quita tus etiquetas</string>
     <string name="label_settings_empty">Aún no hay etiquetas. Añádelas desde los detalles de una foto.</string>
     <string name="label_sync_channel_name">Copia de etiquetas</string>
-    <string name="label_sync_channel_desc">Muestra el progreso mientras las etiquetas se guardan en Proton Drive o se restauran desde él.</string>
     <string name="label_sync_save_title">Guardando etiquetas en Drive…</string>
     <string name="label_sync_restore_title">Restaurando etiquetas desde Drive…</string>
     <string name="label_backup_step_encrypting">Cifrando etiquetas…</string>
@@ -2707,11 +2591,9 @@
     <string name="edit_album_add_failed_title">La copia editada no se añadió al álbum</string>
     <string name="edit_album_add_failed_text">La copia editada se guardó, pero no se pudo añadir al álbum. Ábrela y elige Añadir al álbum.</string>
     <string name="changed_copy_replaced_title">Sustituido por tu edición (%1$d)</string>
-    <string name="changed_copy_replaced_text">El original está en la papelera de Proton.</string>
     <string name="changed_copy_kept_title">Tu edición se guardó como copia (%1$d)</string>
     <string name="changed_copy_kept_text">No se pudo sustituir el original, así que están los dos.</string>
     <string name="changed_copy_not_uploaded_title">Edición no subida (%1$d)</string>
-    <string name="changed_copy_not_uploaded_text">El archivo modificado se queda en el dispositivo; la foto en Proton no cambia.</string>
     <string name="upload_status_compressing_percent">Comprimiendo %1$d %%</string>
     <string name="sync_worker_notification_compressing">Comprimiendo vídeo (%1$d %%)</string>
     <string name="compression_badge_hardware">Hardware</string>
@@ -2730,7 +2612,6 @@
     <string name="compression_badge_needs_hardware">Requiere un codificador por hardware</string>
     <string name="compression_badge_not_supported">No compatible con este teléfono</string>
     <string name="compression_hint_avc">H.264 se reproduce en todas partes: teléfonos antiguos, televisores y cualquier navegador.</string>
-    <string name="compression_hint_hevc">H.265 ocupa aproximadamente un tercio menos que H.264. Lo reproducen iPhone, Mac y la mayoría de teléfonos Android; Proton Drive en Firefox, o en Chrome o Edge sin soporte por hardware, puede no previsualizarlo.</string>
     <string name="compression_hint_av1">AV1 da los archivos más pequeños. Lo reproducen Chrome, Firefox y Edge; en Apple solo iPhone 15 Pro, Mac con M3 y posteriores.</string>
     <string name="compression_hint_keep">Cada vídeo conserva su códec; si este teléfono no puede codificarlo, pasa a H.264.</string>
     <string name="compression_codec_info_title">Acerca de los códecs de vídeo</string>
@@ -2798,7 +2679,6 @@
     <string name="app_icon_disguise_intro">Parece una app cotidiana. El nombre en la pantalla de inicio también cambia.</string>
     <string name="app_icon_cut_entries">Ocultar las entradas de compartir y de selector</string>
     <string name="app_icon_cut_entries_desc">Al elegir uno de los tres iconos de disfraz se desactivan la entrada de compartir Respaldar en Drive y la del selector externo de fotos. Al elegir cualquier otro icono se vuelven a activar.</string>
-    <string name="app_icon_disguise_hint">Solo cambian el icono y el nombre en la pantalla de inicio. Las notificaciones, los ajustes de Android y el menú Abrir con siguen mostrando Photos for Proton, y el bloqueo de la app sigue preguntando primero.</string>
     <string name="app_icon_variants_hint">El lanzador puede tardar unos segundos en mostrar un icono nuevo, y puede que tengas que volver a añadirlo a la pantalla de inicio. Con iconos temáticos en Android 13 o posterior, todos los colores se ven igual.</string>
     <string name="app_icon_default">Original</string>
     <string name="app_icon_black">Negro</string>
@@ -2846,12 +2726,9 @@
     <string name="local_encryption_state_locked">Bloqueado</string>
     <string name="local_encryption_sheet_title">Cifrado extra en este teléfono</string>
     <string name="local_encryption_sheet_lead">Android ya guarda los datos de la app en un almacenamiento privado al que otras apps no pueden acceder. Además, la app cifra:</string>
-    <string name="local_encryption_sheet_note">Es un extra, no un arreglo: la app oficial de Proton Drive tampoco cifra sus miniaturas, ajustes ni archivos sin conexión en el teléfono. La capa extra solo importa en casos raros, como que alguien copie los archivos de la app fuera del teléfono. Una copia así no se puede abrir sin este teléfono o tu contraseña.</string>
     <string name="local_encryption_item_library">Base de datos de la biblioteca</string>
     <string name="local_encryption_item_hidden">Fotos ocultas</string>
     <string name="local_encryption_item_settings">Ajustes e historial de actividad</string>
-    <string name="local_encryption_item_cache">Miniaturas y fotos abiertas desde Proton Drive</string>
-    <string name="local_encryption_account_note">La clave está vinculada a tu cuenta de Proton. Si el teléfono la pierde alguna vez, iniciar sesión en la misma cuenta vuelve a abrir tus datos.</string>
     <string name="local_encryption_password_note">Tu contraseña de fotos ocultas también abre estos datos si el teléfono pierde la clave alguna vez.</string>
     <string name="local_encryption_guest_title">Establece una contraseña de fotos ocultas.</string>
     <string name="local_encryption_guest_note">Sin cuenta, la clave solo está en el almacenamiento seguro de este teléfono. Si el teléfono la pierde alguna vez, tus fotos ocultas no se podrán recuperar a menos que establezcas una contraseña para ellas.</string>

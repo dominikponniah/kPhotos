@@ -48,6 +48,7 @@ class KDriveTagService @Inject constructor(
     private val settings: KDriveSettings,
     private val store: KDriveMetadataStore,
     private val dao: PhotoListingDao,
+    private val report: KDriveSyncReport,
     @ApplicationContext private val context: Context,
 ) {
     private val lock = Mutex()
@@ -63,10 +64,13 @@ class KDriveTagService @Inject constructor(
             saveLocal(cfg, doc)
             try {
                 store.write(cfg.account, cfg.scope, directory(cfg), fileName(doc.device), doc.encode())
+                report.ok(KDriveSyncArea.Labels)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "labels not sent to kDrive now: ${e.javaClass.simpleName}")
+                metaDir = null
+                report.failed(KDriveSyncArea.Labels, e)
             }
         }
     }

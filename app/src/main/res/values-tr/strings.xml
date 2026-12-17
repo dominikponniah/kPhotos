@@ -9,8 +9,6 @@
     <string name="onboarding_open_settings">Ayarları aç</string>
     <string name="onboarding_finish">Galerimi aç</string>
 
-    <string name="onboarding_welcome_title">Photos for Proton\'a hoş geldin</string>
-    <string name="onboarding_welcome_subtitle">Fotoğrafların ve videoların, Proton Drive\'da uçtan uca şifreli. Uygulamayı kullanım şekline uydurmak için birkaç tercihi ayarla.</string>
 
     <string name="onboarding_backup_title">Neyin yedekleneceğini seç</string>
     <string name="onboarding_backup_subtitle">Bunu istediğin zaman Ayarlar\'dan değiştirebilirsin.</string>
@@ -19,10 +17,8 @@
     <string name="onboarding_backup_folders">Belirli klasörleri seç</string>
     <string name="onboarding_backup_folders_desc">Yalnızca sonraki ekranda seçtiğin klasörler.</string>
     <string name="onboarding_backup_nothing">Şimdilik hiçbiri</string>
-    <string name="onboarding_backup_nothing_desc">Yeni fotoğrafları yedeklemeden Proton Drive\'da zaten olanlara göz at.</string>
 
     <string name="onboarding_privacy_title">Gizlilik denetimleri</string>
-    <string name="onboarding_privacy_subtitle">Fotoğraflarının cihazdan Drive\'a nasıl gideceğini seç. Bunlara ek olarak her şey zaten şifrelenir.</string>
     <string name="onboarding_privacy_strip">Yüklerken meta verileri temizle</string>
     <string name="onboarding_privacy_strip_desc">Fotoğraflar buluta ulaşmadan önce GPS konumunu kaldır. Kamera, zaman damgası ve yazılım bilgileri isteğe bağlı. Önerilir.</string>
     <string name="onboarding_privacy_rename">Çekim tarihine göre yeniden adlandır</string>
@@ -34,13 +30,11 @@
     <string name="onboarding_notif_subtitle">Uygulama kapalıyken bile yedekleme ilerlemesini ve temizleme isteklerini görebilmek için bildirimlere izin ver.</string>
 
     <string name="onboarding_photos_title">Fotoğraflarına eriş</string>
-    <string name="onboarding_photos_subtitle">Fotoğraflarını ve videolarını şifreleyip Drive\'a yedeklemek için onlara okuma erişimi gerekir.</string>
 
     <string name="onboarding_manage_media_title">Medyayı yönet</string>
     <string name="onboarding_all_files_title">Tüm dosyalara erişim</string>
     <string name="onboarding_all_files_subtitle">Önerilir. Geri getirilen gizli fotoğraflar orijinal klasörlerine döner ve uygulama yerel dosyalarını yerinde güncelleyebilir.</string>
     <string name="permissions_title">İzinler</string>
-    <string name="permissions_intro">Photos for Proton\'un nelere erişebileceğini yönet. Her öğe neden kullanıldığını açıklar.</string>
     <string name="permissions_state_granted">İzin verildi</string>
     <string name="permissions_action_allow">İzin ver</string>
     <string name="permissions_photos_title">Fotoğraflar ve videolar</string>
@@ -57,7 +51,6 @@
     <string name="permissions_overlay_why">Ekran görüntüsü hızlı işlem çubuğunun diğer uygulamaların üzerinde görünmesini sağlar. Yalnızca Ekran görüntüsü hızlı işlemlerini açtığında kullanılır.</string>
     <string name="permissions_install_title">Güncellemeleri kur</string>
     <string name="permissions_install_why">Uygulama içinden indirdiğin uygulama güncellemelerini kurmak için.</string>
-    <string name="permissions_network_note">Ağ erişimi her zaman açıktır ve yalnızca Proton Drive ile iletişim kurmak için kullanılır.</string>
     <string name="onboarding_manage_media_subtitle">Kesinlikle önerilir. Uygulama bu cihazdaki fotoğrafları her seferinde onay istemeden düzenleyebilir, silebilir ve yeniden adlandırabilir.</string>
     <string name="onboarding_folders_include_title">Yedeklenecek klasörler</string>
     <string name="onboarding_folders_include_subtitle">Hangi klasörlerin Drive\'a yükleneceğini seç. Diğer klasörlerdeki öğeler yalnızca bu cihazda kalır.</string>
@@ -70,7 +63,6 @@
     <string name="onboarding_album_mirror_add_custom">Özel klasör adı ekle</string>
 
     <string name="onboarding_about_title">Bağımsız üçüncü taraf istemci</string>
-    <string name="onboarding_about_subtitle">Tek bir geliştirici tarafından yapıldı. Proton AG ile bağlantılı değildir. Kaynak kodu açık, GPL lisanslı, kendine ait telemetrisi yok.</string>
     <string name="onboarding_about_github_subtitle">GitHub\'da tam kaynak kodu.</string>
 
     <string name="onboarding_appearance_title">Kendine göre ayarla</string>
@@ -113,14 +105,12 @@
     <string name="metadata_editor_edit_metadata">Meta verileri düzenle</string>
     <string name="metadata_editor_date_label">Çekim tarihi</string>
     <string name="metadata_editor_source_device">Bu cihazdan</string>
-    <string name="metadata_editor_source_cloud">Proton Drive\'dan</string>
     <string name="metadata_editor_next">İleri</string>
     <string name="metadata_editor_place_label">Konum</string>
     <string name="metadata_editor_place_none">Konum yok</string>
     <string name="metadata_editor_place_search">Ülke veya şehir ara</string>
     <string name="metadata_editor_place_remove">Konumu kaldır</string>
     <string name="metadata_editor_country_search">Ülke ara</string>
-    <string name="metadata_editor_note_cloud">Bu fotoğraf, Proton Drive\'a yüklenirken sahip olduğu tarih ve konumu korur, bu yüzden bunlar burada değiştirilemez.</string>
     <string name="metadata_editor_note_shared">Bu fotoğraf seninle paylaşılan bir albümde, bu yüzden tarihi ve konumu salt okunur.</string>
     <string name="metadata_editor_note_video_place">Videoların konumu değiştirilemez.</string>
     <string name="metadata_editor_note_place_format">Konum yalnızca JPEG, PNG ve WebP fotoğraflara eklenebilir.</string>
@@ -155,16 +145,8 @@
         <item quantity="one">Seçili %2$d fotoğraftan %1$d tanesinin adında tarih var</item>
         <item quantity="other">Seçili %2$d fotoğraftan %1$d tanesinin adında tarih var</item>
     </plurals>
-    <string name="metadata_editor_cloud_replace_note">Tarihi veya konumu değiştirmek, düzeltilmiş bir kopyayı Proton Drive\'a yeniden yükler ve orijinali kaldırır.</string>
-    <string name="metadata_editor_cloud_staged_hint">Değişikliklerini Proton Drive\'da uygulamak için onay işaretine dokun.</string>
-    <string name="metadata_editor_cloud_confirm_title">Proton Drive\'da güncellensin mi?</string>
-    <plurals name="metadata_editor_cloud_confirm_body">
-        <item quantity="one">%1$d fotoğraf yeni tarih veya konumla Proton Drive\'a yeniden yüklenecek ve orijinali kaldırılacak.</item>
-        <item quantity="other">%1$d fotoğraf yeni tarih veya konumla Proton Drive\'a yeniden yüklenecek ve orijinalleri kaldırılacak.</item>
-    </plurals>
     <string name="metadata_editor_cloud_confirm_action">Güncelle</string>
     <string name="metadata_editor_cloud_progress">Güncelleniyor: %1$d / %2$d</string>
-    <string name="metadata_editor_cloud_saving_title">Proton Drive\'da güncelleniyor</string>
     <string name="metadata_editor_cloud_done_title">Bitti</string>
     <plurals name="metadata_editor_cloud_result_updated">
         <item quantity="one">%1$d fotoğraf güncellendi</item>
@@ -297,14 +279,12 @@
         <item quantity="one">%1$d gizli fotoğrafın dosyası hâlâ telefon galerisinde ve diğer uygulamalar onu görebiliyor.</item>
         <item quantity="other">%1$d gizli fotoğrafın dosyaları hâlâ telefon galerisinde ve diğer uygulamalar onları görebiliyor.</item>
     </plurals>
-    <string name="hidden_password_tip">Proton oturumunu kapatırsa yalnızca bu telefonda gizlenen fotoğrafların korunması için bir parola belirle.</string>
     <string name="hidden_folders_section">Gizli klasörler</string>
     <string name="hidden_cloud_photos_section">Gizli bulut fotoğrafları</string>
     <string name="hidden_photos_auth_prompt">Gizli fotoğraflarını görmek için kimliğini doğrula</string>
     <string name="hidden_photos_unlock">Kilidi aç</string>
     <string name="app_lock_authenticate_prompt">Devam etmek için kimliğini doğrula</string>
     <string name="hidden_no_device_lock_notice">Cihaz kilidi ayarlanmamış. Gizli Fotoğraflar korunmuyor.</string>
-    <string name="hide_cloud_copy_notice">Proton Drive\'dan hiçbir şey kaldırılmadı. Buluttaki kopyalar olduğu gibi duruyor.</string>
     <string name="hidden_empty_title">Gizli fotoğraf yok</string>
     <string name="hidden_empty_subtitle">Galeride bir fotoğrafa uzun bas ve buraya taşı</string>
     <string name="hidden_restore_failed">Bu fotoğrafın gizliliği kaldırılamadı. Hâlâ gizli.</string>
@@ -318,16 +298,7 @@
         <item quantity="one">%1$d fotoğraf Gizli Fotoğraflar\'a taşınır ve cihaz galerisinden çıkar, böylece diğer uygulamalar onu göstermez.</item>
         <item quantity="other">%1$d fotoğraf Gizli Fotoğraflar\'a taşınır ve cihaz galerisinden çıkar, böylece diğer uygulamalar onları göstermez.</item>
     </plurals>
-    <plurals name="hide_confirm_cloud_copy">
-        <item quantity="one">%1$d fotoğrafın Proton Drive kopyası olduğu gibi kalır ve fotoğrafı geri getirmek onu bu kopyaya yeniden bağlar.</item>
-        <item quantity="other">%1$d fotoğrafın Proton Drive kopyaları olduğu gibi kalır ve fotoğrafları geri getirmek onları bu kopyalara yeniden bağlar.</item>
-    </plurals>
-    <plurals name="hide_confirm_cloud_only">
-        <item quantity="one">%1$d fotoğraf yalnızca Proton Drive\'da, bu yüzden telefonda taşınacak bir şey yok. Fotoğraf yalnızca bu uygulama içinde gizlenir.</item>
-        <item quantity="other">%1$d fotoğraf yalnızca Proton Drive\'da, bu yüzden telefonda taşınacak bir şey yok. Fotoğraflar yalnızca bu uygulama içinde gizlenir.</item>
-    </plurals>
     <string name="hide_confirm_counting">Bu klasördekiler kontrol ediliyor.</string>
-    <string name="hidden_delete_selected_body">Silme işlemi gizli kopyaları bu cihazdan kalıcı olarak kaldırır. Proton Drive kopyaları olduğu gibi kalır.</string>
     <plurals name="hidden_delete_failed_some">
         <item quantity="one">%1$d fotoğraf silinemedi. Hâlâ gizli.</item>
         <item quantity="other">%1$d fotoğraf silinemedi. Hâlâ gizliler.</item>
@@ -543,7 +514,6 @@
     <string name="delete_consent_text">Bunları bu cihazdan temizlemek için dokun.</string>
 
     <string name="sync_worker_channel_name">Fotoğraf yedekleme</string>
-    <string name="sync_worker_channel_desc">Fotoğraflar Proton Drive\'a yedeklenirken ilerlemeyi gösterir.</string>
     <string name="sync_worker_notification_title">Fotoğraflar yedekleniyor…</string>
     <string name="sync_worker_notification_progress">%1$d / %2$d yüklendi</string>
     <string name="sync_worker_notification_checking">Yeni fotoğraflar denetleniyor…</string>
@@ -573,21 +543,17 @@
     <string name="model_download_preparing">Hazırlanıyor…</string>
     <string name="model_download_stop">Durdur</string>
     <string name="ml_sync_channel_name">Yüz ve arama verileri</string>
-    <string name="ml_sync_channel_desc">Yüz ve arama verileri Proton Drive\'a kaydedilirken veya oradan geri yüklenirken ilerlemeyi gösterir.</string>
     <string name="ml_sync_save_title">Yüz ve arama verileri Drive\'a kaydediliyor…</string>
     <string name="ml_sync_restore_title">Yüz ve arama verileri Drive\'dan geri yükleniyor…</string>
 
-    <string name="delete_album_container_warning">Bu işlem albümü siler ama fotoğrafların Proton Drive\'da kalır.</string>
     <string name="delete_button_permanently">Kalıcı olarak sil</string>
     <string name="delete_multi_mixed_msg">Hangi kopyaların kaldırılacağını seç.</string>
     <string name="delete_multi_remove_device">Cihazdan kaldır</string>
-    <string name="delete_multi_remove_device_desc">Proton Drive yedeği korunur</string>
     <string name="delete_multi_move_trash">Çöp kutusuna taşı</string>
     <string name="delete_multi_move_trash_desc">Yakın zamanda silinenlere taşınır, 30 gün boyunca kurtarılabilir</string>
     <string name="delete_multi_remove_cloud">Buluttan kaldır</string>
     <string name="delete_multi_remove_cloud_desc">Bu cihazda kalır, yedek Drive çöp kutusuna taşınır</string>
     <string name="delete_multi_move_trash_everywhere">Her yerde çöp kutusuna taşı</string>
-    <string name="delete_multi_move_trash_everywhere_desc">Cihazın ve Proton Drive\'ın çöp kutusuna taşınır</string>
     <string name="delete_frees_note">(~%1$s yer açar)</string>
     <string name="delete_multi_drive_trash">Drive çöp kutusuna taşı</string>
     <string name="delete_multi_drive_trash_desc">Drive\'ın yakın zamanda silinenlerine taşınır, kurtarılabilir</string>
@@ -649,10 +615,6 @@
     <string name="sign_out_vault_move_zip_desc">Bu telefonda kalırlar ve İndirilenler klasöründe parola korumalı bir zip dosyasına konurlar.</string>
     <string name="settings_account_storage">Drive depolama alanı</string>
     <string name="settings_account_links">Hızlı bağlantılar</string>
-    <string name="settings_account_link_manage">Hesabı yönet</string>
-    <string name="settings_account_link_manage_desc">proton.me üzerinde plan, faturalandırma, gizlilik ve telemetri ayarları.</string>
-    <string name="settings_account_link_drive_web">Proton Drive\'ı web\'de aç</string>
-    <string name="settings_account_link_drive_web_desc">Fotoğraflarına ve dosyalarına drive.proton.me adresinden göz at.</string>
     <string name="cancel">İptal</string>
     <string name="settings_language_system">Sistem varsayılanı</string>
     <string name="settings_fullres_wifi_only">Tam çözünürlük yalnızca Wi‑Fi ile</string>
@@ -684,15 +646,10 @@
     <string name="settings_recently_deleted_subtitle_singular">1 fotoğraf · son 30 gün içinde silindi</string>
     <string name="settings_recently_deleted_empty">Boş</string>
     <string name="trash_section_device">Bu cihazda</string>
-    <string name="trash_section_cloud">Proton Drive\'da</string>
     <string name="trash_cloud_empty">Bulut çöp kutusu boş</string>
     <string name="trash_cloud_error">Bulut çöp kutusu yüklenemedi</string>
     <string name="trash_cloud_retry">Tekrar dene</string>
     <string name="trash_cloud_empty_confirm_title">Bulut çöp kutusu boşaltılsın mı?</string>
-    <plurals name="trash_cloud_empty_confirm_message">
-        <item quantity="one">%1$d fotoğraf Proton Drive\'dan kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</item>
-        <item quantity="other">%1$d fotoğraf Proton Drive\'dan kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.</item>
-    </plurals>
     <string name="trash_cloud_empty_confirm_action">Boşalt</string>
     <plurals name="trash_cloud_restore_done">
         <item quantity="one">%1$d fotoğraf geri yüklendi</item>
@@ -719,7 +676,6 @@
     <string name="trash_restore_device_message">Cihazının galerisine geri yüklenecekler.</string>
     <string name="trash_delete_forever_message">Geri alınamaz. Fotoğraflar bu cihazdan kalıcı olarak kaldırılacak.</string>
     <string name="trash_delete_forever_confirm">Kalıcı olarak sil</string>
-    <string name="trash_restore_cloud_message">Proton Drive fotoğraf akışına geri taşınacaklar.</string>
     <plurals name="trash_restore_title">
         <item quantity="one">%1$d fotoğraf geri yüklensin mi?</item>
         <item quantity="other">%1$d fotoğraf geri yüklensin mi?</item>
@@ -730,7 +686,6 @@
     </plurals>
     <string name="settings_recently_deleted_subtitle_device_cloud">Cihazda %1$d · Drive\'da %2$d</string>
     <string name="settings_backup_size">Bu cihazdan eşitlenen: %s</string>
-    <string name="settings_storage_proton">Proton Drive</string>
     <string name="settings_storage_device">Bu cihazda</string>
     <string name="settings_storage_app_cache">Uygulama önbelleği</string>
     <string name="settings_storage_device_free">%1$s boş / %2$s toplam</string>
@@ -743,7 +698,6 @@
     <string name="settings_offline_storage_title">Çevrimdışı fotoğraflar</string>
     <string name="settings_offline_storage_subtitle">Bu uygulamaya özel tutulur, galerinde görünmez</string>
     <string name="settings_offline_storage_clear_dialog_title">Çevrimdışı fotoğraflar temizlensin mi?</string>
-    <string name="settings_offline_storage_clear_dialog_message">Çevrimdışı fotoğraflar bu cihazdan silinecek (%s). Proton Drive\'da kalırlar.</string>
     <string name="settings_storage_refresh">Depolama alanını yenile</string>
     <string name="settings_section_settings">Ayarlar</string>
     <string name="settings_section_extras">Ekstralar</string>
@@ -782,7 +736,6 @@
     <string name="settings_ai_face_remove_confirm">Kaldır</string>
     <string name="settings_ai_face_remove_keep">Koru</string>
     <string name="settings_ai_face_remove_confirm_title">Emin misin?</string>
-    <string name="settings_ai_face_remove_confirm_message">Bu işlem yüz modelini ve tanınan tüm yüzleri ve adları bu cihazdan kaldırır. Proton Drive\'a yedeklenen kopya korunur.</string>
     <string name="settings_ai_semantic">Fotoğrafta ne olduğuna göre ara</string>
     <string name="settings_ai_semantic_desc">Fotoğrafları içinde ne olduğunu tarif ederek bul</string>
     <string name="settings_ai_semantic_downloading">İndiriliyor…</string>
@@ -848,11 +801,6 @@
     <string name="settings_ai_indexing_paused_not_charging">Duraklatıldı, şarj cihazı bekleniyor</string>
     <string name="settings_ai_indexing_paused_desc">Devam ettirene kadar fotoğraflar yüzler için taranmaz.</string>
     <string name="settings_ai_indexing_wifi_desc">Kalan fotoğraflar yalnızca Drive\'da ve Wi-Fi ile indirilir. Mobil veriyle devam etmek için “%1$s” ayarını kapat.</string>
-    <string name="sdk_settings_title">Proton Drive SDK</string>
-    <string name="sdk_settings_row_desc">Uygulamanın bazı bölümleri Proton\'un Drive SDK\'sı üzerinden çalışır</string>
-    <string name="sdk_settings_intro">Bu anahtarlar uygulamanın bazı bölümlerini uygulamanın kendi kodu yerine Proton\'un Drive SDK\'sı üzerinden çalıştırır. SDK başarısız olursa uygulama aynı işi her zamanki yoldan yapar, böylece hiçbir şey kaybolmaz.</string>
-    <string name="sdk_info_title">Proton Drive SDK açık</string>
-    <string name="sdk_info_on">Yüklemeler, indirmeler, albümler, küçük resimler ve uygulamanın diğer bölümleri artık Proton\'un resmi Drive SDK\'sı üzerinden çalışıyor. Bu sürüm onu senin için açar.</string>
     <string name="sdk_info_fallback">SDK bir işi yapamazsa uygulama bunu kendi yoluyla yapar, böylece hiçbir şey kaybolmaz.</string>
     <string name="sdk_info_turn_off">Her bölümü “%1$s” altından ayrı ayrı kapatabilirsin.</string>
     <string name="sdk_info_ok">Tamam</string>
@@ -895,7 +843,6 @@
     <string name="settings_ml_drive_restore">Drive\'dan geri yükle</string>
     <string name="settings_face_file_link">Eski bir sürümle kaydedilen yüzleri yükle</string>
     <string name="settings_face_file_title">Eski bir sürümden yüzler</string>
-    <string name="settings_face_file_msg">2.5.0 ve önceki sürümler yüzleri “Yüz dizinini dışa aktar” ile photosforproton-faces.ppfi adlı bir dosyaya kaydediyordu. Bu dosya sendeyse buradan seç, içindeki yüzler ve adlar geri gelir. Mevcut yüzlerin korunur. Daha yeni kayıtlar Drive\'da, “Drive\'dan geri yükle” altındadır.</string>
     <string name="settings_ai_import_choose">Seç</string>
     <string name="settings_ai_import_done">%1$d yüz, %2$d kişi içe aktarıldı.</string>
     <string name="settings_ai_import_reattach">Bu dizin farklı bir modelle oluşturuldu. İçindeki %1$d ad, fotoğraflar tarandıkça geri gelir.</string>
@@ -957,7 +904,6 @@
     <string name="settings_ai_clear">Yüz verilerini temizle</string>
     <string name="settings_ai_clear_confirm_title">Yüz verileri temizlensin mi?</string>
     <string name="settings_ai_clear_confirm_msg">Bu işlem bulunan tüm kişileri ve tüm yüz verilerini kaldırır. Fotoğrafların etkilenmez. Yüzler, dizinleme bir sonraki çalıştığında yeniden algılanır.</string>
-    <string name="settings_ai_clear_where_msg">Yüz verilerinin Proton Drive\'da da yedeği var.\n\nYalnızca bu telefonda: burada silinir ve hemen Drive\'dan geri gelir.\n\nHer yerde: burada, Proton Drive\'da ve diğer cihazlarında silinir ve yüz tanıma her birinde kapanır. Fotoğrafların etkilenmez.</string>
     <string name="settings_ai_clear_here">Yalnızca bu telefonda</string>
     <string name="settings_ai_clear_everywhere">Her yerde</string>
     <string name="settings_privacy">Gizlilik</string>
@@ -1056,7 +1002,6 @@
     <string name="timeline_filter_albums_header">Drive albümleri</string>
     <string name="timeline_filter_more_settings">Diğer ayarlar</string>
     <string name="settings_telemetry">Telemetri</string>
-    <string name="settings_telemetry_desc">Proton hesap ayarların tarafından yönetilir. Değiştirmek için account.proton.me adresini aç.</string>
     <string name="settings_telemetry_on">Açık</string>
     <string name="settings_telemetry_off">Kapalı</string>
     <string name="settings_telemetry_checking">Denetleniyor…</string>
@@ -1182,14 +1127,11 @@
     <string name="language_section">Görüntüleme dili</string>
 
     <string name="about_title">Hakkında</string>
-    <string name="about_app_title_quoted">Photos for Proton</string>
     <string name="about_section_author">Geliştirici</string>
     <string name="about_section_source">Kaynak kodu</string>
     <string name="about_section_built_with">Kullanılan teknolojiler</string>
     <string name="about_section_disclaimer">Sorumluluk reddi</string>
     <string name="about_version">Sürüm %1$s (derleme %2$d)</string>
-    <string name="about_description">Android için resmi olmayan Proton Drive Photos istemcisi. Açık kaynaklı ve uçtan uca şifreli.</string>
-    <string name="about_disclaimer">Proton AG ile bağlantılı değildir. Proton, Proton Drive ve Proton Photos, Proton AG\'nin ticari markalarıdır. Photos for Proton, herkese açık belgelenmiş Drive API\'sine göre geliştirilmiş, resmi olmayan üçüncü taraf bir istemcidir.</string>
     <string name="about_author_subtitle">Yaratıcı ve bakımcı</string>
     <string name="about_support_title">Bana bir kahve ısmarla</string>
     <string name="about_support_subtitle">Uygulamayı ve geliştirilmesini destekle</string>
@@ -1198,7 +1140,6 @@
     <string name="about_license_title">GPL-3.0 Lisansı</string>
     <string name="about_license_subtitle">GNU GPL v3 kapsamında özgür yazılım, LICENSE dosyasına bak</string>
     <string name="about_lib_android_drive">Drive API referans uygulaması</string>
-    <string name="about_lib_protoncore">Kimlik doğrulama, şifreleme ve ağ SDK\'sı</string>
     <string name="about_lib_compose">Google\'ın bildirimsel arayüz araç seti</string>
     <string name="about_lib_hilt">Bağımlılık enjeksiyonu</string>
     <string name="about_lib_coil">Görsel yükleme kitaplığı</string>
@@ -1212,13 +1153,10 @@
     <string name="faq_title">Sık sorulan sorular</string>
     <string name="faq_settings_entry">SSS</string>
     <string name="faq_q_cloud_icons">Bulut simgeleri ne anlama geliyor?</string>
-    <string name="faq_a_cloud_icons">Yeşil bulut, fotoğrafın Proton Drive\'a yedeklendiği ve hâlâ bu cihazda olduğu anlamına gelir. Beyaz bulut, fotoğrafın yalnızca Proton Drive\'da olduğu, bu cihazda olmadığı anlamına gelir. Simge yoksa fotoğraf yalnızca bu cihazdadır ve henüz yedeklenmemiştir.</string>
     <string name="faq_q_backup">Yedekleme nasıl çalışır?</string>
     <string name="faq_a_backup">Yedekleme açıkken yeni fotoğraflar ve videolar otomatik olarak yedeklenir. Ayarlamak için \"%3$s\" sekmesinin sağ üstündeki yuvarlak düğmeye dokun ve \"%1$s\" bölümünü aç, örneğin \"%2$s\" ile.</string>
     <string name="faq_q_albums">Albümler nedir ve klasör yansıtma ne işe yarar?</string>
-    <string name="faq_a_albums">Albümler fotoğrafları Proton Drive\'da gruplar. \"%1$s\" içinde, \"%2$s\" altında her klasörün bir \"%3$s\" kutusu vardır. İşaretlersen klasör yedeklenirken Drive\'da eşleşen bir albüm alır.</string>
     <string name="faq_q_mirror_local">\"%1$s\" ne yapar?</string>
-    <string name="faq_a_mirror_local">Uygulama bir fotoğrafı yedeklerken meta verilerini temizlediğinde veya yeniden adlandırdığında, aynı değişiklikleri telefonundaki orijinale de uygular, böylece yerel dosya ile yedeklenen kopya aynı kalır. Yalnızca bu uygulamanın bundan sonra yedeklediği fotoğraflara uygulanır ve Proton Drive web\'de yaptığın düzenlemeleri telefonuna geri çekmez.</string>
     <string name="faq_q_existing">Uygulama mevcut fotoğraflarımı değiştirir mi?</string>
     <string name="faq_a_existing">Hayır. Meta veri değişiklikleri yalnızca uygulama bir fotoğrafı yedeklerken yapılır ve yalnızca meta veri temizlemeyi veya yerel yansıtmayı açtıysan. Telefonundaki mevcut fotoğraflar, fotoğraf başına bir işlem seçmediğin sürece olduğu gibi bırakılır.</string>
     <string name="faq_section_backup">Yedekleme</string>
@@ -1227,27 +1165,19 @@
     <string name="faq_q_folders">Hangi klasörlerin yedekleneceğini nasıl seçerim?</string>
     <string name="faq_a_folders">\"%4$s\" sekmesinin sağ üstündeki yuvarlak düğmeye dokun ve \"%1$s\" bölümünü aç. \"%2$s\" seçeneğini aç ya da klasörleri \"%3$s\" altında tek tek seç.</string>
     <string name="faq_q_free_space">Telefonda nasıl yer açarım?</string>
-    <string name="faq_a_free_space">Proton Drive\'da zaten olan fotoğraflar telefondan kaldırılabilir. \"%2$s\" içinde \"%1$s\" seçeneğini aç ya da fotoğrafları seç, silmeye dokun ve \"%3$s\" seçeneğini seç. Drive\'daki kopya kalır.</string>
     <string name="faq_q_album_create">Nasıl albüm oluşturur ve fotoğraf eklerim?</string>
     <string name="faq_a_album_create">\"%1$s\" sekmesinde \"%2$s\" düğmesine dokun (artılı klasör). Fotoğraf eklemek için onları zaman çizelgesinde seç ve \"%3$s\" seçeneğine dokun ya da albümü açıp menüsünden \"%4$s\" seçeneğini seç.</string>
     <string name="faq_q_album_share">Bir albümü nasıl paylaşırım?</string>
-    <string name="faq_a_album_share">Albümü aç, menüsüne dokun ve \"%1$s\" seçeneğini seç. Kişileri e-postayla görüntüleyici veya düzenleyici olarak davet et. Proton hesabı olmayan biri e-postayla davet alır. Seninle paylaşılan albümler \"%3$s\" sekmesinde, \"%2$s\" altındadır.</string>
     <string name="faq_q_album_contribute">Benimle paylaşılan bir albüme fotoğraf ekleyebilir miyim?</string>
     <string name="faq_a_album_contribute">Evet, düzenleme iznin varsa. Fotoğrafları kendi albümüne eklediğin gibi ekle. Albüm, sahibinin depolama alanından düşen bir kopya alır ve orijinalin olduğu yerde kalır.</string>
     <string name="faq_q_folders_albums">Klasörler ile albümler arasındaki fark nedir?</string>
-    <string name="faq_a_folders_albums">Albümler Proton Drive\'dadır. Klasörler bu telefondaki klasörlerdir, örneğin Camera veya Screenshots, ve \"%1$s\" etiketi taşır. \"%4$s\" sekmesindeki filtre \"%2$s\" veya \"%3$s\" ile yalnızca bir türü gösterir.</string>
     <string name="faq_q_album_delete">Fotoğrafları kaldırınca veya silince ne olur?</string>
-    <string name="faq_a_album_delete">\"%1$s\" fotoğrafları yalnızca albümden çıkarır, zaman çizelgende kalırlar. Silinen bir fotoğraf \"%2$s\" bölümüne gider ve oradan geri yükleyebilirsin. Bir albümü silersen fotoğrafları Proton Drive\'da kalır.</string>
     <string name="faq_q_where_ml">Yüzleri, aramayı ve Metni kopyala özelliğini nerede açarım?</string>
     <string name="faq_a_where_ml">\"%3$s\" sekmesinin sağ üstündeki yuvarlak düğmeye, ardından \"%1$s\" > \"%2$s\" bölümüne dokun. Her özelliğin kendi anahtarı vardır ve modelini bir kez indirir. Her şey bu telefonda çalışır.</string>
     <string name="faq_q_where_lock">Uygulama kilidi ve gizli fotoğraflar nerede?</string>
     <string name="faq_a_where_lock">\"%1$s\" > \"%2$s\" içinde \"%3$s\" ve \"%4$s\" bulunur. Fotoğrafları gizlemek için onları seç ve \"%5$s\" seçeneğini seç.</string>
     <string name="faq_q_where_drive">Yüzler, etiketler ve gizli öğeler diğer cihazlarıma nasıl ulaşır?</string>
-    <string name="faq_a_where_drive">\"%1$s\" içinde, \"%2$s\" altında \"%3$s\" seçeneğini aç. Yüzler ve adlar, arama dizini, etiketler ve gizli öğeler Proton Drive\'a kaydedilir ve masaüstü uygulaması dahil diğer cihazlarında aynı kalır. Tema ve renkler hepsinde aynıdır, diğer ayarlar telefonların arasında paylaşılır ve yeniden kurulumdan sonra geri gelir.</string>
     <string name="faq_q_where_trash">Silinen fotoğraflar nereye gider?</string>
-    <string name="faq_a_where_trash">\"%1$s\" bölümüne. \"%2$s\" sekmesinin sağ üstündeki yuvarlak düğmeyle açabilirsin. Telefondan ve Proton Drive\'dan silinen fotoğraflar orada bekler ve geri yüklenebilir.</string>
-    <string name="faq_q_no_account">Uygulamayı Proton hesabı olmadan kullanabilir miyim?</string>
-    <string name="faq_a_no_account">Evet. Giriş ekranında \"%1$s\" seçeneğini seç. Göz atma, düzenleme, klasörler, gizli fotoğraflar, yüzler ve arama bu telefonda çalışır. Proton Drive\'a yedekleme için hesap gerekir.</string>
 
     <string name="albums_new_album">Yeni albüm</string>
     <string name="albums_create_album">Albüm oluştur</string>
@@ -1264,11 +1194,9 @@
     <string name="album_download_notification_progress">%1$d / %2$d</string>
     <string name="album_download_notification_cancel">İptal</string>
     <string name="metadata_edit_channel_name">Fotoğraf ayrıntı değişiklikleri</string>
-    <string name="metadata_edit_channel_desc">Fotoğraf ayrıntı değişiklikleri Proton Drive\'a kaydedilirken ilerlemeyi gösterir.</string>
     <string name="metadata_edit_notification_title">Fotoğraf ayrıntıları kaydediliyor…</string>
     <string name="metadata_edit_notification_progress">%1$d / %2$d</string>
     <string name="import_channel_name">Fotoğraf içe aktarma</string>
-    <string name="import_channel_desc">Fotoğraflar Proton Drive\'a içe aktarılırken ilerlemeyi gösterir.</string>
     <string name="import_notification_title">Fotoğraflar içe aktarılıyor…</string>
     <string name="import_notification_progress">%1$d / %2$d</string>
     <string name="import_notification_done_title">İçe aktarma tamamlandı</string>
@@ -1276,8 +1204,6 @@
     <string name="import_stage_notification_title">İçe aktarma hazırlanıyor…</string>
     <string name="import_stage_progress">%1$d / %2$d</string>
     <string name="import_title">Fotoğrafları içe aktar</string>
-    <string name="import_row_desc">Bir Google Photos veya Ente dışa aktarımını ya da herhangi bir fotoğraf zip\'ini Proton Drive\'a getir</string>
-    <string name="import_explainer">Bir Google Takeout veya Ente dışa aktarımını ya da Dropbox indirmesi gibi herhangi bir fotoğraf .zip\'ini veya klasörünü içe aktar. Fotoğrafların özgün tarihi ve konumuyla doğrudan Proton Drive\'a yüklenir, galerine eklenmez.</string>
     <string name="import_choose_zip">.zip seç</string>
     <string name="import_choose_folder">Klasör seç</string>
     <string name="import_scanning">Dışa aktarım okunuyor…</string>
@@ -1352,10 +1278,6 @@
     <string name="import_confirm_title">Drive\'a içe aktarılsın mı?</string>
     <string name="import_confirm_button">İçe aktar</string>
     <string name="import_confirm_albums_only">Seçili fotoğraflar kendi albümlerine eklenecek.</string>
-    <plurals name="import_confirm_message">
-        <item quantity="one">%1$d fotoğraf Proton Drive\'ına yüklenecek.</item>
-        <item quantity="other">%1$d fotoğraf Proton Drive\'ına yüklenecek.</item>
-    </plurals>
     <string name="import_history_delete_title">İçe aktarma kaydını sil</string>
     <string name="import_history_delete_message">Bu işlem kaydı, geri alma seçeneğiyle birlikte Son içe aktarmalar listesinden kaldırır. İçe aktarılan fotoğraflar ve albümler Drive\'ında kalır.</string>
     <string name="import_history_delete_confirm">Sil</string>
@@ -1393,8 +1315,6 @@
         <item quantity="one">%d albüm gizlensin mi?</item>
         <item quantity="other">%d albüm gizlensin mi?</item>
     </plurals>
-    <string name="albums_bulk_hide_message">Albümler ve fotoğrafları diğer tüm görünümlerden kalkar ve yalnızca Gizli bölümünden açılır. Proton Drive\'da hiçbir şey değişmez.</string>
-    <string name="albums_bulk_hide_message_one">Albüm ve fotoğrafları diğer tüm görünümlerden kalkar ve yalnızca Gizli bölümünden açılır. Proton Drive\'da hiçbir şey değişmez.</string>
     <string name="albums_bulk_hide_label">Gizle</string>
     <plurals name="albums_bulk_hidden">
         <item quantity="one">%d albüm gizlendi</item>
@@ -1609,7 +1529,6 @@
     <string name="viewer_video_hold_speed">%1$s×</string>
     <string name="viewer_pause_slideshow">Slayt gösterisini duraklat</string>
 
-    <string name="widget_description">Photos for Proton, fotoğraflarını ana ekranda gösterir</string>
     <string name="widget_setup_title">Fotoğraf widget\'ı</string>
     <string name="widget_setup_subtitle">Fotoğrafların ana ekranında nasıl görüntüleneceğini yapılandır.</string>
     <string name="widget_section_choose_album">Albüm seç</string>
@@ -1802,8 +1721,6 @@
     <string name="update_verification_failed">Güncelleme doğrulanamadı, bu yüzden yüklenmedi. Lütfen tekrar dene.</string>
     <string name="network_error_offline">Çevrimdışısın. Bağlantı geri geldiğinde tekrar dene.</string>
     <string name="network_error_transient">Bağlantı başarısız oldu. Daha sonra tekrar dene.</string>
-    <string name="cd_status_backed_up_device">Proton Drive ve cihaz</string>
-    <string name="cd_status_cloud_only">Yalnızca Proton Drive</string>
     <string name="cd_status_hidden_local">Bu cihazda gizli</string>
     <string name="cd_status_backed_up">Yedeklendi</string>
     <string name="cd_status_all_selected_in_album">Seçili tüm fotoğraflar bu albümde</string>
@@ -1846,7 +1763,6 @@
     <string name="share_backup_some_unreadable">Drive\'a yedekleniyor. %2$d öğeden %1$d tanesi okunamadı ve atlandı</string>
     <string name="share_backup_saved_to_phone">Telefona kaydedildi, Drive\'a yedekleniyor</string>
     <string name="upload_confirm_title">Drive\'a yüklensin mi?</string>
-    <string name="upload_confirm_message">Seçili %1$d öğe Proton Drive\'ına yedeklensin mi?</string>
     <string name="upload_action_short">Yükle</string>
     <string name="device_folder_added_to_album">Albüme eklendi</string>
     <string name="device_folder_hiding_fmt">Gizleniyor %1$d / %2$d</string>
@@ -1859,7 +1775,6 @@
     <string name="device_folder_exclude_from_backup">Yedeklemeden hariç tut</string>
     <string name="device_folder_hide_from_timeline">Zaman tünelinden gizle</string>
     <string name="device_folder_hide_card">Klasörü gizle</string>
-    <string name="device_folder_hide_card_sub">Klasörü Albümler\'den çıkarır ve fotoğraflarını cihaz galerisinden çıkarıp Gizli fotoğraflar\'a taşır, böylece diğer uygulamalar onları göstermez. Proton Drive kopyaları olduğu gibi kalır.</string>
     <string name="device_folder_unhide">Klasörü göster</string>
     <string name="device_folder_delete">Klasörü sil</string>
     <string name="device_folder_delete_confirm_title">Bu klasör silinsin mi?</string>
@@ -1872,7 +1787,6 @@
     <string name="sync_folders_add_row_title">Ada göre klasör ekle</string>
     <string name="sync_folders_add_dialog_name_hint">Klasör adı</string>
     <string name="sync_folders_title">Yedekleme klasörleri</string>
-    <string name="sync_folders_description">Proton Drive\'a yedeklenecek klasörleri seç. Seçili klasörler eşitleme sırasında otomatik olarak yüklenir.</string>
     <string name="sync_folders_count_selected">%2$d klasörden %1$d tanesi seçili</string>
     <string name="sync_folders_add_action">Klasör ekle</string>
     <string name="sync_folders_add_row_subtitle">Bir klasörü önceden tanımla, böylece içine gelecek fotoğraflar otomatik olarak yedeklenir</string>
@@ -1914,7 +1828,6 @@
     <string name="upload_status_failed">Başarısız</string>
     <string name="sync_deferred_waiting_wifi">Wi-Fi bekleniyor</string>
     <string name="sync_deferred_preparing">Yedekleme hazırlanıyor…</string>
-    <string name="sync_deferred_storage_full">Proton Drive dolu. Yer açılana kadar yedekleme durduruldu.</string>
     <string name="rename_sheet_title">Dosyayı yeniden adlandır</string>
     <string name="rename_sheet_subtitle_cloud">Yeni adın bulut fotoğrafına nasıl uygulanacağını seç.</string>
     <string name="rename_sheet_subtitle_local">Yeni adın bu cihazda nasıl uygulanacağını seç.</string>
@@ -1994,18 +1907,12 @@
     <string name="people_display_settings">Görünüm</string>
     <string name="people_follow_albums">Albümler sekmesiyle aynı</string>
     <string name="people_follow_albums_desc">Kişileri Albümler sekmesinin görünümü ve kapak boyutuyla gösterir</string>
-    <string name="drive_backup_section">Proton Drive\'a yedekle</string>
-    <string name="drive_backup_switch_title">Proton Drive\'a yedekle</string>
     <string name="drive_backup_switch_desc">Yüzleri, aramayı, etiketleri, gizli öğeleri ve ayarları Drive\'a kaydeder ve bilgisayarının veya diğer telefonlarının kaydettiklerini getirir, böylece başka bir cihazda yapılan yüz tanıma veya arama burada da görünür. Kendiliğinden çalışır.</string>
     <string name="drive_backup_sync_now">Şimdi eşitle</string>
-    <string name="drive_backup_turn_on_title">Proton Drive\'a yedekleme açılsın mı?</string>
-    <string name="drive_backup_turn_on_msg">Başka bir telefonda bunun için Photos for Proton 2.6.0 veya daha yenisi, bir bilgisayarda ise Photos for Proton desktop 1.3.0 veya daha yenisi gerekir. Eski bir sürüm bu telefonun kaydettiklerine dokunmaz ve kendi verilerini olduğu gibi tutar.</string>
     <string name="drive_backup_turn_on">Aç</string>
-    <string name="drive_backup_prompt_title">Proton Drive\'a yedeklensin mi?</string>
     <string name="drive_backup_prompt_faces">Yüz grupları ve adlar</string>
     <string name="drive_backup_prompt_search">Arama dizini ve fotoğraflarda bulunan metin</string>
     <string name="drive_backup_prompt_rest">Etiketler, gizli öğeler ve ayarlar</string>
-    <string name="drive_backup_prompt_note">Şifreli ve yalnızca kendi Drive\'ında. Ayarlar\'dan kapatabilirsin.</string>
     <string name="drive_backup_prompt_not_now">Şimdi değil</string>
     <string name="drive_copies_row">Drive\'daki yedekler</string>
     <string name="drive_copies_row_desc">Hangi cihaz neyi ne zaman kaydetti</string>
@@ -2015,13 +1922,10 @@
     <string name="drive_copies_stale">30 günden uzun süredir güncellenmedi</string>
     <string name="drive_copies_trash">Çöp kutusuna taşı</string>
     <string name="drive_copies_trash_title">Bu cihazın yedeği çöp kutusuna taşınsın mı?</string>
-    <string name="drive_copies_trash_msg">%s: Proton Drive\'daki yüzleri, arama dizini, etiketleri ve gizli listesi Drive çöp kutusuna gider ve oradan geri yüklenebilir. O cihaz yeniden yedeklerse yeni bir kopya kaydeder.</string>
     <string name="drive_copies_loading">Drive\'daki yedekler okunuyor…</string>
     <string name="drive_copies_failed">Drive\'daki yedekler okunamadı</string>
     <string name="drive_copies_empty">Drive\'a henüz bir şey kaydedilmedi</string>
     <string name="drive_copies_trash_failed">Çöp kutusuna taşınamadı</string>
-    <string name="sign_out_dialog_drive_kept">Otomatik yedekleme açıkken yüzler, adlar, etiketler ve gizli öğeler Proton Drive\'da kalır ve tekrar oturum açtığında geri gelir.</string>
-    <string name="shared_backup_syncing">Proton Drive ile eşitleniyor</string>
     <string name="shared_backup_last">Son eşitleme: %1$s</string>
     <string name="shared_backup_never">Henüz eşitlenmedi</string>
     <string name="shared_backup_failed">Eşitleme başarısız, daha sonra yeniden denenecek</string>
@@ -2042,7 +1946,6 @@
     <string name="viewer_meta_row_date">Tarih</string>
     <string name="viewer_meta_row_size">Boyut</string>
     <string name="viewer_meta_row_size_device">Cihazdaki boyut</string>
-    <string name="viewer_meta_row_size_drive">Proton Drive\'daki boyut</string>
     <string name="viewer_meta_row_type">Tür</string>
     <string name="viewer_meta_row_resolution">Çözünürlük</string>
     <string name="viewer_meta_row_duration">Süre</string>
@@ -2077,8 +1980,6 @@
     <string name="viewer_meta_orientation_90_cw">Saat yönünde 90° döndürülmüş</string>
     <string name="viewer_meta_orientation_90_ccw">Saat yönünün tersine 90° döndürülmüş</string>
     <string name="viewer_meta_source_device_only">Yalnızca bu cihazda</string>
-    <string name="viewer_meta_source_backed_up">Proton Drive ve cihaz</string>
-    <string name="viewer_meta_source_cloud">Yalnızca Proton Drive</string>
     <string name="viewer_meta_strip">Temizle</string>
     <string name="viewer_meta_all_details">Tüm ayrıntılar</string>
     <string name="details_adjust">Ayarla</string>
@@ -2129,7 +2030,6 @@
         <item quantity="one">Bir fotoğrafa en fazla %1$d etiket eklenebilir</item>
         <item quantity="other">Bir fotoğrafa en fazla %1$d etiket eklenebilir</item>
     </plurals>
-    <string name="label_first_use_note">Etiketler uygulamanın içinde kaydedilir. Proton Drive\'ın kendi etiketleri yoktur.</string>
     <string name="label_bulk_action">Etiket ekle</string>
     <string name="label_bulk_hint">Etiketler, virgülle ayrılmış</string>
     <string name="label_bulk_confirm">Ekle</string>
@@ -2146,7 +2046,6 @@
     <string name="label_settings_desc">Etiketlerini yeniden adlandır, birleştir veya kaldır</string>
     <string name="label_settings_empty">Henüz etiket yok. Bir fotoğrafın ayrıntılarından ekle.</string>
     <string name="label_sync_channel_name">Etiket yedekleme</string>
-    <string name="label_sync_channel_desc">Etiketler Proton Drive\'a kaydedilirken veya oradan geri yüklenirken ilerlemeyi gösterir.</string>
     <string name="label_sync_save_title">Etiketler Drive\'a kaydediliyor…</string>
     <string name="label_sync_restore_title">Etiketler Drive\'dan geri yükleniyor…</string>
     <string name="label_backup_step_encrypting">Etiketler şifreleniyor…</string>
@@ -2211,8 +2110,6 @@
 
     <string name="viewer_delete_title_local">Fotoğraf silinsin mi?</string>
     <string name="viewer_delete_title_synced">Fotoğraf kaldırılsın mı?</string>
-    <string name="viewer_delete_title_cloud">Proton Drive\'dan silinsin mi?</string>
-    <string name="viewer_delete_vault_body">Silmek, gizli kopyayı bu cihazdan kalıcı olarak kaldırır. Proton Drive\'daki kopya olduğu gibi kalır.</string>
     <string name="viewer_delete_vault_failed">Bu fotoğraf silinemedi</string>
 
     <string name="viewer_error_loading_photo">Fotoğraf yüklenirken hata oluştu</string>
@@ -2302,13 +2199,11 @@
     <string name="whats_new_250_faces_title">Yüz tanıma</string>
     <string name="whats_new_250_faces_body">Fotoğraflarındaki kişileri bul ve adlandır.</string>
     <string name="whats_new_250_noaccount_title">Hesap gerekmez</string>
-    <string name="whats_new_250_noaccount_body">Uygulamanın tamamını Proton hesabı olmadan kullan.</string>
     <string name="whats_new_250_search_title">Anlamsal arama</string>
     <string name="whats_new_250_search_body">Fotoğraflarını yalnızca tarif ederek bul.</string>
     <string name="whats_new_250_map_title">Harita ve yerler</string>
     <string name="whats_new_250_map_body">Fotoğraflarını haritada gör ve yerlere göre göz at.</string>
     <string name="whats_new_250_import_title">İçe aktar</string>
-    <string name="whats_new_250_import_body">Google Photos veya Ente kitaplığını Proton Drive\'a taşı.</string>
     <string name="whats_new_250_editor_title">Fotoğraf düzenleyici</string>
     <string name="whats_new_250_editor_body">Daha fazla araç, ayrıca kolaj oluşturucu ve yüzleri gizleme seçeneği.</string>
     <string name="whats_new_250_video_title">Video düzenleyici</string>
@@ -2337,8 +2232,6 @@
     <string name="whats_new_hide_title">Fotoğrafları ve albümleri gizle</string>
     <string name="whats_new_hide_intro">Zaman çizelgende görmek istemediğin her şeyi gizle, istediğin zaman Gizli Fotoğraflar\'dan geri getir. Ne olacağı fotoğrafın rozetine bağlıdır:</string>
     <string name="whats_new_hide_device">Yalnızca bu telefonda: Gizli Fotoğraflar\'a taşınır, bu uygulamanın içinde kilitli kalır ve cihaz galerisinden çıkar, böylece başka hiçbir uygulama göremez.</string>
-    <string name="whats_new_hide_backed">Yeşil bulut, telefonunda ve yedeklenmiş: Gizli Fotoğraflar\'a taşınır ve cihaz galerisinden çıkar, böylece diğer uygulamalar göstermeyi bırakır. Proton Drive\'daki kopya olduğu gibi kalır ve fotoğrafı geri getirmek onu aynı kopyaya bağlar.</string>
-    <string name="whats_new_hide_cloud">Beyaz bulut, yalnızca bulutta: telefonda taşınacak bir şey yok, bu yüzden burada Gizli Fotoğraflar kilidinin arkasında gizlenir. Proton Drive\'daki kopya olduğu gibi kalır.</string>
     <string name="whats_new_hide_albums">Bir bulut albümünün tamamını da gizleyebilirsin ve her şey geri alınabilir.</string>
     <string name="whats_new_shared_add_title">Paylaşılan albüme ekle</string>
     <string name="whats_new_shared_add_body">Biri seninle bir albümü paylaşıp düzenlemene izin verdiğinde, kendi fotoğraflarını ekleyebilir ve tekrar kaldırabilirsin.</string>
@@ -2379,7 +2272,6 @@
     <string name="news_read_more">Devamını oku</string>
     <string name="news_feedback_heading">Sorun mu var, hata mı?</string>
     <string name="news_feedback_body">Bir soru sor veya hata bildir.</string>
-    <string name="news_feedback_note">Bu, soru sorabileceğin ve hata bildirebileceğin Photos for Proton topluluk Discord\'unu açar.</string>
     <string name="news_feedback_button">Geri bildirim gönder</string>
     <string name="news_feedback_join">Henüz Discord\'da değil misin? Önce katıl</string>
     <string name="news_feedback_email">Veya e-posta gönder: %1$s</string>
@@ -2415,7 +2307,6 @@
     <string name="whats_new_map_title">Harita yeniden tasarlandı</string>
     <string name="whats_new_map_body">Döndürülebilir bir dünya küresi ve yeniden tasarlanan bir harita, fotoğraflarının nerede çekildiğini gösterir; ülke ve şehre göre bir yer tarayıcısı da var. Stili haritada seç ve fotoğraflarını açmak için bir noktaya dokun.</string>
     <string name="whats_new_localonly_title">Hesapsız kullan</string>
-    <string name="whats_new_localonly_body">Telefonundaki fotoğraflara göz atmak, onları düzenlemek ve düzenli tutmak için oturum açmayı atla. Yedeklemek istediğinde Proton hesabını sonra ekleyebilirsin.</string>
     <string name="whats_new_dupfinder_title">Daha anlaşılır yineleme bulucu</string>
     <string name="whats_new_dupfinder_body">Her kopya hangi albümde olduğunu gösterir ve birkaçını aynı anda sıralayabilir, filtreleyebilir ve silebilirsin.</string>
     <string name="whats_new_albumcover_title">Albüm kapağı boyutunu ayarla</string>
@@ -2423,9 +2314,7 @@
     <string name="whats_new_denser_title">Daha sık bir zaman çizelgesi</string>
     <string name="whats_new_denser_body">Zaman çizelgesi artık iki daha sık seviyeye yakınlaşır ve satır başına sekize kadar fotoğraf sığdırır.</string>
     <string name="whats_new_import_title">Google Photos veya Ente\'den içe aktar</string>
-    <string name="whats_new_import_body">Dışa aktarılmış bir kitaplığı tarihleri, yerleri ve alt yazılarıyla birlikte Proton Drive\'a getir, önce gözden geçir ve arka planda çalışmasına izin ver.</string>
     <string name="whats_new_share_email_title">Albümü e-postayla paylaş</string>
-    <string name="whats_new_share_email_body">Proton hesabı olmasa bile herkesi e-postayla davet et ve erişimi istediğin zaman iptal et.</string>
     <string name="whats_new_video_faces_title">Videolarda yüzler</string>
     <string name="whats_new_video_faces_body">Ad etiketleri artık videonun üzerinde görünür; böylece içinde kimin olduğunu görebilir ve açabilirsin.</string>
     <string name="whats_new_faces_rework_title">Daha keskin yüz tanıma</string>
@@ -2479,7 +2368,6 @@
     <string name="whats_new_searchperson_title">Aramadan bir kişiye ekle</string>
     <string name="whats_new_searchperson_body">Arama sonuçlarındaki fotoğrafları seç ve bir kişiye ekle; yazarken arama alanı odağını korur.</string>
     <string name="whats_new_diag_title">Bu önizlemeyi mi deniyorsun?</string>
-    <string name="whats_new_diag_body">Önizleme sürümünü denediğin için teşekkürler. Bir şey yanlış görünüyorsa lütfen tanılama bilgilerini gönder; böylece bir dosya sorunu başka sorunlardan ayırt edilebilir: Ayarlar\'dan kopyala, sonra support@photosforproton.eu adresine e-posta at veya Discord ya da GitHub\'da paylaş.</string>
     <string name="whats_new_section_new">Yeni</string>
     <string name="whats_new_section_improved">İyileştirildi</string>
     <string name="whats_new_more_240">Ayrıca kopyalanan bağlantılar pano önizlemesinde gizli kalır, dosya boyutları göründükleri her yerde tutarlıdır, otomatik yer açma telefonundan bir kopyayı kaldırmadan önce Drive\'a danışır ve büyük albümler ile seçimler daha sağlam çalışır.</string>
@@ -2576,11 +2464,9 @@
     <string name="edit_album_add_failed_title">Düzenlenen kopya albüme eklenmedi</string>
     <string name="edit_album_add_failed_text">Düzenlenen kopya kaydedildi ancak albüme eklenemedi. Kopyayı aç ve Albüme ekle\'yi seç.</string>
     <string name="changed_copy_replaced_title">Düzenlemenle değiştirildi (%1$d)</string>
-    <string name="changed_copy_replaced_text">Orijinal, Proton çöp kutusunda.</string>
     <string name="changed_copy_kept_title">Düzenlemen kopya olarak kaydedildi (%1$d)</string>
     <string name="changed_copy_kept_text">Orijinal değiştirilemedi, bu yüzden ikisi de kitaplıkta.</string>
     <string name="changed_copy_not_uploaded_title">Düzenleme yüklenmedi (%1$d)</string>
-    <string name="changed_copy_not_uploaded_text">Değiştirilen dosya bu cihazda kalır, Proton\'daki fotoğraf değişmez.</string>
     <string name="upload_status_compressing_percent">Sıkıştırılıyor %1$d%%</string>
     <string name="sync_worker_notification_compressing">Video sıkıştırılıyor (%1$d%%)</string>
     <string name="compression_badge_hardware">Donanım</string>
@@ -2599,7 +2485,6 @@
     <string name="compression_badge_needs_hardware">Donanım kodlayıcı gerekir</string>
     <string name="compression_badge_not_supported">Bu telefonda desteklenmiyor</string>
     <string name="compression_hint_avc">H.264 her yerde oynar: eski telefonlar, TV\'ler ve tüm tarayıcılar.</string>
-    <string name="compression_hint_hevc">H.265, H.264\'ten yaklaşık üçte bir oranında daha küçüktür. iPhone, Mac ve çoğu Android telefon oynatır; Firefox\'taki Proton Drive veya donanım desteği olmayan Chrome ya da Edge\'deki Proton Drive önizleme yapamayabilir.</string>
     <string name="compression_hint_av1">AV1 en küçük dosyaları verir. Chrome, Firefox ve Edge oynatır; Apple cihazlarda yalnızca iPhone 15 Pro, M3 Mac\'ler ve daha yenileri.</string>
     <string name="compression_hint_keep">Her video kendi codec\'ini korur; bu telefonun kodlayamadığı bir video H.264 olur.</string>
     <string name="compression_codec_info_title">Video codec\'leri hakkında</string>
@@ -2667,7 +2552,6 @@
     <string name="app_icon_disguise_intro">Sıradan bir uygulama gibi görünür. Ana ekrandaki ad da değişir.</string>
     <string name="app_icon_cut_entries">Paylaşım ve seçici girişlerini gizle</string>
     <string name="app_icon_cut_entries_desc">Üç kılık değiştirme simgesinden birini seçmek, Drive\'a yedekle paylaşım girişini ve harici fotoğraf seçici girişini kapatır. Başka herhangi bir simge seçmek bunları yeniden açar.</string>
-    <string name="app_icon_disguise_hint">Yalnızca ana ekrandaki simge ve ad değişir. Bildirimler, Android ayarları ve Birlikte aç menüsü hâlâ Photos for Proton adını gösterir, uygulama kilidi de hâlâ önce sorar.</string>
     <string name="app_icon_variants_hint">Başlatıcının yeni simgeyi göstermesi birkaç saniye sürebilir ve simgeyi ana ekrana yeniden eklemen gerekebilir. Android 13 ve üstünde temalı simgelerde tüm renkler aynı görünür.</string>
     <string name="app_icon_default">Varsayılan</string>
     <string name="app_icon_black">Siyah</string>
@@ -2715,12 +2599,9 @@
     <string name="local_encryption_state_locked">Kilitli</string>
     <string name="local_encryption_sheet_title">Bu telefonda ek şifreleme</string>
     <string name="local_encryption_sheet_lead">Android, uygulamanın verilerini zaten diğer uygulamaların erişemediği özel bir depolama alanında tutar. Bunun üstüne uygulama şunları şifreler:</string>
-    <string name="local_encryption_sheet_note">Bu bir düzeltme değil, ek bir önlem: resmi Proton Drive uygulaması da telefonda küçük resimlerini, ayarlarını ve çevrimdışı dosyalarını şifrelemiyor. Ek katman yalnızca nadir durumlarda, örneğin biri uygulamanın dosyalarını telefondan kopyaladığında işe yarar. Böyle bir kopya bu telefon ya da parolan olmadan açılamaz.</string>
     <string name="local_encryption_item_library">Kitaplık veritabanı</string>
     <string name="local_encryption_item_hidden">Gizli fotoğraflar</string>
     <string name="local_encryption_item_settings">Ayarlar ve etkinlik geçmişi</string>
-    <string name="local_encryption_item_cache">Küçük resimler ve Proton Drive\'dan açılan fotoğraflar</string>
-    <string name="local_encryption_account_note">Anahtar Proton hesabına bağlıdır. Telefon onu bir gün kaybederse aynı hesapla oturum açmak verilerini yeniden açar.</string>
     <string name="local_encryption_password_note">Telefon anahtarı bir gün kaybederse gizli fotoğraf parolan da bu verileri açar.</string>
     <string name="local_encryption_guest_title">Gizli fotoğraflar için bir parola belirle.</string>
     <string name="local_encryption_guest_note">Hesap olmadan anahtar yalnızca bu telefonun güvenli deposunda durur. Telefon onu bir gün kaybederse, onlar için bir parola belirlemediğin sürece gizli fotoğrafların kurtarılamaz.</string>

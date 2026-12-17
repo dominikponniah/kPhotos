@@ -10,8 +10,6 @@
     <string name="onboarding_open_settings">Otevřít nastavení</string>
     <string name="onboarding_finish">Otevřít galerii</string>
 
-    <string name="onboarding_welcome_title">Vítejte v Photos for Proton</string>
-    <string name="onboarding_welcome_subtitle">Vaše fotky a videa, koncově šifrované na Proton Drive. Nastavte pár předvoleb, aby aplikace odpovídala tomu, jak ji chcete používat.</string>
 
     <string name="onboarding_backup_title">Vyberte, co zálohovat</string>
     <string name="onboarding_backup_subtitle">Kdykoli to můžete změnit v Nastavení.</string>
@@ -20,10 +18,8 @@
     <string name="onboarding_backup_folders">Vybrat konkrétní složky</string>
     <string name="onboarding_backup_folders_desc">Jen složky, které vyberete na další obrazovce.</string>
     <string name="onboarding_backup_nothing">Zatím nic</string>
-    <string name="onboarding_backup_nothing_desc">Procházejte to, co už je na Proton Drive, bez zálohování nových fotek.</string>
 
     <string name="onboarding_privacy_title">Ochrana soukromí</string>
-    <string name="onboarding_privacy_subtitle">Zvolte, jak vaše fotky putují ze zařízení na Drive. Vše se navíc šifruje.</string>
     <string name="onboarding_privacy_strip">Odstranit metadata při nahrávání</string>
     <string name="onboarding_privacy_strip_desc">Odstraňte z fotek polohu GPS, než se dostanou do cloudu. Údaje o fotoaparátu, časové razítko a software jsou volitelné. Doporučeno.</string>
     <string name="onboarding_privacy_rename">Přejmenovat na datum pořízení</string>
@@ -35,7 +31,6 @@
     <string name="onboarding_notif_subtitle">Povolte oznámení, abyste viděli průběh zálohování a výzvy k úklidu, i když je aplikace zavřená.</string>
 
     <string name="onboarding_photos_title">Přístup k fotkám</string>
-    <string name="onboarding_photos_subtitle">Přístup ke čtení vašich fotek a videí je potřeba k jejich zašifrování a zálohování na Drive.</string>
 
     <string name="onboarding_manage_media_title">Správa médií</string>
     <string name="onboarding_manage_media_subtitle">Důrazně doporučeno. Aplikace může upravovat, mazat a přejmenovávat fotky v tomto zařízení, aniž by se pokaždé ptala na potvrzení.</string>
@@ -50,7 +45,6 @@
     <string name="onboarding_album_mirror_add_custom">Přidat vlastní název složky</string>
 
     <string name="onboarding_about_title">Nezávislý klient třetí strany</string>
-    <string name="onboarding_about_subtitle">Vytvořil jeden vývojář. Není spojen se společností Proton AG. Zdrojový kód je dostupný, licencovaný pod GPL, bez vlastní telemetrie.</string>
     <string name="onboarding_about_github_subtitle">Kompletní zdrojový kód na GitHubu.</string>
 
     <string name="onboarding_appearance_title">Přizpůsobte si to</string>
@@ -161,14 +155,12 @@
         <item quantity="many">%1$d skryté fotky má stále soubory v galerii telefonu, kde je vidí jiné aplikace.</item>
         <item quantity="other">%1$d skrytých fotek má stále soubory v galerii telefonu, kde je vidí jiné aplikace.</item>
     </plurals>
-    <string name="hidden_password_tip">Nastavte heslo, aby fotky skryté jen v tomto telefonu zůstaly chráněné, pokud vás Proton odhlásí.</string>
     <string name="hidden_folders_section">Skryté složky</string>
     <string name="hidden_cloud_photos_section">Skryté fotky v cloudu</string>
     <string name="hidden_photos_auth_prompt">Ověřte se, abyste viděli své skryté fotky</string>
     <string name="hidden_photos_unlock">Odemknout</string>
     <string name="app_lock_authenticate_prompt">Ověřte se pro pokračování</string>
     <string name="hidden_no_device_lock_notice">Není nastaven zámek zařízení. Skryté fotky nejsou chráněné.</string>
-    <string name="hide_cloud_copy_notice">Z Proton Drive se nic neodstranilo. Kopie v cloudu zůstávají přesně takové, jaké jsou.</string>
     <string name="hidden_empty_title">Žádné skryté fotky</string>
     <string name="hidden_empty_subtitle">Podržte fotku v galerii a přesuňte ji sem</string>
     <string name="hidden_restore_failed">Skrytí této fotky se nepodařilo zrušit. Zůstává skrytá.</string>
@@ -185,20 +177,7 @@
         <item quantity="many">%1$d fotky se přesunou do Skrytých fotek a zmizí z galerie zařízení, takže je ostatní aplikace přestanou zobrazovat.</item>
         <item quantity="other">%1$d fotek se přesune do Skrytých fotek a zmizí z galerie zařízení, takže je ostatní aplikace přestanou zobrazovat.</item>
     </plurals>
-    <plurals name="hide_confirm_cloud_copy">
-        <item quantity="one">Kopie %1$d fotky na Proton Drive zůstane, jaká je, a při vrácení zpět se fotka na tuto kopii znovu naváže.</item>
-        <item quantity="few">Kopie %1$d fotek na Proton Drive zůstanou, jaké jsou, a při vrácení zpět se fotky na tyto kopie znovu navážou.</item>
-        <item quantity="many">Kopie %1$d fotek na Proton Drive zůstanou, jaké jsou, a při vrácení zpět se fotky na tyto kopie znovu navážou.</item>
-        <item quantity="other">Kopie %1$d fotek na Proton Drive zůstanou, jaké jsou, a při vrácení zpět se fotky na tyto kopie znovu navážou.</item>
-    </plurals>
-    <plurals name="hide_confirm_cloud_only">
-        <item quantity="one">%1$d fotka je jen na Proton Drive, takže v telefonu není co přesouvat. Skryje se uvnitř této aplikace.</item>
-        <item quantity="few">%1$d fotky jsou jen na Proton Drive, takže v telefonu není co přesouvat. Skryjí se uvnitř této aplikace.</item>
-        <item quantity="many">%1$d fotky jsou jen na Proton Drive, takže v telefonu není co přesouvat. Skryjí se uvnitř této aplikace.</item>
-        <item quantity="other">%1$d fotek je jen na Proton Drive, takže v telefonu není co přesouvat. Skryjí se uvnitř této aplikace.</item>
-    </plurals>
     <string name="hide_confirm_counting">Zjišťuje se, co je v této složce.</string>
-    <string name="hidden_delete_selected_body">Smazáním se skryté kopie z tohoto zařízení nenávratně odstraní. Případné kopie na Proton Drive zůstanou, jaké jsou.</string>
     <plurals name="hidden_delete_failed_some">
         <item quantity="one">Nepodařilo se smazat %1$d fotku. Zůstává skrytá.</item>
         <item quantity="few">Nepodařilo se smazat %1$d fotky. Zůstávají skryté.</item>
@@ -398,7 +377,6 @@
 
     <!-- Sync worker foreground notification -->
     <string name="sync_worker_channel_name">Zálohování fotek</string>
-    <string name="sync_worker_channel_desc">Zobrazuje průběh zálohování fotek na Proton Drive.</string>
     <string name="sync_worker_notification_title">Zálohování fotek…</string>
     <string name="sync_worker_notification_progress">Nahráno %1$d z %2$d</string>
     <string name="sync_worker_notification_checking">Kontrola nových fotek…</string>
@@ -428,22 +406,18 @@
     <string name="model_download_preparing">Příprava…</string>
     <string name="model_download_stop">Zastavit</string>
     <string name="ml_sync_channel_name">Data obličejů a vyhledávání</string>
-    <string name="ml_sync_channel_desc">Zobrazuje průběh ukládání dat obličejů a vyhledávání na Proton Drive a jejich obnovy.</string>
     <string name="ml_sync_save_title">Ukládání dat obličejů a vyhledávání na Drive…</string>
     <string name="ml_sync_restore_title">Obnovování dat obličejů a vyhledávání z Drive…</string>
 
     <!-- Delete bottom sheet -->
-    <string name="delete_album_container_warning">Tímto se smaže album, ale vaše fotky zůstanou na Proton Drive.</string>
     <string name="delete_button_permanently">Smazat trvale</string>
     <string name="delete_multi_mixed_msg">Vyberte, které kopie odebrat.</string>
     <string name="delete_multi_remove_device">Odebrat ze zařízení</string>
-    <string name="delete_multi_remove_device_desc">Záloha na Proton Drive zůstane zachována</string>
     <string name="delete_multi_move_trash">Do koše</string>
     <string name="delete_multi_move_trash_desc">Přesunuto do Nedávno smazaných, obnovitelné po 30 dní</string>
     <string name="delete_multi_remove_cloud">Odebrat z cloudu</string>
     <string name="delete_multi_remove_cloud_desc">Ponechat v tomto zařízení, přesunout zálohu do koše na Drive</string>
     <string name="delete_multi_move_trash_everywhere">Přesunout do koše všude</string>
-    <string name="delete_multi_move_trash_everywhere_desc">Přesune do koše zařízení a koše Proton Drive</string>
     <string name="delete_frees_note">(uvolní ~%1$s)</string>
     <string name="delete_multi_drive_trash">Přesunout do koše na Drive</string>
     <string name="delete_multi_drive_trash_desc">Přesunuto do Nedávno smazaných na Drive, obnovitelné</string>
@@ -508,10 +482,6 @@
     <string name="sign_out_vault_move_zip_desc">Uloží se do zip archivu chráněného heslem ve složce Stažené soubory a zůstanou v tomto telefonu.</string>
     <string name="settings_account_storage">Úložiště Drive</string>
     <string name="settings_account_links">Rychlé odkazy</string>
-    <string name="settings_account_link_manage">Spravovat účet</string>
-    <string name="settings_account_link_manage_desc">Tarif, fakturace, soukromí a telemetrie na proton.me.</string>
-    <string name="settings_account_link_drive_web">Otevřít Proton Drive na webu</string>
-    <string name="settings_account_link_drive_web_desc">Procházejte své fotky a soubory na drive.proton.me.</string>
     <string name="cancel">Zrušit</string>
     <string name="settings_language_system">Výchozí systémový</string>
     <string name="settings_fullres_wifi_only">Plné rozlišení jen přes Wi‑Fi</string>
@@ -547,17 +517,10 @@
     <string name="settings_recently_deleted_empty">Prázdné</string>
     <!-- Cloud trash -->
     <string name="trash_section_device">V tomto zařízení</string>
-    <string name="trash_section_cloud">Na Proton Drive</string>
     <string name="trash_cloud_empty">Koš v cloudu je prázdný</string>
     <string name="trash_cloud_error">Koš v cloudu se nepodařilo načíst</string>
     <string name="trash_cloud_retry">Zkusit znovu</string>
     <string name="trash_cloud_empty_confirm_title">Vyprázdnit koš v cloudu?</string>
-    <plurals name="trash_cloud_empty_confirm_message">
-        <item quantity="one">%1$d fotka bude trvale odebrána z Proton Drive. Tuto akci nelze vrátit zpět.</item>
-        <item quantity="few">%1$d fotky budou trvale odebrány z Proton Drive. Tuto akci nelze vrátit zpět.</item>
-        <item quantity="many">%1$d fotky bude trvale odebráno z Proton Drive. Tuto akci nelze vrátit zpět.</item>
-        <item quantity="other">%1$d fotek bude trvale odebráno z Proton Drive. Tuto akci nelze vrátit zpět.</item>
-    </plurals>
     <string name="trash_cloud_empty_confirm_action">Vyprázdnit</string>
     <plurals name="trash_cloud_restore_done">
         <item quantity="one">Obnovena %1$d fotka</item>
@@ -589,7 +552,6 @@
     <string name="trash_restore_device_message">Budou obnoveny do galerie vašeho zařízení.</string>
     <string name="trash_delete_forever_message">Nelze vrátit zpět. Fotky budou trvale odebrány z tohoto zařízení.</string>
     <string name="trash_delete_forever_confirm">Smazat navždy</string>
-    <string name="trash_restore_cloud_message">Budou přesunuty zpět do vašeho proudu fotek na Proton Drive.</string>
     <plurals name="trash_restore_title">
         <item quantity="one">Obnovit %1$d fotku?</item>
         <item quantity="few">Obnovit %1$d fotky?</item>
@@ -605,7 +567,6 @@
     <string name="settings_recently_deleted_subtitle_device_cloud">%1$d v zařízení · %2$d na Drive</string>
     <string name="settings_backup_size">%s zálohováno z tohoto zařízení</string>
     <!-- Storage card, Proton / Device / App-cache sub-sections -->
-    <string name="settings_storage_proton">Proton Drive</string>
     <string name="settings_storage_device">V tomto zařízení</string>
     <string name="settings_storage_app_cache">Mezipaměť aplikace</string>
     <string name="settings_storage_device_free">%1$s volných / %2$s celkem</string>
@@ -615,7 +576,6 @@
     <string name="settings_offline_storage_title">Offline fotky</string>
     <string name="settings_offline_storage_subtitle">Uloženo soukromě v této aplikaci, ne v galerii</string>
     <string name="settings_offline_storage_clear_dialog_title">Smazat offline fotky?</string>
-    <string name="settings_offline_storage_clear_dialog_message">Tímto se z tohoto zařízení smaže %s offline fotek. V Proton Drive zůstanou.</string>
     <string name="settings_storage_refresh">Obnovit úložiště</string>
     <string name="settings_section_settings">Nastavení</string>
     <string name="settings_section_extras">Doplňky</string>
@@ -707,7 +667,6 @@
     <string name="timeline_filter_albums_header">Alba na Drive</string>
     <string name="timeline_filter_more_settings">Další nastavení</string>
     <string name="settings_telemetry">Telemetrie</string>
-    <string name="settings_telemetry_desc">Řízeno nastavením vašeho účtu Proton. Pro změnu otevřete account.proton.me.</string>
     <string name="settings_telemetry_on">Zapnutá</string>
     <string name="settings_telemetry_off">Vypnutá</string>
     <string name="settings_telemetry_checking">Zjišťuje se…</string>
@@ -804,21 +763,17 @@
 
     <!-- About -->
     <string name="about_title">O aplikaci</string>
-    <string name="about_app_title_quoted">Photos for Proton</string>
     <string name="about_section_author">Autor</string>
     <string name="about_section_source">Zdrojový kód</string>
     <string name="about_section_built_with">Vytvořeno s</string>
     <string name="about_section_disclaimer">Právní upozornění</string>
     <string name="about_version">Verze %1$s (build %2$d)</string>
-    <string name="about_description">Neoficiální klient Proton Drive Photos pro Android. Otevřený zdroj a koncové šifrování.</string>
-    <string name="about_disclaimer">Není spojeno se společností Proton AG. Proton, Proton Drive a Proton Photos jsou ochranné známky společnosti Proton AG. Photos for Proton je neoficiální klient třetí strany postavený na veřejně dokumentovaném Drive API.</string>
     <string name="about_author_subtitle">Tvůrce a správce</string>
     <string name="about_source_subtitle">Zobrazit zdroj na GitHubu</string>
     <string name="about_section_license">Licence</string>
     <string name="about_license_title">Licence GPL-3.0</string>
     <string name="about_license_subtitle">Svobodný software pod GNU GPL v3, viz soubor LICENSE</string>
     <string name="about_lib_android_drive">Referenční implementace Drive API</string>
-    <string name="about_lib_protoncore">SDK pro ověřování, šifrování a síť</string>
     <string name="about_lib_compose">Deklarativní sada nástrojů UI od Googlu</string>
     <string name="about_lib_hilt">Vkládání závislostí</string>
     <string name="about_lib_coil">Knihovna pro načítání obrázků</string>
@@ -848,12 +803,10 @@
     <string name="album_download_notification_progress">%1$d z %2$d</string>
     <!-- Background metadata-edit notification. -->
     <string name="metadata_edit_channel_name">Změny detailů fotek</string>
-    <string name="metadata_edit_channel_desc">Zobrazuje průběh ukládání změn detailů fotek na Proton Drive.</string>
     <string name="metadata_edit_notification_title">Ukládání detailů fotek…</string>
     <string name="metadata_edit_notification_progress">%1$d z %2$d</string>
     <!-- Google Takeout import notification. -->
     <string name="import_channel_name">Import fotek</string>
-    <string name="import_channel_desc">Zobrazuje průběh importu fotek na Proton Drive.</string>
     <string name="import_notification_title">Importování fotek…</string>
     <string name="import_notification_progress">%1$d z %2$d</string>
     <string name="import_notification_done_title">Import dokončen</string>
@@ -863,8 +816,6 @@
     <string name="import_stage_progress">%1$d z %2$d</string>
     <!-- Google Takeout import screen. -->
     <string name="import_title">Import fotek</string>
-    <string name="import_row_desc">Přeneste export Google Photos nebo Ente nebo jakýkoli zip s fotkami na Proton Drive</string>
-    <string name="import_explainer">Importujte export Google Takeout nebo Ente, nebo jakýkoli .zip či složku s fotkami, například soubor stažený z Dropboxu. Vaše fotky se nahrají přímo na Proton Drive s původním datem a místem a do galerie se neukládají.</string>
     <string name="import_choose_zip">Vybrat .zip</string>
     <string name="import_choose_folder">Vybrat složku</string>
     <string name="import_scanning">Načítání exportu…</string>
@@ -947,12 +898,6 @@
     <string name="import_history_delete_title">Smazat záznam importu</string>
     <string name="import_history_delete_message">Tím se záznam odstraní z Nedávných importů spolu s možností jeho vrácení. Importované fotky a případná alba zůstanou na vašem Drive.</string>
     <string name="import_history_delete_confirm">Smazat</string>
-    <plurals name="import_confirm_message">
-        <item quantity="one">%1$d fotka se nahraje na váš Proton Drive.</item>
-        <item quantity="few">%1$d fotky se nahrají na váš Proton Drive.</item>
-        <item quantity="many">%1$d fotky se nahraje na váš Proton Drive.</item>
-        <item quantity="other">%1$d fotek se nahraje na váš Proton Drive.</item>
-    </plurals>
     <plurals name="import_album_photo_count">
         <item quantity="one">%1$d fotka</item>
         <item quantity="few">%1$d fotky</item>
@@ -999,8 +944,6 @@
         <item quantity="many">Skrýt %d alba?</item>
         <item quantity="other">Skrýt %d alb?</item>
     </plurals>
-    <string name="albums_bulk_hide_message">Alba a jejich fotky zmizí z každého dalšího zobrazení a otevřete je jen ze Skrytých. Na Proton Drive se nic nemění.</string>
-    <string name="albums_bulk_hide_message_one">Album a jeho fotky zmizí z každého dalšího zobrazení a otevřete ho jen ze Skrytých. Na Proton Drive se nic nemění.</string>
     <string name="albums_bulk_hide_label">Skrýt</string>
     <plurals name="albums_bulk_hidden">
         <item quantity="one">%d album skryto</item>
@@ -1142,7 +1085,6 @@
     <string name="viewer_pause_slideshow">Pozastavit prezentaci</string>
 
     <!-- Widget -->
-    <string name="widget_description">Photos for Proton, zobrazuje vaše fotky na domovské obrazovce</string>
     <string name="widget_setup_title">Widget s fotkami</string>
     <string name="widget_setup_subtitle">Nastavte, jak se fotky zobrazují na domovské obrazovce.</string>
     <string name="widget_section_choose_album">Vybrat album</string>
@@ -1342,8 +1284,6 @@
     <string name="update_verification_failed">Aktualizaci se nepodařilo ověřit, proto nebyla nainstalována. Zkuste to prosím znovu.</string>
     <string name="network_error_offline">Jste offline. Zkuste to znovu, až se připojíte.</string>
     <string name="network_error_transient">Připojení selhalo. Zkuste to později.</string>
-    <string name="cd_status_backed_up_device">Proton Drive a zařízení</string>
-    <string name="cd_status_cloud_only">Jen Proton Drive</string>
     <string name="cd_status_hidden_local">Skryto v tomto zařízení</string>
     <string name="cd_status_backed_up">Zálohováno</string>
     <string name="cd_status_all_selected_in_album">Všechny vybrané fotky jsou v tomto albu</string>
@@ -1387,7 +1327,6 @@
     <string name="share_backup_some_unreadable">Zálohování na Drive. %1$d z %2$d nešlo přečíst a byly přeskočeny</string>
     <string name="share_backup_saved_to_phone">Uloženo do telefonu, zálohování na Drive</string>
     <string name="upload_confirm_title">Nahrát na Drive?</string>
-    <string name="upload_confirm_message">Zálohovat %1$d vybraných na váš Proton Drive?</string>
     <string name="upload_action_short">Nahrát</string>
     <string name="device_folder_added_to_album">Přidáno do alba</string>
     <string name="device_folder_hiding_fmt">Skrývání %1$d / %2$d</string>
@@ -1400,7 +1339,6 @@
     <string name="device_folder_exclude_from_backup">Vyloučit ze zálohování</string>
     <string name="device_folder_hide_from_timeline">Skrýt z časové osy</string>
     <string name="device_folder_hide_card">Skrýt složku</string>
-    <string name="device_folder_hide_card_sub">Odebere složku z Alb a přesune její fotky do Skrytých fotek, pryč z galerie zařízení, takže je ostatní aplikace přestanou zobrazovat. Případné kopie na Proton Drive zůstanou přesně takové, jaké jsou.</string>
     <string name="device_folder_unhide">Zrušit skrytí složky</string>
     <string name="device_folder_delete">Smazat složku</string>
     <string name="device_folder_delete_confirm_title">Smazat tuto složku?</string>
@@ -1416,7 +1354,6 @@
     <string name="sync_folders_add_dialog_name_hint">Název složky</string>
     <!-- Backup folders (SyncFolders) screen -->
     <string name="sync_folders_title">Složky pro zálohu</string>
-    <string name="sync_folders_description">Vyberte, které složky zálohovat na Proton Drive. Vybrané složky se při synchronizaci nahrají automaticky.</string>
     <string name="sync_folders_count_selected">Vybráno %1$d z %2$d složek</string>
     <string name="sync_folders_add_action">Přidat složku</string>
     <string name="sync_folders_add_row_subtitle">Předem deklarujte složku, aby se budoucí fotky v ní zálohovaly automaticky</string>
@@ -1467,7 +1404,6 @@
     <string name="upload_status_failed">Selhalo</string>
     <string name="sync_deferred_waiting_wifi">Čekání na Wi-Fi</string>
     <string name="sync_deferred_preparing">Příprava zálohy…</string>
-    <string name="sync_deferred_storage_full">Proton Drive je plný. Zálohování je pozastaveno, dokud se neuvolní místo.</string>
     <string name="rename_sheet_title">Přejmenovat soubor</string>
     <string name="rename_sheet_subtitle_cloud">Vyberte, jak nový název použít u vaší cloudové fotky.</string>
     <string name="rename_sheet_subtitle_local">Vyberte, jak nový název použít v tomto zařízení.</string>
@@ -1549,18 +1485,12 @@
     <string name="people_display_settings">Zobrazení</string>
     <string name="people_follow_albums">Stejně jako karta Alba</string>
     <string name="people_follow_albums_desc">Zobrazuje lidi se zobrazením a velikostí obálek karty Alba</string>
-    <string name="drive_backup_section">Záloha na Proton Drive</string>
-    <string name="drive_backup_switch_title">Zálohovat na Proton Drive</string>
     <string name="drive_backup_switch_desc">Ukládá obličeje, vyhledávání, štítky, skryté položky a nastavení na Drive a přebírá to, co uložil váš počítač nebo jiné telefony, takže rozpoznávání obličejů nebo vyhledávání provedené na jiném zařízení se objeví i tady. Běží samo.</string>
     <string name="drive_backup_sync_now">Synchronizovat nyní</string>
-    <string name="drive_backup_turn_on_title">Zapnout zálohu na Proton Drive?</string>
-    <string name="drive_backup_turn_on_msg">Na jiném telefonu to potřebuje Photos for Proton 2.6.0 nebo novější a na počítači Photos for Proton desktop 1.3.0 nebo novější. Starší verze nechá být, co ukládá tento telefon, a svá data ponechá, jak jsou.</string>
     <string name="drive_backup_turn_on">Zapnout</string>
-    <string name="drive_backup_prompt_title">Zálohovat na Proton Drive?</string>
     <string name="drive_backup_prompt_faces">Skupiny obličejů a jména</string>
     <string name="drive_backup_prompt_search">Vyhledávací index a text nalezený na fotkách</string>
     <string name="drive_backup_prompt_rest">Štítky, skryté položky a nastavení</string>
-    <string name="drive_backup_prompt_note">Šifrovaně a jen na vašem vlastním Drive. V Nastavení to můžete vypnout.</string>
     <string name="drive_backup_prompt_not_now">Teď ne</string>
     <string name="drive_copies_row">Zálohy na Drive</string>
     <string name="drive_copies_row_desc">Které zařízení co a kdy uložilo</string>
@@ -1570,13 +1500,10 @@
     <string name="drive_copies_stale">Neaktualizováno déle než 30 dní</string>
     <string name="drive_copies_trash">Do koše</string>
     <string name="drive_copies_trash_title">Přesunout zálohu tohoto zařízení do koše?</string>
-    <string name="drive_copies_trash_msg">%s: jeho tváře, index vyhledávání, štítky a seznam skrytých na Proton Drive se přesunou do koše Drive, odkud je lze obnovit. Pokud se zařízení znovu zálohuje, uloží novou kopii.</string>
     <string name="drive_copies_loading">Načítání záloh na Drive…</string>
     <string name="drive_copies_failed">Zálohy na Drive se nepodařilo načíst</string>
     <string name="drive_copies_empty">Na Drive zatím nic uloženo není</string>
     <string name="drive_copies_trash_failed">Přesun do koše se nepodařil</string>
-    <string name="sign_out_dialog_drive_kept">S automatickou zálohou zůstanou tváře, jména, štítky a skryté položky na Proton Drive a po opětovném přihlášení se vrátí.</string>
-    <string name="shared_backup_syncing">Synchronizace s Proton Drive</string>
     <string name="shared_backup_last">Naposledy synchronizováno: %1$s</string>
     <string name="shared_backup_never">Zatím nesynchronizováno</string>
     <string name="shared_backup_failed">Synchronizace se nezdařila, zkusí to znovu později</string>
@@ -1598,7 +1525,6 @@
     <string name="viewer_meta_row_date">Datum</string>
     <string name="viewer_meta_row_size">Velikost</string>
     <string name="viewer_meta_row_size_device">Velikost v zařízení</string>
-    <string name="viewer_meta_row_size_drive">Velikost v Proton Drive</string>
     <string name="viewer_meta_row_type">Typ</string>
     <string name="viewer_meta_row_resolution">Rozlišení</string>
     <string name="viewer_meta_row_duration">Délka</string>
@@ -1633,8 +1559,6 @@
     <string name="viewer_meta_orientation_90_cw">Otočeno o 90° po směru hodinových ručiček</string>
     <string name="viewer_meta_orientation_90_ccw">Otočeno o 90° proti směru hodinových ručiček</string>
     <string name="viewer_meta_source_device_only">Jen v tomto zařízení</string>
-    <string name="viewer_meta_source_backed_up">Proton Drive a zařízení</string>
-    <string name="viewer_meta_source_cloud">Jen Proton Drive</string>
     <string name="viewer_meta_strip">Odstranit</string>
     <string name="viewer_meta_all_details">Všechny podrobnosti</string>
     <string name="details_adjust">Změnit</string>
@@ -1684,8 +1608,6 @@
     <!-- Viewer delete sheet + add-to-album sheet -->
     <string name="viewer_delete_title_local">Smazat fotku?</string>
     <string name="viewer_delete_title_synced">Odebrat fotku?</string>
-    <string name="viewer_delete_title_cloud">Smazat z Proton Drive?</string>
-    <string name="viewer_delete_vault_body">Smazáním se skrytá kopie z tohoto zařízení nenávratně odstraní. Případná kopie na Proton Drive zůstane, jaká je.</string>
     <string name="viewer_delete_vault_failed">Fotku se nepodařilo smazat</string>
 
     <!-- Viewer image/video states -->
@@ -1752,13 +1674,10 @@
     <string name="faq_title">Časté dotazy</string>
     <string name="faq_settings_entry">Časté dotazy</string>
     <string name="faq_q_cloud_icons">Co znamenají ikony cloudu?</string>
-    <string name="faq_a_cloud_icons">Zelený cloud znamená, že je fotka zálohovaná na Proton Drive a zároveň je stále v tomto zařízení. Bílý cloud znamená, že je pouze na Proton Drive, nikoli v tomto zařízení. Žádná ikona znamená, že je jen v tomto zařízení a ještě není zálohovaná.</string>
     <string name="faq_q_backup">Jak funguje zálohování?</string>
     <string name="faq_a_backup">Nové fotky a videa se zálohují automaticky, jakmile je zálohování zapnuté. Klepněte na kulaté tlačítko vpravo nahoře na kartě „%3$s“ a otevřete „%1$s“, kde ho upravíte, například pomocí „%2$s“.</string>
     <string name="faq_q_albums">Co jsou alba a co dělá zrcadlení složek?</string>
-    <string name="faq_a_albums">Alba seskupují fotky na Proton Drive. V „%1$s“ má v části „%2$s“ každá složka políčko „%3$s“. Když ho zaškrtnete, složka při zálohování dostane odpovídající album na Drive.</string>
     <string name="faq_q_mirror_local">Co dělá možnost „%1$s“?</string>
-    <string name="faq_a_mirror_local">Když aplikace při zálohování odstraní metadata nebo přejmenuje fotku, provede stejné změny i v originálu ve vašem telefonu, takže místní soubor a zálohovaná kopie zůstanou totožné. Platí to pouze pro fotky, které tato aplikace zálohuje, a to do budoucna, a nestahuje to úpravy provedené ve webovém rozhraní Proton Drive zpět do vašeho telefonu.</string>
     <string name="faq_q_existing">Mění aplikace mé stávající fotky?</string>
     <string name="faq_a_existing">Ne. Ke změnám metadat dochází jen tehdy, když aplikace fotku zálohuje, a pouze pokud zapnete odstraňování metadat nebo místní zrcadlení. Fotky, které už máte v telefonu, zůstanou beze změny, dokud sami nezvolíte akci pro konkrétní fotku.</string>
     <string name="faq_section_backup">Zálohování</string>
@@ -1767,27 +1686,19 @@
     <string name="faq_q_folders">Jak vyberu, které složky se zálohují?</string>
     <string name="faq_a_folders">Klepněte na kulaté tlačítko vpravo nahoře na kartě „%4$s“ a otevřete „%1$s“. Zapněte „%2$s“, nebo vyberte složky jednotlivě v části „%3$s“.</string>
     <string name="faq_q_free_space">Jak uvolním místo v telefonu?</string>
-    <string name="faq_a_free_space">Fotky, které už jsou na Proton Drive, mohou z telefonu zmizet. Zapněte „%1$s“ v „%2$s“, nebo vyberte fotky, klepněte na smazat a zvolte „%3$s“. Kopie na Drive zůstane.</string>
     <string name="faq_q_album_create">Jak vytvořím album a přidám fotky?</string>
     <string name="faq_a_album_create">Na kartě „%1$s“ klepněte na „%2$s“ (složka s plusem). Fotky přidáte tak, že je vyberete na časové ose a klepnete na „%3$s“, nebo otevřete album a v jeho nabídce zvolíte „%4$s“.</string>
     <string name="faq_q_album_share">Jak sdílím album?</string>
-    <string name="faq_a_album_share">Otevřete album, klepněte na jeho nabídku a zvolte „%1$s“. Pozvěte lidi e-mailem jako diváky nebo editory. Kdo nemá účet Proton, dostane pozvánku e-mailem. Alba sdílená s vámi najdete v „%2$s“ na kartě „%3$s“.</string>
     <string name="faq_q_album_contribute">Můžu přidat fotky do alba, které se mnou někdo sdílí?</string>
     <string name="faq_a_album_contribute">Ano, pokud ho smíte upravovat. Přidejte fotky stejně jako do vlastního alba. Album dostane kopii, která se počítá do úložiště vlastníka, a váš originál zůstane tam, kde je.</string>
     <string name="faq_q_folders_albums">Jaký je rozdíl mezi složkami a alby?</string>
-    <string name="faq_a_folders_albums">Alba jsou na Proton Drive. Složky jsou složky v tomto telefonu, třeba Camera nebo Screenshots, a mají označení „%1$s“. Filtr na kartě „%4$s“ ukáže pomocí „%2$s“ nebo „%3$s“ jen jeden druh.</string>
     <string name="faq_q_album_delete">Co se stane, když fotky odeberu nebo smažu?</string>
-    <string name="faq_a_album_delete">„%1$s“ fotky jen vyjme z alba, na časové ose zůstanou. Smazaná fotka přejde do „%2$s“, kde ji můžete obnovit. Když smažete album, jeho fotky zůstanou na Proton Drive.</string>
     <string name="faq_q_where_ml">Kde zapnu tváře, hledání a Kopírování textu?</string>
     <string name="faq_a_where_ml">Klepněte na kulaté tlačítko vpravo nahoře na kartě „%3$s“, pak na „%1$s“ > „%2$s“. Každá funkce má vlastní přepínač a svůj model stáhne jednou. Vše běží v tomto telefonu.</string>
     <string name="faq_q_where_lock">Kde je zámek aplikace a skryté fotky?</string>
     <string name="faq_a_where_lock">V „%1$s“ > „%2$s“ najdete „%3$s“ a „%4$s“. Fotky skryjete tak, že je vyberete a zvolíte „%5$s“.</string>
     <string name="faq_q_where_drive">Jak se tváře, štítky a skryté položky dostanou na moje další zařízení?</string>
-    <string name="faq_a_where_drive">Zapněte „%3$s“ v „%1$s“, v části „%2$s“. Tváře a jména, index vyhledávání, štítky a skryté položky se pak ukládají na Proton Drive a zůstávají stejné na vašich dalších zařízeních, včetně aplikace pro počítač. Motiv a barvy jsou všude stejné a ostatní nastavení se sdílejí mezi vašimi telefony a po přeinstalaci se vrátí.</string>
     <string name="faq_q_where_trash">Kam se dostanou smazané fotky?</string>
-    <string name="faq_a_where_trash">Do „%1$s“. Otevřete ho kulatým tlačítkem vpravo nahoře na kartě „%2$s“. Fotky smazané z telefonu i z Proton Drive tam čekají a lze je obnovit.</string>
-    <string name="faq_q_no_account">Můžu aplikaci používat bez účtu Proton?</string>
-    <string name="faq_a_no_account">Ano. Na přihlašovací obrazovce zvolte „%1$s“. Procházení, úpravy, složky, skryté fotky, tváře i hledání v tomto telefonu fungují. Zálohování na Proton Drive vyžaduje účet.</string>
     <string name="settings_copy_diagnostics">Sdílet diagnostiku</string>
     <string name="settings_copy_diagnostics_desc">Informace o pádech, synchronizaci a výkonu. Žádné fotky, žádná data účtu.</string>
     <string name="settings_diagnostics_copied">Diagnostický protokol zkopírován</string>
@@ -1819,8 +1730,6 @@
     <string name="whats_new_hide_title">Skrýt fotky a alba</string>
     <string name="whats_new_hide_intro">Skryjte cokoli, co nechcete na časové ose, a skrytí kdykoli zrušte ve Skrytých fotkách. Co se stane, závisí na označení fotky:</string>
     <string name="whats_new_hide_device">Jen v tomto telefonu: přesune se do Skrytých fotek, zamčených uvnitř aplikace, a zmizí z galerie zařízení, takže ji už žádná jiná aplikace nevidí.</string>
-    <string name="whats_new_hide_backed">Zelený mrak, v telefonu a zálohováno: přesune se do Skrytých fotek a zmizí z galerie zařízení, takže ji ostatní aplikace přestanou zobrazovat. Kopie na Proton Drive zůstane přesně taková, jaká je, a při vrácení zpět se fotka na tuto kopii znovu naváže.</string>
-    <string name="whats_new_hide_cloud">Bílý mrak, jen v cloudu: v telefonu není co přesouvat, takže se skryje tady, za zámkem Skrytých fotek. Kopie na Proton Drive zůstane přesně taková, jaká je.</string>
     <string name="whats_new_hide_albums">Skrýt můžete i celé album v cloudu a skrytí jde vždy zrušit.</string>
     <string name="whats_new_shared_add_title">Přidat do sdíleného alba</string>
     <string name="whats_new_shared_add_body">Když s vámi někdo sdílí album a povolí vám úpravy, můžete do něj přidat vlastní fotky a zase je odebrat.</string>
@@ -1884,7 +1793,6 @@
 
     <!-- Permissions screen -->
     <string name="permissions_title">Oprávnění</string>
-    <string name="permissions_intro">Spravujte, k čemu má Photos for Proton přístup. U každé položky je vysvětleno, proč se používá.</string>
     <string name="permissions_state_granted">Uděleno</string>
     <string name="permissions_action_allow">Povolit</string>
     <string name="permissions_photos_title">Fotky &amp; videa</string>
@@ -1901,7 +1809,6 @@
     <string name="permissions_allfiles_why">Pro obnovení skrytých a stažených fotek do jejich původní složky (jako WhatsApp) a přístup k fotkám uloženým mimo standardní složky médií.</string>
     <string name="permissions_install_title">Instalace aktualizací</string>
     <string name="permissions_install_why">Pro instalaci aktualizací aplikace, které stáhnete přímo v aplikaci.</string>
-    <string name="permissions_network_note">Přístup k síti je vždy zapnutý a používá se výhradně ke komunikaci s Proton Drive.</string>
 
     <!-- Settings: all-files access + storage actions -->
     <string name="settings_storage_clear">Vymazat</string>
@@ -2001,14 +1908,12 @@
     <string name="metadata_editor_edit_metadata">Upravit metadata</string>
     <string name="metadata_editor_date_label">Datum pořízení</string>
     <string name="metadata_editor_source_device">Z tohoto zařízení</string>
-    <string name="metadata_editor_source_cloud">Z Proton Drive</string>
     <string name="metadata_editor_next">Další</string>
     <string name="metadata_editor_place_label">Místo</string>
     <string name="metadata_editor_place_none">Bez polohy</string>
     <string name="metadata_editor_place_search">Hledat zemi nebo město</string>
     <string name="metadata_editor_place_remove">Odebrat polohu</string>
     <string name="metadata_editor_country_search">Hledat země</string>
-    <string name="metadata_editor_note_cloud">Tato fotka si ponechává datum a místo, se kterými byla nahrána na Proton Drive, a proto je zde nelze změnit.</string>
     <string name="metadata_editor_note_shared">Tato fotka je v albu sdíleném s vámi, takže její datum a místo jsou jen pro čtení.</string>
     <string name="metadata_editor_note_video_place">U videí nelze polohu změnit.</string>
     <string name="metadata_editor_note_place_format">Polohu lze uložit jen do fotek JPEG, PNG a WebP.</string>
@@ -2071,7 +1976,6 @@
     <string name="settings_ai_face_remove_confirm">Odebrat</string>
     <string name="settings_ai_face_remove_keep">Ponechat</string>
     <string name="settings_ai_face_remove_confirm_title">Opravdu?</string>
-    <string name="settings_ai_face_remove_confirm_message">Tím se z tohoto zařízení odstraní model obličejů a všechny rozpoznané obličeje a jména. Kopie zálohovaná na Proton Drive zůstane zachována.</string>
     <string name="settings_ai_semantic">Hledat podle toho, co je na fotce</string>
     <string name="settings_ai_semantic_desc">Najděte fotografie popisem toho, co je na nich</string>
     <string name="settings_ai_semantic_downloading">Stahování…</string>
@@ -2115,11 +2019,6 @@
     <string name="settings_ai_indexing_paused_not_charging">Pozastaveno, čeká se na nabíječku</string>
     <string name="settings_ai_indexing_paused_desc">Fotky se na obličeje neprohledávají, dokud nebudete pokračovat.</string>
     <string name="settings_ai_indexing_wifi_desc">Zbývající fotky jsou jen na Drive a stahují se přes Wi-Fi. Chcete-li pokračovat přes mobilní data, vypněte „%1$s“.</string>
-    <string name="sdk_settings_title">Proton Drive SDK</string>
-    <string name="sdk_settings_row_desc">Části aplikace běží na Drive SDK od Protonu</string>
-    <string name="sdk_settings_intro">Tyto přepínače nechají části aplikace běžet na Drive SDK od Protonu místo vlastního kódu aplikace. Když SDK selže, aplikace udělá totéž obvyklým způsobem, takže se nic neztratí.</string>
-    <string name="sdk_info_title">Proton Drive SDK je zapnuté</string>
-    <string name="sdk_info_on">Nahrávání, stahování, alba, náhledy a další části aplikace nyní běží na oficiálním Drive SDK od Protonu. Tato verze ho za vás zapne.</string>
     <string name="sdk_info_fallback">Když SDK něco nezvládne, aplikace to udělá po svém, takže se nic neztratí.</string>
     <string name="sdk_info_turn_off">Každou část můžete vypnout v „%1$s“.</string>
     <string name="sdk_info_ok">OK</string>
@@ -2163,7 +2062,6 @@
     <string name="settings_ai_clear">Vymazat data obličejů</string>
     <string name="settings_ai_clear_confirm_title">Vymazat data obličejů?</string>
     <string name="settings_ai_clear_confirm_msg">Tímto se odstraní všechny nalezené osoby a veškerá data obličejů. Vaše fotografie zůstanou nedotčené. Obličeje se znovu rozpoznají při příštím indexování.</string>
-    <string name="settings_ai_clear_where_msg">Vaše data tváří jsou zálohovaná i na Proton Drive.\n\nJen na tomto telefonu: smažou se tady a hned se vrátí z Drive.\n\nVšude: smažou se tady, na Proton Drive i na vašich dalších zařízeních a rozpoznávání tváří se na každém vypne. Vašich fotek se to nedotkne.</string>
     <string name="settings_ai_clear_here">Jen na tomto telefonu</string>
     <string name="settings_ai_clear_everywhere">Všude</string>
     <string name="gallery_add_to_person">Přidat k osobě</string>
@@ -2243,7 +2141,6 @@
     <string name="settings_ml_drive_restore">Obnovit z Drive</string>
     <string name="settings_face_file_link">Načíst obličeje uložené starší verzí</string>
     <string name="settings_face_file_title">Obličeje ze starší verze</string>
-    <string name="settings_face_file_msg">Verze 2.5.0 a starší ukládaly obličeje tlačítkem „Exportovat index obličejů“ do souboru s názvem photosforproton-faces.ppfi. Pokud tento soubor máte, vyberte ho zde a jeho obličeje a jména se vrátí. Vaše stávající obličeje zůstanou zachovány. Novější zálohy jsou na Drive, v části „Obnovit z Drive“.</string>
     <string name="settings_ai_import_choose">Vybrat</string>
     <string name="settings_ai_import_done">Importováno %1$d obličejů, %2$d osob.</string>
     <string name="settings_ai_import_reattach">Tento index byl vytvořen s jiným modelem. Jeho %1$d jmen se vrátí k vašim fotkám během prohledávání.</string>
@@ -2320,7 +2217,6 @@
     <string name="news_read_more">Číst více</string>
     <string name="news_feedback_heading">Dotazy nebo chyba?</string>
     <string name="news_feedback_body">Zeptejte se, nebo nahlaste chybu.</string>
-    <string name="news_feedback_note">Otevře komunitní Discord Photos for Proton, kde můžete klást otázky a hlásit chyby.</string>
     <string name="news_feedback_button">Odeslat zpětnou vazbu</string>
     <string name="news_feedback_join">Ještě nejste na Discordu? Nejdřív se připojte</string>
     <string name="news_feedback_email">Nebo napište e-mail na %1$s</string>
@@ -2353,14 +2249,6 @@
         <item quantity="other">%1$d z %2$d vybraných fotek má datum v názvu</item>
     </plurals>
     <!-- Cloud photo date/place edits -->
-    <string name="metadata_editor_cloud_replace_note">Změna data nebo místa nahraje na Proton Drive opravenou kopii a odstraní originál.</string>
-    <string name="metadata_editor_cloud_confirm_title">Aktualizovat na Proton Drive?</string>
-    <plurals name="metadata_editor_cloud_confirm_body">
-        <item quantity="one">%1$d fotka bude znovu nahrána na Proton Drive s novým datem nebo místem a originál bude odstraněn.</item>
-        <item quantity="few">%1$d fotky budou znovu nahrány na Proton Drive s novým datem nebo místem a originály budou odstraněny.</item>
-        <item quantity="many">%1$d fotek bude znovu nahráno na Proton Drive s novým datem nebo místem a originály budou odstraněny.</item>
-        <item quantity="other">%1$d fotek bude znovu nahráno na Proton Drive s novým datem nebo místem a originály budou odstraněny.</item>
-    </plurals>
     <string name="metadata_editor_cloud_confirm_action">Aktualizovat</string>
     <string name="metadata_editor_cloud_progress">Aktualizace %1$d z %2$d</string>
     <plurals name="metadata_editor_cloud_result_updated">
@@ -2375,8 +2263,6 @@
         <item quantity="many">%1$d aktualizováno, %2$d se nepodařilo změnit</item>
         <item quantity="other">%1$d aktualizováno, %2$d se nepodařilo změnit</item>
     </plurals>
-    <string name="metadata_editor_cloud_staged_hint">Klepnutím na značku zaškrtnutí použijete změny na Proton Drive.</string>
-    <string name="metadata_editor_cloud_saving_title">Aktualizace na Proton Drive</string>
     <string name="metadata_editor_cloud_done_title">Hotovo</string>
     <string name="metadata_editor_cloud_phase_preparing">Příprava</string>
     <string name="metadata_editor_cloud_phase_uploading">Nahrávání</string>
@@ -2522,7 +2408,6 @@
     <string name="whats_new_map_title">Přepracovaná mapa</string>
     <string name="whats_new_map_body">Otáčecí zemský globus a přepracovaná mapa ukazují, kde byly vaše fotky pořízeny, s prohlížečem míst podle země a města. Styl zvolíte přímo na mapě a klepnutím na místo otevřete jeho fotky.</string>
     <string name="whats_new_localonly_title">Používejte to bez účtu</string>
-    <string name="whats_new_localonly_body">Přeskočte přihlášení a procházejte, uspořádejte a upravujte fotky, které už máte v telefonu. Účet Proton přidejte později, až je budete chtít zálohovat.</string>
     <string name="whats_new_dupfinder_title">Přehlednější vyhledávač duplicit</string>
     <string name="whats_new_dupfinder_body">Každá kopie ukazuje, ve kterém albu je, a můžete řadit, filtrovat a mazat několik najednou.</string>
     <string name="whats_new_albumcover_title">Velikost obálek alb</string>
@@ -2530,9 +2415,7 @@
     <string name="whats_new_denser_title">Hustší časová osa</string>
     <string name="whats_new_denser_body">Časová osa teď přiblíží na dvě hustší úrovně, až osm fotek na řádek.</string>
     <string name="whats_new_import_title">Import z Google Photos nebo Ente</string>
-    <string name="whats_new_import_body">Přeneste exportovanou knihovnu do Proton Drive se zachovanými daty, místy a popisky, nejdřív si ji projděte a nechte ji běžet na pozadí.</string>
     <string name="whats_new_share_email_title">Sdílejte album e-mailem</string>
-    <string name="whats_new_share_email_body">Pozvěte kohokoli e-mailem, i bez účtu Proton, a přístup kdykoli zrušte.</string>
     <string name="whats_new_video_faces_title">Obličeje ve videích</string>
     <string name="whats_new_video_faces_body">Jmenovky se teď zobrazují přes video, takže vidíte, kdo je na něm, a můžete ho otevřít.</string>
     <string name="whats_new_faces_rework_title">Přesnější rozpoznávání obličejů</string>
@@ -2586,19 +2469,16 @@
     <string name="whats_new_searchperson_title">Přidání k osobě z vyhledávání</string>
     <string name="whats_new_searchperson_body">Vyberte fotky ve výsledcích vyhledávání a přidejte je k osobě; pole vyhledávání přitom zůstane aktivní při psaní.</string>
     <string name="whats_new_diag_title">Testujete tuto verzi?</string>
-    <string name="whats_new_diag_body">Děkuji, že zkoušíte testovací verzi. Pokud něco nefunguje správně, pošlete prosím diagnostiku, aby šlo odlišit problém se souborem od něčeho jiného: zkopírujte ji v Nastavení a napište na support@photosforproton.eu, nebo napište na Discordu či GitHubu.</string>
     <string name="whats_new_section_new">Novinky</string>
     <string name="whats_new_section_improved">Vylepšení</string>
     <string name="whats_new_250_faces_title">Rozpoznávání obličejů</string>
     <string name="whats_new_250_faces_body">Najděte lidi na svých fotkách a pojmenujte je.</string>
     <string name="whats_new_250_noaccount_title">Účet není potřeba</string>
-    <string name="whats_new_250_noaccount_body">Používejte celou aplikaci bez účtu Proton.</string>
     <string name="whats_new_250_search_title">Sémantické vyhledávání</string>
     <string name="whats_new_250_search_body">Najděte fotky jen tím, že je popíšete.</string>
     <string name="whats_new_250_map_title">Mapa a místa</string>
     <string name="whats_new_250_map_body">Prohlédněte si fotky na mapě a procházejte je podle místa.</string>
     <string name="whats_new_250_import_title">Import</string>
-    <string name="whats_new_250_import_body">Přeneste svou knihovnu z Google Photos nebo Ente do Proton Drive.</string>
     <string name="whats_new_250_editor_title">Editor fotek</string>
     <string name="whats_new_250_editor_body">Více nástrojů, k tomu tvorba koláží a možnost skrýt obličeje.</string>
     <string name="whats_new_250_video_title">Editor videa</string>
@@ -2723,7 +2603,6 @@
         <item quantity="many">Fotka může mít nejvýše %1$d štítku</item>
         <item quantity="other">Fotka může mít nejvýše %1$d štítků</item>
     </plurals>
-    <string name="label_first_use_note">Štítky se ukládají jen v aplikaci. Proton Drive vlastní štítky nemá.</string>
     <string name="label_bulk_action">Přidat štítky</string>
     <string name="label_bulk_hint">Štítky oddělené čárkami</string>
     <string name="label_bulk_confirm">Přidat</string>
@@ -2744,7 +2623,6 @@
     <string name="label_settings_desc">Přejmenovat, sloučit nebo odebrat štítky</string>
     <string name="label_settings_empty">Zatím žádné štítky. Přidejte je v podrobnostech fotky.</string>
     <string name="label_sync_channel_name">Zálohování štítků</string>
-    <string name="label_sync_channel_desc">Zobrazuje průběh ukládání štítků na Proton Drive nebo jejich obnovy.</string>
     <string name="label_sync_save_title">Ukládání štítků na Drive…</string>
     <string name="label_sync_restore_title">Obnovování štítků z Drive…</string>
     <string name="label_backup_step_encrypting">Šifrování štítků…</string>
@@ -2823,11 +2701,9 @@
     <string name="edit_album_add_failed_title">Upravená kopie nebyla přidána do alba</string>
     <string name="edit_album_add_failed_text">Upravená kopie byla uložena, ale nepodařilo se ji přidat do alba. Otevřete ji a zvolte Přidat do alba.</string>
     <string name="changed_copy_replaced_title">Nahrazeno vaší úpravou (%1$d)</string>
-    <string name="changed_copy_replaced_text">Originál je v koši Proton.</string>
     <string name="changed_copy_kept_title">Úprava uložena jako kopie (%1$d)</string>
     <string name="changed_copy_kept_text">Originál nešlo nahradit, takže zůstávají oba.</string>
     <string name="changed_copy_not_uploaded_title">Úprava nenahrána (%1$d)</string>
-    <string name="changed_copy_not_uploaded_text">Změněný soubor zůstává v zařízení a fotka v Protonu je beze změny.</string>
     <string name="upload_status_compressing_percent">Komprimace %1$d %%</string>
     <string name="sync_worker_notification_compressing">Komprimace videa (%1$d %%)</string>
     <string name="compression_badge_hardware">Hardwarový</string>
@@ -2846,7 +2722,6 @@
     <string name="compression_badge_needs_hardware">Vyžaduje hardwarový kodér</string>
     <string name="compression_badge_not_supported">Tento telefon nepodporuje</string>
     <string name="compression_hint_avc">H.264 se přehraje všude: na starších telefonech, televizích i ve všech prohlížečích.</string>
-    <string name="compression_hint_hevc">H.265 je zhruba o třetinu menší než H.264. Přehraje ho iPhone, Mac i většina telefonů s Androidem; Proton Drive ve Firefoxu nebo v Chromu či Edge bez hardwarové podpory ho nemusí zobrazit.</string>
     <string name="compression_hint_av1">AV1 dává nejmenší soubory. Přehraje ho Chrome, Firefox i Edge; z Applu jen iPhone 15 Pro, Macy s M3 a novější.</string>
     <string name="compression_hint_keep">Každé video si ponechá svůj kodek; ten, který telefon neumí zakódovat, se převede na H.264.</string>
     <string name="compression_codec_info_title">O video kodecích</string>
@@ -2914,7 +2789,6 @@
     <string name="app_icon_disguise_intro">Aplikace bude vypadat jako běžná. Změní se i název na domovské obrazovce.</string>
     <string name="app_icon_cut_entries">Skrýt položky sdílení a výběru</string>
     <string name="app_icon_cut_entries_desc">Zvolíte-li jednu ze tří ikon převleku, vypne se položka sdílení Zálohovat na Drive a položka externího výběru fotek. Při volbě jakékoli jiné ikony se znovu zapnou.</string>
-    <string name="app_icon_disguise_hint">Mění se jen ikona a název na domovské obrazovce. Oznámení, nastavení Androidu a nabídka Otevřít v aplikaci stále ukazují Photos for Proton a zámek aplikace se stále zeptá jako první.</string>
     <string name="app_icon_variants_hint">Spouštěč může zobrazit novou ikonu až za několik sekund a možná ji bude třeba znovu přidat na domovskou obrazovku. U tematických ikon v Androidu 13 a novějším vypadají všechny barvy stejně.</string>
     <string name="app_icon_default">Výchozí</string>
     <string name="app_icon_black">Černá</string>
@@ -2962,12 +2836,9 @@
     <string name="local_encryption_state_locked">Zamčeno</string>
     <string name="local_encryption_sheet_title">Šifrování navíc v tomto telefonu</string>
     <string name="local_encryption_sheet_lead">Android už ukládá data aplikace do soukromého úložiště, ke kterému jiné aplikace nemají přístup. Navíc aplikace šifruje:</string>
-    <string name="local_encryption_sheet_note">Je to něco navíc, ne oprava: ani oficiální aplikace Proton Drive na telefonu nešifruje své náhledy, nastavení a offline soubory. Další vrstva má význam jen ve vzácných případech, například když někdo zkopíruje soubory aplikace z telefonu. Takovou kopii nelze otevřít bez tohoto telefonu nebo vašeho hesla.</string>
     <string name="local_encryption_item_library">Databáze knihovny</string>
     <string name="local_encryption_item_hidden">Skryté fotky</string>
     <string name="local_encryption_item_settings">Nastavení a historie aktivit</string>
-    <string name="local_encryption_item_cache">Náhledy a fotky otevřené z Proton Drive</string>
-    <string name="local_encryption_account_note">Klíč je vázán na váš účet Proton. Pokud o něj telefon někdy přijde, přihlášení ke stejnému účtu vaše data znovu otevře.</string>
     <string name="local_encryption_password_note">Vaše heslo ke skrytým fotkám tato data také otevře, pokud telefon někdy o klíč přijde.</string>
     <string name="local_encryption_guest_title">Nastavte heslo ke skrytým fotkám.</string>
     <string name="local_encryption_guest_note">Bez účtu je klíč jen v zabezpečeném úložišti tohoto telefonu. Pokud o něj telefon někdy přijde, skryté fotky nepůjde obnovit, pokud k nim nenastavíte heslo.</string>

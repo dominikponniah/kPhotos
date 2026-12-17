@@ -11,8 +11,6 @@
     <string name="onboarding_open_settings">Odprite nastavitve</string>
     <string name="onboarding_finish">Odprite galerijo</string>
 
-    <string name="onboarding_welcome_title">Dobrodošli v Photos for Proton</string>
-    <string name="onboarding_welcome_subtitle">Vaše fotografije in videoposnetki, šifrirani od konca do konca v Proton Drive. Nastavite nekaj možnosti, da bo aplikacija ustrezala vašim potrebam.</string>
 
     <string name="onboarding_backup_title">Izberite, kaj naj se varnostno kopira</string>
     <string name="onboarding_backup_subtitle">To lahko kadar koli spremenite v nastavitvah.</string>
@@ -21,10 +19,8 @@
     <string name="onboarding_backup_folders">Izberite določene mape</string>
     <string name="onboarding_backup_folders_desc">Samo mape, ki jih izberete na naslednjem zaslonu.</string>
     <string name="onboarding_backup_nothing">Za zdaj nič</string>
-    <string name="onboarding_backup_nothing_desc">Brskajte po obstoječih fotografijah na Proton Drive, ne da bi varnostno kopirali nove.</string>
 
     <string name="onboarding_privacy_title">Nadzor zasebnosti</string>
-    <string name="onboarding_privacy_subtitle">Izberite, kako vaše fotografije potujejo iz naprave v Drive. Vse je poleg tega tudi šifrirano.</string>
     <string name="onboarding_privacy_strip">Odstranite metapodatke ob nalaganju</string>
     <string name="onboarding_privacy_strip_desc">Odstranite lokacijo GPS iz fotografij, preden te dosežejo oblak. Podatki o fotoaparatu, časovni žig in programska oprema so izbirni. Priporočeno.</string>
     <string name="onboarding_privacy_rename">Preimenujte v datum zajema</string>
@@ -36,7 +32,6 @@
     <string name="onboarding_notif_subtitle">Dovolite obvestila, da boste videli potek varnostnega kopiranja in pozive za čiščenje, tudi ko je aplikacija zaprta.</string>
 
     <string name="onboarding_photos_title">Dostop do vaših fotografij</string>
-    <string name="onboarding_photos_subtitle">Dostop za branje vaših fotografij in videoposnetkov je potreben za njihovo šifriranje in varnostno kopiranje v Drive.</string>
 
     <string name="onboarding_manage_media_title">Upravljanje predstavnosti</string>
     <string name="onboarding_manage_media_subtitle">Zelo priporočeno. Aplikacija lahko ureja, briše in preimenuje fotografije v tej napravi, ne da bi vsakič zahtevala potrditev.</string>
@@ -51,7 +46,6 @@
     <string name="onboarding_album_mirror_add_custom">Dodajte ime mape po meri</string>
 
     <string name="onboarding_about_title">Neodvisni odjemalec tretje osebe</string>
-    <string name="onboarding_about_subtitle">Izdelal en sam razvijalec. Ni povezan s Proton AG. Izvorna koda je na voljo, licencirana po GPL, brez lastne telemetrije.</string>
     <string name="onboarding_about_github_subtitle">Celotna izvorna koda na GitHubu.</string>
 
     <string name="onboarding_appearance_title">Prilagodite po svoje</string>
@@ -162,14 +156,12 @@
         <item quantity="few">%1$d skrite fotografije imajo datoteke še v galeriji telefona, kjer jih vidijo druge aplikacije.</item>
         <item quantity="other">%1$d skritih fotografij ima datoteke še v galeriji telefona, kjer jih vidijo druge aplikacije.</item>
     </plurals>
-    <string name="hidden_password_tip">Nastavite geslo, da fotografije, skrite le v tem telefonu, ostanejo zaščitene, če vas Proton odjavi.</string>
     <string name="hidden_folders_section">Skrite mape</string>
     <string name="hidden_cloud_photos_section">Skrite fotografije v oblaku</string>
     <string name="hidden_photos_auth_prompt">Potrdite istovetnost za ogled skritih fotografij</string>
     <string name="hidden_photos_unlock">Odklenite</string>
     <string name="app_lock_authenticate_prompt">Za nadaljevanje potrdite istovetnost</string>
     <string name="hidden_no_device_lock_notice">Zaklep naprave ni nastavljen. Skrite fotografije niso zaščitene.</string>
-    <string name="hide_cloud_copy_notice">Iz Proton Drive ni bilo nič odstranjeno. Kopije v oblaku ostanejo popolnoma enake.</string>
     <string name="hidden_empty_title">Ni skritih fotografij</string>
     <string name="hidden_empty_subtitle">Pridržite fotografijo v galeriji in jo premaknite sem</string>
     <string name="hidden_restore_failed">Te fotografije ni bilo mogoče razkriti. Ostaja skrita.</string>
@@ -186,20 +178,7 @@
         <item quantity="few">%1$d fotografije se premaknejo med Skrite fotografije in izginejo iz galerije naprave, zato jih druge aplikacije ne prikazujejo več.</item>
         <item quantity="other">%1$d fotografij se premakne med Skrite fotografije in izgine iz galerije naprave, zato jih druge aplikacije ne prikazujejo več.</item>
     </plurals>
-    <plurals name="hide_confirm_cloud_copy">
-        <item quantity="one">Kopija %1$d fotografije v Proton Drive ostane taka, kot je, in ob vrnitvi se fotografija znova poveže s to kopijo.</item>
-        <item quantity="two">Kopiji %1$d fotografij v Proton Drive ostaneta taki, kot sta, in ob vrnitvi se fotografiji znova povežeta s tema kopijama.</item>
-        <item quantity="few">Kopije %1$d fotografij v Proton Drive ostanejo take, kot so, in ob vrnitvi se fotografije znova povežejo s temi kopijami.</item>
-        <item quantity="other">Kopije %1$d fotografij v Proton Drive ostanejo take, kot so, in ob vrnitvi se fotografije znova povežejo s temi kopijami.</item>
-    </plurals>
-    <plurals name="hide_confirm_cloud_only">
-        <item quantity="one">%1$d fotografija je samo v Proton Drive, zato v telefonu ni ničesar za premakniti. Skrita je znotraj te aplikacije.</item>
-        <item quantity="two">%1$d fotografiji sta samo v Proton Drive, zato v telefonu ni ničesar za premakniti. Skriti sta znotraj te aplikacije.</item>
-        <item quantity="few">%1$d fotografije so samo v Proton Drive, zato v telefonu ni ničesar za premakniti. Skrite so znotraj te aplikacije.</item>
-        <item quantity="other">%1$d fotografij je samo v Proton Drive, zato v telefonu ni ničesar za premakniti. Skrite so znotraj te aplikacije.</item>
-    </plurals>
     <string name="hide_confirm_counting">Poteka preverjanje vsebine te mape.</string>
-    <string name="hidden_delete_selected_body">Izbris za vedno odstrani skrite kopije iz te naprave. Kopije v Proton Drive ostanejo take, kot so.</string>
     <plurals name="hidden_delete_failed_some">
         <item quantity="one">Ni bilo mogoče izbrisati %1$d fotografije. Ostaja skrita.</item>
         <item quantity="two">Ni bilo mogoče izbrisati %1$d fotografij. Ostajata skriti.</item>
@@ -399,7 +378,6 @@
 
     <!-- Sync worker foreground notification -->
     <string name="sync_worker_channel_name">Varnostno kopiranje fotografij</string>
-    <string name="sync_worker_channel_desc">Prikazuje potek varnostnega kopiranja fotografij v Proton Drive.</string>
     <string name="sync_worker_notification_title">Varnostno kopiranje fotografij…</string>
     <string name="sync_worker_notification_progress">%1$d od %2$d naloženih</string>
     <string name="sync_worker_notification_checking">Preverjanje novih fotografij…</string>
@@ -429,22 +407,18 @@
     <string name="model_download_preparing">Pripravljanje…</string>
     <string name="model_download_stop">Ustavite</string>
     <string name="ml_sync_channel_name">Podatki o obrazih in iskanju</string>
-    <string name="ml_sync_channel_desc">Prikazuje potek shranjevanja podatkov o obrazih in iskanju v Proton Drive ali njihove obnovitve.</string>
     <string name="ml_sync_save_title">Shranjevanje podatkov o obrazih in iskanju v Drive…</string>
     <string name="ml_sync_restore_title">Obnavljanje podatkov o obrazih in iskanju iz Drive…</string>
 
     <!-- Delete bottom sheet -->
-    <string name="delete_album_container_warning">S tem izbrišete album, vaše fotografije pa ostanejo v Proton Drive.</string>
     <string name="delete_button_permanently">Trajno izbrišite</string>
     <string name="delete_multi_mixed_msg">Izberite, katere kopije odstraniti.</string>
     <string name="delete_multi_remove_device">Odstranite iz naprave</string>
-    <string name="delete_multi_remove_device_desc">Varnostna kopija v Proton Drive ostane</string>
     <string name="delete_multi_move_trash">Premaknite v koš</string>
     <string name="delete_multi_move_trash_desc">Premaknjeno med Nedavno izbrisano, obnovljivo 30 dni</string>
     <string name="delete_multi_remove_cloud">Odstranite iz oblaka</string>
     <string name="delete_multi_remove_cloud_desc">Obdržite jo v tej napravi, varnostno kopijo premaknite v koš Drive</string>
     <string name="delete_multi_move_trash_everywhere">Premaknite v koš povsod</string>
-    <string name="delete_multi_move_trash_everywhere_desc">Premakne v koš naprave in koš Proton Drive</string>
     <string name="delete_frees_note">(sprosti ~%1$s)</string>
     <string name="delete_multi_drive_trash">Premaknite v koš Drive</string>
     <string name="delete_multi_drive_trash_desc">Premaknjeno med Nedavno izbrisano v Drive, obnovljivo</string>
@@ -509,10 +483,6 @@
     <string name="sign_out_vault_move_zip_desc">Shranjene bodo v zip, zaščiten z geslom, v mapi Prenosi in ostanejo v tem telefonu.</string>
     <string name="settings_account_storage">Shramba Drive</string>
     <string name="settings_account_links">Hitre povezave</string>
-    <string name="settings_account_link_manage">Upravljanje računa</string>
-    <string name="settings_account_link_manage_desc">Naročnina, obračun, zasebnost in nadzor telemetrije na proton.me.</string>
-    <string name="settings_account_link_drive_web">Odprite Proton Drive v spletu</string>
-    <string name="settings_account_link_drive_web_desc">Brskajte po fotografijah in datotekah na drive.proton.me.</string>
     <string name="cancel">Prekličite</string>
     <string name="settings_language_system">Privzeto za sistem</string>
     <string name="settings_fullres_wifi_only">Polna ločljivost samo prek Wi‑Fi</string>
@@ -548,17 +518,10 @@
     <string name="settings_recently_deleted_empty">Prazno</string>
     <!-- Cloud trash -->
     <string name="trash_section_device">V tej napravi</string>
-    <string name="trash_section_cloud">V Proton Drive</string>
     <string name="trash_cloud_empty">Koš v oblaku je prazen</string>
     <string name="trash_cloud_error">Koša v oblaku ni bilo mogoče naložiti</string>
     <string name="trash_cloud_retry">Poskusite znova</string>
     <string name="trash_cloud_empty_confirm_title">Izprazniti koš v oblaku?</string>
-    <plurals name="trash_cloud_empty_confirm_message">
-        <item quantity="one">%1$d fotografija bo trajno odstranjena iz Proton Drive. Tega ni mogoče razveljaviti.</item>
-        <item quantity="two">%1$d fotografiji bosta trajno odstranjeni iz Proton Drive. Tega ni mogoče razveljaviti.</item>
-        <item quantity="few">%1$d fotografije bodo trajno odstranjene iz Proton Drive. Tega ni mogoče razveljaviti.</item>
-        <item quantity="other">%1$d fotografij bo trajno odstranjenih iz Proton Drive. Tega ni mogoče razveljaviti.</item>
-    </plurals>
     <string name="trash_cloud_empty_confirm_action">Izpraznite</string>
     <plurals name="trash_cloud_restore_done">
         <item quantity="one">Obnovljena %1$d fotografija</item>
@@ -590,7 +553,6 @@
     <string name="trash_restore_device_message">Obnovljene bodo v galerijo vaše naprave.</string>
     <string name="trash_delete_forever_message">Tega ni mogoče razveljaviti. Fotografije bodo trajno odstranjene iz te naprave.</string>
     <string name="trash_delete_forever_confirm">Trajno izbrišite</string>
-    <string name="trash_restore_cloud_message">Premaknjene bodo nazaj v vaš tok fotografij Proton Drive.</string>
     <plurals name="trash_restore_title">
         <item quantity="one">Obnoviti %1$d fotografijo?</item>
         <item quantity="two">Obnoviti %1$d fotografiji?</item>
@@ -606,7 +568,6 @@
     <string name="settings_recently_deleted_subtitle_device_cloud">%1$d v napravi · %2$d v Drive</string>
     <string name="settings_backup_size">%s sinhronizirano iz te naprave</string>
     <!-- Storage card, Proton / Device / App-cache sub-sections -->
-    <string name="settings_storage_proton">Proton Drive</string>
     <string name="settings_storage_device">V tej napravi</string>
     <string name="settings_storage_app_cache">Predpomnilnik aplikacije</string>
     <string name="settings_storage_device_free">%1$s prosto / %2$s skupaj</string>
@@ -616,7 +577,6 @@
     <string name="settings_offline_storage_title">Fotografije brez povezave</string>
     <string name="settings_offline_storage_subtitle">Shranjeno zasebno v tej aplikaciji, ne v galeriji</string>
     <string name="settings_offline_storage_clear_dialog_title">Izbrišem fotografije brez povezave?</string>
-    <string name="settings_offline_storage_clear_dialog_message">S tem se iz te naprave izbriše %s fotografij brez povezave. V Proton Drive ostanejo.</string>
     <string name="settings_storage_refresh">Osvežite shrambo</string>
     <string name="settings_section_settings">Nastavitve</string>
     <string name="settings_section_extras">Dodatki</string>
@@ -708,7 +668,6 @@
     <string name="timeline_filter_albums_header">Albumi Drive</string>
     <string name="timeline_filter_more_settings">Več nastavitev</string>
     <string name="settings_telemetry">Telemetrija</string>
-    <string name="settings_telemetry_desc">Nadzorovano z nastavitvami vašega računa Proton. Za spremembo odprite account.proton.me.</string>
     <string name="settings_telemetry_on">Vklopljeno</string>
     <string name="settings_telemetry_off">Izklopljeno</string>
     <string name="settings_telemetry_checking">Preverjanje…</string>
@@ -805,21 +764,17 @@
 
     <!-- About -->
     <string name="about_title">O aplikaciji</string>
-    <string name="about_app_title_quoted">Photos for Proton</string>
     <string name="about_section_author">Avtor</string>
     <string name="about_section_source">Izvorna koda</string>
     <string name="about_section_built_with">Izdelano s</string>
     <string name="about_section_disclaimer">Izjava o omejitvi odgovornosti</string>
     <string name="about_version">Različica %1$s (gradnja %2$d)</string>
-    <string name="about_description">Neuradni odjemalec Proton Drive Photos za Android. Odprta koda in šifrirano od konca do konca.</string>
-    <string name="about_disclaimer">Ni povezan s Proton AG. Proton, Proton Drive in Proton Photos so blagovne znamke družbe Proton AG. Photos for Proton je neuradni odjemalec tretje osebe, izdelan na podlagi javno dokumentiranega API-ja Drive.</string>
     <string name="about_author_subtitle">Ustvarjalec in vzdrževalec</string>
     <string name="about_source_subtitle">Oglejte si izvorno kodo na GitHubu</string>
     <string name="about_section_license">Licenca</string>
     <string name="about_license_title">Licenca GPL-3.0</string>
     <string name="about_license_subtitle">Prosta programska oprema pod GNU GPL v3, glejte datoteko LICENSE</string>
     <string name="about_lib_android_drive">Referenčna izvedba API-ja Drive</string>
-    <string name="about_lib_protoncore">SDK za preverjanje pristnosti, šifriranje in omrežje</string>
     <string name="about_lib_compose">Deklarativni nabor orodij za uporabniški vmesnik podjetja Google</string>
     <string name="about_lib_hilt">Vbrizgavanje odvisnosti</string>
     <string name="about_lib_coil">Knjižnica za nalaganje slik</string>
@@ -849,12 +804,10 @@
     <string name="album_download_notification_progress">%1$d od %2$d</string>
     <!-- Background metadata-edit notification. -->
     <string name="metadata_edit_channel_name">Spremembe podrobnosti fotografij</string>
-    <string name="metadata_edit_channel_desc">Prikazuje potek shranjevanja sprememb podrobnosti fotografij v Proton Drive.</string>
     <string name="metadata_edit_notification_title">Shranjevanje podrobnosti fotografij…</string>
     <string name="metadata_edit_notification_progress">%1$d od %2$d</string>
     <!-- Google Takeout import notification. -->
     <string name="import_channel_name">Uvoz fotografij</string>
-    <string name="import_channel_desc">Prikazuje potek uvoza fotografij v Proton Drive.</string>
     <string name="import_notification_title">Uvažanje fotografij…</string>
     <string name="import_notification_progress">%1$d od %2$d</string>
     <string name="import_notification_done_title">Uvoz končan</string>
@@ -864,8 +817,6 @@
     <string name="import_stage_progress">%1$d od %2$d</string>
     <!-- Google Takeout import screen. -->
     <string name="import_title">Uvoz fotografij</string>
-    <string name="import_row_desc">Prenesite izvoz Google Photos ali Ente ali katerikoli zip s fotografijami v Proton Drive</string>
-    <string name="import_explainer">Uvozite izvoz Google Takeout ali Ente ali katerikoli .zip ali mapo s fotografijami, na primer prenos iz Dropboxa. Vaše fotografije se naložijo neposredno v Proton Drive z izvirnim datumom in lokacijo, v galerijo pa se ne shranijo.</string>
     <string name="import_choose_zip">Izberite .zip</string>
     <string name="import_choose_folder">Izberite mapo</string>
     <string name="import_scanning">Branje izvoza…</string>
@@ -948,12 +899,6 @@
     <string name="import_history_delete_title">Izbrišite zapis uvoza</string>
     <string name="import_history_delete_message">S tem se zapis odstrani iz Nedavnih uvozov skupaj z možnostjo razveljavitve. Uvožene fotografije in morebitni albumi ostanejo v vašem Drive.</string>
     <string name="import_history_delete_confirm">Izbrišite</string>
-    <plurals name="import_confirm_message">
-        <item quantity="one">%1$d fotografija se naloži v vaš Proton Drive.</item>
-        <item quantity="two">%1$d fotografiji se naložita v vaš Proton Drive.</item>
-        <item quantity="few">%1$d fotografije se naložijo v vaš Proton Drive.</item>
-        <item quantity="other">%1$d fotografij se naloži v vaš Proton Drive.</item>
-    </plurals>
     <plurals name="import_album_photo_count">
         <item quantity="one">%1$d fotografija</item>
         <item quantity="two">%1$d fotografiji</item>
@@ -1000,8 +945,6 @@
         <item quantity="few">Skrijem %d albume?</item>
         <item quantity="other">Skrijem %d albumov?</item>
     </plurals>
-    <string name="albums_bulk_hide_message">Albumi in njihove fotografije izginejo iz vsakega drugega pogleda ter se odprejo samo iz Skrito. Na Proton Drive se nič ne spremeni.</string>
-    <string name="albums_bulk_hide_message_one">Album in njegove fotografije izginejo iz vsakega drugega pogleda ter se odprejo samo iz Skrito. Na Proton Drive se nič ne spremeni.</string>
     <string name="albums_bulk_hide_label">Skrijte</string>
     <plurals name="albums_bulk_hidden">
         <item quantity="one">%d album skrit</item>
@@ -1143,7 +1086,6 @@
     <string name="viewer_pause_slideshow">Začasno ustavite diaprojekcijo</string>
 
     <!-- Widget -->
-    <string name="widget_description">Photos for Proton, prikazuje vaše fotografije na začetnem zaslonu</string>
     <string name="widget_setup_title">Pripomoček za fotografije</string>
     <string name="widget_setup_subtitle">Nastavite, kako so fotografije prikazane na vašem začetnem zaslonu.</string>
     <string name="widget_section_choose_album">Izberite album</string>
@@ -1343,8 +1285,6 @@
     <string name="update_verification_failed">Posodobitve ni bilo mogoče preveriti, zato ni bila nameščena. Poskusite znova.</string>
     <string name="network_error_offline">Niste povezani. Poskusite znova, ko se znova povežete.</string>
     <string name="network_error_transient">Povezava ni uspela. Poskusite pozneje.</string>
-    <string name="cd_status_backed_up_device">Proton Drive in naprava</string>
-    <string name="cd_status_cloud_only">Samo Proton Drive</string>
     <string name="cd_status_hidden_local">Skrito v tej napravi</string>
     <string name="cd_status_backed_up">Varnostno kopirano</string>
     <string name="cd_status_all_selected_in_album">Vse izbrane fotografije so v tem albumu</string>
@@ -1388,7 +1328,6 @@
     <string name="share_backup_some_unreadable">Varnostno kopiranje v Drive. Preskočeno: %1$d od %2$d, ker jih ni bilo mogoče prebrati</string>
     <string name="share_backup_saved_to_phone">Shranjeno v telefon, varnostno kopiranje v Drive</string>
     <string name="upload_confirm_title">Naložiti v Drive?</string>
-    <string name="upload_confirm_message">Varnostno kopirati %1$d izbranih v vaš Proton Drive?</string>
     <string name="upload_action_short">Naložite</string>
     <string name="device_folder_added_to_album">Dodano v album</string>
     <string name="device_folder_hiding_fmt">Skrivanje %1$d / %2$d</string>
@@ -1401,7 +1340,6 @@
     <string name="device_folder_exclude_from_backup">Izključite iz varnostne kopije</string>
     <string name="device_folder_hide_from_timeline">Skrijte s časovnice</string>
     <string name="device_folder_hide_card">Skrijte mapo</string>
-    <string name="device_folder_hide_card_sub">Odstrani mapo iz Albumov in premakne njene fotografije med Skrite fotografije, stran iz galerije naprave, zato jih druge aplikacije ne prikazujejo več. Kopije v Proton Drive ostanejo popolnoma enake.</string>
     <string name="device_folder_unhide">Razkrijte mapo</string>
     <string name="device_folder_delete">Izbrišite mapo</string>
     <string name="device_folder_delete_confirm_title">Izbrisati to mapo?</string>
@@ -1417,7 +1355,6 @@
     <string name="sync_folders_add_dialog_name_hint">Ime mape</string>
     <!-- Backup folders (SyncFolders) screen -->
     <string name="sync_folders_title">Mape za varnostno kopiranje</string>
-    <string name="sync_folders_description">Izberite, katere mape naj se varnostno kopirajo v Proton Drive. Izbrane mape se ob sinhronizaciji samodejno naložijo.</string>
     <string name="sync_folders_count_selected">%1$d od %2$d map izbranih</string>
     <string name="sync_folders_add_action">Dodajte mapo</string>
     <string name="sync_folders_add_row_subtitle">Vnaprej določite mapo, da se prihodnje fotografije v njej samodejno varnostno kopirajo</string>
@@ -1468,7 +1405,6 @@
     <string name="upload_status_failed">Ni uspelo</string>
     <string name="sync_deferred_waiting_wifi">Čakanje na Wi-Fi</string>
     <string name="sync_deferred_preparing">Pripravljanje varnostnega kopiranja…</string>
-    <string name="sync_deferred_storage_full">Proton Drive je poln. Varnostno kopiranje je ustavljeno, dokler se ne sprosti prostor.</string>
     <string name="rename_sheet_title">Preimenujte datoteko</string>
     <string name="rename_sheet_subtitle_cloud">Izberite, kako uveljaviti novo ime za vašo fotografijo v oblaku.</string>
     <string name="rename_sheet_subtitle_local">Izberite, kako uveljaviti novo ime v tej napravi.</string>
@@ -1550,18 +1486,12 @@
     <string name="people_display_settings">Prikaz</string>
     <string name="people_follow_albums">Enako kot zavihek Albumi</string>
     <string name="people_follow_albums_desc">Prikaže osebe s pogledom in velikostjo naslovnic zavihka Albumi</string>
-    <string name="drive_backup_section">Varnostna kopija na Proton Drive</string>
-    <string name="drive_backup_switch_title">Varnostno kopiranje v Proton Drive</string>
     <string name="drive_backup_switch_desc">Shrani obraze, iskanje, oznake, skrite elemente in nastavitve v Drive ter prevzema, kar sta shranila računalnik ali drugi telefoni, tako da se prepoznavanje obrazov ali iskanje, opravljeno na drugi napravi, prikaže tudi tukaj. Deluje samodejno.</string>
     <string name="drive_backup_sync_now">Sinhronizirajte zdaj</string>
-    <string name="drive_backup_turn_on_title">Vklopim varnostno kopiranje v Proton Drive?</string>
-    <string name="drive_backup_turn_on_msg">Na drugem telefonu je za to potreben Photos for Proton 2.6.0 ali novejši, na računalniku pa Photos for Proton desktop 1.3.0 ali novejši. Starejša različica pusti pri miru, kar shrani ta telefon, in svoje podatke obdrži takšne, kot so.</string>
     <string name="drive_backup_turn_on">Vklopite</string>
-    <string name="drive_backup_prompt_title">Vklopim varnostno kopiranje v Proton Drive?</string>
     <string name="drive_backup_prompt_faces">Skupine obrazov in imena</string>
     <string name="drive_backup_prompt_search">Iskalni indeks in besedilo, najdeno na fotografijah</string>
     <string name="drive_backup_prompt_rest">Oznake, skriti elementi in nastavitve</string>
-    <string name="drive_backup_prompt_note">Šifrirano in samo na vašem lastnem Drivu. V Nastavitvah ga lahko izklopite.</string>
     <string name="drive_backup_prompt_not_now">Ne zdaj</string>
     <string name="drive_copies_row">Varnostne kopije na Drive</string>
     <string name="drive_copies_row_desc">Katera naprava je kaj shranila in kdaj</string>
@@ -1571,13 +1501,10 @@
     <string name="drive_copies_stale">Več kot 30 dni ni posodobljeno</string>
     <string name="drive_copies_trash">Premaknite v koš</string>
     <string name="drive_copies_trash_title">Premaknem varnostno kopijo te naprave v koš?</string>
-    <string name="drive_copies_trash_msg">%s: njeni obrazi, iskalni indeks, oznake in seznam skritih na Proton Drive gredo v koš Drive, od koder jih je mogoče obnoviti. Če naprava znova naredi kopijo, shrani novo.</string>
     <string name="drive_copies_loading">Branje varnostnih kopij na Drive…</string>
     <string name="drive_copies_failed">Varnostnih kopij na Drive ni bilo mogoče prebrati</string>
     <string name="drive_copies_empty">Na Drive še ni nič shranjeno</string>
     <string name="drive_copies_trash_failed">Premik v koš ni uspel</string>
-    <string name="sign_out_dialog_drive_kept">S samodejno varnostno kopijo ostanejo obrazi, imena, oznake in skriti elementi na Proton Drive in se vrnejo ob ponovni prijavi.</string>
-    <string name="shared_backup_syncing">Sinhronizacija s Proton Drive</string>
     <string name="shared_backup_last">Zadnja sinhronizacija: %1$s</string>
     <string name="shared_backup_never">Še ni sinhronizirano</string>
     <string name="shared_backup_failed">Sinhronizacija ni uspela, poskusi znova pozneje</string>
@@ -1599,7 +1526,6 @@
     <string name="viewer_meta_row_date">Datum</string>
     <string name="viewer_meta_row_size">Velikost</string>
     <string name="viewer_meta_row_size_device">Velikost v napravi</string>
-    <string name="viewer_meta_row_size_drive">Velikost v Proton Drive</string>
     <string name="viewer_meta_row_type">Vrsta</string>
     <string name="viewer_meta_row_resolution">Ločljivost</string>
     <string name="viewer_meta_row_duration">Trajanje</string>
@@ -1634,8 +1560,6 @@
     <string name="viewer_meta_orientation_90_cw">Zasukano za 90° v smeri urinega kazalca</string>
     <string name="viewer_meta_orientation_90_ccw">Zasukano za 90° v nasprotni smeri urinega kazalca</string>
     <string name="viewer_meta_source_device_only">Samo v tej napravi</string>
-    <string name="viewer_meta_source_backed_up">Proton Drive in naprava</string>
-    <string name="viewer_meta_source_cloud">Samo Proton Drive</string>
     <string name="viewer_meta_strip">Odstranite</string>
     <string name="viewer_meta_all_details">Vse podrobnosti</string>
     <string name="details_adjust">Prilagodite</string>
@@ -1685,8 +1609,6 @@
     <!-- Viewer delete sheet + add-to-album sheet -->
     <string name="viewer_delete_title_local">Izbrisati fotografijo?</string>
     <string name="viewer_delete_title_synced">Odstraniti fotografijo?</string>
-    <string name="viewer_delete_title_cloud">Izbrisati iz Proton Drive?</string>
-    <string name="viewer_delete_vault_body">Izbris za vedno odstrani skrito kopijo iz te naprave. Kopija v Proton Drive, če jo fotografija ima, ostane taka, kot je.</string>
     <string name="viewer_delete_vault_failed">Fotografije ni bilo mogoče izbrisati</string>
 
     <!-- Viewer image/video states -->
@@ -1753,13 +1675,10 @@
     <string name="faq_title">Pogosta vprašanja</string>
     <string name="faq_settings_entry">Pogosta vprašanja</string>
     <string name="faq_q_cloud_icons">Kaj pomenijo ikone oblaka?</string>
-    <string name="faq_a_cloud_icons">Zelen oblak pomeni, da je fotografija varnostno kopirana v Proton Drive in je še vedno v tej napravi. Bel oblak pomeni, da je samo v Proton Drive, ne v tej napravi. Brez ikone pomeni, da je samo v tej napravi in še ni varnostno kopirana.</string>
     <string name="faq_q_backup">Kako deluje varnostno kopiranje?</string>
     <string name="faq_a_backup">Nove fotografije in videoposnetki se samodejno varnostno kopirajo, ko je kopiranje vklopljeno. Tapnite okrogli gumb zgoraj desno na zavihku „%3$s“ in odprite „%1$s“, kjer ga prilagodite, na primer z „%2$s“.</string>
     <string name="faq_q_albums">Kaj so albumi in kaj počne zrcaljenje map?</string>
-    <string name="faq_a_albums">Albumi združujejo fotografije na Proton Drive. V „%1$s“ ima pod „%2$s“ vsaka mapa potrditveno polje „%3$s“. Če ga označite, mapa ob varnostnem kopiranju dobi ustrezen album na Drive.</string>
     <string name="faq_q_mirror_local">Kaj počne možnost „%1$s“?</string>
-    <string name="faq_a_mirror_local">Ko aplikacija med varnostnim kopiranjem odstrani metapodatke ali preimenuje fotografijo, iste spremembe uporabi tudi za izvirnik v vašem telefonu, tako da lokalna datoteka in varnostno kopirana kopija ostaneta enaki. To velja samo za fotografije, ki jih varnostno kopira ta aplikacija, in to v prihodnje, ter ne prenese sprememb, ki jih naredite v spletnem vmesniku Proton Drive, nazaj v vaš telefon.</string>
     <string name="faq_q_existing">Ali aplikacija spreminja moje obstoječe fotografije?</string>
     <string name="faq_a_existing">Ne. Do sprememb metapodatkov pride samo, ko aplikacija varnostno kopira fotografijo, in le, če vklopite odstranjevanje metapodatkov ali lokalno zrcaljenje. Fotografije, ki so že v vašem telefonu, ostanejo nespremenjene, razen če izberete dejanje za posamezno fotografijo.</string>
     <string name="faq_section_backup">Varnostno kopiranje</string>
@@ -1768,27 +1687,19 @@
     <string name="faq_q_folders">Kako izberem, katere mape se varnostno kopirajo?</string>
     <string name="faq_a_folders">Tapnite okrogli gumb zgoraj desno na zavihku „%4$s“ in odprite „%1$s“. Vklopite „%2$s“ ali izberite mape posamezno pod „%3$s“.</string>
     <string name="faq_q_free_space">Kako sprostim prostor v telefonu?</string>
-    <string name="faq_a_free_space">Fotografije, ki so že na Proton Drive, lahko zapustijo telefon. Vklopite „%1$s“ v „%2$s“ ali izberite fotografije, tapnite izbrišite in izberite „%3$s“. Kopija na Drive ostane.</string>
     <string name="faq_q_album_create">Kako ustvarim album in dodam fotografije?</string>
     <string name="faq_a_album_create">Na zavihku „%1$s“ tapnite „%2$s“ (mapa s plusom). Fotografije dodate tako, da jih izberete na časovnici in tapnete „%3$s“, ali odprete album in v njegovem meniju izberete „%4$s“.</string>
     <string name="faq_q_album_share">Kako delim album?</string>
-    <string name="faq_a_album_share">Odprite album, tapnite njegov meni in izberite „%1$s“. Povabite ljudi po e-pošti kot gledalce ali urejevalce. Kdor nima računa Proton, dobi povabilo po e-pošti. Albume, deljene z vami, najdete pod „%2$s“ na zavihku „%3$s“.</string>
     <string name="faq_q_album_contribute">Ali lahko dodam fotografije v album, ki ga je nekdo delil z mano?</string>
     <string name="faq_a_album_contribute">Da, če ga smete urejati. Fotografije dodajte enako kot v svoj album. Album dobi kopijo, ki šteje v prostor lastnika, vaš izvirnik pa ostane, kjer je.</string>
     <string name="faq_q_folders_albums">Kakšna je razlika med mapami in albumi?</string>
-    <string name="faq_a_folders_albums">Albumi so na Proton Drive. Mape so mape v tem telefonu, na primer Camera ali Screenshots, in imajo oznako „%1$s“. Filter na zavihku „%4$s“ z „%2$s“ ali „%3$s“ pokaže samo eno vrsto.</string>
     <string name="faq_q_album_delete">Kaj se zgodi, ko fotografije odstranim ali izbrišem?</string>
-    <string name="faq_a_album_delete">„%1$s“ fotografije samo vzame iz albuma, na časovnici ostanejo. Izbrisana fotografija gre v „%2$s“, kjer jo lahko obnovite. Ko izbrišete album, njegove fotografije ostanejo na Proton Drive.</string>
     <string name="faq_q_where_ml">Kje vklopim obraze, iskanje in Kopiranje besedila?</string>
     <string name="faq_a_where_ml">Tapnite okrogli gumb zgoraj desno na zavihku „%3$s“, nato „%1$s“ > „%2$s“. Vsaka funkcija ima svoje stikalo in svoj model prenese enkrat. Vse teče v tem telefonu.</string>
     <string name="faq_q_where_lock">Kje sta zaklep aplikacije in skrite fotografije?</string>
     <string name="faq_a_where_lock">V „%1$s“ > „%2$s“ najdete „%3$s“ in „%4$s“. Fotografije skrijete tako, da jih izberete in izberete „%5$s“.</string>
     <string name="faq_q_where_drive">Kako obrazi, oznake in skriti elementi pridejo na moje druge naprave?</string>
-    <string name="faq_a_where_drive">Vklopite „%3$s“ v „%1$s“, pod „%2$s“. Obrazi in imena, iskalni indeks, oznake in skriti elementi se nato shranijo na Proton Drive in ostanejo enaki na vaših drugih napravah, tudi v namizni aplikaciji. Tema in barve so povsod enake, ostale nastavitve pa se delijo med vašimi telefoni in se vrnejo po ponovni namestitvi.</string>
     <string name="faq_q_where_trash">Kam gredo izbrisane fotografije?</string>
-    <string name="faq_a_where_trash">V „%1$s“. Odprete ga z okroglim gumbom zgoraj desno na zavihku „%2$s“. Fotografije, izbrisane s telefona in s Proton Drive, čakajo tam in jih je mogoče obnoviti.</string>
-    <string name="faq_q_no_account">Ali lahko aplikacijo uporabljam brez računa Proton?</string>
-    <string name="faq_a_no_account">Da. Na zaslonu za prijavo izberite „%1$s“. Brskanje, urejanje, mape, skrite fotografije, obrazi in iskanje delujejo v tem telefonu. Za varnostno kopiranje na Proton Drive potrebujete račun.</string>
     <string name="settings_copy_diagnostics">Delite diagnostiko</string>
     <string name="settings_copy_diagnostics_desc">Podatki o sesutjih, sinhronizaciji in zmogljivosti. Brez fotografij, brez podatkov računa.</string>
     <string name="settings_diagnostics_copied">Diagnostični dnevnik kopiran</string>
@@ -1820,8 +1731,6 @@
     <string name="whats_new_hide_title">Skrijte fotografije in albume</string>
     <string name="whats_new_hide_intro">Skrijte vse, česar nočete na časovnici, in to kadar koli razkrijte med Skritimi fotografijami. Kaj se zgodi, je odvisno od oznake fotografije:</string>
     <string name="whats_new_hide_device">Samo v tem telefonu: premakne se med Skrite fotografije, zaklenjene znotraj aplikacije, in izgine iz galerije naprave, tako da je nobena druga aplikacija ne vidi.</string>
-    <string name="whats_new_hide_backed">Zeleni oblak, v telefonu in varnostno kopirano: premakne se med Skrite fotografije in izgine iz galerije naprave, zato je druge aplikacije ne prikazujejo več. Kopija v Proton Drive ostane popolnoma enaka, ob vrnitvi pa se fotografija znova poveže z isto kopijo.</string>
-    <string name="whats_new_hide_cloud">Beli oblak, samo v oblaku: v telefonu ni ničesar za premakniti, zato je skrita tukaj, za ključavnico Skritih fotografij. Kopija v Proton Drive ostane popolnoma enaka.</string>
     <string name="whats_new_hide_albums">Skrijete lahko tudi cel album v oblaku in vse je mogoče razveljaviti.</string>
     <string name="whats_new_shared_add_title">Dodajte v album v skupni rabi</string>
     <string name="whats_new_shared_add_body">Ko nekdo deli album z vami in vam dovoli urejanje, lahko vanj dodate svoje fotografije in jih spet odstranite.</string>
@@ -1889,12 +1798,10 @@
     <string name="permissions_allfiles_why">Za obnovitev skritih in prenesenih fotografij v njihovo izvirno mapo (na primer WhatsApp) in dostop do fotografij zunaj standardnih map s predstavnostjo.</string>
     <string name="permissions_install_title">Namestite posodobitve</string>
     <string name="permissions_install_why">Za namestitev posodobitev aplikacije, ki jih prenesete znotraj nje.</string>
-    <string name="permissions_intro">Upravljajte, do česa lahko dostopa Photos for Proton. Vsak element pojasni, čemu je namenjen.</string>
     <string name="permissions_location_title">Lokacija fotografije</string>
     <string name="permissions_location_why">Za prikaz, kje so bile fotografije posnete, na zemljevidu in za ohranitev njihove lokacije ob varnostnem kopiranju.</string>
     <string name="permissions_managemedia_title">Upravljanje predstavnosti</string>
     <string name="permissions_managemedia_why">Za nemoteno premikanje in brisanje fotografij brez sistemske potrditve za vsako posamezno datoteko.</string>
-    <string name="permissions_network_note">Dostop do omrežja je vedno vklopljen in se uporablja le za komunikacijo s Proton Drive.</string>
     <string name="permissions_notifications_title">Obvestila</string>
     <string name="permissions_notifications_why">Za prikaz poteka varnostnega kopiranja in nalaganja.</string>
     <string name="permissions_overlay_title">Prikaz nad drugimi aplikacijami</string>
@@ -2000,14 +1907,12 @@
     <string name="metadata_editor_edit_metadata">Uredite metapodatke</string>
     <string name="metadata_editor_date_label">Datum zajema</string>
     <string name="metadata_editor_source_device">Iz te naprave</string>
-    <string name="metadata_editor_source_cloud">Iz Proton Drive</string>
     <string name="metadata_editor_next">Naprej</string>
     <string name="metadata_editor_place_label">Kraj</string>
     <string name="metadata_editor_place_none">Brez lokacije</string>
     <string name="metadata_editor_place_search">Poiščite državo ali mesto</string>
     <string name="metadata_editor_place_remove">Odstranite lokacijo</string>
     <string name="metadata_editor_country_search">Iskanje držav</string>
-    <string name="metadata_editor_note_cloud">Ta fotografija ohrani datum in kraj, s katerima je bila naložena v Proton Drive, zato ju tukaj ni mogoče spremeniti.</string>
     <string name="metadata_editor_note_shared">Ta fotografija je v albumu, ki je deljen z vami, zato sta datum in kraj samo za branje.</string>
     <string name="metadata_editor_note_video_place">Pri videoposnetkih lokacije ni mogoče spremeniti.</string>
     <string name="metadata_editor_note_place_format">Lokacijo je mogoče shraniti le v fotografije JPEG, PNG in WebP.</string>
@@ -2070,7 +1975,6 @@
     <string name="settings_ai_face_remove_confirm">Odstranite</string>
     <string name="settings_ai_face_remove_keep">Obdržite</string>
     <string name="settings_ai_face_remove_confirm_title">Ali ste prepričani?</string>
-    <string name="settings_ai_face_remove_confirm_message">S tem iz te naprave odstranite model obrazov ter vse prepoznane obraze in imena. Kopija, shranjena v Proton Drive, ostane.</string>
     <string name="settings_ai_semantic">Iskanje po tem, kar je na fotografiji</string>
     <string name="settings_ai_semantic_desc">Poiščite fotografije z opisom tega, kaj je na njih</string>
     <string name="settings_ai_semantic_downloading">Prenašanje…</string>
@@ -2114,11 +2018,6 @@
     <string name="settings_ai_indexing_paused_not_charging">Zaustavljeno, čaka na polnilnik</string>
     <string name="settings_ai_indexing_paused_desc">Fotografije se ne pregledujejo za obraze, dokler ne nadaljujete.</string>
     <string name="settings_ai_indexing_wifi_desc">Preostale fotografije so samo na Drive in se prenesejo prek Wi-Fi. Če želite nadaljevati prek mobilnih podatkov, izklopite »%1$s«.</string>
-    <string name="sdk_settings_title">Proton Drive SDK</string>
-    <string name="sdk_settings_row_desc">Deli aplikacije delujejo na Protonovem Drive SDK</string>
-    <string name="sdk_settings_intro">S temi stikali deli aplikacije delujejo na Protonovem Drive SDK namesto na lastni kodi aplikacije. Če SDK odpove, aplikacija naredi isto na običajen način, zato se nič ne izgubi.</string>
-    <string name="sdk_info_title">Proton Drive SDK je vklopljen</string>
-    <string name="sdk_info_on">Nalaganje, prenosi, albumi, sličice in drugi deli aplikacije zdaj delujejo na Protonovem uradnem Drive SDK. Ta različica ga vklopi namesto vas.</string>
     <string name="sdk_info_fallback">Če SDK česa ne zmore, aplikacija to naredi na svoj način, zato se nič ne izgubi.</string>
     <string name="sdk_info_turn_off">Vsak del lahko izklopite v „%1$s“.</string>
     <string name="sdk_info_ok">V redu</string>
@@ -2162,7 +2061,6 @@
     <string name="settings_ai_clear">Počistite podatke obrazov</string>
     <string name="settings_ai_clear_confirm_title">Počistiti podatke obrazov?</string>
     <string name="settings_ai_clear_confirm_msg">To odstrani vse najdene osebe in vse podatke obrazov. Vaše fotografije ostanejo nedotaknjene. Obrazi bodo znova zaznani ob naslednjem indeksiranju.</string>
-    <string name="settings_ai_clear_where_msg">Vaši podatki o obrazih so varnostno kopirani tudi na Proton Drive.\n\nSamo na tem telefonu: tukaj se izbrišejo in se takoj vrnejo z Drive.\n\nPovsod: izbrišejo se tukaj, na Proton Drive in na vaših drugih napravah, prepoznavanje obrazov pa se izklopi na vsaki. Vaše fotografije ostanejo nedotaknjene.</string>
     <string name="settings_ai_clear_here">Samo na tem telefonu</string>
     <string name="settings_ai_clear_everywhere">Povsod</string>
     <string name="gallery_add_to_person">Dodajte k osebi</string>
@@ -2242,7 +2140,6 @@
     <string name="settings_ml_drive_restore">Obnovite iz Drive</string>
     <string name="settings_face_file_link">Naložite obraze, shranjene s starejšo različico</string>
     <string name="settings_face_file_title">Obrazi iz starejše različice</string>
-    <string name="settings_face_file_msg">Različica 2.5.0 in starejše so obraze z gumbom »Izvozite indeks obrazov« shranile v datoteko z imenom photosforproton-faces.ppfi. Če imate to datoteko, jo izberite tukaj in obrazi ter imena se vrnejo. Vaši trenutni obrazi ostanejo ohranjeni. Novejše shrambe so na Drive, pod »Obnovite iz Drive«.</string>
     <string name="settings_ai_import_choose">Izberite</string>
     <string name="settings_ai_import_done">Uvoženih %1$d obrazov, %2$d oseb.</string>
     <string name="settings_ai_import_reattach">Ta indeks je uporabljal drug model. Njegovih %1$d imen se bo vrnilo na vaše fotografije, ko bodo pregledane.</string>
@@ -2319,7 +2216,6 @@
     <string name="news_read_more">Preberite več</string>
     <string name="news_feedback_heading">Vprašanja ali napaka?</string>
     <string name="news_feedback_body">Zastavite vprašanje ali prijavite napako.</string>
-    <string name="news_feedback_note">Odpre skupnostni Discord Photos for Proton, kjer lahko postavljate vprašanja in prijavljate napake.</string>
     <string name="news_feedback_button">Pošljite povratne informacije</string>
     <string name="news_feedback_join">Še niste na Discordu? Najprej se pridružite</string>
     <string name="news_feedback_email">Ali pišite na %1$s</string>
@@ -2352,14 +2248,6 @@
         <item quantity="other">%1$d od %2$d izbranih fotografij ima datum v imenu</item>
     </plurals>
     <!-- Cloud photo date/place edits -->
-    <string name="metadata_editor_cloud_replace_note">Sprememba datuma ali kraja naloži popravljeno kopijo v Proton Drive in odstrani izvirnik.</string>
-    <string name="metadata_editor_cloud_confirm_title">Posodobiti v Proton Drive?</string>
-    <plurals name="metadata_editor_cloud_confirm_body">
-        <item quantity="one">%1$d fotografija bo znova naložena v Proton Drive z novim datumom ali krajem, izvirnik pa bo odstranjen.</item>
-        <item quantity="two">%1$d fotografiji bosta znova naloženi v Proton Drive z novim datumom ali krajem, izvirnika pa bosta odstranjena.</item>
-        <item quantity="few">%1$d fotografije bodo znova naložene v Proton Drive z novim datumom ali krajem, izvirniki pa bodo odstranjeni.</item>
-        <item quantity="other">%1$d fotografij bo znova naloženih v Proton Drive z novim datumom ali krajem, izvirniki pa bodo odstranjeni.</item>
-    </plurals>
     <string name="metadata_editor_cloud_confirm_action">Posodobite</string>
     <string name="metadata_editor_cloud_progress">Posodabljanje %1$d od %2$d</string>
     <plurals name="metadata_editor_cloud_result_updated">
@@ -2374,8 +2262,6 @@
         <item quantity="few">%1$d posodobljene, %2$d ni bilo mogoče spremeniti</item>
         <item quantity="other">%1$d posodobljenih, %2$d ni bilo mogoče spremeniti</item>
     </plurals>
-    <string name="metadata_editor_cloud_staged_hint">Tapnite kljukico, da uveljavite spremembe v Proton Drive.</string>
-    <string name="metadata_editor_cloud_saving_title">Posodabljanje v Proton Drive</string>
     <string name="metadata_editor_cloud_done_title">Končano</string>
     <string name="metadata_editor_cloud_phase_preparing">Pripravljanje</string>
     <string name="metadata_editor_cloud_phase_uploading">Nalaganje</string>
@@ -2516,7 +2402,6 @@
     <string name="whats_new_map_title">Prenovljen zemljevid</string>
     <string name="whats_new_map_body">Vrtljiv zemeljski globus in preoblikovan zemljevid prikazujeta, kje so bile posnete vaše fotografije, z brskalnikom krajev po državi in mestu. Slog izberete na zemljevidu, s tapom na kraj pa odprete njegove fotografije.</string>
     <string name="whats_new_localonly_title">Uporabljajte brez računa</string>
-    <string name="whats_new_localonly_body">Preskočite prijavo in brskajte, urejajte ter organizirajte fotografije, ki so že v telefonu. Račun Proton dodajte pozneje, ko jih boste želeli varnostno kopirati.</string>
     <string name="whats_new_dupfinder_title">Preglednejši iskalnik dvojnikov</string>
     <string name="whats_new_dupfinder_body">Vsaka kopija pokaže, v katerem albumu je, razvrščate, filtrirate in izbrišete pa lahko več naenkrat.</string>
     <string name="whats_new_albumcover_title">Velikost naslovnic albumov</string>
@@ -2524,9 +2409,7 @@
     <string name="whats_new_denser_title">Gostejša časovnica</string>
     <string name="whats_new_denser_body">Časovnica zdaj doseže dve gostejši ravni, do osem fotografij v vrsti.</string>
     <string name="whats_new_import_title">Uvoz iz Google Photos ali Ente</string>
-    <string name="whats_new_import_body">Prenesite izvoženo knjižnico v Proton Drive z ohranjenimi datumi, kraji in napisi, najprej jo preglejte in pustite, da teče v ozadju.</string>
     <string name="whats_new_share_email_title">Delite album po e-pošti</string>
-    <string name="whats_new_share_email_body">Povabite kogar koli po e-pošti, tudi brez računa Proton, in kadar koli prekličite dostop.</string>
     <string name="whats_new_video_faces_title">Obrazi na videih</string>
     <string name="whats_new_video_faces_body">Oznake z imenom se zdaj prikažejo čez video, tako da vidite in odprete, kdo je na njem.</string>
     <string name="whats_new_faces_rework_title">Natančnejše prepoznavanje obrazov</string>
@@ -2580,19 +2463,16 @@
     <string name="whats_new_searchperson_title">Dodajanje k osebi iz iskanja</string>
     <string name="whats_new_searchperson_body">Izberite fotografije med rezultati iskanja in jih dodajte osebi; iskalno polje pri tem ohrani fokus med tipkanjem.</string>
     <string name="whats_new_diag_title">Preizkušate to predogledno različico?</string>
-    <string name="whats_new_diag_body">Hvala, ker preizkušate predogledno različico. Če kaj ne deluje pravilno, pošljite diagnostiko, da je mogoče ločiti težavo z datoteko od česa drugega: kopirajte jo v Nastavitvah in pišite na support@photosforproton.eu ali objavite na Discordu ali GitHubu.</string>
     <string name="whats_new_section_new">Novo</string>
     <string name="whats_new_section_improved">Izboljšave</string>
     <string name="whats_new_250_faces_title">Prepoznavanje obrazov</string>
     <string name="whats_new_250_faces_body">Poiščite osebe na svojih fotografijah in jih poimenujte.</string>
     <string name="whats_new_250_noaccount_title">Račun ni potreben</string>
-    <string name="whats_new_250_noaccount_body">Uporabljajte celotno aplikacijo brez računa Proton.</string>
     <string name="whats_new_250_search_title">Pomensko iskanje</string>
     <string name="whats_new_250_search_body">Poiščite fotografije tako, da jih opišete.</string>
     <string name="whats_new_250_map_title">Zemljevid in kraji</string>
     <string name="whats_new_250_map_body">Oglejte si fotografije na zemljevidu in jih prebirajte po kraju.</string>
     <string name="whats_new_250_import_title">Uvozite</string>
-    <string name="whats_new_250_import_body">Prenesite svojo knjižnico Google Photos ali Ente v Proton Drive.</string>
     <string name="whats_new_250_editor_title">Urejevalnik fotografij</string>
     <string name="whats_new_250_editor_body">Več orodij, poleg tega izdelovalnik kolažev in način za skrivanje obrazov.</string>
     <string name="whats_new_250_video_title">Urejevalnik videa</string>
@@ -2717,7 +2597,6 @@
         <item quantity="few">Fotografija ima lahko največ %1$d oznake</item>
         <item quantity="other">Fotografija ima lahko največ %1$d oznak</item>
     </plurals>
-    <string name="label_first_use_note">Oznake so shranjene samo v aplikaciji. Proton Drive nima lastnih oznak.</string>
     <string name="label_bulk_action">Dodajte oznake</string>
     <string name="label_bulk_hint">Oznake, ločene z vejicami</string>
     <string name="label_bulk_confirm">Dodajte</string>
@@ -2738,7 +2617,6 @@
     <string name="label_settings_desc">Preimenujte, združite ali odstranite svoje oznake</string>
     <string name="label_settings_empty">Še ni oznak. Dodajte jih v podrobnostih fotografije.</string>
     <string name="label_sync_channel_name">Varnostna kopija oznak</string>
-    <string name="label_sync_channel_desc">Prikazuje potek shranjevanja oznak v Proton Drive ali njihove obnovitve.</string>
     <string name="label_sync_save_title">Shranjevanje oznak v Drive…</string>
     <string name="label_sync_restore_title">Obnavljanje oznak iz Drive…</string>
     <string name="label_backup_step_encrypting">Šifriranje oznak…</string>
@@ -2817,11 +2695,9 @@
     <string name="edit_album_add_failed_title">Urejena kopija ni bila dodana v album</string>
     <string name="edit_album_add_failed_text">Urejena kopija je bila shranjena, vendar je ni bilo mogoče dodati v album. Odprite jo in izberite Dodajte v album.</string>
     <string name="changed_copy_replaced_title">Zamenjano z vašim urejanjem (%1$d)</string>
-    <string name="changed_copy_replaced_text">Izvirnik je v Protonovem košu.</string>
     <string name="changed_copy_kept_title">Urejanje shranjeno kot kopija (%1$d)</string>
     <string name="changed_copy_kept_text">Izvirnika ni bilo mogoče zamenjati, zato sta tu oba.</string>
     <string name="changed_copy_not_uploaded_title">Urejanje ni naloženo (%1$d)</string>
-    <string name="changed_copy_not_uploaded_text">Spremenjena datoteka ostane v napravi, fotografija v Protonu je nespremenjena.</string>
     <string name="upload_status_compressing_percent">Stiskanje %1$d %%</string>
     <string name="sync_worker_notification_compressing">Stiskanje videoposnetka (%1$d %%)</string>
     <string name="compression_badge_hardware">Strojni</string>
@@ -2840,7 +2716,6 @@
     <string name="compression_badge_needs_hardware">Potreben je strojni kodirnik</string>
     <string name="compression_badge_not_supported">Ta telefon ne podpira</string>
     <string name="compression_hint_avc">H.264 se predvaja povsod: na starejših telefonih, televizorjih in v vseh brskalnikih.</string>
-    <string name="compression_hint_hevc">H.265 je približno za tretjino manjši od H.264. Predvajajo ga iPhone, Mac in večina telefonov Android; Proton Drive v Firefoxu ali v Chromu in Edgeu brez strojne podpore ga morda ne prikaže.</string>
     <string name="compression_hint_av1">AV1 da najmanjše datoteke. Predvajajo ga Chrome, Firefox in Edge; pri Applu le iPhone 15 Pro, Mac z M3 in novejši.</string>
     <string name="compression_hint_keep">Vsak videoposnetek obdrži svoj kodek; tistega, ki ga telefon ne zna kodirati, pretvori v H.264.</string>
     <string name="compression_codec_info_title">O video kodekih</string>
@@ -2908,7 +2783,6 @@
     <string name="app_icon_disguise_intro">Videti je kot običajna aplikacija. Spremeni se tudi ime na domačem zaslonu.</string>
     <string name="app_icon_cut_entries">Skrijte vnosa za deljenje in izbiro</string>
     <string name="app_icon_cut_entries_desc">Če izberete eno od treh ikon preobleke, se izključita vnos za deljenje Varnostno kopirajte v Drive in vnos zunanjega izbirnika fotografij. Pri izbiri katere koli druge ikone se spet vklopita.</string>
-    <string name="app_icon_disguise_hint">Spremeni se samo ikona in ime na domačem zaslonu. Obvestila, nastavitve Androida in meni Odpri z še vedno prikazujejo Photos for Proton, zaklep aplikacije pa še vedno vpraša prvi.</string>
     <string name="app_icon_variants_hint">Zagonski program lahko potrebuje nekaj sekund, da prikaže novo ikono, morda pa jo boste morali znova dodati na domači zaslon. Pri tematskih ikonah v Androidu 13 ali novejšem so vse barve videti enako.</string>
     <string name="app_icon_default">Privzeta</string>
     <string name="app_icon_black">Črna</string>
@@ -2956,12 +2830,9 @@
     <string name="local_encryption_state_locked">Zaklenjeno</string>
     <string name="local_encryption_sheet_title">Dodatno šifriranje v tem telefonu</string>
     <string name="local_encryption_sheet_lead">Android že hrani podatke aplikacije v zasebni shrambi, do katere druge aplikacije nimajo dostopa. Poleg tega aplikacija šifrira:</string>
-    <string name="local_encryption_sheet_note">To je dodatek, ne popravek: tudi uradna aplikacija Proton Drive v telefonu ne šifrira svojih sličic, nastavitev in datotek brez povezave. Dodatna plast šteje le v redkih primerih, na primer če nekdo kopira datoteke aplikacije s telefona. Takšne kopije ni mogoče odpreti brez tega telefona ali vašega gesla.</string>
     <string name="local_encryption_item_library">Zbirka podatkov knjižnice</string>
     <string name="local_encryption_item_hidden">Skrite fotografije</string>
     <string name="local_encryption_item_settings">Nastavitve in zgodovina dejavnosti</string>
-    <string name="local_encryption_item_cache">Sličice in fotografije, odprte iz Proton Drive</string>
-    <string name="local_encryption_account_note">Ključ je vezan na vaš račun Proton. Če ga telefon kdaj izgubi, prijava v isti račun znova odpre vaše podatke.</string>
     <string name="local_encryption_password_note">Vaše geslo za skrite fotografije te podatke prav tako odpre, če telefon kdaj izgubi ključ.</string>
     <string name="local_encryption_guest_title">Nastavite geslo za skrite fotografije.</string>
     <string name="local_encryption_guest_note">Brez računa je ključ le v varni shrambi tega telefona. Če ga telefon kdaj izgubi, skritih fotografij ne bo mogoče obnoviti, razen če zanje nastavite geslo.</string>

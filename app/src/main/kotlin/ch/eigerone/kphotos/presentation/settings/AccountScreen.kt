@@ -172,13 +172,13 @@ fun AccountScreen(
                 AccountLinkRow(
                     label = stringResource(R.string.settings_account_link_manage),
                     description = stringResource(R.string.settings_account_link_manage_desc),
-                    onClick = { openExternalUrl(context, "https://account.proton.me/drive/dashboard") },
+                    onClick = { openExternalUrl(context, "https://manager.infomaniak.com") },
                 )
                 RowDivider()
                 AccountLinkRow(
                     label = stringResource(R.string.settings_account_link_drive_web),
                     description = stringResource(R.string.settings_account_link_drive_web_desc),
-                    onClick = { openExternalUrl(context, "https://drive.proton.me/photos") },
+                    onClick = { openExternalUrl(context, "https://kdrive.infomaniak.com") },
                 )
             }
         }

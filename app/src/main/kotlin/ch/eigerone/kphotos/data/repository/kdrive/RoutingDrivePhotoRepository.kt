@@ -55,6 +55,7 @@ class RoutingDrivePhotoRepository @Inject constructor(
     private val albums: KDriveAlbumService,
     private val tagSync: KDriveTagService,
     private val albumOrder: KDriveAlbumOrderService,
+    private val report: KDriveSyncReport,
 ) : DrivePhotoRepository by proton {
 
     private fun UserId.isKDrive() = kdrive.configFor(id) != null
@@ -74,29 +75,19 @@ class RoutingDrivePhotoRepository @Inject constructor(
         if (userId.isKDrive()) refreshKDrive(userId) else proton.refreshCloudPhotosIncremental(userId)
     }
 
-    /** The timeline first, then the albums: their counts and covers come from the timeline rows. A failed album sync never fails the refresh. */
+    /**
+     * The timeline first, then labels, albums and album order, each on its own: one failing never blocks the others.
+     * The timeline's own failure still reaches the caller; the others are reported (see [KDriveSyncReport]).
+     */
     private suspend fun refreshKDrive(userId: UserId) {
-        kdrive.refresh(userId.id)
-        // Labels first: they only touch rows the refresh just wrote.
-        try {
-            tagSync.sync(userId.id)
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            android.util.Log.w("KDriveTags", "label sync failed: ${e.javaClass.simpleName}")
-        }
+        report.track(KDriveSyncArea.Timeline, rethrow = true) { kdrive.refresh(userId.id) }
+        report.track(KDriveSyncArea.Labels) { tagSync.sync(userId.id) }
         syncAlbums(userId)
     }
 
     private suspend fun syncAlbums(userId: UserId) {
-        try {
-            albums.sync(userId.id)
-            albumOrder.sync(userId.id)
-        } catch (e: kotlinx.coroutines.CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            android.util.Log.w("KDriveAlbums", "album sync failed: ${e.javaClass.simpleName}")
-        }
+        report.track(KDriveSyncArea.Albums) { albums.sync(userId.id) }
+        report.track(KDriveSyncArea.Order) { albumOrder.sync(userId.id) }
     }
 
     override fun requestThumbnailDecrypt(userId: UserId, linkId: String) {

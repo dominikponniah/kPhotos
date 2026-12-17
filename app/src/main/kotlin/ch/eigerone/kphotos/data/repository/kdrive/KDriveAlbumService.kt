@@ -56,6 +56,7 @@ class KDriveAlbumService @Inject constructor(
     private val albumDao: CloudAlbumDao,
     private val membershipDao: AlbumPhotoMembershipDao,
     private val listingDao: PhotoListingDao,
+    private val report: KDriveSyncReport,
     @ApplicationContext private val context: Context,
 ) {
     private val lock = Mutex()
@@ -180,11 +181,14 @@ class KDriveAlbumService @Inject constructor(
             applyToRoom(userId, cfg, after)
             try {
                 store.write(cfg.account, cfg.scope, directory(cfg), fileName(after.device), after.encode())
+                report.ok(KDriveSyncArea.Albums)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 // Out of reach: the change is kept here and the next sync sends it.
                 Log.w(TAG, "albums not sent to kDrive now: ${e.javaClass.simpleName}")
+                metaDir = null
+                report.failed(KDriveSyncArea.Albums, e)
             }
         }
     }

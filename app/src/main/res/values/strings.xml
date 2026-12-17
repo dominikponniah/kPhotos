@@ -11,8 +11,8 @@
     <string name="onboarding_open_settings">Open settings</string>
     <string name="onboarding_finish">Open my gallery</string>
 
-    <string name="onboarding_welcome_title">Welcome to Photos for Proton</string>
-    <string name="onboarding_welcome_subtitle">Your photos and videos, end-to-end encrypted on Proton Drive. Set up a few preferences so the app fits how you want to use it.</string>
+    <string name="onboarding_welcome_title">Welcome to kPhotos</string>
+    <string name="onboarding_welcome_subtitle">Your photos and videos, backed up to your Infomaniak kDrive. Set up a few preferences so the app fits how you want to use it.</string>
 
     <string name="onboarding_backup_title">Choose what to back up</string>
     <string name="onboarding_backup_subtitle">You can change this any time in Settings.</string>
@@ -21,10 +21,10 @@
     <string name="onboarding_backup_folders">Choose specific folders</string>
     <string name="onboarding_backup_folders_desc">Only the folders you pick on the next screen.</string>
     <string name="onboarding_backup_nothing">Nothing for now</string>
-    <string name="onboarding_backup_nothing_desc">Browse what\'s already on Proton Drive without backing up new photos.</string>
+    <string name="onboarding_backup_nothing_desc">Browse what\'s already on kDrive without backing up new photos.</string>
 
     <string name="onboarding_privacy_title">Privacy controls</string>
-    <string name="onboarding_privacy_subtitle">Choose how your photos travel from device to Drive. Everything is encrypted on top of these.</string>
+    <string name="onboarding_privacy_subtitle">Choose how your photos travel from device to kDrive.</string>
     <string name="onboarding_privacy_strip">Strip metadata on upload</string>
     <string name="onboarding_privacy_strip_desc">Remove GPS location from photos before they reach the cloud. Camera, timestamp and software details are optional. Recommended.</string>
     <string name="onboarding_privacy_rename">Rename to capture date</string>
@@ -36,13 +36,13 @@
     <string name="onboarding_notif_subtitle">Allow notifications so you can see backup progress and cleanup prompts, even when the app is closed.</string>
 
     <string name="onboarding_photos_title">Access your photos</string>
-    <string name="onboarding_photos_subtitle">Read access to your photos and videos is needed to encrypt them and back them up to Drive.</string>
+    <string name="onboarding_photos_subtitle">Read access to your photos and videos is needed to back them up to kDrive.</string>
 
     <string name="onboarding_manage_media_title">Manage media</string>
     <string name="onboarding_all_files_title">All files access</string>
     <string name="onboarding_all_files_subtitle">Recommended. Restored hidden photos go back to their original folder, and the app can update your local files in place.</string>
     <string name="permissions_title">Permissions</string>
-    <string name="permissions_intro">Manage what Photos for Proton can access. Each item explains why it is used.</string>
+    <string name="permissions_intro">Manage what kPhotos can access. Each item explains why it is used.</string>
     <string name="permissions_state_granted">Granted</string>
     <string name="permissions_action_allow">Allow</string>
     <string name="permissions_photos_title">Photos &amp; videos</string>
@@ -59,7 +59,7 @@
     <string name="permissions_overlay_why">Lets the screenshot quick-action bar appear over other apps. Only used when you turn on Screenshot quick actions.</string>
     <string name="permissions_install_title">Install updates</string>
     <string name="permissions_install_why">To install app updates you download inside the app.</string>
-    <string name="permissions_network_note">Network access is always on, and used only to talk to Proton Drive.</string>
+    <string name="permissions_network_note">Network access is always on, and used only to talk to kDrive.</string>
     <string name="onboarding_manage_media_subtitle">Strongly recommended. The app can edit, delete and rename photos on this device without asking you to confirm each one.</string>
     <string name="onboarding_folders_include_title">Folders to back up</string>
     <string name="onboarding_folders_include_subtitle">Pick which folders should be uploaded to Drive. Items in other folders stay on this device only.</string>
@@ -72,7 +72,7 @@
     <string name="onboarding_album_mirror_add_custom">Add custom folder name</string>
 
     <string name="onboarding_about_title">Independent third party client</string>
-    <string name="onboarding_about_subtitle">Made by one developer. Not affiliated with Proton AG. Source available, GPL licensed, no telemetry of its own.</string>
+    <string name="onboarding_about_subtitle">Made by one developer. Not affiliated with Proton AG or Infomaniak. Source available, GPL licensed, no telemetry of its own.</string>
     <string name="onboarding_about_github_subtitle">Full source code on GitHub.</string>
 
     <string name="onboarding_appearance_title">Make it yours</string>
@@ -123,14 +123,14 @@
     <string name="metadata_editor_edit_metadata">Edit metadata</string>
     <string name="metadata_editor_date_label">Capture date</string>
     <string name="metadata_editor_source_device">From this device</string>
-    <string name="metadata_editor_source_cloud">From Proton Drive</string>
+    <string name="metadata_editor_source_cloud">From kDrive</string>
     <string name="metadata_editor_next">Next</string>
     <string name="metadata_editor_place_label">Place</string>
     <string name="metadata_editor_place_none">No location</string>
     <string name="metadata_editor_place_search">Search a country or city</string>
     <string name="metadata_editor_place_remove">Remove location</string>
     <string name="metadata_editor_country_search">Search countries</string>
-    <string name="metadata_editor_note_cloud">This photo keeps the date and place it was uploaded to Proton Drive with, so they can\'t be changed here.</string>
+    <string name="metadata_editor_note_cloud">This photo keeps the date and place it was uploaded to kDrive with, so they can\'t be changed here.</string>
     <string name="metadata_editor_note_shared">This photo lives in an album shared with you, so its date and place are read-only.</string>
     <string name="metadata_editor_note_video_place">Location can\'t be changed for videos.</string>
     <string name="metadata_editor_note_place_format">Location can only be added to JPEG, PNG and WebP photos.</string>
@@ -165,18 +165,18 @@
         <item quantity="one">%1$d of %2$d selected photos has a date in its name</item>
         <item quantity="other">%1$d of %2$d selected photos have a date in their name</item>
     </plurals>
-    <!-- Cloud photo date/place edits: Proton Drive can\'t rewrite a photo in place, so a corrected
+    <!-- Cloud photo date/place edits: kDrive can\'t rewrite a photo in place, so a corrected
          copy is re-uploaded and the original is removed, behind an explicit confirm. -->
-    <string name="metadata_editor_cloud_replace_note">Changing the date or place re-uploads a corrected copy to Proton Drive and removes the original.</string>
-    <string name="metadata_editor_cloud_staged_hint">Tap the checkmark to apply your changes on Proton Drive.</string>
-    <string name="metadata_editor_cloud_confirm_title">Update on Proton Drive?</string>
+    <string name="metadata_editor_cloud_replace_note">Changing the date or place re-uploads a corrected copy to kDrive and removes the original.</string>
+    <string name="metadata_editor_cloud_staged_hint">Tap the checkmark to apply your changes on kDrive.</string>
+    <string name="metadata_editor_cloud_confirm_title">Update on kDrive?</string>
     <plurals name="metadata_editor_cloud_confirm_body">
-        <item quantity="one">%1$d photo will be re-uploaded to Proton Drive with the new date or place, and the original will be removed.</item>
-        <item quantity="other">%1$d photos will be re-uploaded to Proton Drive with the new date or place, and the originals will be removed.</item>
+        <item quantity="one">%1$d photo will be re-uploaded to kDrive with the new date or place, and the original will be removed.</item>
+        <item quantity="other">%1$d photos will be re-uploaded to kDrive with the new date or place, and the originals will be removed.</item>
     </plurals>
     <string name="metadata_editor_cloud_confirm_action">Update</string>
     <string name="metadata_editor_cloud_progress">Updating %1$d of %2$d</string>
-    <string name="metadata_editor_cloud_saving_title">Updating on Proton Drive</string>
+    <string name="metadata_editor_cloud_saving_title">Updating on kDrive</string>
     <string name="metadata_editor_cloud_done_title">Done</string>
     <plurals name="metadata_editor_cloud_result_updated">
         <item quantity="one">Updated %1$d photo</item>
@@ -324,14 +324,14 @@
         <item quantity="one">%1$d hidden photo still has its file in the phone gallery, where other apps can see it.</item>
         <item quantity="other">%1$d hidden photos still have their files in the phone gallery, where other apps can see them.</item>
     </plurals>
-    <string name="hidden_password_tip">Set a password so photos hidden only on this phone stay protected if Proton signs you out.</string>
+    <string name="hidden_password_tip">Set a password so photos hidden only on this phone stay protected if the app loses its key.</string>
     <string name="hidden_folders_section">Hidden folders</string>
     <string name="hidden_cloud_photos_section">Hidden cloud photos</string>
     <string name="hidden_photos_auth_prompt">Authenticate to view your hidden photos</string>
     <string name="hidden_photos_unlock">Unlock</string>
     <string name="app_lock_authenticate_prompt">Authenticate to continue</string>
     <string name="hidden_no_device_lock_notice">No device lock set. Hidden Photos is not protected.</string>
-    <string name="hide_cloud_copy_notice">Nothing was removed from Proton Drive. The cloud copies stay exactly as they are.</string>
+    <string name="hide_cloud_copy_notice">Nothing was removed from kDrive. The cloud copies stay exactly as they are.</string>
     <string name="hidden_empty_title">No hidden photos</string>
     <string name="hidden_empty_subtitle">Long-press a photo in the gallery and move it here</string>
     <string name="hidden_restore_failed">Could not unhide this photo. It is still hidden.</string>
@@ -346,15 +346,15 @@
         <item quantity="other">%1$d photos move into Hidden Photos and out of the device gallery, so other apps stop showing them.</item>
     </plurals>
     <plurals name="hide_confirm_cloud_copy">
-        <item quantity="one">The Proton Drive copy of %1$d photo stays as it is, and bringing the photo back links it to that copy again.</item>
-        <item quantity="other">The Proton Drive copies of %1$d photos stay as they are, and bringing them back links them to those copies again.</item>
+        <item quantity="one">The kDrive copy of %1$d photo stays as it is, and bringing the photo back links it to that copy again.</item>
+        <item quantity="other">The kDrive copies of %1$d photos stay as they are, and bringing them back links them to those copies again.</item>
     </plurals>
     <plurals name="hide_confirm_cloud_only">
-        <item quantity="one">%1$d photo is only in Proton Drive, so there is nothing on the phone to move. It is hidden inside this app.</item>
-        <item quantity="other">%1$d photos are only in Proton Drive, so there is nothing on the phone to move. They are hidden inside this app.</item>
+        <item quantity="one">%1$d photo is only in kDrive, so there is nothing on the phone to move. It is hidden inside this app.</item>
+        <item quantity="other">%1$d photos are only in kDrive, so there is nothing on the phone to move. They are hidden inside this app.</item>
     </plurals>
     <string name="hide_confirm_counting">Checking what is in this folder.</string>
-    <string name="hidden_delete_selected_body">Deleting removes the hidden copies from this device for good. Any Proton Drive copies stay as they are.</string>
+    <string name="hidden_delete_selected_body">Deleting removes the hidden copies from this device for good. Any kDrive copies stay as they are.</string>
     <plurals name="hidden_delete_failed_some">
         <item quantity="one">Could not delete %1$d photo. It is still hidden.</item>
         <item quantity="other">Could not delete %1$d photos. They are still hidden.</item>
@@ -580,7 +580,7 @@
 
     <!-- Sync worker foreground notification -->
     <string name="sync_worker_channel_name">Photo backup</string>
-    <string name="sync_worker_channel_desc">Shows progress while backing up photos to Proton Drive.</string>
+    <string name="sync_worker_channel_desc">Shows progress while backing up photos to kDrive.</string>
     <string name="sync_worker_notification_title">Backing up photos…</string>
     <string name="sync_worker_notification_progress">%1$d of %2$d uploaded</string>
     <string name="sync_worker_notification_checking">Checking for new photos…</string>
@@ -615,22 +615,22 @@
     <string name="model_download_preparing">Preparing…</string>
     <string name="model_download_stop">Stop</string>
     <string name="ml_sync_channel_name">Face and search data</string>
-    <string name="ml_sync_channel_desc">Shows progress while face and search data is saved to Proton Drive or restored from it.</string>
+    <string name="ml_sync_channel_desc">Shows progress while face and search data is saved to kDrive or restored from it.</string>
     <string name="ml_sync_save_title">Saving face and search data to Drive…</string>
     <string name="ml_sync_restore_title">Restoring face and search data from Drive…</string>
 
     <!-- Delete bottom sheet -->
-    <string name="delete_album_container_warning">This deletes the album but keeps your photos in Proton Drive.</string>
+    <string name="delete_album_container_warning">This deletes the album but keeps your photos in kDrive.</string>
     <string name="delete_button_permanently">Delete permanently</string>
     <string name="delete_multi_mixed_msg">Choose which copies to remove.</string>
     <string name="delete_multi_remove_device">Remove from device</string>
-    <string name="delete_multi_remove_device_desc">Proton Drive backup is kept</string>
+    <string name="delete_multi_remove_device_desc">kDrive backup is kept</string>
     <string name="delete_multi_move_trash">Move to trash</string>
     <string name="delete_multi_move_trash_desc">Moved to Recently Deleted, recoverable for 30 days</string>
     <string name="delete_multi_remove_cloud">Remove from cloud</string>
     <string name="delete_multi_remove_cloud_desc">Keep it on this device, move the backup to Drive trash</string>
     <string name="delete_multi_move_trash_everywhere">Move to trash everywhere</string>
-    <string name="delete_multi_move_trash_everywhere_desc">Moves to device trash &amp; Proton Drive trash</string>
+    <string name="delete_multi_move_trash_everywhere_desc">Moves to device trash &amp; kDrive trash</string>
     <string name="delete_frees_note">(frees ~%1$s)</string>
     <string name="delete_multi_drive_trash">Move to Drive trash</string>
     <string name="delete_multi_drive_trash_desc">Moved to Drive Recently Deleted, recoverable</string>
@@ -694,10 +694,10 @@
     <string name="sign_out_vault_move_zip_desc">They go into a password-protected zip in your Downloads folder and stay on this phone.</string>
     <string name="settings_account_storage">Drive storage</string>
     <string name="settings_account_links">Quick links</string>
-    <string name="settings_account_link_manage">Manage account</string>
-    <string name="settings_account_link_manage_desc">Plan, billing, privacy and telemetry controls on proton.me.</string>
-    <string name="settings_account_link_drive_web">Open Proton Drive on web</string>
-    <string name="settings_account_link_drive_web_desc">Browse your photos and files at drive.proton.me.</string>
+    <string name="settings_account_link_manage">Infomaniak Manager</string>
+    <string name="settings_account_link_manage_desc">Manage your kDrive, plan and API tokens.</string>
+    <string name="settings_account_link_drive_web">Open kDrive on web</string>
+    <string name="settings_account_link_drive_web_desc">Browse your photos and files at kdrive.infomaniak.com.</string>
     <string name="cancel">Cancel</string>
     <string name="settings_language_system">System default</string>
     <string name="settings_fullres_wifi_only">Full-res over Wi‑Fi only</string>
@@ -733,14 +733,14 @@
     <string name="settings_recently_deleted_empty">Empty</string>
     <!-- Cloud trash -->
     <string name="trash_section_device">On this device</string>
-    <string name="trash_section_cloud">On Proton Drive</string>
+    <string name="trash_section_cloud">On kDrive</string>
     <string name="trash_cloud_empty">Cloud trash is empty</string>
     <string name="trash_cloud_error">Couldn\'t load cloud trash</string>
     <string name="trash_cloud_retry">Retry</string>
     <string name="trash_cloud_empty_confirm_title">Empty cloud trash?</string>
     <plurals name="trash_cloud_empty_confirm_message">
-        <item quantity="one">%1$d photo will be permanently removed from Proton Drive. This can\'t be undone.</item>
-        <item quantity="other">%1$d photos will be permanently removed from Proton Drive. This can\'t be undone.</item>
+        <item quantity="one">%1$d photo will be permanently removed from kDrive. This can\'t be undone.</item>
+        <item quantity="other">%1$d photos will be permanently removed from kDrive. This can\'t be undone.</item>
     </plurals>
     <string name="trash_cloud_empty_confirm_action">Empty</string>
     <plurals name="trash_cloud_restore_done">
@@ -770,7 +770,7 @@
     <string name="trash_restore_device_message">They will be restored to your device gallery.</string>
     <string name="trash_delete_forever_message">Cannot be undone. Photos will be permanently removed from this device.</string>
     <string name="trash_delete_forever_confirm">Delete forever</string>
-    <string name="trash_restore_cloud_message">They will be moved back to your Proton Drive photo stream.</string>
+    <string name="trash_restore_cloud_message">They will be moved back to your kDrive photo stream.</string>
     <plurals name="trash_restore_title">
         <item quantity="one">Restore %1$d photo?</item>
         <item quantity="other">Restore %1$d photos?</item>
@@ -782,7 +782,7 @@
     <string name="settings_recently_deleted_subtitle_device_cloud">%1$d on device · %2$d on Drive</string>
     <string name="settings_backup_size">%s synced from this device</string>
     <!-- Storage card, Proton / Device / App-cache sub-sections -->
-    <string name="settings_storage_proton">Proton Drive</string>
+    <string name="settings_storage_proton">kDrive</string>
     <string name="settings_storage_device">On this device</string>
     <string name="settings_storage_app_cache">App cache</string>
     <string name="settings_storage_device_free">%1$s free / %2$s total</string>
@@ -795,7 +795,7 @@
     <string name="settings_offline_storage_title">Offline photos</string>
     <string name="settings_offline_storage_subtitle">Kept private to this app, not in your gallery</string>
     <string name="settings_offline_storage_clear_dialog_title">Clear offline photos?</string>
-    <string name="settings_offline_storage_clear_dialog_message">This will delete %s of offline photos from this device. They stay in Proton Drive.</string>
+    <string name="settings_offline_storage_clear_dialog_message">This will delete %s of offline photos from this device. They stay in kDrive.</string>
     <string name="settings_storage_refresh">Refresh storage</string>
     <string name="settings_section_settings">Settings</string>
     <string name="settings_section_extras">Extras</string>
@@ -834,7 +834,7 @@
     <string name="settings_ai_face_remove_confirm">Remove</string>
     <string name="settings_ai_face_remove_keep">Keep</string>
     <string name="settings_ai_face_remove_confirm_title">Are you sure?</string>
-    <string name="settings_ai_face_remove_confirm_message">This removes the face model and every recognized face and name from this device. A copy backed up to Proton Drive is kept.</string>
+    <string name="settings_ai_face_remove_confirm_message">This removes the face model and every recognized face and name from this device. A copy backed up to kDrive is kept.</string>
     <string name="settings_ai_semantic">Search by what a photo shows</string>
     <string name="settings_ai_semantic_desc">Finds photos by describing what is in them</string>
     <string name="settings_ai_semantic_downloading">Downloading…</string>
@@ -900,10 +900,10 @@
     <string name="settings_ai_indexing_paused_not_charging">Paused, waiting for the charger</string>
     <string name="settings_ai_indexing_paused_desc">Photos are not scanned for faces until you resume.</string>
     <string name="settings_ai_indexing_wifi_desc">The photos left are only in Drive and are downloaded on Wi-Fi. To continue on mobile data, turn off “%1$s”.</string>
-    <string name="sdk_settings_title">Proton Drive SDK</string>
-    <string name="sdk_settings_row_desc">Parts of the app run on Proton\'s Drive SDK</string>
-    <string name="sdk_settings_intro">These switches let parts of the app run on Proton\'s Drive SDK instead of the app\'s own code. If the SDK fails, the app does the same thing its usual way, so nothing is lost.</string>
-    <string name="sdk_info_title">Proton Drive SDK is on</string>
+    <string name="sdk_settings_title">kDrive SDK</string>
+    <string name="sdk_settings_row_desc">Parts of the app run on kDrive\'s SDK</string>
+    <string name="sdk_settings_intro">These switches let parts of the app run on kDrive\'s SDK instead of the app\'s own code. If the SDK fails, the app does the same thing its usual way, so nothing is lost.</string>
+    <string name="sdk_info_title">kDrive SDK is on</string>
     <string name="sdk_info_on">Uploads, downloads, albums, thumbnails and other parts of the app now run on Proton\'s official Drive SDK. This version turns it on for you.</string>
     <string name="sdk_info_fallback">If the SDK can\'t do something, the app does it its own way instead, so nothing is lost.</string>
     <string name="sdk_info_turn_off">You can turn each part off under “%1$s”.</string>
@@ -1010,7 +1010,7 @@
     <string name="settings_ai_clear">Clear face data</string>
     <string name="settings_ai_clear_confirm_title">Clear face data?</string>
     <string name="settings_ai_clear_confirm_msg">This removes every found person and all face data. Your photos are not affected. Faces are detected again the next time indexing runs.</string>
-    <string name="settings_ai_clear_where_msg">Your face data is also backed up on Proton Drive.\n\nOnly on this phone: it is deleted here and comes back from Drive at once.\n\nEverywhere: it is deleted here, on Proton Drive and on your other devices, and face recognition turns off on each. Your photos are not affected.</string>
+    <string name="settings_ai_clear_where_msg">Your face data is also backed up on kDrive.\n\nOnly on this phone: it is deleted here and comes back from Drive at once.\n\nEverywhere: it is deleted here, on kDrive and on your other devices, and face recognition turns off on each. Your photos are not affected.</string>
     <string name="settings_ai_clear_here">Only on this phone</string>
     <string name="settings_ai_clear_everywhere">Everywhere</string>
     <string name="settings_privacy">Privacy</string>
@@ -1109,7 +1109,7 @@
     <string name="timeline_filter_albums_header">Drive albums</string>
     <string name="timeline_filter_more_settings">Further settings</string>
     <string name="settings_telemetry">Telemetry</string>
-    <string name="settings_telemetry_desc">Controlled by your Proton account settings. Open account.proton.me to change.</string>
+    <string name="settings_telemetry_desc">This app sends no telemetry.</string>
     <string name="settings_telemetry_on">On</string>
     <string name="settings_telemetry_off">Off</string>
     <string name="settings_telemetry_checking">Checking…</string>
@@ -1244,14 +1244,14 @@
 
     <!-- About -->
     <string name="about_title">About</string>
-    <string name="about_app_title_quoted">Photos for Proton</string>
+    <string name="about_app_title_quoted">kPhotos</string>
     <string name="about_section_author">Author</string>
     <string name="about_section_source">Source code</string>
     <string name="about_section_built_with">Built with</string>
     <string name="about_section_disclaimer">Disclaimer</string>
     <string name="about_version">Version %1$s (build %2$d)</string>
-    <string name="about_description">Unofficial Proton Drive Photos client for Android. Open source and end to end encrypted.</string>
-    <string name="about_disclaimer">Not affiliated with Proton AG. Proton, Proton Drive and Proton Photos are trademarks of Proton AG. Photos for Proton is an unofficial third-party client built against the publicly documented Drive API.</string>
+    <string name="about_description">Unofficial kDrive photo client for Android, based on Photos for Proton. Open source (GPL-3.0). Files are stored on kDrive as they are, not end-to-end encrypted.</string>
+    <string name="about_disclaimer">kPhotos is an unofficial fork of Photos for Proton, adapted to Infomaniak kDrive. It is not affiliated with Proton AG or Infomaniak Network SA. Proton and Proton Drive are trademarks of Proton AG; kDrive and Infomaniak are trademarks of Infomaniak Network SA.</string>
     <string name="about_author_subtitle">Creator and maintainer</string>
     <string name="about_support_title">Buy me a coffee</string>
     <string name="about_support_subtitle">Support the app and its development</string>
@@ -1275,13 +1275,13 @@
     <string name="faq_title">Frequently asked questions</string>
     <string name="faq_settings_entry">FAQ</string>
     <string name="faq_q_cloud_icons">What do the cloud icons mean?</string>
-    <string name="faq_a_cloud_icons">A green cloud means the photo is backed up to Proton Drive and still on this device. A white cloud means it is only in Proton Drive, not on this device. No icon means it is only on this device and not backed up yet.</string>
+    <string name="faq_a_cloud_icons">A green cloud means the photo is backed up to kDrive and still on this device. A white cloud means it is only in kDrive, not on this device. No icon means it is only on this device and not backed up yet.</string>
     <string name="faq_q_backup">How does backup work?</string>
     <string name="faq_a_backup">New photos and videos back up automatically once backup is on. Tap the round button at the top right of the \"%3$s\" tab and open \"%1$s\" to change how, for example with \"%2$s\".</string>
     <string name="faq_q_albums">What are albums, and what does folder mirroring do?</string>
-    <string name="faq_a_albums">Albums group photos on Proton Drive. In \"%1$s\", under \"%2$s\", each folder has a checkbox called \"%3$s\". Tick it and the folder gets a matching album on Drive as it backs up.</string>
+    <string name="faq_a_albums">Albums group photos on kDrive. In \"%1$s\", under \"%2$s\", each folder has a checkbox called \"%3$s\". Tick it and the folder gets a matching album on Drive as it backs up.</string>
     <string name="faq_q_mirror_local">What does \"%1$s\" do?</string>
-    <string name="faq_a_mirror_local">When the app strips metadata or renames a photo as it backs it up, it applies those same changes to the original on your phone too, so the local file and the backed-up copy stay identical. It applies only to photos this app backs up, going forward, and does not pull edits you make on Proton Drive web back to your phone.</string>
+    <string name="faq_a_mirror_local">When the app strips metadata or renames a photo as it backs it up, it applies those same changes to the original on your phone too, so the local file and the backed-up copy stay identical. It applies only to photos this app backs up, going forward, and does not pull edits you make on kDrive web back to your phone.</string>
     <string name="faq_q_existing">Does the app change my existing photos?</string>
     <string name="faq_a_existing">No. Metadata changes happen only when the app backs up a photo, and only if you turn on metadata stripping or local mirroring. Photos already on your phone are left as they are unless you choose a per-photo action.</string>
     <string name="faq_section_backup">Backup</string>
@@ -1290,7 +1290,7 @@
     <string name="faq_q_folders">How do I choose which folders back up?</string>
     <string name="faq_a_folders">Tap the round button at the top right of the \"%4$s\" tab and open \"%1$s\". Turn on \"%2$s\", or pick the folders one by one under \"%3$s\".</string>
     <string name="faq_q_free_space">How do I free up space on my phone?</string>
-    <string name="faq_a_free_space">Photos already on Proton Drive can leave this phone. Turn on \"%1$s\" in \"%2$s\", or select photos, tap delete and choose \"%3$s\". The Drive copy stays.</string>
+    <string name="faq_a_free_space">Photos already on kDrive can leave this phone. Turn on \"%1$s\" in \"%2$s\", or select photos, tap delete and choose \"%3$s\". The Drive copy stays.</string>
     <string name="faq_q_album_create">How do I make an album and add photos?</string>
     <string name="faq_a_album_create">On the \"%1$s\" tab, tap \"%2$s\" (the folder with a plus). To add photos, select them in the timeline and tap \"%3$s\", or open the album and choose \"%4$s\" from its menu.</string>
     <string name="faq_q_album_share">How do I share an album?</string>
@@ -1298,19 +1298,19 @@
     <string name="faq_q_album_contribute">Can I add photos to an album someone shared with me?</string>
     <string name="faq_a_album_contribute">Yes, if they let you edit it. Add photos the same way as to your own album. The album gets a copy, which counts toward the owner\'s storage, and your original stays where it is.</string>
     <string name="faq_q_folders_albums">What is the difference between folders and albums?</string>
-    <string name="faq_a_folders_albums">Albums live on Proton Drive. Folders are the folders on this phone, like Camera or Screenshots, and carry a \"%1$s\" badge. The filter on the \"%4$s\" tab shows one kind at a time with \"%2$s\" or \"%3$s\".</string>
+    <string name="faq_a_folders_albums">Albums live on kDrive. Folders are the folders on this phone, like Camera or Screenshots, and carry a \"%1$s\" badge. The filter on the \"%4$s\" tab shows one kind at a time with \"%2$s\" or \"%3$s\".</string>
     <string name="faq_q_album_delete">What happens when I remove or delete photos?</string>
-    <string name="faq_a_album_delete">\"%1$s\" only takes photos out of the album, they stay in your timeline. Deleting a photo moves it to \"%2$s\", where you can restore it. Deleting an album keeps its photos in Proton Drive.</string>
+    <string name="faq_a_album_delete">\"%1$s\" only takes photos out of the album, they stay in your timeline. Deleting a photo moves it to \"%2$s\", where you can restore it. Deleting an album keeps its photos in kDrive.</string>
     <string name="faq_q_where_ml">Where do I turn on faces, search and Copy text?</string>
     <string name="faq_a_where_ml">Tap the round button at the top right of the \"%3$s\" tab, then \"%1$s\" > \"%2$s\". Each feature has its own switch and downloads its model once. Everything runs on this phone.</string>
     <string name="faq_q_where_lock">Where are the app lock and hidden photos?</string>
     <string name="faq_a_where_lock">In \"%1$s\" > \"%2$s\" you find \"%3$s\" and \"%4$s\". To hide photos, select them and choose \"%5$s\".</string>
     <string name="faq_q_where_drive">How do faces, labels and hidden items reach my other devices?</string>
-    <string name="faq_a_where_drive">Turn on \"%3$s\" in \"%1$s\", under \"%2$s\". Faces and names, the search index, labels and hidden items are then saved to Proton Drive and kept the same on your other devices, the desktop app included. The theme and colours match on all of them, and the other settings are shared between your phones and come back after a reinstall.</string>
+    <string name="faq_a_where_drive">Turn on \"%3$s\" in \"%1$s\", under \"%2$s\". Faces and names, the search index, labels and hidden items are then saved to kDrive and kept the same on your other devices, the desktop app included. The theme and colours match on all of them, and the other settings are shared between your phones and come back after a reinstall.</string>
     <string name="faq_q_where_trash">Where do deleted photos go?</string>
-    <string name="faq_a_where_trash">To \"%1$s\". Tap the round button at the top right of the \"%2$s\" tab to open it. Photos deleted from this phone and from Proton Drive wait there and can be restored.</string>
-    <string name="faq_q_no_account">Can I use the app without a Proton account?</string>
-    <string name="faq_a_no_account">Yes. On the sign-in screen choose \"%1$s\". Browsing, editing, folders, hidden photos, faces and search all work on this phone. Backing up to Proton Drive needs an account.</string>
+    <string name="faq_a_where_trash">To \"%1$s\". Tap the round button at the top right of the \"%2$s\" tab to open it. Photos deleted from this phone and from kDrive wait there and can be restored.</string>
+    <string name="faq_q_no_account">Can I use the app without signing in to kDrive?</string>
+    <string name="faq_a_no_account">Yes. On the sign-in screen choose \"%1$s\". Browsing, editing, folders, hidden photos, faces and search all work on this phone. Backing up to kDrive needs an account.</string>
 
     <!-- Albums -->
     <string name="albums_new_album">New Album</string>
@@ -1330,12 +1330,12 @@
     <string name="album_download_notification_cancel">Cancel</string>
     <!-- Background metadata-edit notification. -->
     <string name="metadata_edit_channel_name">Photo detail changes</string>
-    <string name="metadata_edit_channel_desc">Shows progress while saving photo detail changes to Proton Drive.</string>
+    <string name="metadata_edit_channel_desc">Shows progress while saving photo detail changes to kDrive.</string>
     <string name="metadata_edit_notification_title">Saving photo details…</string>
     <string name="metadata_edit_notification_progress">%1$d of %2$d</string>
     <!-- Photo import notification. -->
     <string name="import_channel_name">Photo import</string>
-    <string name="import_channel_desc">Shows progress while importing photos to Proton Drive.</string>
+    <string name="import_channel_desc">Shows progress while importing photos to kDrive.</string>
     <string name="import_notification_title">Importing photos…</string>
     <string name="import_notification_progress">%1$d of %2$d</string>
     <string name="import_notification_done_title">Import complete</string>
@@ -1345,8 +1345,8 @@
     <string name="import_stage_progress">%1$d of %2$d</string>
     <!-- Photo import screen. -->
     <string name="import_title">Import photos</string>
-    <string name="import_row_desc">Bring a Google Photos or Ente export, or any zip of photos, into Proton Drive</string>
-    <string name="import_explainer">Import a Google Takeout or Ente export, or any .zip or folder of photos, such as a Dropbox download. Your photos upload straight to Proton Drive with their original date and location, without being added to your gallery.</string>
+    <string name="import_row_desc">Bring a Google Photos or Ente export, or any zip of photos, into kDrive</string>
+    <string name="import_explainer">Import a Google Takeout or Ente export, or any .zip or folder of photos, such as a Dropbox download. Your photos upload straight to kDrive with their original date and location, without being added to your gallery.</string>
     <string name="import_choose_zip">Choose .zip</string>
     <string name="import_choose_folder">Choose folder</string>
     <string name="import_scanning">Reading the export…</string>
@@ -1427,8 +1427,8 @@
     <string name="import_confirm_button">Import</string>
     <string name="import_confirm_albums_only">The selected photos will be added to their albums.</string>
     <plurals name="import_confirm_message">
-        <item quantity="one">%1$d photo will be uploaded to your Proton Drive.</item>
-        <item quantity="other">%1$d photos will be uploaded to your Proton Drive.</item>
+        <item quantity="one">%1$d photo will be uploaded to your kDrive.</item>
+        <item quantity="other">%1$d photos will be uploaded to your kDrive.</item>
     </plurals>
     <string name="import_history_delete_title">Delete import record</string>
     <string name="import_history_delete_message">This removes the record from Recent imports, along with its undo option. The imported photos and any albums stay in your Drive.</string>
@@ -1468,8 +1468,8 @@
         <item quantity="one">Hide %d album?</item>
         <item quantity="other">Hide %d albums?</item>
     </plurals>
-    <string name="albums_bulk_hide_message">The albums and their photos leave every other view and open only from Hidden. Nothing changes on Proton Drive.</string>
-    <string name="albums_bulk_hide_message_one">The album and its photos leave every other view and open only from Hidden. Nothing changes on Proton Drive.</string>
+    <string name="albums_bulk_hide_message">The albums and their photos leave every other view and open only from Hidden. Nothing changes on kDrive.</string>
+    <string name="albums_bulk_hide_message_one">The album and its photos leave every other view and open only from Hidden. Nothing changes on kDrive.</string>
     <string name="albums_bulk_hide_label">Hide</string>
     <plurals name="albums_bulk_hidden">
         <item quantity="one">%d album hidden</item>
@@ -1700,7 +1700,7 @@
     <string name="viewer_pause_slideshow">Pause slideshow</string>
 
     <!-- Widget -->
-    <string name="widget_description">Photos for Proton, displays your photos on the home screen</string>
+    <string name="widget_description">kPhotos, displays your photos on the home screen</string>
     <string name="widget_setup_title">Photo Widget</string>
     <string name="widget_setup_subtitle">Configure how photos are displayed on your home screen.</string>
     <string name="widget_section_choose_album">Choose album</string>
@@ -1901,8 +1901,8 @@
     <string name="update_verification_failed">The update couldn\'t be verified, so it wasn\'t installed. Please try again.</string>
     <string name="network_error_offline">You\'re offline. Try again when you reconnect.</string>
     <string name="network_error_transient">Connection failed. Try again later.</string>
-    <string name="cd_status_backed_up_device">Proton Drive and device</string>
-    <string name="cd_status_cloud_only">Proton Drive only</string>
+    <string name="cd_status_backed_up_device">kDrive and device</string>
+    <string name="cd_status_cloud_only">kDrive only</string>
     <string name="cd_status_hidden_local">Hidden on this device</string>
     <string name="cd_status_backed_up">Backed up</string>
     <string name="cd_status_all_selected_in_album">All selected photos are in this album</string>
@@ -1947,7 +1947,7 @@
     <string name="share_backup_some_unreadable">Backing up to Drive. %1$d of %2$d could not be read and were skipped</string>
     <string name="share_backup_saved_to_phone">Saved to the phone and backing up to Drive</string>
     <string name="upload_confirm_title">Upload to Drive?</string>
-    <string name="upload_confirm_message">Back up %1$d selected to your Proton Drive?</string>
+    <string name="upload_confirm_message">Back up %1$d selected to your kDrive?</string>
     <string name="upload_action_short">Upload</string>
     <string name="device_folder_added_to_album">Added to album</string>
     <string name="device_folder_hiding_fmt">Hiding %1$d / %2$d</string>
@@ -1960,7 +1960,7 @@
     <string name="device_folder_exclude_from_backup">Exclude from backup</string>
     <string name="device_folder_hide_from_timeline">Hide from timeline</string>
     <string name="device_folder_hide_card">Hide folder</string>
-    <string name="device_folder_hide_card_sub">Takes the folder out of Albums and moves its photos into Hidden Photos, out of the device gallery, so other apps stop showing them. Any Proton Drive copies stay exactly as they are.</string>
+    <string name="device_folder_hide_card_sub">Takes the folder out of Albums and moves its photos into Hidden Photos, out of the device gallery, so other apps stop showing them. Any kDrive copies stay exactly as they are.</string>
     <string name="device_folder_unhide">Unhide folder</string>
     <string name="device_folder_delete">Delete folder</string>
     <string name="device_folder_delete_confirm_title">Delete this folder?</string>
@@ -1974,7 +1974,7 @@
     <string name="sync_folders_add_dialog_name_hint">Folder name</string>
     <!-- Backup folders (SyncFolders) screen -->
     <string name="sync_folders_title">Backup Folders</string>
-    <string name="sync_folders_description">Choose which folders to back up to Proton Drive. Selected folders will be uploaded automatically when syncing.</string>
+    <string name="sync_folders_description">Choose which folders to back up to kDrive. Selected folders will be uploaded automatically when syncing.</string>
     <string name="sync_folders_count_selected">%1$d of %2$d folders selected</string>
     <string name="sync_folders_add_action">Add folder</string>
     <string name="sync_folders_add_row_subtitle">Pre-declare a folder so future photos in it back up automatically</string>
@@ -2019,7 +2019,7 @@
     <string name="upload_status_failed">Failed</string>
     <string name="sync_deferred_waiting_wifi">Waiting for Wi-Fi</string>
     <string name="sync_deferred_preparing">Preparing backup…</string>
-    <string name="sync_deferred_storage_full">Proton Drive is full. Backup stopped until space frees up.</string>
+    <string name="sync_deferred_storage_full">kDrive is full. Backup stopped until space frees up.</string>
     <string name="rename_sheet_title">Rename file</string>
     <string name="rename_sheet_subtitle_cloud">Choose how to apply the new name to your cloud photo.</string>
     <string name="rename_sheet_subtitle_local">Choose how to apply the new name on this device.</string>
@@ -2102,18 +2102,18 @@
     <string name="people_display_settings">Display</string>
     <string name="people_follow_albums">Same as the Albums tab</string>
     <string name="people_follow_albums_desc">Lays out people with the Albums tab\'s view and cover size</string>
-    <string name="drive_backup_section">Backup to Proton Drive</string>
-    <string name="drive_backup_switch_title">Back up to Proton Drive</string>
+    <string name="drive_backup_section">Backup to kDrive</string>
+    <string name="drive_backup_switch_title">Back up to kDrive</string>
     <string name="drive_backup_switch_desc">Saves faces, search, labels, hidden items and settings to Drive and brings in what your computer or other phones saved, so face recognition or search done on another device shows up here too. Runs by itself.</string>
     <string name="drive_backup_sync_now">Sync now</string>
-    <string name="drive_backup_turn_on_title">Turn on backup to Proton Drive?</string>
-    <string name="drive_backup_turn_on_msg">On another phone this needs Photos for Proton 2.6.0 or newer, and on a computer Photos for Proton desktop 1.3.0 or newer. An older version leaves what this phone saves alone and keeps its own data as it is.</string>
+    <string name="drive_backup_turn_on_title">Turn on backup to kDrive?</string>
+    <string name="drive_backup_turn_on_msg">On another phone this needs kPhotos 2.6.0 or newer, and on a computer kPhotos desktop 1.3.0 or newer. An older version leaves what this phone saves alone and keeps its own data as it is.</string>
     <string name="drive_backup_turn_on">Turn on</string>
-    <string name="drive_backup_prompt_title">Back up to Proton Drive?</string>
+    <string name="drive_backup_prompt_title">Back up to kDrive?</string>
     <string name="drive_backup_prompt_faces">Face groups and names</string>
     <string name="drive_backup_prompt_search">The search index and the text found on photos</string>
     <string name="drive_backup_prompt_rest">Labels, hidden items and settings</string>
-    <string name="drive_backup_prompt_note">Encrypted, and only on your own Drive. You can turn it off in Settings.</string>
+    <string name="drive_backup_prompt_note">Only on your own kDrive. You can turn it off in Settings.</string>
     <string name="drive_backup_prompt_not_now">Not now</string>
     <string name="drive_copies_row">Backups on Drive</string>
     <string name="drive_copies_row_desc">Which device saved what, and when</string>
@@ -2123,13 +2123,13 @@
     <string name="drive_copies_stale">Not updated for over 30 days</string>
     <string name="drive_copies_trash">Move to trash</string>
     <string name="drive_copies_trash_title">Move this device\'s backup to the trash?</string>
-    <string name="drive_copies_trash_msg">%s: its faces, search index, labels and hidden list on Proton Drive go to the Drive trash, where they can be restored. If that device backs up again, it saves a new copy.</string>
+    <string name="drive_copies_trash_msg">%s: its faces, search index, labels and hidden list on kDrive go to the Drive trash, where they can be restored. If that device backs up again, it saves a new copy.</string>
     <string name="drive_copies_loading">Reading the backups on Drive…</string>
     <string name="drive_copies_failed">Couldn\'t read the backups on Drive</string>
     <string name="drive_copies_empty">Nothing saved on Drive yet</string>
     <string name="drive_copies_trash_failed">Couldn\'t move it to the trash</string>
-    <string name="sign_out_dialog_drive_kept">With automatic backup on, faces, names, labels and hidden items stay on Proton Drive and come back when you sign in again.</string>
-    <string name="shared_backup_syncing">Syncing with Proton Drive</string>
+    <string name="sign_out_dialog_drive_kept">With automatic backup on, faces, names, labels and hidden items stay on kDrive and come back when you sign in again.</string>
+    <string name="shared_backup_syncing">Syncing with kDrive</string>
     <string name="shared_backup_last">Last synced %1$s</string>
     <string name="shared_backup_never">Not synced yet</string>
     <string name="shared_backup_failed">Sync failed, tries again later</string>
@@ -2151,7 +2151,7 @@
     <string name="viewer_meta_row_date">Date</string>
     <string name="viewer_meta_row_size">Size</string>
     <string name="viewer_meta_row_size_device">Size on device</string>
-    <string name="viewer_meta_row_size_drive">Size in Proton Drive</string>
+    <string name="viewer_meta_row_size_drive">Size in kDrive</string>
     <string name="viewer_meta_row_type">Type</string>
     <string name="viewer_meta_row_resolution">Resolution</string>
     <string name="viewer_meta_row_duration">Duration</string>
@@ -2186,8 +2186,8 @@
     <string name="viewer_meta_orientation_90_cw">Rotated 90° CW</string>
     <string name="viewer_meta_orientation_90_ccw">Rotated 90° CCW</string>
     <string name="viewer_meta_source_device_only">On this device only</string>
-    <string name="viewer_meta_source_backed_up">Proton Drive and device</string>
-    <string name="viewer_meta_source_cloud">Proton Drive only</string>
+    <string name="viewer_meta_source_backed_up">kDrive and device</string>
+    <string name="viewer_meta_source_cloud">kDrive only</string>
     <string name="viewer_meta_strip">Strip</string>
     <string name="viewer_meta_all_details">All details</string>
     <string name="details_adjust">Adjust</string>
@@ -2238,7 +2238,7 @@
         <item quantity="one">A photo can have up to %1$d label</item>
         <item quantity="other">A photo can have up to %1$d labels</item>
     </plurals>
-    <string name="label_first_use_note">Labels are saved inside the app. Proton Drive has no labels of its own.</string>
+    <string name="label_first_use_note">Labels are saved inside the app. kDrive has no labels of its own.</string>
     <string name="label_bulk_action">Add labels</string>
     <string name="label_bulk_hint">Labels, separated by commas</string>
     <string name="label_bulk_confirm">Add</string>
@@ -2255,7 +2255,7 @@
     <string name="label_settings_desc">Rename, merge or remove your labels</string>
     <string name="label_settings_empty">No labels yet. Add them from a photo\'s details.</string>
     <string name="label_sync_channel_name">Label backup</string>
-    <string name="label_sync_channel_desc">Shows progress while labels are saved to Proton Drive or restored from it.</string>
+    <string name="label_sync_channel_desc">Shows progress while labels are saved to kDrive or restored from it.</string>
     <string name="label_sync_save_title">Saving labels to Drive…</string>
     <string name="label_sync_restore_title">Restoring labels from Drive…</string>
     <string name="label_backup_step_encrypting">Encrypting labels…</string>
@@ -2321,8 +2321,8 @@
     <!-- Viewer delete sheet + add-to-album sheet -->
     <string name="viewer_delete_title_local">Delete photo?</string>
     <string name="viewer_delete_title_synced">Remove photo?</string>
-    <string name="viewer_delete_title_cloud">Delete from Proton Drive?</string>
-    <string name="viewer_delete_vault_body">Deleting removes the hidden copy from this device for good. Any Proton Drive copy stays as it is.</string>
+    <string name="viewer_delete_title_cloud">Delete from kDrive?</string>
+    <string name="viewer_delete_vault_body">Deleting removes the hidden copy from this device for good. Any kDrive copy stays as it is.</string>
     <string name="viewer_delete_vault_failed">Could not delete this photo</string>
 
     <!-- Viewer image/video states -->
@@ -2420,13 +2420,13 @@
     <string name="whats_new_250_faces_title">Face recognition</string>
     <string name="whats_new_250_faces_body">Find and name the people in your photos.</string>
     <string name="whats_new_250_noaccount_title">No account needed</string>
-    <string name="whats_new_250_noaccount_body">Use the whole app without a Proton account.</string>
+    <string name="whats_new_250_noaccount_body">Use the whole app without signing in to kDrive.</string>
     <string name="whats_new_250_search_title">Semantic search</string>
     <string name="whats_new_250_search_body">Find your photos just by describing them.</string>
     <string name="whats_new_250_map_title">Map and places</string>
     <string name="whats_new_250_map_body">See your photos on a map and browse them by place.</string>
     <string name="whats_new_250_import_title">Import</string>
-    <string name="whats_new_250_import_body">Bring your Google Photos or Ente library into Proton Drive.</string>
+    <string name="whats_new_250_import_body">Bring your Google Photos or Ente library into kDrive.</string>
     <string name="whats_new_250_editor_title">Photo editor</string>
     <string name="whats_new_250_editor_body">More tools, plus a collage maker and a way to hide faces.</string>
     <string name="whats_new_250_video_title">Video editor</string>
@@ -2455,8 +2455,8 @@
     <string name="whats_new_hide_title">Hide photos and albums</string>
     <string name="whats_new_hide_intro">Hide anything you don\'t want in your timeline, and unhide it any time from Hidden Photos. What happens depends on the photo\'s badge:</string>
     <string name="whats_new_hide_device">Only on this phone: it moves into Hidden Photos, locked inside this app, and out of the device gallery, so no other app can see it.</string>
-    <string name="whats_new_hide_backed">Green cloud, on your phone and backed up: it moves into Hidden Photos and out of the device gallery, so other apps stop showing it. The Proton Drive copy stays exactly as it is, and bringing the photo back links it to that same copy.</string>
-    <string name="whats_new_hide_cloud">White cloud, only in the cloud: there is nothing on the phone to move, so it is hidden here, behind the Hidden Photos lock. The Proton Drive copy stays exactly as it is.</string>
+    <string name="whats_new_hide_backed">Green cloud, on your phone and backed up: it moves into Hidden Photos and out of the device gallery, so other apps stop showing it. The kDrive copy stays exactly as it is, and bringing the photo back links it to that same copy.</string>
+    <string name="whats_new_hide_cloud">White cloud, only in the cloud: there is nothing on the phone to move, so it is hidden here, behind the Hidden Photos lock. The kDrive copy stays exactly as it is.</string>
     <string name="whats_new_hide_albums">You can hide a whole cloud album too, and everything is reversible.</string>
     <string name="whats_new_shared_add_title">Add to a shared album</string>
     <string name="whats_new_shared_add_body">When someone shares an album with you and lets you edit it, you can add your own photos to it and remove them again.</string>
@@ -2498,7 +2498,7 @@
     <string name="news_read_more">Read more</string>
     <string name="news_feedback_heading">Questions or a bug?</string>
     <string name="news_feedback_body">Ask a question or report a bug.</string>
-    <string name="news_feedback_note">This opens the Photos for Proton community Discord, where you can ask questions and report bugs.</string>
+    <string name="news_feedback_note">This opens the kPhotos community Discord, where you can ask questions and report bugs.</string>
     <string name="news_feedback_button">Send feedback</string>
     <string name="news_feedback_join">Not on the Discord yet? Join first</string>
     <string name="news_feedback_email">Or email %1$s</string>
@@ -2535,7 +2535,7 @@
     <string name="whats_new_map_title">The map, reworked</string>
     <string name="whats_new_map_body">A spinnable world globe and a redesigned map show where your photos were taken, with a place browser by country and city. Choose the style on the map, and tap a spot to open its photos.</string>
     <string name="whats_new_localonly_title">Use it without an account</string>
-    <string name="whats_new_localonly_body">Skip signing in to browse, organise and edit the photos already on your phone. Add a Proton account later whenever you want to back them up.</string>
+    <string name="whats_new_localonly_body">Skip signing in to browse, organise and edit the photos already on your phone. Sign in to kDrive later whenever you want to back them up.</string>
     <string name="whats_new_dupfinder_title">A clearer duplicate finder</string>
     <string name="whats_new_dupfinder_body">Each copy shows which album it is in, and you can sort, filter and delete several at once.</string>
     <string name="whats_new_albumcover_title">Set your album cover size</string>
@@ -2543,7 +2543,7 @@
     <string name="whats_new_denser_title">A denser timeline</string>
     <string name="whats_new_denser_body">The timeline zooms to two denser levels now, fitting up to eight photos per row.</string>
     <string name="whats_new_import_title">Import from Google Photos or Ente</string>
-    <string name="whats_new_import_body">Bring an exported library into Proton Drive with its dates, places and captions intact, review it first, and let it run in the background.</string>
+    <string name="whats_new_import_body">Bring an exported library into kDrive with its dates, places and captions intact, review it first, and let it run in the background.</string>
     <string name="whats_new_share_email_title">Share an album by email</string>
     <string name="whats_new_share_email_body">Invite anyone by email, even without a Proton account, and revoke access at any time.</string>
     <string name="whats_new_video_faces_title">Faces on videos</string>
@@ -2699,11 +2699,11 @@
     <string name="edit_album_add_failed_title">Edited copy not added to the album</string>
     <string name="edit_album_add_failed_text">The edited copy was saved, but it could not be added to the album. Open it and choose Add to album.</string>
     <string name="changed_copy_replaced_title">Replaced with your edit (%1$d)</string>
-    <string name="changed_copy_replaced_text">The original is in the Proton trash.</string>
+    <string name="changed_copy_replaced_text">The original is in the kDrive trash.</string>
     <string name="changed_copy_kept_title">Your edit is saved as a copy (%1$d)</string>
     <string name="changed_copy_kept_text">The original could not be replaced, so both are in the library.</string>
     <string name="changed_copy_not_uploaded_title">Edit not uploaded (%1$d)</string>
-    <string name="changed_copy_not_uploaded_text">The changed file stays on this device and the photo in Proton is unchanged.</string>
+    <string name="changed_copy_not_uploaded_text">The changed file stays on this device and the photo on kDrive is unchanged.</string>
     <string name="codec_name_avc" translatable="false">H.264</string>
     <string name="codec_name_hevc" translatable="false">H.265</string>
     <string name="codec_name_av1" translatable="false">AV1</string>
@@ -2726,7 +2726,7 @@
     <string name="compression_badge_needs_hardware">Needs a hardware encoder</string>
     <string name="compression_badge_not_supported">Not supported on this phone</string>
     <string name="compression_hint_avc">H.264 plays everywhere: older phones, TVs and every browser.</string>
-    <string name="compression_hint_hevc">H.265 is about a third smaller than H.264. iPhone, Mac and most Android phones play it; Proton Drive in Firefox, or in Chrome or Edge without hardware support, may not preview it.</string>
+    <string name="compression_hint_hevc">H.265 is about a third smaller than H.264. iPhone, Mac and most Android phones play it; kDrive in Firefox, or in Chrome or Edge without hardware support, may not preview it.</string>
     <string name="compression_hint_av1">AV1 gives the smallest files. Chrome, Firefox and Edge play it; on Apple devices only iPhone 15 Pro, M3 Macs and newer.</string>
     <string name="compression_hint_keep">Each video keeps its own codec; one this phone cannot encode becomes H.264.</string>
     <string name="compression_codec_info_title">About video codecs</string>
@@ -2794,7 +2794,7 @@
     <string name="app_icon_disguise_intro">Look like an everyday app. The name on the home screen changes too.</string>
     <string name="app_icon_cut_entries">Hide share and picker entries</string>
     <string name="app_icon_cut_entries_desc">Choosing one of the three disguise icons turns off the Back up to Drive share entry and the external photo picker entry. Choosing any other icon turns them back on.</string>
-    <string name="app_icon_disguise_hint">Only the icon and the name on your home screen change. Notifications, Android settings and the Open with menu still show Photos for Proton, and the app lock still asks first.</string>
+    <string name="app_icon_disguise_hint">Only the icon and the name on your home screen change. Notifications, Android settings and the Open with menu still show kPhotos, and the app lock still asks first.</string>
     <string name="app_icon_variants_hint">Your launcher may take a few seconds to show a new icon, and you may need to add it to the home screen again. With themed icons on Android 13 or newer, every colour looks the same.</string>
     <string name="app_icon_default">Default</string>
     <string name="app_icon_black">Black</string>
@@ -2842,12 +2842,12 @@
     <string name="local_encryption_state_locked">Locked</string>
     <string name="local_encryption_sheet_title">Extra encryption on this phone</string>
     <string name="local_encryption_sheet_lead">Android already keeps the app\'s data in private storage that other apps cannot reach. On top of that, the app encrypts:</string>
-    <string name="local_encryption_sheet_note">This is an extra, not a fix: the official Proton Drive app does not encrypt its thumbnails, settings or offline files on the phone either. The extra layer only matters in rare cases, such as someone copying the app\'s files off the phone. A copy like that cannot be opened without this phone or your password.</string>
+    <string name="local_encryption_sheet_note">This is an extra, not a fix: the official kDrive app does not encrypt its thumbnails, settings or offline files on the phone either. The extra layer only matters in rare cases, such as someone copying the app\'s files off the phone. A copy like that cannot be opened without this phone or your password.</string>
     <string name="local_encryption_item_library">Library database</string>
     <string name="local_encryption_item_hidden">Hidden photos</string>
     <string name="local_encryption_item_settings">Settings and activity history</string>
-    <string name="local_encryption_item_cache">Thumbnails and photos opened from Proton Drive</string>
-    <string name="local_encryption_account_note">The key is tied to your Proton account. If the phone ever loses it, signing in to the same account opens your data again.</string>
+    <string name="local_encryption_item_cache">Thumbnails and photos opened from kDrive</string>
+    <string name="local_encryption_account_note">The key is kept in this phone\'s secure storage. If the phone ever loses it, this data cannot be opened again unless you set a password for hidden photos.</string>
     <string name="local_encryption_password_note">The password for hidden photos also opens this data if the phone ever loses the key.</string>
     <string name="local_encryption_guest_title">Set a password for hidden photos.</string>
     <string name="local_encryption_guest_note">Without an account the key lives only in this phone\'s secure storage. If the phone ever loses it, your hidden photos cannot be recovered unless you set a password for them.</string>
@@ -2934,4 +2934,10 @@
     <string name="kdrive_signin_create">Create</string>
     <string name="kdrive_signin_use_folder">Use this folder</string>
     <string name="sign_in_kdrive_button">Sign in with kDrive</string>
+    <string name="kdrive_sync_failed_title">kDrive sync failed</string>
+    <string name="kdrive_sync_area_timeline">Photos</string>
+    <string name="kdrive_sync_area_albums">Albums</string>
+    <string name="kdrive_sync_area_order">Album order</string>
+    <string name="kdrive_sync_area_labels">Labels</string>
+    <string name="kdrive_sync_dismiss">Close</string>
 </resources>

@@ -10,8 +10,6 @@
     <string name="onboarding_open_settings">Beállítások megnyitása</string>
     <string name="onboarding_finish">Galéria megnyitása</string>
 
-    <string name="onboarding_welcome_title">Üdv a Photos for Proton appban</string>
-    <string name="onboarding_welcome_subtitle">Fényképeid és videóid végpontok közötti titkosítással a Proton Drive-on. Állíts be pár dolgot, hogy az app úgy működjön, ahogy szereted.</string>
 
     <string name="onboarding_backup_title">Válaszd ki, mi kerüljön mentésre</string>
     <string name="onboarding_backup_subtitle">Bármikor módosíthatod a Beállításokban.</string>
@@ -20,10 +18,8 @@
     <string name="onboarding_backup_folders">Mappák kiválasztása</string>
     <string name="onboarding_backup_folders_desc">Csak a következő oldalon kiválasztott mappák.</string>
     <string name="onboarding_backup_nothing">Egyelőre semmit</string>
-    <string name="onboarding_backup_nothing_desc">Böngészd a Proton Drive-on már fent lévő fotókat új feltöltés nélkül.</string>
 
     <string name="onboarding_privacy_title">Adatvédelem</string>
-    <string name="onboarding_privacy_subtitle">Válaszd ki, hogyan jutnak el a fotóid az eszközről a Drive-ra. Mindezeken felül minden titkosítva utazik.</string>
     <string name="onboarding_privacy_strip">Metaadatok eltávolítása feltöltéskor</string>
     <string name="onboarding_privacy_strip_desc">A GPS-helyadatot eltávolítja a fotókból, mielőtt felkerülnének a felhőbe. A kamera-, dátum- és szoftveradatok eltávolítása nem kötelező. Ajánlott.</string>
     <string name="onboarding_privacy_rename">Átnevezés a felvétel dátumára</string>
@@ -35,13 +31,11 @@
     <string name="onboarding_notif_subtitle">Engedélyezd az értesítéseket, hogy lásd a mentés folyamatát és a takarítási emlékeztetőket akkor is, amikor az app be van zárva.</string>
 
     <string name="onboarding_photos_title">Hozzáférés a fotókhoz</string>
-    <string name="onboarding_photos_subtitle">Az alkalmazásnak olvasási hozzáférés kell a fotókhoz és videókhoz a titkosításhoz és a Drive-ra mentéshez.</string>
 
     <string name="onboarding_manage_media_title">Média kezelése</string>
     <string name="onboarding_all_files_title">Hozzáférés minden fájlhoz</string>
     <string name="onboarding_all_files_subtitle">Ajánlott. A visszahozott rejtett fotók az eredeti mappájukba kerülnek, és az app a helyükön frissítheti a helyi fájlokat.</string>
     <string name="permissions_title">Engedélyek</string>
-    <string name="permissions_intro">Itt kezelheted, mihez férhet hozzá a Photos for Proton. Mindegyiknél látod, miért kell.</string>
     <string name="permissions_state_granted">Megadva</string>
     <string name="permissions_action_allow">Engedélyezés</string>
     <string name="permissions_photos_title">Fotók és videók</string>
@@ -58,7 +52,6 @@
     <string name="permissions_overlay_why">Engedélyezi, hogy a képernyőkép gyorsműveletek sáv más appok felett jelenjen meg. Csak akkor használatos, ha be van kapcsolva a Képernyőkép gyorsműveletek.</string>
     <string name="permissions_install_title">Frissítések telepítése</string>
     <string name="permissions_install_why">Hogy telepíteni tudd az appon belül letöltött frissítéseket.</string>
-    <string name="permissions_network_note">A hálózati hozzáférés mindig aktív, és kizárólag a Proton Drive-val való kommunikációra szolgál.</string>
     <string name="onboarding_manage_media_subtitle">Erősen ajánlott. Az app megerősítés kérése nélkül szerkesztheti, törölheti és nevezheti át a fotókat az eszközön.</string>
     <string name="onboarding_folders_include_title">Mentendő mappák</string>
     <string name="onboarding_folders_include_subtitle">Válaszd ki, mely mappák kerüljenek a Drive-ra. A többi mappa tartalma csak az eszközön marad.</string>
@@ -71,7 +64,6 @@
     <string name="onboarding_album_mirror_add_custom">Egyéni mappanév megadása</string>
 
     <string name="onboarding_about_title">Független, harmadik féltől származó kliens</string>
-    <string name="onboarding_about_subtitle">Egyetlen fejlesztő készíti. Nem áll kapcsolatban a Proton AG-vel. Nyílt forráskódú, GPL-licencű, és nem küld saját telemetriát.</string>
     <string name="onboarding_about_github_subtitle">Teljes forráskód a GitHubon.</string>
 
     <string name="onboarding_appearance_title">Tedd a sajátoddá</string>
@@ -243,17 +235,14 @@
     <string name="sync_progress_hide_files">Fájlok elrejtése</string>
 
     <!-- Delete bottom sheet -->
-    <string name="delete_album_container_warning">Ez törli az albumot, de a fotóid megmaradnak a Proton Drive-on.</string>
     <string name="delete_button_permanently">Végleges törlés</string>
     <string name="delete_multi_mixed_msg">Válaszd ki, mely másolatokat távolítsd el.</string>
     <string name="delete_multi_remove_device">Eltávolítás az eszközről</string>
-    <string name="delete_multi_remove_device_desc">A Proton Drive-on lévő biztonsági mentés megmarad</string>
     <string name="delete_multi_move_trash">Áthelyezés a kukába</string>
     <string name="delete_multi_move_trash_desc">A nemrég törölt elemek között marad, 30 napig visszaállítható</string>
     <string name="delete_multi_remove_cloud">Eltávolítás a felhőből</string>
     <string name="delete_multi_remove_cloud_desc">Ezen az eszközön marad, a biztonsági mentés a Drive kukájába kerül</string>
     <string name="delete_multi_move_trash_everywhere">Mindenhol kukába helyezés</string>
-    <string name="delete_multi_move_trash_everywhere_desc">Áthelyezés az eszköz és a Proton Drive kukájába</string>
     <string name="delete_frees_note">(~%1$s felszabadul)</string>
     <string name="delete_multi_drive_trash">Drive kukába helyezés</string>
     <string name="delete_multi_drive_trash_desc">A Drive kukájába kerül, visszaállítható</string>
@@ -318,10 +307,6 @@
     <string name="sign_out_vault_move_zip_desc">Jelszóval védett zipbe kerülnek a Letöltések mappában, és a telefonon maradnak.</string>
     <string name="settings_account_storage">Drive tárhely</string>
     <string name="settings_account_links">Gyors linkek</string>
-    <string name="settings_account_link_manage">Fiók kezelése</string>
-    <string name="settings_account_link_manage_desc">Előfizetés, számlázás, adatvédelem és telemetria a proton.me oldalon.</string>
-    <string name="settings_account_link_drive_web">Proton Drive megnyitása weben</string>
-    <string name="settings_account_link_drive_web_desc">Fotók és fájlok böngészése a drive.proton.me oldalon.</string>
     <string name="cancel">Mégse</string>
     <string name="settings_language_system">Rendszer alapértelmezett</string>
     <string name="settings_fullres_wifi_only">Teljes felbontás csak Wi‑Fi-n</string>
@@ -357,15 +342,10 @@
     <string name="settings_recently_deleted_empty">Üres</string>
     <!-- Cloud trash -->
     <string name="trash_section_device">Ezen az eszközön</string>
-    <string name="trash_section_cloud">Proton Drive-on</string>
     <string name="trash_cloud_empty">A felhő kuka üres</string>
     <string name="trash_cloud_error">Nem sikerült betölteni a felhő kukát</string>
     <string name="trash_cloud_retry">Újra</string>
     <string name="trash_cloud_empty_confirm_title">Ürítsük a felhő kukát?</string>
-    <plurals name="trash_cloud_empty_confirm_message">
-        <item quantity="one">%1$d fotó véglegesen törlődik a Proton Drive-ról. Nem visszavonható.</item>
-        <item quantity="other">%1$d fotó véglegesen törlődik a Proton Drive-ról. Nem visszavonható.</item>
-    </plurals>
     <string name="trash_cloud_empty_confirm_action">Ürítés</string>
     <plurals name="trash_cloud_restore_done">
         <item quantity="one">%1$d fotó visszaállítva</item>
@@ -385,7 +365,6 @@
     <string name="settings_recently_deleted_subtitle_device_cloud">%1$d eszközön · %2$d Drive-on</string>
     <string name="settings_backup_size">%s feltöltve erről az eszközről</string>
     <!-- Storage card, Proton / Device / App-cache sub-sections -->
-    <string name="settings_storage_proton">Proton Drive</string>
     <string name="settings_storage_device">Az eszközön</string>
     <string name="settings_storage_app_cache">App gyorsítótár</string>
     <string name="settings_storage_device_free">%1$s szabad / %2$s összesen</string>
@@ -398,7 +377,6 @@
     <string name="settings_offline_storage_title">Offline fotók</string>
     <string name="settings_offline_storage_subtitle">Csak ebben az alkalmazásban tárolva, nem a galériában</string>
     <string name="settings_offline_storage_clear_dialog_title">Törlöd az offline fotókat?</string>
-    <string name="settings_offline_storage_clear_dialog_message">Ez %s offline fotót töröl erről az eszközről. A Proton Drive-on megmaradnak.</string>
     <string name="settings_storage_refresh">Tárhely frissítése</string>
     <string name="settings_section_settings">Beállítások</string>
     <string name="settings_section_extras">Extrák</string>
@@ -490,7 +468,6 @@
     <string name="timeline_filter_albums_header">Drive-albumok</string>
     <string name="timeline_filter_more_settings">További beállítások</string>
     <string name="settings_telemetry">Telemetria</string>
-    <string name="settings_telemetry_desc">A Proton fiókod beállításai vezérlik. A módosításhoz nyisd meg az account.proton.me oldalt.</string>
     <string name="settings_telemetry_on">Be</string>
     <string name="settings_telemetry_off">Ki</string>
     <string name="settings_telemetry_checking">Ellenőrzés…</string>
@@ -551,14 +528,12 @@
         <item quantity="one">%1$d rejtett fotó fájlja még a telefon galériájában van, ahol más appok látják.</item>
         <item quantity="other">%1$d rejtett fotó fájlja még a telefon galériájában van, ahol más appok látják.</item>
     </plurals>
-    <string name="hidden_password_tip">Állíts be jelszót, hogy a csak ezen a telefonon rejtett fotók védve maradjanak, ha a Proton kijelentkeztet.</string>
     <string name="hidden_folders_section">Rejtett mappák</string>
     <string name="hidden_cloud_photos_section">Rejtett felhőfotók</string>
     <string name="hidden_photos_auth_prompt">Azonosítsd magad a rejtett fotók megtekintéséhez</string>
     <string name="hidden_photos_unlock">Feloldás</string>
     <string name="app_lock_authenticate_prompt">Hitelesítés a folytatáshoz</string>
     <string name="hidden_no_device_lock_notice">Nincs képernyőzár beállítva. A Rejtett fotók nincsenek védve.</string>
-    <string name="hide_cloud_copy_notice">A Proton Drive-on semmi nem változott. A felhőbeli másolatok pontosan úgy maradnak, ahogy vannak.</string>
     <string name="album_rename">Album átnevezése</string>
     <string name="albums_hide_album">Album elrejtése</string>
     <string name="albums_reorder">Albumok átrendezése</string>
@@ -632,21 +607,17 @@
 
     <!-- About -->
     <string name="about_title">Névjegy</string>
-    <string name="about_app_title_quoted">Photos for Proton</string>
     <string name="about_section_author">Készítő</string>
     <string name="about_section_source">Forráskód</string>
     <string name="about_section_built_with">Felhasznált projektek</string>
     <string name="about_section_disclaimer">Jogi nyilatkozat</string>
     <string name="about_version">Verzió: %1$s (build %2$d)</string>
-    <string name="about_description">Nem hivatalos Proton Drive Photos kliens Androidra. Nyílt forráskódú, végpontok közötti titkosítással.</string>
-    <string name="about_disclaimer">Nem áll kapcsolatban a Proton AG-vel. A Proton, Proton Drive és Proton Photos a Proton AG védjegyei. A Photos for Proton egy nem hivatalos, harmadik féltől származó kliens, amely a nyilvánosan dokumentált Drive API-ra épül.</string>
     <string name="about_author_subtitle">Készítő és karbantartó</string>
     <string name="about_source_subtitle">Forráskód megtekintése GitHubon</string>
     <string name="about_section_license">Licenc</string>
     <string name="about_license_title">GPL-3.0 licenc</string>
     <string name="about_license_subtitle">Szabad szoftver a GNU GPL v3 alatt, lásd a LICENSE fájlt</string>
     <string name="about_lib_android_drive">Drive API referencia-implementáció</string>
-    <string name="about_lib_protoncore">Hitelesítési, titkosítási és hálózati SDK</string>
     <string name="about_lib_compose">Deklaratív UI eszközkészlet a Google-tól</string>
     <string name="about_lib_hilt">Függőség-injektálás</string>
     <string name="about_lib_coil">Képbetöltő könyvtár</string>
@@ -673,12 +644,10 @@
     <string name="album_download_notification_progress">%1$d / %2$d</string>
     <!-- Background metadata-edit notification. -->
     <string name="metadata_edit_channel_name">Fotóadatok módosítása</string>
-    <string name="metadata_edit_channel_desc">A fotóadatok Proton Drive-ra mentésének állapotát mutatja.</string>
     <string name="metadata_edit_notification_title">Fotóadatok mentése…</string>
     <string name="metadata_edit_notification_progress">%1$d / %2$d</string>
     <!-- Google Takeout import notification. -->
     <string name="import_channel_name">Fotóimportálás</string>
-    <string name="import_channel_desc">A fotók Proton Drive-ra importálásának állapotát mutatja.</string>
     <string name="import_notification_title">Fotók importálása…</string>
     <string name="import_notification_progress">%1$d / %2$d</string>
     <string name="import_notification_done_title">Az importálás kész</string>
@@ -688,8 +657,6 @@
     <string name="import_stage_progress">%1$d / %2$d</string>
     <!-- Google Takeout import screen. -->
     <string name="import_title">Fotók importálása</string>
-    <string name="import_row_desc">Egy Google Photos- vagy Ente-export vagy bármilyen fotós zip áthozása a Proton Drive-ra</string>
-    <string name="import_explainer">Importálj egy Google Takeout- vagy Ente-exportot, vagy bármilyen fotókat tartalmazó .zip-et vagy mappát, például egy Dropbox-letöltést. A fotóid az eredeti dátumukkal és helyükkel egyenesen a Proton Drive-ra töltődnek fel, a galériádba nem kerülnek be.</string>
     <string name="import_choose_zip">.zip kiválasztása</string>
     <string name="import_choose_folder">Mappa kiválasztása</string>
     <string name="import_scanning">Az export beolvasása…</string>
@@ -770,10 +737,6 @@
     <string name="import_history_delete_title">Importálási bejegyzés törlése</string>
     <string name="import_history_delete_message">Ez eltávolítja a bejegyzést a Legutóbbi importálások közül a visszavonási lehetőségével együtt. Az importált fotók és az albumok a Drive-odon maradnak.</string>
     <string name="import_history_delete_confirm">Törlés</string>
-    <plurals name="import_confirm_message">
-        <item quantity="one">%1$d fotó feltöltődik a Proton Drive-odra.</item>
-        <item quantity="other">%1$d fotó feltöltődik a Proton Drive-odra.</item>
-    </plurals>
     <plurals name="import_album_photo_count">
         <item quantity="one">%1$d fotó</item>
         <item quantity="other">%1$d fotó</item>
@@ -788,7 +751,6 @@
 
     <!-- Sync worker foreground notification -->
     <string name="sync_worker_channel_name">Fotómentés</string>
-    <string name="sync_worker_channel_desc">A Proton Drive-ra mentés állapotát mutatja.</string>
     <string name="sync_worker_notification_title">Fotók mentése…</string>
     <string name="sync_worker_notification_progress">%1$d / %2$d feltöltve</string>
     <string name="sync_worker_notification_cancel">Mégse</string>
@@ -902,7 +864,6 @@
     <string name="viewer_pause_slideshow">Diavetítés szüneteltetése</string>
 
     <!-- Widget -->
-    <string name="widget_description">Photos for Proton, fotóid megjelenítése a kezdőképernyőn</string>
     <string name="widget_setup_title">Fotó widget</string>
     <string name="widget_setup_subtitle">Állítsd be, hogyan jelenjenek meg a fotók a kezdőképernyőn.</string>
     <string name="widget_section_choose_album">Válassz albumot</string>
@@ -1104,7 +1065,6 @@
     <string name="model_download_preparing">Előkészítés…</string>
     <string name="model_download_stop">Leállítás</string>
     <string name="ml_sync_channel_name">Arc- és keresési adatok</string>
-    <string name="ml_sync_channel_desc">Az arc- és keresési adatok Proton Drive-ra mentésének és onnan visszaállításának állapotát mutatja.</string>
     <string name="ml_sync_save_title">Arc- és keresési adatok mentése a Drive-ra…</string>
     <string name="ml_sync_restore_title">Arc- és keresési adatok visszaállítása a Drive-ról…</string>
     <string name="search_section_on_this_day">Ezen a napon</string>
@@ -1149,8 +1109,6 @@
     <string name="update_verification_failed">A frissítést nem sikerült ellenőrizni, ezért nem telepítettük. Próbáld újra.</string>
     <string name="network_error_offline">Nincs internetkapcsolat. Próbáld újra, amint helyreáll.</string>
     <string name="network_error_transient">A kapcsolat megszakadt. Próbáld újra később.</string>
-    <string name="cd_status_backed_up_device">Proton Drive és eszköz</string>
-    <string name="cd_status_cloud_only">Csak a Proton Drive-on</string>
     <string name="cd_status_hidden_local">Elrejtve ezen az eszközön</string>
     <string name="cd_status_backed_up">Mentve</string>
     <string name="cd_status_all_selected_in_album">Minden kijelölt fotó ebben az albumban van</string>
@@ -1194,7 +1152,6 @@
     <string name="device_folder_exclude_from_backup">Kizárás a mentésből</string>
     <string name="device_folder_hide_from_timeline">Elrejtés az idővonalról</string>
     <string name="device_folder_hide_card">Mappa elrejtése</string>
-    <string name="device_folder_hide_card_sub">Kiveszi a mappát az Albumok közül, a fotóit pedig átteszi a Rejtett fotók közé, ki az eszköz galériájából, így más alkalmazások többé nem mutatják őket. A Proton Drive-on lévő másolatok pontosan úgy maradnak, ahogy vannak.</string>
     <string name="device_folder_unhide">Mappa felfedése</string>
     <string name="device_folder_delete">Mappa törlése</string>
     <string name="device_folder_delete_confirm_title">Törlöd ezt a mappát?</string>
@@ -1285,18 +1242,12 @@
     <string name="people_display_settings">Megjelenítés</string>
     <string name="people_follow_albums">Ugyanaz, mint az Albumok lap</string>
     <string name="people_follow_albums_desc">Az embereket az Albumok lap nézetével és borítóméretével mutatja</string>
-    <string name="drive_backup_section">Mentés a Proton Drive-ra</string>
-    <string name="drive_backup_switch_title">Mentés a Proton Drive-ra</string>
     <string name="drive_backup_switch_desc">Az arcokat, a keresést, a címkéket, a rejtett elemeket és a beállításokat a Drive-ra menti, és betölti, amit a géped vagy más telefonod mentett, így a másik eszközön végzett arcfelismerés vagy keresés itt is megjelenik. Magától fut.</string>
     <string name="drive_backup_sync_now">Szinkronizálás most</string>
-    <string name="drive_backup_turn_on_title">Bekapcsolod a mentést a Proton Drive-ra?</string>
-    <string name="drive_backup_turn_on_msg">Egy másik telefonon ehhez Photos for Proton 2.6.0 vagy újabb kell, a gépen pedig Photos for Proton desktop 1.3.0 vagy újabb. Egy régebbi verzió békén hagyja, amit ez a telefon ment, és a saját adatait úgy tartja meg, ahogy vannak.</string>
     <string name="drive_backup_turn_on">Bekapcsolás</string>
-    <string name="drive_backup_prompt_title">Bekapcsolod a mentést a Proton Drive-ra?</string>
     <string name="drive_backup_prompt_faces">Az arccsoportok és a nevek</string>
     <string name="drive_backup_prompt_search">A keresési index és a fotókon talált szöveg</string>
     <string name="drive_backup_prompt_rest">A címkék, a rejtett elemek és a beállítások</string>
-    <string name="drive_backup_prompt_note">Titkosítva, csak a saját Drive-odon. A Beállításokban kikapcsolhatod.</string>
     <string name="drive_backup_prompt_not_now">Most nem</string>
     <string name="drive_copies_row">Mentések a Drive-on</string>
     <string name="drive_copies_row_desc">Melyik eszköz mit és mikor mentett</string>
@@ -1306,13 +1257,10 @@
     <string name="drive_copies_stale">Több mint 30 napja nem frissült</string>
     <string name="drive_copies_trash">Kukába</string>
     <string name="drive_copies_trash_title">Az eszköz mentése a kukába kerüljön?</string>
-    <string name="drive_copies_trash_msg">%s: az arcai, a keresési indexe, a címkéi és a rejtett listája a Proton Drive kukájába kerülnek, ahonnan visszaállíthatók. Ha az eszköz újra ment, új példányt készít.</string>
     <string name="drive_copies_loading">A Drive-on lévő mentések beolvasása…</string>
     <string name="drive_copies_failed">Nem sikerült beolvasni a Drive-on lévő mentéseket</string>
     <string name="drive_copies_empty">Még nincs mentés a Drive-on</string>
     <string name="drive_copies_trash_failed">Nem sikerült a kukába tenni</string>
-    <string name="sign_out_dialog_drive_kept">Az automatikus mentéssel az arcok, a nevek, a címkék és a rejtett elemek megmaradnak a Proton Drive-on, és újra bejelentkezve visszajönnek.</string>
-    <string name="shared_backup_syncing">Szinkronizálás a Proton Drive-val</string>
     <string name="shared_backup_last">Utoljára szinkronizálva: %1$s</string>
     <string name="shared_backup_never">Még nem volt szinkronizálás</string>
     <string name="shared_backup_failed">A szinkronizálás nem sikerült, később újrapróbálja</string>
@@ -1334,7 +1282,6 @@
     <string name="viewer_meta_row_date">Dátum</string>
     <string name="viewer_meta_row_size">Méret</string>
     <string name="viewer_meta_row_size_device">Méret az eszközön</string>
-    <string name="viewer_meta_row_size_drive">Méret a Proton Drive-ban</string>
     <string name="viewer_meta_row_type">Típus</string>
     <string name="viewer_meta_row_resolution">Felbontás</string>
     <string name="viewer_meta_row_duration">Hossz</string>
@@ -1369,8 +1316,6 @@
     <string name="viewer_meta_orientation_90_cw">Elforgatva 90° jobbra</string>
     <string name="viewer_meta_orientation_90_ccw">Elforgatva 90° balra</string>
     <string name="viewer_meta_source_device_only">Csak ezen az eszközön</string>
-    <string name="viewer_meta_source_backed_up">Proton Drive és eszköz</string>
-    <string name="viewer_meta_source_cloud">Csak a Proton Drive-on</string>
     <string name="viewer_meta_strip">Eltávolítás</string>
     <string name="viewer_meta_all_details">Összes részlet</string>
     <string name="details_adjust">Módosítás</string>
@@ -1414,8 +1359,6 @@
     <!-- Viewer delete sheet + add-to-album sheet -->
     <string name="viewer_delete_title_local">Törlöd a fotót?</string>
     <string name="viewer_delete_title_synced">Eltávolítod a fotót?</string>
-    <string name="viewer_delete_title_cloud">Törlöd a Proton Drive-ról?</string>
-    <string name="viewer_delete_vault_body">A törlés véglegesen eltávolítja a rejtett példányt erről az eszközről. A Proton Drive-on lévő másolat, ha van ilyen, változatlanul megmarad.</string>
     <string name="viewer_delete_vault_failed">A fotót nem sikerült törölni</string>
 
     <!-- Viewer image/video states -->
@@ -1530,8 +1473,6 @@
         <item quantity="one">Elrejted a kijelölt %d albumot?</item>
         <item quantity="other">Elrejted a kijelölt %d albumot?</item>
     </plurals>
-    <string name="albums_bulk_hide_message">Az albumok és a fotóik eltűnnek minden más nézetből, és csak a Rejtett helyről nyithatók meg. A Proton Drive-on semmi nem változik.</string>
-    <string name="albums_bulk_hide_message_one">Az album és a fotói eltűnnek minden más nézetből, és csak a Rejtett helyről nyitható meg. A Proton Drive-on semmi nem változik.</string>
     <string name="albums_bulk_hide_label">Elrejtés</string>
     <plurals name="albums_bulk_hidden">
         <item quantity="one">%d album elrejtve</item>
@@ -1556,7 +1497,6 @@
     <string name="trash_restore_device_message">Visszakerülnek az eszköz galériájába.</string>
     <string name="trash_delete_forever_message">Nem vonható vissza. A fotók véglegesen törlődnek erről az eszközről.</string>
     <string name="trash_delete_forever_confirm">Végleges törlés</string>
-    <string name="trash_restore_cloud_message">Visszakerülnek a Proton Drive fotófolyamába.</string>
     <plurals name="trash_restore_title">
         <item quantity="one">Visszaállítasz %1$d fotót?</item>
         <item quantity="other">Visszaállítasz %1$d fotót?</item>
@@ -1568,7 +1508,6 @@
 
     <!-- Backup folders (SyncFolders) screen -->
     <string name="sync_folders_title">Mentési mappák</string>
-    <string name="sync_folders_description">Válaszd ki, mely mappák kerüljenek mentésre a Proton Drive-ra. A kijelölt mappák szinkronizáláskor automatikusan feltöltődnek.</string>
     <string name="sync_folders_count_selected">%1$d/%2$d mappa kijelölve</string>
     <string name="sync_folders_add_action">Mappa hozzáadása</string>
     <string name="sync_folders_add_row_subtitle">Adj meg előre egy mappát, hogy a benne készülő fotók automatikusan mentésre kerüljenek</string>
@@ -1614,7 +1553,6 @@
     <string name="upload_status_failed">Sikertelen</string>
     <string name="sync_deferred_waiting_wifi">Wi-Fi-re vár</string>
     <string name="sync_deferred_preparing">Mentés előkészítése…</string>
-    <string name="sync_deferred_storage_full">A Proton Drive megtelt. A mentés áll, amíg fel nem szabadul hely.</string>
 
     <!-- Shared albums error snackbars -->
     <string name="shared_decline_failed">Az elutasítás sikertelen: %1$s</string>
@@ -1634,16 +1572,7 @@
         <item quantity="one">%1$d fotó átkerül a Rejtett fotók közé, és eltűnik az eszköz galériájából, így más alkalmazások többé nem mutatják.</item>
         <item quantity="other">%1$d fotó átkerül a Rejtett fotók közé, és eltűnik az eszköz galériájából, így más alkalmazások többé nem mutatják.</item>
     </plurals>
-    <plurals name="hide_confirm_cloud_copy">
-        <item quantity="one">%1$d fotó Proton Drive-másolata változatlan marad, és visszahozáskor a fotó újra ehhez a másolathoz kapcsolódik.</item>
-        <item quantity="other">%1$d fotó Proton Drive-másolata változatlan marad, és visszahozáskor a fotók újra ezekhez a másolatokhoz kapcsolódnak.</item>
-    </plurals>
-    <plurals name="hide_confirm_cloud_only">
-        <item quantity="one">%1$d fotó csak a Proton Drive-on van, így a telefonon nincs mit áthelyezni. Ez az alkalmazás rejti el.</item>
-        <item quantity="other">%1$d fotó csak a Proton Drive-on van, így a telefonon nincs mit áthelyezni. Ez az alkalmazás rejti el őket.</item>
-    </plurals>
     <string name="hide_confirm_counting">A mappa tartalmának ellenőrzése folyamatban.</string>
-    <string name="hidden_delete_selected_body">A törlés véglegesen eltávolítja a rejtett példányokat erről az eszközről. A Proton Drive-on lévő másolatok változatlanul megmaradnak.</string>
     <plurals name="hidden_delete_failed_some">
         <item quantity="one">%1$d fotót nem sikerült törölni. Továbbra is rejtve marad.</item>
         <item quantity="other">%1$d fotót nem sikerült törölni. Továbbra is rejtve maradnak.</item>
@@ -1661,7 +1590,6 @@
     <string name="share_backup_some_unreadable">Feltöltés a Drive-ra. %2$d elemből %1$d nem olvasható, ezek kimaradtak</string>
     <string name="share_backup_saved_to_phone">Elmentve a telefonra, feltöltés a Drive-ra</string>
     <string name="upload_confirm_title">Feltöltöd a Drive-ra?</string>
-    <string name="upload_confirm_message">%1$d kijelölt feltöltése a Proton Drive-ra?</string>
     <string name="upload_action_short">Feltöltés</string>
 
     <!-- Grid layout (Appearance) -->
@@ -1672,13 +1600,10 @@
     <string name="faq_title">Gyakori kérdések</string>
     <string name="faq_settings_entry">GYIK</string>
     <string name="faq_q_cloud_icons">Mit jelentenek a felhő ikonok?</string>
-    <string name="faq_a_cloud_icons">A zöld felhő azt jelenti, hogy a fotó mentve van a Proton Drive-ra, és még ezen az eszközön is megvan. A fehér felhő azt jelenti, hogy csak a Proton Drive-on van, ezen az eszközön nincs. Ha nincs ikon, akkor csak ezen az eszközön van, és még nincs mentve.</string>
     <string name="faq_q_backup">Hogyan működik a mentés?</string>
     <string name="faq_a_backup">Az új fotók és videók automatikusan mentődnek, ha a mentés be van kapcsolva. A „%3$s” lap jobb felső sarkában lévő kerek gombbal nyisd meg ezt: „%1$s”. Ott állíthatod, például ezzel: „%2$s”.</string>
     <string name="faq_q_albums">Mik az albumok, és mit csinál a mappatükrözés?</string>
-    <string name="faq_a_albums">Az albumok a Proton Drive-on csoportosítják a fotókat. Itt: „%1$s”, a „%2$s” részben minden mappa mellett van egy „%3$s” jelölőnégyzet. Ha bejelölöd, a mappa a mentéssel együtt megfelelő albumot kap a Drive-on.</string>
     <string name="faq_q_mirror_local">Mit csinál a „%1$s”?</string>
-    <string name="faq_a_mirror_local">Amikor az alkalmazás a mentés során eltávolítja a metaadatokat vagy átnevez egy fotót, ugyanezeket a változtatásokat a telefonodon lévő eredetin is alkalmazza, így a helyi fájl és a mentett másolat azonos marad. Ez csak az alkalmazás által mentett fotókra vonatkozik, mostantól kezdve, és nem tölti vissza a telefonodra a Proton Drive webes felületén végzett módosításokat.</string>
     <string name="faq_q_existing">Módosítja az alkalmazás a meglévő fotóimat?</string>
     <string name="faq_a_existing">Nem. Metaadat-változás csak akkor történik, amikor az alkalmazás ment egy fotót, és csak akkor, ha bekapcsolod a metaadatok eltávolítását vagy a helyi tükrözést. A telefonodon már meglévő fotók változatlanok maradnak, hacsak nem választasz egy fotóra vonatkozó műveletet.</string>
     <string name="faq_section_backup">Mentés</string>
@@ -1687,27 +1612,19 @@
     <string name="faq_q_folders">Hogyan választom ki, melyik mappa mentődjön?</string>
     <string name="faq_a_folders">A „%4$s” lap jobb felső sarkában lévő kerek gombbal nyisd meg ezt: „%1$s”. Kapcsold be ezt: „%2$s”, vagy válaszd ki a mappákat egyenként itt: „%3$s”.</string>
     <string name="faq_q_free_space">Hogyan szabadítok fel helyet a telefonon?</string>
-    <string name="faq_a_free_space">A már Proton Drive-on lévő fotók lekerülhetnek a telefonról. Kapcsold be ezt: „%1$s” (itt: „%2$s”), vagy jelölj ki fotókat, koppints a törlésre, és válaszd ezt: „%3$s”. A Drive-os példány megmarad.</string>
     <string name="faq_q_album_create">Hogyan készítek albumot, és hogyan teszek bele fotót?</string>
     <string name="faq_a_album_create">Az „%1$s” lapon koppints erre: „%2$s” (a pluszjeles mappa gomb). Fotót úgy adhatsz hozzá, hogy kijelölöd őket az idővonalon, és erre koppintasz: „%3$s”, vagy megnyitod az albumot, és a menüjéből ezt választod: „%4$s”.</string>
     <string name="faq_q_album_share">Hogyan osztok meg egy albumot?</string>
-    <string name="faq_a_album_share">Nyisd meg az albumot, koppints a menüjére, és válaszd ezt: „%1$s”. E-mailben hívhatsz meg embereket megtekintőként vagy szerkesztőként. Akinek nincs Proton-fiókja, e-mailes meghívót kap. A veled megosztott albumokat az „%3$s” lapon találod, itt: „%2$s”.</string>
     <string name="faq_q_album_contribute">Tehetek fotót egy velem megosztott albumba?</string>
     <string name="faq_a_album_contribute">Igen, ha szerkesztési jogot kaptál. Ugyanúgy add hozzá, mint a saját albumodhoz. Az album egy másolatot kap, ami a tulajdonos tárhelyét terheli, az eredeti pedig ott marad, ahol volt.</string>
     <string name="faq_q_folders_albums">Mi a különbség a mappák és az albumok között?</string>
-    <string name="faq_a_folders_albums">Az albumok a Proton Drive-on vannak. A mappák a telefon mappái, például a Camera vagy a Screenshots, és „%1$s” jelzést viselnek. Az „%4$s” lap szűrőjével egyszerre csak az egyik fajtát látod: „%2$s” vagy „%3$s”.</string>
     <string name="faq_q_album_delete">Mi történik, ha eltávolítok vagy törlök fotókat?</string>
-    <string name="faq_a_album_delete">Az albumból eltávolítás („%1$s”) csak kiveszi a fotókat az albumból, az idővonalon megmaradnak. A törölt fotó ide kerül: „%2$s”, ahonnan visszaállíthatod. Ha albumot törölsz, a fotói a Proton Drive-on maradnak.</string>
     <string name="faq_q_where_ml">Hol kapcsolom be az arcokat, a keresést és a szövegmásolást?</string>
     <string name="faq_a_where_ml">A „%3$s” lap jobb felső sarkában lévő kerek gombbal nyisd meg ezt: „%1$s”, majd ezt: „%2$s”. Minden funkciónak saját kapcsolója van, a modelljét egyszer tölti le, és minden ezen a telefonon fut.</string>
     <string name="faq_q_where_lock">Hol van az alkalmazászár és a rejtett fotók?</string>
     <string name="faq_a_where_lock">Itt: „%1$s”, majd „%2$s”, megtalálod ezeket: „%3$s” és „%4$s”. Fotót úgy rejthetsz el, hogy kijelölöd, és ezt választod: „%5$s”.</string>
     <string name="faq_q_where_drive">Hogyan jutnak el az arcok, a címkék és a rejtett elemek a többi eszközömre?</string>
-    <string name="faq_a_where_drive">Kapcsold be ezt: „%3$s”, itt: „%1$s”, a „%2$s” részben. Ekkor az arcok és a nevek, a keresési index, a címkék és a rejtett elemek a Proton Drive-ra mentődnek, és a többi eszközödön, a gépes appban is ugyanazok maradnak. A téma és a színek mindenhol egyeznek, a többi beállítás a telefonjaid között közös, és újratelepítés után visszajön.</string>
     <string name="faq_q_where_trash">Hová kerülnek a törölt fotók?</string>
-    <string name="faq_a_where_trash">Ide: „%1$s”. A „%2$s” lap jobb felső sarkában lévő kerek gombbal éred el. A telefonról és a Proton Drive-ról törölt fotók itt várnak, és visszaállíthatók.</string>
-    <string name="faq_q_no_account">Használhatom az appot Proton-fiók nélkül?</string>
-    <string name="faq_a_no_account">Igen. A bejelentkező képernyőn válaszd ezt: „%1$s”. A böngészés, a szerkesztés, a mappák, a rejtett fotók, az arcok és a keresés mind működnek ezen a telefonon. A Proton Drive-ra mentéshez fiók kell.</string>
     <string name="settings_copy_diagnostics">Diagnosztika megosztása</string>
     <string name="settings_copy_diagnostics_desc">Összeomlási, szinkronizálási és teljesítményadatok. Se fotó, se fiókadat.</string>
     <string name="settings_diagnostics_copied">Diagnosztikai napló kimásolva</string>
@@ -1741,8 +1658,6 @@
     <string name="whats_new_hide_title">Fotók és albumok elrejtése</string>
     <string name="whats_new_hide_intro">Rejts el bármit, amit nem szeretnél az idővonaladon, és bármikor felfedheted a Rejtett fotók közül. Az, hogy mi történik, a fotó jelzésétől függ:</string>
     <string name="whats_new_hide_device">Csak ezen a telefonon: átkerül a Rejtett fotók közé, az alkalmazáson belül zárolva, és eltűnik az eszköz galériájából, így más alkalmazás többé nem látja.</string>
-    <string name="whats_new_hide_backed">Zöld felhő, a telefonodon és biztonsági mentéssel: átkerül a Rejtett fotók közé, és eltűnik az eszköz galériájából, így más alkalmazások többé nem mutatják. A Proton Drive-on lévő másolat pontosan úgy marad, ahogy van, és visszahozáskor a fotó újra ugyanehhez a másolathoz kapcsolódik.</string>
-    <string name="whats_new_hide_cloud">Fehér felhő, csak a felhőben: a telefonon nincs mit áthelyezni, így itt rejtőzik el, a Rejtett fotók zárja mögött. A Proton Drive-on lévő másolat pontosan úgy marad, ahogy van.</string>
     <string name="whats_new_hide_albums">Egy egész felhőalbumot is elrejthetsz, és minden visszafordítható.</string>
     <string name="whats_new_shared_add_title">Hozzáadás megosztott albumhoz</string>
     <string name="whats_new_shared_add_body">Ha valaki megoszt veled egy albumot és a szerkesztést is engedélyezi, hozzáadhatod a saját fotóidat, és el is távolíthatod őket.</string>
@@ -1881,14 +1796,12 @@
     <string name="metadata_editor_edit_metadata">Metaadatok szerkesztése</string>
     <string name="metadata_editor_date_label">Felvétel dátuma</string>
     <string name="metadata_editor_source_device">Erről az eszközről</string>
-    <string name="metadata_editor_source_cloud">A Proton Drive-ról</string>
     <string name="metadata_editor_next">Tovább</string>
     <string name="metadata_editor_place_label">Hely</string>
     <string name="metadata_editor_place_none">Nincs helyadat</string>
     <string name="metadata_editor_place_search">Ország vagy város keresése</string>
     <string name="metadata_editor_place_remove">Helyadat eltávolítása</string>
     <string name="metadata_editor_country_search">Országok keresése</string>
-    <string name="metadata_editor_note_cloud">Ez a fotó megtartja a dátumot és a helyet, amellyel a Proton Drive-ra fel lett töltve, ezért ezek itt nem módosíthatók.</string>
     <string name="metadata_editor_note_shared">Ez a fotó egy veled megosztott albumban van, ezért a dátuma és helye csak olvasható.</string>
     <string name="metadata_editor_note_video_place">Videóknál a helyadat nem módosítható.</string>
     <string name="metadata_editor_note_place_format">A helyadat csak JPEG, PNG és WebP fotókban tárolható.</string>
@@ -1949,7 +1862,6 @@
     <string name="settings_ai_face_remove_confirm">Eltávolítás</string>
     <string name="settings_ai_face_remove_keep">Megtartás</string>
     <string name="settings_ai_face_remove_confirm_title">Biztos benne?</string>
-    <string name="settings_ai_face_remove_confirm_message">Ezzel eltávolítod erről az eszközről az arcmodellt és az összes felismert arcot és nevet. A Proton Drive-ra mentett másolat megmarad.</string>
     <string name="settings_ai_semantic">Keresés aszerint, mi van a képen</string>
     <string name="settings_ai_semantic_desc">Fényképek keresése annak leírásával, hogy mi látható rajtuk</string>
     <string name="settings_ai_semantic_downloading">Letöltés…</string>
@@ -1993,11 +1905,6 @@
     <string name="settings_ai_indexing_paused_not_charging">Szüneteltetve, töltőre vár</string>
     <string name="settings_ai_indexing_paused_desc">A folytatásig az alkalmazás nem keres arcokat a fotókon.</string>
     <string name="settings_ai_indexing_wifi_desc">A hátralévő fotók csak a Drive-on vannak, és Wi-Fi-n töltődnek le. Mobilneten a „%1$s” kikapcsolásával folytatódik.</string>
-    <string name="sdk_settings_title">Proton Drive SDK</string>
-    <string name="sdk_settings_row_desc">Az app egyes részei a Proton Drive SDK-n futnak</string>
-    <string name="sdk_settings_intro">Ezekkel a kapcsolókkal az app egyes részei a Proton Drive SDK-n futnak az app saját kódja helyett. Ha az SDK hibázik, az app a megszokott módon végzi el ugyanazt, így semmi nem vész el.</string>
-    <string name="sdk_info_title">Bekapcsolt a Proton Drive SDK</string>
-    <string name="sdk_info_on">A feltöltés, a letöltés, az albumok, a bélyegképek és az app más részei mostantól a Proton hivatalos Drive SDK-ján futnak. Ez a verzió magától bekapcsolja.</string>
     <string name="sdk_info_fallback">Ha az SDK valamit nem tud elvégezni, az app a saját módján csinálja meg helyette, így semmi nem vész el.</string>
     <string name="sdk_info_turn_off">Bármelyik részt külön kikapcsolhatod itt: „%1$s”.</string>
     <string name="sdk_info_ok">OK</string>
@@ -2039,7 +1946,6 @@
     <string name="settings_ai_clear">Arcadatok törlése</string>
     <string name="settings_ai_clear_confirm_title">Arcadatok törlése?</string>
     <string name="settings_ai_clear_confirm_msg">Ez eltávolít minden megtalált embert és az összes arcadatot. A fotóidat nem érinti. Az arcokat a következő indexeléskor újra megtalálja.</string>
-    <string name="settings_ai_clear_where_msg">Az arcadataid a Proton Drive-on is mentve vannak.\n\nCsak ezen a telefonon: itt törlődnek, és a Drive-ról azonnal visszajönnek.\n\nMindenhol: itt, a Proton Drive-on és a többi eszközödön is törlődnek, és mindegyiken kikapcsol az arcfelismerés. A fotóidat nem érinti.</string>
     <string name="settings_ai_clear_here">Csak ezen a telefonon</string>
     <string name="settings_ai_clear_everywhere">Mindenhol</string>
     <string name="gallery_add_to_person">Hozzáadás emberhez</string>
@@ -2119,7 +2025,6 @@
     <string name="settings_ml_drive_restore">Visszaállítás a Drive-ról</string>
     <string name="settings_face_file_link">Korábbi verzióban mentett arcok betöltése</string>
     <string name="settings_face_file_title">Arcok egy korábbi verzióból</string>
-    <string name="settings_face_file_msg">A 2.5.0-s és korábbi verziók az „Arc-index exportálása” gombbal egy photosforproton-faces.ppfi nevű fájlba mentették az arcokat. Ha megvan ez a fájl, itt kiválaszthatod, és visszakerülnek a benne lévő arcok és nevek. A jelenlegi arcaid megmaradnak. Az azóta készült mentések a Drive-on vannak, azokat a „Visszaállítás a Drive-ról” tölti be.</string>
     <string name="settings_ai_import_choose">Tallózás</string>
     <string name="settings_ai_import_done">%1$d arc, %2$d ember importálva.</string>
     <string name="settings_ai_import_reattach">Ez az index másik modellel készült. A benne lévő %1$d név visszakerül a fotóidra, ahogy azok újra feldolgozásra kerülnek.</string>
@@ -2188,7 +2093,6 @@
     <string name="news_read_more">Tovább</string>
     <string name="news_feedback_heading">Kérdés vagy hiba?</string>
     <string name="news_feedback_body">Tegyél fel kérdést, vagy jelents egy hibát.</string>
-    <string name="news_feedback_note">Ez a Photos for Proton közösségi Discordot nyitja meg, ahol kérdezhetsz és hibát jelenthetsz.</string>
     <string name="news_feedback_button">Visszajelzés küldése</string>
     <string name="news_feedback_join">Még nem vagy a Discordon? Csatlakozz előbb</string>
     <string name="news_feedback_email">Vagy írj a(z) %1$s címre</string>
@@ -2219,12 +2123,6 @@
         <item quantity="other">%2$d közül %1$d kijelölt fotó nevében van dátum</item>
     </plurals>
     <!-- Cloud photo date/place edits -->
-    <string name="metadata_editor_cloud_replace_note">A dátum vagy a hely módosítása feltölt egy javított másolatot a Proton Drive-ra, és eltávolítja az eredetit.</string>
-    <string name="metadata_editor_cloud_confirm_title">Frissítés a Proton Drive-on?</string>
-    <plurals name="metadata_editor_cloud_confirm_body">
-        <item quantity="one">%1$d fotó újra fel lesz töltve a Proton Drive-ra az új dátummal vagy hellyel, az eredeti pedig el lesz távolítva.</item>
-        <item quantity="other">%1$d fotó újra fel lesz töltve a Proton Drive-ra az új dátummal vagy hellyel, az eredetik pedig el lesznek távolítva.</item>
-    </plurals>
     <string name="metadata_editor_cloud_confirm_action">Frissítés</string>
     <string name="metadata_editor_cloud_progress">%1$d/%2$d frissítése</string>
     <plurals name="metadata_editor_cloud_result_updated">
@@ -2235,8 +2133,6 @@
         <item quantity="one">%1$d frissítve, %2$d nem módosítható</item>
         <item quantity="other">%1$d frissítve, %2$d nem módosítható</item>
     </plurals>
-    <string name="metadata_editor_cloud_staged_hint">Koppints a pipára a módosítások alkalmazásához a Proton Drive-on.</string>
-    <string name="metadata_editor_cloud_saving_title">Frissítés a Proton Drive-on</string>
     <string name="metadata_editor_cloud_done_title">Kész</string>
     <string name="metadata_editor_cloud_phase_preparing">Előkészítés</string>
     <string name="metadata_editor_cloud_phase_uploading">Feltöltés</string>
@@ -2382,7 +2278,6 @@
     <string name="whats_new_map_title">Újragondolt térkép</string>
     <string name="whats_new_map_body">Egy forgatható földgömb és egy újratervezett térkép mutatja, hol készültek a fotóid, ország és város szerinti hely-böngészővel. A stílust a térképen választod ki, és egy pontra koppintva megnyílnak az ott készült fotók.</string>
     <string name="whats_new_localonly_title">Használat fiók nélkül</string>
-    <string name="whats_new_localonly_body">Kihagyhatod a bejelentkezést, és böngészheted, rendezheted és szerkesztheted a telefonodon már meglévő fotókat. Később bármikor hozzáadhatsz egy Proton-fiókot a mentéshez.</string>
     <string name="whats_new_dupfinder_title">Áttekinthetőbb duplikátum-kereső</string>
     <string name="whats_new_dupfinder_body">Minden másolat megmutatja, melyik albumban van, és rendezheted, szűrheted, valamint egyszerre többet is törölhetsz.</string>
     <string name="whats_new_albumcover_title">Album-borító mérete</string>
@@ -2390,9 +2285,7 @@
     <string name="whats_new_denser_title">Sűrűbb idővonal</string>
     <string name="whats_new_denser_body">Az idővonal mostantól két lépéssel sűrűbbre nagyítható, soronként akár nyolc fotóig.</string>
     <string name="whats_new_import_title">Importálás Google Photosból vagy Entéből</string>
-    <string name="whats_new_import_body">Hozz át egy exportált gyűjteményt a Proton Drive-ba a dátumaival, helyeivel és felirataival együtt, előbb nézd át, majd hagyd a háttérben futni.</string>
     <string name="whats_new_share_email_title">Album megosztása e-mailben</string>
-    <string name="whats_new_share_email_body">Bárkit meghívhatsz e-mailben, akár Proton-fiók nélkül is, és bármikor visszavonhatod a hozzáférést.</string>
     <string name="whats_new_video_faces_title">Arcok a videókon</string>
     <string name="whats_new_video_faces_body">A névcímkék mostantól megjelennek a videó felett, így látod és megnyithatod, ki van rajta.</string>
     <string name="whats_new_faces_rework_title">Pontosabb arcfelismerés</string>
@@ -2446,19 +2339,16 @@
     <string name="whats_new_searchperson_title">Személyhez adás a keresésből</string>
     <string name="whats_new_searchperson_body">Jelölj ki fotókat a keresési találatok között, és add hozzá őket egy személyhez; a keresőmező közben megtartja a fókuszt gépelés közben.</string>
     <string name="whats_new_diag_title">Teszteled ezt az előzetest?</string>
-    <string name="whats_new_diag_body">Köszönöm, hogy kipróbálod ezt a tesztverziót. Ha valami hibásnak tűnik, küldd el a diagnosztikát, hogy egy fájlprobléma megkülönböztethető legyen valami mástól: másold ki a Beállításokból, majd írj a support@photosforproton.eu címre, vagy oszd meg Discordon vagy GitHubon.</string>
     <string name="whats_new_section_new">Új</string>
     <string name="whats_new_section_improved">Fejlesztések</string>
     <string name="whats_new_250_faces_title">Arcfelismerés</string>
     <string name="whats_new_250_faces_body">Keresd meg és nevezd el a fotóidon szereplő embereket.</string>
     <string name="whats_new_250_noaccount_title">Nincs szükség fiókra</string>
-    <string name="whats_new_250_noaccount_body">Használd a teljes alkalmazást Proton-fiók nélkül.</string>
     <string name="whats_new_250_search_title">Szemantikus keresés</string>
     <string name="whats_new_250_search_body">Találd meg a fotóidat pusztán a leírásukkal.</string>
     <string name="whats_new_250_map_title">Térkép és helyek</string>
     <string name="whats_new_250_map_body">Lásd a fotóidat térképen, és böngészd őket hely szerint.</string>
     <string name="whats_new_250_import_title">Importálás</string>
-    <string name="whats_new_250_import_body">Hozd át a Google Photos- vagy Ente-gyűjteményedet a Proton Drive-ba.</string>
     <string name="whats_new_250_editor_title">Fotószerkesztő</string>
     <string name="whats_new_250_editor_body">Több eszköz, plusz kollázskészítő és arcok elrejtése.</string>
     <string name="whats_new_250_video_title">Videószerkesztő</string>
@@ -2573,7 +2463,6 @@
         <item quantity="one">Egy fotón legfeljebb %1$d címke lehet</item>
         <item quantity="other">Egy fotón legfeljebb %1$d címke lehet</item>
     </plurals>
-    <string name="label_first_use_note">A címkék csak az alkalmazásban tárolódnak. A Proton Drive-nak nincsenek saját címkéi.</string>
     <string name="label_bulk_action">Címkék hozzáadása</string>
     <string name="label_bulk_hint">Címkék, vesszővel elválasztva</string>
     <string name="label_bulk_confirm">Hozzáadás</string>
@@ -2590,7 +2479,6 @@
     <string name="label_settings_desc">Címkék átnevezése, összevonása vagy eltávolítása</string>
     <string name="label_settings_empty">Még nincsenek címkék. Egy fotó részleteinél adhatsz hozzá.</string>
     <string name="label_sync_channel_name">Címkék mentése</string>
-    <string name="label_sync_channel_desc">Megmutatja a folyamatot, amíg a címkék a Proton Drive-ra mentődnek vagy onnan visszaállnak.</string>
     <string name="label_sync_save_title">Címkék mentése a Drive-ra…</string>
     <string name="label_sync_restore_title">Címkék visszaállítása a Drive-ról…</string>
     <string name="label_backup_step_encrypting">Címkék titkosítása…</string>
@@ -2659,11 +2547,9 @@
     <string name="edit_album_add_failed_title">A szerkesztett másolat nem került az albumba</string>
     <string name="edit_album_add_failed_text">A szerkesztett másolat elkészült, de nem sikerült az albumhoz adni. Nyisd meg, és válaszd az Albumhoz adás lehetőséget.</string>
     <string name="changed_copy_replaced_title">Lecserélve a szerkesztett változatra (%1$d)</string>
-    <string name="changed_copy_replaced_text">Az eredeti a Proton kukájában van.</string>
     <string name="changed_copy_kept_title">A szerkesztés másolatként mentve (%1$d)</string>
     <string name="changed_copy_kept_text">Az eredetit nem lehetett lecserélni, így mindkettő megvan.</string>
     <string name="changed_copy_not_uploaded_title">A szerkesztés nem lett feltöltve (%1$d)</string>
-    <string name="changed_copy_not_uploaded_text">A módosított fájl az eszközön marad, a Protonban lévő fotó nem változott.</string>
     <string name="upload_status_compressing_percent">Tömörítés %1$d%%</string>
     <string name="sync_worker_notification_compressing">Videó tömörítése (%1$d%%)</string>
     <string name="compression_badge_hardware">Hardveres</string>
@@ -2682,7 +2568,6 @@
     <string name="compression_badge_needs_hardware">Hardveres kódoló kell hozzá</string>
     <string name="compression_badge_not_supported">Ez a telefon nem támogatja</string>
     <string name="compression_hint_avc">A H.264 mindenhol lejátszható: régebbi telefonokon, tévéken és minden böngészőben.</string>
-    <string name="compression_hint_hevc">A H.265 nagyjából harmadával kisebb a H.264-nél. iPhone, Mac és a legtöbb androidos telefon lejátssza; a Proton Drive Firefoxban, illetve hardveres támogatás nélkül Chrome-ban és Edge-ben nem biztos, hogy megjeleníti.</string>
     <string name="compression_hint_av1">Az AV1 adja a legkisebb fájlokat. A Chrome, a Firefox és az Edge lejátssza; Apple eszközökön csak az iPhone 15 Pro, az M3-as Macek és újabbak.</string>
     <string name="compression_hint_keep">Minden videó megtartja a saját kodekjét; amelyiket ez a telefon nem tud kódolni, az H.264 lesz.</string>
     <string name="compression_codec_info_title">A videó kodekekről</string>
@@ -2750,7 +2635,6 @@
     <string name="app_icon_disguise_intro">Hétköznapi appnak látszik. A kezdőképernyőn a név is megváltozik.</string>
     <string name="app_icon_cut_entries">Megosztás és választó elrejtése</string>
     <string name="app_icon_cut_entries_desc">Ha a három álcázó ikon valamelyikét választod, kikapcsol a Mentés a Drive-ra megosztási bejegyzés és a külső fotóválasztó bejegyzése. Bármelyik másik ikonnál újra bekapcsolnak.</string>
-    <string name="app_icon_disguise_hint">Csak az ikon és a név változik a kezdőképernyőn. Az értesítések, az Android beállításai és a Megnyitás ezzel menü továbbra is a Photos for Proton nevet mutatják, az alkalmazászár pedig továbbra is előbb kérdez.</string>
     <string name="app_icon_variants_hint">Az indítónak eltelhet néhány másodperc, mire az új ikont mutatja, és lehet, hogy újra fel kell tenned a kezdőképernyőre. Az Android 13-as vagy újabb témázott ikonjainál minden szín egyformán néz ki.</string>
     <string name="app_icon_default">Eredeti</string>
     <string name="app_icon_black">Fekete</string>
@@ -2798,12 +2682,9 @@
     <string name="local_encryption_state_locked">Zárolva</string>
     <string name="local_encryption_sheet_title">Extra titkosítás ezen a telefonon</string>
     <string name="local_encryption_sheet_lead">Az Android eleve az app saját, privát tárhelyén tartja az adatokat, amelyhez más appok nem férnek hozzá. Ezen felül az app titkosítja:</string>
-    <string name="local_encryption_sheet_note">Ez ráadás, nem hibajavítás: a hivatalos Proton Drive app sem titkosítja a telefonon a bélyegképeit, a beállításait és az offline fájljait. Az extra réteg csak ritka esetben számít, például ha valaki lemásolja az app fájljait a telefonról. Egy ilyen másolatot nem lehet megnyitni a telefon vagy a jelszavad nélkül.</string>
     <string name="local_encryption_item_library">Könyvtár-adatbázis</string>
     <string name="local_encryption_item_hidden">Rejtett fotók</string>
     <string name="local_encryption_item_settings">Beállítások és tevékenységnapló</string>
-    <string name="local_encryption_item_cache">Bélyegképek és a Proton Drive-ból megnyitott fotók</string>
-    <string name="local_encryption_account_note">A kulcs a Proton-fiókodhoz kötődik. Ha a telefon valaha elveszíti, ugyanabba a fiókba bejelentkezve újra megnyílnak az adataid.</string>
     <string name="local_encryption_password_note">A rejtett fotók jelszava is megnyitja ezeket az adatokat, ha a telefon valaha elveszíti a kulcsot.</string>
     <string name="local_encryption_guest_title">Állíts be jelszót a rejtett fotókhoz.</string>
     <string name="local_encryption_guest_note">Fiók nélkül a kulcs csak a telefon biztonságos tárolójában van. Ha a telefon valaha elveszíti, a rejtett fotóid nem állíthatók helyre, hacsak nem állítasz be hozzájuk jelszót.</string>
