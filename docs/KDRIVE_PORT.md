@@ -337,3 +337,7 @@ Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand,
   - Zertifikats-Pinning für Infomaniak: die Hash-Werte lassen sich in dieser Umgebung nicht prüfen (TLS läuft über einen Proxy); falsche Pins würden die App aussperren.
   - Signing/CI: `keystore.properties` ist lokal und ignoriert, die CI baut generisch (Debug, Tests, Lint) und braucht keine Anpassung. Offen: `gradle/verification-metadata.xml` kennt `guava-parent` nicht, CI mit strikter Prüfung könnte daran scheitern.
   - Sync von Gesichtern/Suchindex auf kDrive: die lokalen Funktionen laufen weiter, nur das geräteübergreifende "App-Daten sichern" tut mit kDrive nichts.
+
+## 22. Rückmeldung vom Gerät
+
+- Der Upload großer Dateien (Chunk-Upload, über 8 MB) funktioniert laut Test des Nutzers auf dem Gerät. Das war bisher nur gegen die Sandbox-Grenze (Proxy ohne Token für den Upload-Host) unklar. Nicht ausdrücklich geprüft: ob der kDrive-Hash solcher Dateien dem Hash der ganzen Datei entspricht, also ob die Duplikatsprüfung bei Videos greift.
