@@ -136,7 +136,6 @@ internal fun uploadFailureKind(e: Throwable): UploadFailureKind {
             is me.proton.core.network.domain.ApiException ->
                 (cause.error as? me.proton.core.network.domain.ApiResult.Error.Http)
                     ?.let { it.httpCode to it.proton?.code } ?: return@any false
-            is me.proton.drive.sdk.SdkHttpClientException.Http -> cause.statusCode to cause.protonCode
             else -> return@any false
         }
         (status == 400 || status == 422) && code != null && code in PER_FILE_REFUSAL_CODES

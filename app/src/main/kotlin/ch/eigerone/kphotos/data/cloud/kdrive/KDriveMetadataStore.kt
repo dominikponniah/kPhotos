@@ -31,8 +31,8 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import javax.inject.Inject
 
-/** A small file in the ".kphotos" folder. */
-data class KDriveMetaFile(val id: Long, val name: String)
+/** A small file in the ".kphotos" folder, with the size and times kDrive reports (epoch seconds, 0 when unknown). */
+data class KDriveMetaFile(val id: Long, val name: String, val sizeBytes: Long = 0L, val modifiedSec: Long = 0L, val createdSec: Long = 0L)
 
 @Serializable
 private class KMakeDirectory(val name: String)
@@ -41,14 +41,26 @@ private class KMakeDirectory(val name: String)
  * Reads and writes the app's own small files in the library's ".kphotos" folder (albums today). Every call
  * names the account and scope, so it works for whichever drive is signed in.
  */
-class KDriveMetadataStore @Inject constructor(private val api: KDriveApi) {
+class KDriveMetadataStore @Inject constructor(private val api: KDriveApi, private val backend: KDriveBackend) {
 
     /** The id of ".kphotos" below the library folder; it is created when missing. */
     suspend fun directory(account: CloudAccountId, scope: CloudScope): Long {
         val s = KDriveScope.parse(scope)
-        findDirectory(account, s)?.let { return it }
-        val url = api.baseUrl.newBuilder().addPathSegments("3/drive/${s.driveId}/files/${s.folderId}/directory").build()
-        val body = kDriveJson.encodeToString(KMakeDirectory(KDriveBackend.METADATA_DIR)).toRequestBody(JSON)
+        return ensureDirectory(account, scope, s.folderId, KDriveBackend.METADATA_DIR, create = true)
+            ?: throw CloudBackendException("kDrive has no metadata folder")
+    }
+
+    /**
+     * The folder [name] inside [parentId], or null when it is missing and [create] is false. With [create] a missing
+     * one is made; a folder another device made in the meantime is found again.
+     */
+    suspend fun ensureDirectory(account: CloudAccountId, scope: CloudScope, parentId: Long, name: String, create: Boolean): Long? {
+        val s = KDriveScope.parse(scope)
+        require(parentId > 0) { "not a kDrive folder id" }
+        findDirectory(account, s, parentId, name)?.let { return it }
+        if (!create) return null
+        val url = api.baseUrl.newBuilder().addPathSegments("3/drive/${s.driveId}/files/$parentId/directory").build()
+        val body = kDriveJson.encodeToString(KMakeDirectory(name)).toRequestBody(JSON)
         return try {
             val reply = api.send(account, KDriveRetry.REFUSED_ONLY, { Request.Builder().url(url).post(body).build() }) {
                 kDriveJson.decodeFromString<KEnvelope<KFile>>(it.text())
@@ -57,19 +69,19 @@ class KDriveMetadataStore @Inject constructor(private val api: KDriveApi) {
             reply.data?.id ?: throw CloudBackendException("kDrive returned no folder")
         } catch (e: KDriveHttpException) {
             // Another device made it first.
-            if (e.apiCode == "destination_already_exists") findDirectory(account, s) ?: throw e else throw e
+            if (e.apiCode == "destination_already_exists") findDirectory(account, s, parentId, name) ?: throw e else throw e
         }
     }
 
-    private suspend fun findDirectory(account: CloudAccountId, s: KDriveScope): Long? =
-        children(account, s, s.folderId, dirsOnly = true).firstOrNull { it.isDirectory && it.name == KDriveBackend.METADATA_DIR }?.id
+    private suspend fun findDirectory(account: CloudAccountId, s: KDriveScope, parentId: Long, name: String): Long? =
+        children(account, s, parentId, dirsOnly = true).firstOrNull { it.isDirectory && it.name == name }?.id
 
     /** The files in [dirId] whose name starts with [prefix]. */
     suspend fun list(account: CloudAccountId, scope: CloudScope, dirId: Long, prefix: String): List<KDriveMetaFile> {
         val s = KDriveScope.parse(scope)
         return children(account, s, dirId, dirsOnly = false)
             .filter { !it.isDirectory && it.name?.startsWith(prefix) == true }
-            .map { KDriveMetaFile(it.id, it.name.orEmpty()) }
+            .map { KDriveMetaFile(it.id, it.name.orEmpty(), it.size ?: 0L, it.lastModifiedAt ?: 0L, it.createdAt ?: 0L) }
     }
 
     /** The content of file [fileId]. The files are small, so they are read whole. */
@@ -100,6 +112,24 @@ class KDriveMetadataStore @Inject constructor(private val api: KDriveApi) {
         }
         requireSuccess(reply.result, reply.error, "metadata write")
     }
+
+    /** Stores the device file [file] as [name] in [dirId] (new version when the name exists); large files go in chunks. */
+    suspend fun writeFile(account: CloudAccountId, scope: CloudScope, dirId: Long, name: String, file: java.io.File) {
+        backend.putFile(account, scope, dirId, name, file)
+    }
+
+    /** Copies file [fileId] into [dest], through a partial file so [dest] is only replaced by a complete download. */
+    suspend fun download(account: CloudAccountId, scope: CloudScope, fileId: Long, dest: java.io.File) {
+        require(fileId > 0) { "not a kDrive file id" }
+        val partial = java.io.File(dest.absoluteFile.parentFile, dest.name + ".part")
+        dest.absoluteFile.parentFile?.mkdirs()
+        backend.downloadToFile(account, scope, fileId.toString(), partial, null, 0L)
+        java.nio.file.Files.move(partial.toPath(), dest.absoluteFile.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+
+    /** Moves the files to the kDrive trash; returns the ids that went. */
+    suspend fun trash(account: CloudAccountId, scope: CloudScope, fileIds: List<Long>): Set<String> =
+        backend.trash(account, scope, fileIds.map { it.toString() }) { }
 
     private suspend fun children(account: CloudAccountId, s: KDriveScope, dirId: Long, dirsOnly: Boolean): List<KFile> {
         val out = ArrayList<KFile>()

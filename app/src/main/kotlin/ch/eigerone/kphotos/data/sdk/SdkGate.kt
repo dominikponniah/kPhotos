@@ -34,10 +34,9 @@ import javax.inject.Singleton
  */
 @Singleton
 class SdkGate @Inject constructor() {
-    // kPhotos talks to kDrive, never to Proton, so the Proton Drive SDK stays off on every device: its settings,
-    // prompt and the SDK-backed shared backup are hidden and every call takes the app's own path. [isSdkCapable]
-    // is kept for the day the SDK is removed from the build altogether.
-    val isCapable: Boolean = false
+    // The app-data sync (faces, search index, labels, hidden, settings, album order) runs on kDrive, so it
+    // needs no native library and is available on every device.
+    val isCapable: Boolean = true
 }
 
 /**

@@ -87,14 +87,4 @@ class UploadSourceCheckTest {
         assertArrayEquals(sha1(bytes), stream.sha1())
         assertArrayEquals("the hash is taken once", sha1(bytes), stream.sha1())
     }
-
-    @Test
-    fun `an SDK upload that sent other bytes than the file holds is caught`() {
-        val whole = ByteArray(10_484) { 3 }
-        val short = whole.copyOf(10_000)
-
-        assertFalse(sdkSentBytesDiffer(10_484L, sha1(whole), 10_484L, sha1(whole)))
-        assertTrue(sdkSentBytesDiffer(10_000L, sha1(short), 10_484L, sha1(whole)))
-        assertTrue("same count, other bytes", sdkSentBytesDiffer(10_484L, sha1(ByteArray(10_484)), 10_484L, sha1(whole)))
-    }
 }

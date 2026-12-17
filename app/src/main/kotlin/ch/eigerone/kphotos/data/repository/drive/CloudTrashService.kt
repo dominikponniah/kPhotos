@@ -39,7 +39,6 @@ import ch.eigerone.kphotos.data.api.dto.LinkCoreDto
 import ch.eigerone.kphotos.data.api.dto.RenameLinkRequest
 import ch.eigerone.kphotos.data.api.dto.TagRequest
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
-import ch.eigerone.kphotos.data.sdk.SdkRoute
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.entity.CloudTrashItem
 import ch.eigerone.kphotos.domain.entity.DriveNotFoundException
@@ -172,9 +171,6 @@ class CloudTrashService @Inject constructor(
     private val facePhotoRemoval: ch.eigerone.kphotos.data.face.FacePhotoRemoval,
     private val perceptualHashDao: ch.eigerone.kphotos.data.db.dao.PerceptualHashDao,
     private val photoLocationDao: ch.eigerone.kphotos.data.db.dao.PhotoLocationDao,
-    private val sdkRouting: ch.eigerone.kphotos.data.sdk.SdkRouting,
-    private val sdkPhotoTagOps: ch.eigerone.kphotos.data.sdk.SdkPhotoTagOps,
-    private val sdkTrashOps: ch.eigerone.kphotos.data.sdk.SdkTrashOps,
 ) {
     private val _trashCountChanges = MutableSharedFlow<Int>(extraBufferCapacity = 16)
 
@@ -199,10 +195,7 @@ class CloudTrashService @Inject constructor(
             linkIds.chunked(TRASH_BATCH).forEach { chunk ->
                 // Links the SDK already trashed before it failed; the app's own request takes the rest.
                 val doneBySdk = HashSet<String>()
-                failed += sdkRouting.run(
-                    SdkRoute.TRASH,
-                    viaSdk = { sdkTrashOps.moveToTrash(userId, volumeId, chunk) { doneBySdk += it } },
-                ) {
+                failed += run {
                     val rest = chunk.filterNot { it in doneBySdk }
                     if (rest.isEmpty()) return@run emptySet()
                     // Wrap each chunk so a 429 / 5xx backs off and retries (honouring any Retry-After)
@@ -273,11 +266,7 @@ class CloudTrashService @Inject constructor(
                     parentLinkId = photoListingDao.getByLinkId(photo.linkId)?.parentLinkId,
                     photosRootLinkId = shareService.photosRootLinkId(),
                 )
-                sdkRouting.run(
-                    SdkRoute.TAGS,
-                    viaSdk = { sdkPhotoTagOps.updateTag(userId, volumeId, photo.linkId, tagId = 0, add = favorite) },
-                    on = sdkKeepsPlace,
-                ) {
+                run {
                     if (favorite) {
                         shareService.networkSemaphore.withPermit {
                             manager.invoke {
@@ -325,10 +314,7 @@ class CloudTrashService @Inject constructor(
             val manager = apiProvider.get<DriveApiService>(userId)
             try {
                 val tag = listOf(tagId.toLong())
-                sdkRouting.run(
-                    SdkRoute.TAGS,
-                    viaSdk = { sdkPhotoTagOps.updateTag(userId, volumeId, photo.linkId, tagId = tagId, add = add) },
-                ) {
+                run {
                     if (add) {
                         shareService.networkSemaphore.withPermit {
                             manager.invoke {
@@ -495,10 +481,7 @@ class CloudTrashService @Inject constructor(
                 val manager = apiProvider.get<DriveApiService>(userId)
                 val failed = mutableSetOf<String>()
                 linkIds.chunked(TRASH_BATCH).forEach { chunk ->
-                    sdkRouting.run(
-                        SdkRoute.TRASH,
-                        viaSdk = { sdkTrashOps.restore(userId, volumeId, chunk) },
-                    ) {
+                    run {
                         // Wrap each chunk so a 429 / 5xx backs off and retries (honouring any
                         // Retry-After) instead of throwing the whole restore out on a transient blip.
                         val resp = retryWithBackoff {
@@ -571,10 +554,7 @@ class CloudTrashService @Inject constructor(
                 linkIds.chunked(TRASH_BATCH).forEach { chunk ->
                     // Links the SDK already deleted before it failed; the app's own request takes the rest.
                     val doneBySdk = HashSet<String>()
-                    failed += sdkRouting.run(
-                        SdkRoute.TRASH,
-                        viaSdk = { sdkTrashOps.deleteForever(userId, volumeId, chunk) { doneBySdk += it } },
-                    ) {
+                    failed += run {
                         val rest = chunk.filterNot { it in doneBySdk }
                         if (rest.isEmpty()) return@run emptySet()
                         // Wrap each chunk so a 429 / 5xx backs off and retries (honouring any

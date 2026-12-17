@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.data.mlsync
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import ch.eigerone.kphotos.data.sdk.SdkDriveClientProvider
+import ch.eigerone.kphotos.data.cloud.kdrive.KDriveSettings
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
@@ -57,13 +57,11 @@ class MlSyncSignOutTest {
     private val events: MutableList<String> = Collections.synchronizedList(ArrayList())
 
     private fun signOut(): MlSyncSignOut {
-        val provider = mockk<SdkDriveClientProvider>()
-        coEvery { provider.close(any()) } answers { events += "client closed" }
-        return MlSyncSignOut(context, provider)
+        return MlSyncSignOut(context, mockk<KDriveSettings>(relaxed = true))
     }
 
     @Test
-    fun `a sign-out closes the client, then waits for the cancelled run to end`() = runBlocking {
+    fun `a sign-out cancels the run, then waits for the cancelled run to end`() = runBlocking {
         val signOut = signOut()
         val started = CompletableDeferred<Unit>()
         val run = launch(Dispatchers.Default) {
@@ -87,14 +85,14 @@ class MlSyncSignOutTest {
         // The wait ends when the tracked run, its hand-back included, has finished. The job's own completion
         // follows a moment later, so it is joined rather than asserted.
         assertTrue(ended)
-        assertEquals(listOf("client closed", "run handed back", "sign-out goes on"), events.toList())
+        assertEquals(listOf("run handed back", "sign-out goes on"), events.toList())
         run.join()
     }
 
     @Test
-    fun `with no run going a sign-out only closes the client`() = runBlocking {
+    fun `with no run going a sign-out ends at once`() = runBlocking {
         assertTrue(signOut().stopFor(UserId("user")))
-        assertEquals(listOf("client closed"), events.toList())
+        assertEquals(emptyList<String>(), events.toList())
     }
 
     @Test

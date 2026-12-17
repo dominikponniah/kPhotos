@@ -71,13 +71,6 @@ class EventFeedFailureActionTest {
     }
 
     @Test
-    fun `a connection failure from the SDK route retries the feed`() {
-        val sdk = me.proton.drive.sdk.SdkHttpClientException.Connection(UnknownHostException("Unable to resolve host"))
-
-        assertEquals(EventFeedFailureAction.RETRY_INCREMENTAL, eventFeedFailureAction(RuntimeException(sdk)))
-    }
-
-    @Test
     fun `a timeout or a rate limit retries the feed`() {
         assertEquals(EventFeedFailureAction.RETRY_INCREMENTAL, eventFeedFailureAction(SocketTimeoutException("timeout")))
         assertEquals(

@@ -5,7 +5,6 @@ kotlin = "2.4.21"
 ksp = "2.3.14"
 hilt = "2.60.1"
 protonCore = "36.8.1"
-drive-sdk = "0.33.0-rust"
 room = "2.8.5"
 lifecycle = "2.8.3"
 navigation = "2.8.4"
@@ -59,7 +58,6 @@ proton-plan = { module = "me.proton.core:plan", version.ref = "protonCore" }
 proton-presentation = { module = "me.proton.core:presentation", version.ref = "protonCore" }
 proton-presentation-compose = { module = "me.proton.core:presentation-compose", version.ref = "protonCore" }
 proton-feature-flag = { module = "me.proton.core:feature-flag", version.ref = "protonCore" }
-proton-drive-sdk = { module = "me.proton.drive:sdk", version.ref = "drive-sdk" }
 
 # Proton Core dagger/hilt modules (auto-install Hilt bindings)
 proton-network-dagger = { module = "me.proton.core:network-dagger", version.ref = "protonCore" }

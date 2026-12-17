@@ -119,8 +119,6 @@ enum class UploadPhase { Encrypting, Uploading }
  *  - [durationMillis]: video length for xAttr Media, read from the source container. Null falls back
  *    to the [ch.eigerone.kphotos.domain.entity.LocalMediaItem] duration.
  */
-/** A photo the Drive SDK committed, with the grid thumbnail it was sent with. */
-internal class SdkUploadedPhoto(val linkId: String, val revisionId: String, val thumbnailBytes: ByteArray?)
 
 data class UploadXAttrMetadata(
     val latitude: Double? = null,
@@ -288,8 +286,6 @@ class PhotoUploadService @Inject constructor(
     // Injected lazily because CloudTrashService itself depends on this service: the favourite is
     // carried by its setCloudFavorite, and a direct reference would close the graph into a cycle.
     private val cloudTrashService: dagger.Lazy<CloudTrashService>,
-    private val sdkRouting: ch.eigerone.kphotos.data.sdk.SdkRouting,
-    private val sdkPhotoUploadOps: ch.eigerone.kphotos.data.sdk.SdkPhotoUploadOps,
     private val photoLabels: PhotoLabelRepository,
     @ApplicationContext private val context: Context,
 ) {
@@ -392,33 +388,6 @@ class PhotoUploadService @Inject constructor(
                 emptySet()
             }
             val photoTags = UploadPhotoTags.mergeForCommit(detectedTags, chosenTags + extraTags)
-
-            // The Drive SDK route. A committed SDK upload goes through the same steps the app's own
-            // upload ends with; an SDK failure that left nothing on Drive runs the app's own upload.
-            // A resume record from an interrupted upload of the app's own names a draft already on
-            // Drive, which only that path can finish, so the SDK steps aside rather than orphan it.
-            // A photo with no capture date, or one before 1970, stays on that path too: the SDK files
-            // a missing time under the upload moment, which would lift the photo to today.
-            val ownDraftPending = UploadResumeManifest.load(tempDir) != null
-            if (sdkMayUpload(item.dateTaken, ownDraftPending) && sdkRouting.isOn(ch.eigerone.kphotos.data.sdk.SdkRoute.UPLOAD)) {
-                val sdkVolumeId = shareService.getVolumeId(userId)
-                val sdkShareId = shareService.getShareId(userId, sdkVolumeId)
-                val viaSdk = sdkRouting.run(
-                    ch.eigerone.kphotos.data.sdk.SdkRoute.UPLOAD,
-                    viaSdk = {
-                        uploadViaSdk(userId, item, uploadUri, hash, xAttrMetadata, photoTags, sdkVolumeId, mainPhotoLinkId, onProgress)
-                    },
-                ) { null }
-                if (viaSdk != null) {
-                    recordCommittedUpload(
-                        userId, item, viaSdk.linkId, sdkShareId, sdkVolumeId, viaSdk.revisionId,
-                        viaSdk.thumbnailBytes, photoTags, mainPhotoLinkId,
-                    )
-                    onProgress?.invoke(UploadPhase.Uploading, item.sizeBytes, item.sizeBytes)
-                    runCatching { tempDir.deleteRecursively() }
-                    return@withContext viaSdk.linkId
-                }
-            }
 
             // The finally block inspects the failure category (wipe vs preserve-for-resume), so
             // catch, categorise, then rethrow.
@@ -1305,91 +1274,6 @@ class PhotoUploadService @Inject constructor(
     }
 
     /**
-     * [item] through the Drive SDK, with the same thumbnails, SHA-1, times, tags and metadata sections
-     * the app's own upload commits. When the SDK fails, a photo it may still have committed is looked for
-     * on Drive first: found, it is the result; not found, an upload the SDK aborted starts once more through
-     * the SDK ([ch.eigerone.kphotos.data.sdk.uploadRetryingAbort]), and otherwise the failure stands and the
-     * app's own upload runs.
-     */
-    private suspend fun uploadViaSdk(
-        userId: UserId,
-        item: LocalMediaItem,
-        uploadUri: String,
-        sha1Hex: String,
-        xAttrMetadata: UploadXAttrMetadata,
-        photoTags: Collection<Int>,
-        volumeId: String,
-        mainPhotoLinkId: String?,
-        onProgress: ((phase: UploadPhase, doneBytes: Long, totalBytes: Long) -> Unit)?,
-    ): SdkUploadedPhoto {
-        val isImage = item.mimeType.startsWith("image/")
-        val thumbnails = LinkedHashMap<me.proton.drive.sdk.entity.ThumbnailType, ByteArray>()
-        if (isImage || item.mimeType.startsWith("video/")) {
-            runCatching { generateThumbnailBytes(uploadUri, item.mimeType, THUMBNAIL_DEFAULT_MAX_PX) }.getOrNull()
-                ?.let { thumbnails[me.proton.drive.sdk.entity.ThumbnailType.THUMBNAIL] = it }
-        }
-        val wantPhotoThumbnail = isImage &&
-            (item.width > THUMBNAIL_PHOTO_MAX_PX || item.height > THUMBNAIL_PHOTO_MAX_PX || (item.width == 0 && item.height == 0))
-        if (wantPhotoThumbnail) {
-            runCatching { generateImageThumbnailBytes(uploadUri, item.mimeType, THUMBNAIL_PHOTO_MAX_PX, THUMBNAIL_PHOTO_MAX_BYTES) }
-                .getOrNull()?.let { thumbnails[me.proton.drive.sdk.entity.ThumbnailType.PREVIEW] = it }
-        }
-        val sha1 = ch.eigerone.kphotos.data.sdk.hexToBytes(sha1Hex)
-        // The matching photos already on Drive, so a failure can tell a photo this upload made from
-        // one that was there before (a metadata correction re-uploads under the original's name and bytes).
-        val before = findUploadedOrNull(userId, item.displayName, sha1)
-        val upload = ch.eigerone.kphotos.data.sdk.SdkPhotoUpload(
-            uploadUri = uploadUri,
-            name = item.displayName,
-            mediaType = item.mimeType,
-            fileSize = item.sizeBytes,
-            time = item.dateTaken.takeIf { it > 0 }?.let { Instant.ofEpochMilli(it) },
-            mainPhotoUid = mainPhotoLinkId?.let { me.proton.drive.sdk.entity.LegacyNodeUid(volumeId = volumeId, linkId = it).value },
-            tags = photoTags.mapNotNull { me.proton.drive.sdk.entity.PhotoTag.fromLong(it.toLong()) },
-            additionalMetadata = ch.eigerone.kphotos.data.sdk.sdkAdditionalMetadata(
-                width = xAttrMetadata.displayWidth ?: item.width,
-                height = xAttrMetadata.displayHeight ?: item.height,
-                durationMillis = xAttrMetadata.durationMillis ?: item.duration,
-                latitude = xAttrMetadata.latitude,
-                longitude = xAttrMetadata.longitude,
-                cameraCaptureTimeIso = xAttrMetadata.cameraCaptureTimeIso,
-                cameraDevice = xAttrMetadata.cameraDevice,
-                cameraOrientation = xAttrMetadata.cameraOrientation,
-                subjectCoordinates = xAttrMetadata.subjectCoordinates,
-                replacesLinkId = xAttrMetadata.replacesLinkId,
-            ),
-            thumbnails = thumbnails,
-            sha1 = sha1,
-            onProgress = onProgress?.let { report -> { done, total -> report(UploadPhase.Uploading, done, total) } },
-            onRead = onProgress?.let { report -> { read, total -> report(UploadPhase.Encrypting, read, total) } },
-            matchingBefore = before,
-        )
-        val result = ch.eigerone.kphotos.data.sdk.uploadRetryingAbort(
-            upload = { sdkPhotoUploadOps.upload(userId, upload) },
-            afterFailure = {
-                ch.eigerone.kphotos.data.sdk.sdkUploadAfterFailure(before, findUploadedOrNull(userId, item.displayName, sha1))
-            },
-        )
-        // Drive was told the SHA-1 of the bytes the SDK read. A photo whose bytes are not the ones the caller
-        // measured and hashed is moved to Drive's trash (it is committed, so only the trash takes it), and no
-        // caller records it as the copy of its file.
-        val sentCount = upload.sent.count
-        val sentSha1 = upload.sent.sha1
-        if (sentSha1 != null && sdkSentBytesDiffer(sentCount, sentSha1, item.sizeBytes, sha1)) {
-            Log.w(TAG, "uploadViaSdk: sent $sentCount bytes unlike the ${item.sizeBytes}-byte file it was given; trashing ${result.linkId}")
-            withContext(NonCancellable) {
-                runCatching {
-                    apiProvider.get<DriveApiService>(userId).invoke {
-                        trashPhotos(volumeId, ch.eigerone.kphotos.data.api.dto.DeleteLinksRequest(listOf(result.linkId)))
-                    }.valueOrThrow
-                }.onFailure { Log.w(TAG, "uploadViaSdk: trashing ${result.linkId} failed: ${it.message}") }
-            }
-            throw UploadSourceChangedException("the SDK read other bytes than the file it was given")
-        }
-        return SdkUploadedPhoto(result.linkId, result.revisionId, thumbnails[me.proton.drive.sdk.entity.ThumbnailType.THUMBNAIL])
-    }
-
-    /**
      * A live photo of the library named exactly [name] whose bytes have SHA-1 [sha1Hex]: one listing lookup by
      * name and [driveContentHash] (Drive's form of the SHA-1, null when it cannot be made), then, with the SDK
      * upload route on, Drive's own duplicate lookup, which also finds a photo the listing has not caught up
@@ -1406,9 +1290,7 @@ class PhotoUploadService @Inject constructor(
                 Log.w(TAG, "findUploadedPhoto: listing lookup failed: ${e.message}")
             }
         }
-        if (!sdkRouting.isOn(ch.eigerone.kphotos.data.sdk.SdkRoute.UPLOAD)) return null
-        val sha1 = runCatching { ch.eigerone.kphotos.data.sdk.hexToBytes(sha1Hex) }.getOrNull() ?: return null
-        return findUploadedOrNull(userId, name, sha1)?.firstOrNull()?.linkId
+        return null
     }
 
     /**
@@ -1423,14 +1305,6 @@ class PhotoUploadService @Inject constructor(
         runCatching { photoLabels.rekeyFor(userId, item.uri, linkId) }
             .onFailure { Log.w(TAG, "carryToExistingPhoto: moving labels to fileId=$linkId failed: ${it.message}") }
         Unit
-    }
-
-    private suspend fun findUploadedOrNull(userId: UserId, name: String, sha1: ByteArray) = try {
-        sdkPhotoUploadOps.findUploaded(userId, name, sha1)
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Throwable) {
-        null
     }
 
     /**
@@ -1743,17 +1617,3 @@ internal suspend fun deleteDraftTracked(
     if (dropped) runCatching { forget() }
     return dropped
 }
-
-/**
- * Whether an SDK upload read other bytes than its file: [sentCount] bytes hashing to [sentSha1], against the
- * [expectedBytes] measured and the [expectedSha1] the caller recorded. Pure.
- */
-internal fun sdkSentBytesDiffer(sentCount: Long, sentSha1: ByteArray, expectedBytes: Long, expectedSha1: ByteArray): Boolean =
-    sentCount != expectedBytes || !sentSha1.contentEquals(expectedSha1)
-
-/**
- * Whether an upload may go through the Drive SDK at all: not while a draft of the app's own upload waits on
- * Drive ([ownDraftPending]), which only that path can finish, and not for a photo with no capture date or one
- * before 1970 ([dateTakenMs] not above zero), which the SDK would file under the upload moment instead.
- */
-internal fun sdkMayUpload(dateTakenMs: Long, ownDraftPending: Boolean): Boolean = !ownDraftPending && dateTakenMs > 0

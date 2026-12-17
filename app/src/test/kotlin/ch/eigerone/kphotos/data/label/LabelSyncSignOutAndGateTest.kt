@@ -31,7 +31,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import ch.eigerone.kphotos.data.mlsync.MlSyncSignOut
-import ch.eigerone.kphotos.data.sdk.SdkDriveClientProvider
+import ch.eigerone.kphotos.data.cloud.kdrive.KDriveSettings
 import ch.eigerone.kphotos.util.WorkManagerTestSetup
 import ch.eigerone.kphotos.worker.LabelSyncWorker
 import io.mockk.coEvery
@@ -85,9 +85,7 @@ class LabelSyncSignOutAndGateTest {
     }.map { it.state }
 
     private fun signOut(): MlSyncSignOut {
-        val provider = mockk<SdkDriveClientProvider>()
-        coEvery { provider.close(any()) } returns Unit
-        return MlSyncSignOut(context, provider)
+        return MlSyncSignOut(context, mockk<KDriveSettings>(relaxed = true))
     }
 
     @Test

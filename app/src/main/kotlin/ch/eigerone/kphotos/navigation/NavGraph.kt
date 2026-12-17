@@ -137,9 +137,6 @@ import ch.eigerone.kphotos.presentation.onboarding.OnboardingScreen
 import ch.eigerone.kphotos.presentation.settings.AboutScreen
 import ch.eigerone.kphotos.presentation.settings.DriveBackupPrompt
 import ch.eigerone.kphotos.presentation.settings.DriveBackupPromptViewModel
-import ch.eigerone.kphotos.presentation.settings.SdkInfoNext
-import ch.eigerone.kphotos.presentation.settings.SdkInfoPrompt
-import ch.eigerone.kphotos.presentation.settings.SdkInfoPromptViewModel
 import ch.eigerone.kphotos.presentation.whatsnew.ThankYouDialog
 import ch.eigerone.kphotos.presentation.whatsnew.ThankYouViewModel
 import ch.eigerone.kphotos.presentation.settings.AccountScreen
@@ -256,7 +253,6 @@ sealed class Screen(val route: String) {
     data object ViewerSettings : Screen("viewer_settings")
     data object ClockFormatSettings : Screen("clock_format_settings")
     data object NotificationSettings : Screen("notification_settings")
-    data object SdkSettings : Screen("sdk_settings")
     data object TimelineFilter : Screen("timeline_filter")
     data object TimelineLayout : Screen("timeline_layout")
     data object TimelineOnThisDay : Screen("timeline_on_this_day")
@@ -462,9 +458,6 @@ fun NavGraph(
     val thanksVisible by thankYouVm.visible.collectAsStateWithLifecycle()
     val driveBackupPromptVm: DriveBackupPromptViewModel = hiltViewModel()
     val driveBackupPromptItems by driveBackupPromptVm.items.collectAsStateWithLifecycle()
-    val sdkInfoVm: SdkInfoPromptViewModel = hiltViewModel()
-    val sdkInfoVisible by sdkInfoVm.visible.collectAsStateWithLifecycle()
-    val sdkInfoNext by sdkInfoVm.next.collectAsStateWithLifecycle()
     // A dialog raised on its own opens above the app lock, so the thank-you waits for the unlock.
     val appLock = LocalAppLock.current
     // Which map the entry points open: false (default) = the modern world map, true = the classic OSM map.
@@ -886,7 +879,7 @@ fun NavGraph(
             WhatsNewScreen(
                 onDone = {
                     navController.popBackStack()
-                    sdkInfoVm.afterWhatsNew()
+                    driveBackupPromptVm.afterWhatsNew()
                 },
             )
         }
@@ -1790,7 +1783,6 @@ fun NavGraph(
                 onPrivacySecurityClick    = { navController.navigate(Screen.PrivacySecuritySettings.route) },
                 onPermissionsClick        = { navController.navigate(Screen.Permissions.route) },
                 onNotificationsClick      = { navController.navigate(Screen.NotificationSettings.route) },
-                onSdkClick                = { navController.navigate(Screen.SdkSettings.route) },
                 onLabelsClick             = { navController.navigate(Screen.LabelsSettings.route) },
                 onRecentlyDeletedClick    = { navController.navigate(Screen.Trash.route) },
                 onFindDuplicatesClick     = { navController.navigate(Screen.DuplicateFinder.route) },
@@ -1931,12 +1923,6 @@ fun NavGraph(
 
         composable(Screen.LanguageSettings.route) {
             LanguageSettingsScreen(
-                onBack = { navController.popBackStack() },
-            )
-        }
-
-        composable(Screen.SdkSettings.route) {
-            ch.eigerone.kphotos.presentation.settings.SdkSettingsScreen(
                 onBack = { navController.popBackStack() },
             )
         }
@@ -2477,25 +2463,6 @@ fun NavGraph(
             )
         }
 
-        if (sdkInfoVisible && !appLock.isLocked) {
-            SdkInfoPrompt(
-                onAnswer = { openSettings ->
-                    sdkInfoVm.answer(openSettings)
-                    if (openSettings) navController.navigate(Screen.SdkSettings.route)
-                },
-            )
-        }
-        // The Drive backup question follows the Drive library note, after its settings page if that was opened.
-        LaunchedEffect(sdkInfoNext) {
-            val next = sdkInfoNext ?: return@LaunchedEffect
-            if (next == SdkInfoNext.AFTER_SETTINGS) {
-                navController.currentBackStackEntryFlow
-                    .dropWhile { it.destination.route != Screen.SdkSettings.route }
-                    .first { it.destination.route != Screen.SdkSettings.route }
-            }
-            sdkInfoVm.nextTaken()
-            driveBackupPromptVm.afterWhatsNew()
-        }
         driveBackupPromptItems?.let { items ->
             if (!appLock.isLocked) DriveBackupPrompt(items, onAnswer = driveBackupPromptVm::answer)
         }

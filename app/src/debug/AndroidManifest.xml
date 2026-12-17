@@ -20,15 +20,6 @@
                 <action android:name="ch.eigerone.kphotos.FACE_FILE_CHECK" />
             </intent-filter>
         </receiver>
-        <!-- Debug-only Drive SDK read timings (reads only). DUMP keeps it to adb. -->
-        <receiver
-            android:name="ch.eigerone.kphotos.sdkbench.SdkReadBenchReceiver"
-            android:exported="true"
-            android:permission="android.permission.DUMP">
-            <intent-filter>
-                <action android:name="ch.eigerone.kphotos.SDK_READ_BENCH" />
-            </intent-filter>
-        </receiver>
         <!-- Debug-only Hidden screen unlock for automated tests. DUMP keeps it to adb. -->
         <receiver
             android:name="ch.eigerone.kphotos.hiddenunlock.HiddenUnlockReceiver"

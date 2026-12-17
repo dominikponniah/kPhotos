@@ -32,8 +32,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import ch.eigerone.kphotos.data.details.DriveNodeFacts
 import ch.eigerone.kphotos.data.details.detailsJsonText
 import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
-import ch.eigerone.kphotos.data.sdk.SdkNodeDetailsOps
-import ch.eigerone.kphotos.data.sdk.driveNodeFactsOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -75,7 +73,6 @@ internal fun driveDetailsKey(volumeId: String, linkId: String): String = "$volum
 class DriveDetailsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val accountManager: AppAccounts,
-    private val sdkNodeDetails: SdkNodeDetailsOps,
     private val linkDetails: LinkDetailHelpers,
 ) : ViewModel() {
     private val _state = MutableStateFlow<DriveDetailsState>(DriveDetailsState.None)
@@ -104,9 +101,16 @@ class DriveDetailsViewModel @Inject constructor(
             // The page holds rows for these reads, so a stalled network must not hold them for good.
             val facts = withTimeoutOrNull(DRIVE_READ_TIMEOUT_MS) {
                 coroutineScope {
-                    val node = async { readOrNull("node") { sdkNodeDetails.node(userId, volumeId, linkId) } }
                     val link = async { readOrNull("link") { linkDetails.batchFetchLinkDetails(userId, volumeId, listOf(linkId))[linkId] } }
-                    driveNodeFactsOf(volumeId, linkId, node.await(), link.await())
+                    link.await()?.let { l ->
+                        DriveNodeFacts(
+                            uid = "$volumeId~$linkId",
+                            mediaType = l.link.mimeType,
+                            creationTimeMs = l.link.createTime?.let { it * 1000L },
+                            modificationTimeMs = l.link.modifyTime?.let { it * 1000L },
+                            type = if (l.photo != null) "photo" else null,
+                        )
+                    }
                 }
             }
             _state.value = if (facts != null) DriveDetailsState.Loaded(key, facts) else DriveDetailsState.Missing(key)

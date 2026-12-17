@@ -119,7 +119,6 @@ class DrivePhotoRepositoryImpl @Inject constructor(
     private val offlineStore: OfflineStorageManager,
     private val hiddenStore: HiddenStorageManager,
     private val transferCenter: ch.eigerone.kphotos.data.transfer.TransferCenter,
-    private val sdkDriveClientProvider: ch.eigerone.kphotos.data.sdk.SdkDriveClientProvider,
     private val widgetSignOut: ch.eigerone.kphotos.widget.PhotoWidgetSignOut,
     private val mlSyncSignOut: ch.eigerone.kphotos.data.mlsync.MlSyncSignOut,
     private val driveFolderMemory: ch.eigerone.kphotos.data.mlsync.DriveFolderMemory,
@@ -631,10 +630,6 @@ class DrivePhotoRepositoryImpl @Inject constructor(
         // The plaintext an ML sync import or export passes through, left behind by a run killed part
         // way, and the names still waiting to be put back on detected faces go with the face rows.
         runCatching { mlSyncSignOut.wipePlaintext() }
-        // Close and drop this account's Drive SDK client so nothing reuses it after the session ends. It
-        // stays closed to new calls until the account signs in again, and a call still running closes it
-        // on its way out rather than having it freed underneath.
-        runCatching { sdkDriveClientProvider.remove(userId) }
         // Wipe all plaintext key material before the user's tokens disappear, so even if the
         // process keeps running afterwards a heap inspection can't pull keys from this Singleton.
         shareService.wipeKeyCache()

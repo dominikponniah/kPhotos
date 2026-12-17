@@ -45,9 +45,6 @@ import ch.eigerone.kphotos.crypto.CryptoServiceClient
 import ch.eigerone.kphotos.data.crypto.DriveCryptoHelper
 import ch.eigerone.kphotos.data.crypto.fileMayFillPlace
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
-import ch.eigerone.kphotos.data.sdk.SdkDownloadException
-import ch.eigerone.kphotos.data.sdk.SdkRoute
-import ch.eigerone.kphotos.data.sdk.sdkDownloadComplete
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.util.isNotExistsApiError
 import ch.eigerone.kphotos.data.localcrypto.CacheFiles
@@ -97,8 +94,6 @@ class PhotoDownloadService @Inject constructor(
     private val albumCryptoChain: AlbumCryptoChain,
     private val sharedAlbumKeyStore: SharedAlbumKeyStore,
     private val photoListingDao: PhotoListingDao,
-    private val sdkRouting: ch.eigerone.kphotos.data.sdk.SdkRouting,
-    private val sdkPhotoDownloadOps: ch.eigerone.kphotos.data.sdk.SdkPhotoDownloadOps,
     private val photoLocationDao: ch.eigerone.kphotos.data.db.dao.PhotoLocationDao,
     private val photoLocationResolver: ch.eigerone.kphotos.data.repository.PhotoLocationResolver,
     @ApplicationContext private val context: Context,
@@ -287,38 +282,6 @@ class PhotoDownloadService @Inject constructor(
         // Sweep any stale .tmp from a prior aborted concat so we re-stitch cleanly.
         // (Per-block dec_*.bin files are NOT swept — they are the resume state.)
         if (tempFile.exists()) tempFile.delete()
-
-        // The Drive SDK route: a photo on this user's own volume follows the download switch, one on another
-        // user's volume (inside an album shared with this user) the shared-albums switch, since the SDK
-        // reaches it through the album's share itself. A failed, unverified or short SDK download runs the
-        // app's own fetches below instead, share-scoped for a shared album's photo.
-        val ownVolume = runCatching { shareService.getVolumeId(userId) }.getOrNull()
-        if (ownVolume != null && photo.volumeId.isNotBlank()) {
-            val viaSdk = sdkRouting.run(
-                if (photo.volumeId == ownVolume) SdkRoute.DOWNLOAD else SdkRoute.SHARED,
-                viaSdk = {
-                    val got = sdkPhotoDownloadOps.streamToFile(userId, photo.volumeId, photo.linkId, tempFile, onProgress, photo.sizeBytes)
-                    if (!sdkDownloadComplete(got, photo.sizeBytes)) {
-                        throw SdkDownloadException("got $got bytes, Drive says ${photo.sizeBytes}")
-                    }
-                    true
-                },
-            ) {
-                tempFile.delete()
-                false
-            }
-            if (viaSdk) {
-                if (!tempFile.renameTo(outputFile)) {
-                    tempFile.inputStream().use { src -> outputFile.outputStream().use { dst -> src.copyTo(dst) } }
-                    tempFile.delete()
-                }
-                // The blocks and sidecar an interrupted download of the app's own left behind are moot now.
-                dropBlockResumeState(cacheDir, photo.linkId)
-                val size = LocalFiles.plainLength(outputFile)
-                onProgress?.invoke(size, size)
-                return@withContext outputFile
-            }
-        }
 
         val rootLinkKeyBytes = shareService.getRootLinkKeyBytes(userId) ?: error("Cannot decrypt root link key")
         val manager = apiProvider.get<DriveApiService>(userId)

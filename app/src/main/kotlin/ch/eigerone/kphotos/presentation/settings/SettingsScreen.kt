@@ -225,7 +225,6 @@ fun SettingsScreen(
     onPrivacySecurityClick: () -> Unit = {},
     onPermissionsClick: () -> Unit = {},
     onNotificationsClick: () -> Unit = {},
-    onSdkClick: () -> Unit = {},
     onLabelsClick: () -> Unit = {},
     onRecentlyDeletedClick: () -> Unit = {},
     onFindDuplicatesClick: () -> Unit = {},
@@ -806,18 +805,6 @@ fun SettingsScreen(
                     label = stringResource(R.string.notifications_title),
                     onClick = onNotificationsClick,
                 )
-            }
-            // The Drive SDK switches need an account and a device the SDK runs on.
-            val sdkCapable = remember { ch.eigerone.kphotos.data.sdk.SdkGate().isCapable }
-            if (state.isSignedIn && sdkCapable) {
-                Spacer(Modifier.height(12.dp))
-                SettingsCard {
-                    NavRow(
-                        label = stringResource(R.string.sdk_settings_title),
-                        description = stringResource(R.string.sdk_settings_row_desc),
-                        onClick = onSdkClick,
-                    )
-                }
             }
             Spacer(Modifier.height(12.dp))
             SettingsCard {

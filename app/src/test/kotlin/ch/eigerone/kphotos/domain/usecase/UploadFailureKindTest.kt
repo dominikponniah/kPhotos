@@ -83,13 +83,6 @@ class UploadFailureKindTest {
     }
 
     @Test
-    fun `a refusal through the SDK route is a refusal`() {
-        val sdk = me.proton.drive.sdk.SdkHttpClientException.Http(422, 2001, null, "refused")
-
-        assertEquals(UploadFailureKind.REFUSED, uploadFailureKind(sdk))
-    }
-
-    @Test
     fun `an answer that would meet every file alike retries`() {
         assertEquals(UploadFailureKind.RETRY, uploadFailureKind(protonError(422, 200002)))
         assertEquals(UploadFailureKind.RETRY, uploadFailureKind(protonError(422, 2501)))

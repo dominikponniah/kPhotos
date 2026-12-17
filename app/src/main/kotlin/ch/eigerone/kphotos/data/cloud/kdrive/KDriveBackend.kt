@@ -140,7 +140,8 @@ class KDriveBackend(
         if (total < 0) throw CloudBackendException("negative file size")
         val file = try {
             source.open(request.uploadUri).use { input ->
-                if (total <= chunkSize) uploadDirect(account, s, request, directory, input) else uploadInChunks(account, s, request, directory, input)
+                val target = UploadTarget(s.folderId, directory, "rename")
+                if (total <= chunkSize) uploadDirect(account, s, request, target, input) else uploadInChunks(account, s, request, target, input)
             }
         } catch (e: IOException) {
             throw CloudBackendException("cannot read the file to upload", e)
@@ -152,11 +153,41 @@ class KDriveBackend(
         )
     }
 
+    /** Where an upload goes and what happens when the name is taken. */
+    private class UploadTarget(val directoryId: Long, val directoryPath: String?, val conflict: String)
+
+    /**
+     * Stores the device file [file] as [name] in the folder [directoryId], for the app's own small files: a file
+     * of that name gets a new version, so its id stays. Large files go in chunks like a photo does.
+     */
+    suspend fun putFile(account: CloudAccountId, scope: CloudScope, directoryId: Long, name: String, file: File): KDriveListedFile {
+        val s = KDriveScope.parse(scope)
+        require(directoryId > 0) { "not a kDrive folder id" }
+        val total = file.length()
+        val request = CloudUploadRequest(
+            uploadUri = file.toURI().toString(), name = name, mediaType = "application/octet-stream", fileSize = total,
+            capturedAt = null, livePhotoMainNodeId = null, tagIds = emptyList(), extraMetadata = emptyMap(),
+            thumbnails = emptyMap(), sha1 = ByteArray(0),
+        )
+        val target = UploadTarget(directoryId, null, "version")
+        val stored = try {
+            file.inputStream().use { input ->
+                if (total <= chunkSize) uploadDirect(account, s, request, target, input) else uploadInChunks(account, s, request, target, input)
+            }
+        } catch (e: IOException) {
+            throw CloudBackendException("cannot read the file to upload", e)
+        }
+        return KDriveListedFile(
+            id = stored.id, name = stored.name.orEmpty(), mimeType = stored.mimeType.orEmpty(), sizeBytes = stored.size ?: total,
+            captureTimeSec = stored.lastModifiedAt ?: 0L, revision = (stored.revisedAt ?: stored.updatedAt ?: 0L).toString(),
+        )
+    }
+
     private suspend fun uploadDirect(
         account: CloudAccountId,
         s: KDriveScope,
         request: CloudUploadRequest,
-        directory: String,
+        target: UploadTarget,
         input: InputStream,
     ): KFile {
         val bytes = readExactly(input, request.fileSize.toInt())
@@ -165,9 +196,9 @@ class KDriveBackend(
             .addPathSegments("3/drive/${s.driveId}/upload")
             .addQueryParameter("total_size", request.fileSize.toString())
             .addQueryParameter("file_name", request.name)
-            .addQueryParameter("directory_id", s.folderId.toString())
-            .addQueryParameter("directory_path", directory)
-            .addQueryParameter("conflict", "rename")
+            .addQueryParameter("directory_id", target.directoryId.toString())
+            .apply { target.directoryPath?.let { addQueryParameter("directory_path", it) } }
+            .addQueryParameter("conflict", target.conflict)
             .apply { dates(request.capturedAt).forEach { (k, v) -> addQueryParameter(k, v) } }
             .build()
         val body = bytes.toRequestBody(OCTET_STREAM)
@@ -182,16 +213,16 @@ class KDriveBackend(
         account: CloudAccountId,
         s: KDriveScope,
         request: CloudUploadRequest,
-        directory: String,
+        target: UploadTarget,
         input: InputStream,
     ): KFile {
         val total = request.fileSize
         val chunks = ((total + chunkSize - 1) / chunkSize).toInt()
         val startBody = buildString {
             append('{')
-            append("\"conflict\":\"rename\",")
-            append("\"directory_id\":${s.folderId},")
-            append("\"directory_path\":${jsonString(directory)},")
+            append("\"conflict\":${jsonString(target.conflict)},")
+            append("\"directory_id\":${target.directoryId},")
+            target.directoryPath?.let { append("\"directory_path\":${jsonString(it)},") }
             append("\"file_name\":${jsonString(request.name)},")
             dates(request.capturedAt).forEach { (k, v) -> append("\"$k\":$v,") }
             append("\"total_chunks\":$chunks,")

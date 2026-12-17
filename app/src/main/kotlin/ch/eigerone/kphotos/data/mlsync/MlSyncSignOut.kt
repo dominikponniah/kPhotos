@@ -29,7 +29,7 @@ import androidx.work.await
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ch.eigerone.kphotos.data.face.FaceModelAssets
 import ch.eigerone.kphotos.data.face.FaceReattachSnapshot
-import ch.eigerone.kphotos.data.sdk.SdkDriveClientProvider
+import ch.eigerone.kphotos.data.cloud.kdrive.KDriveSettings
 import ch.eigerone.kphotos.worker.LabelSyncWorker
 import ch.eigerone.kphotos.worker.MlSyncWorker
 import kotlinx.coroutines.CancellationException
@@ -59,8 +59,11 @@ import javax.inject.Singleton
 @Singleton
 class MlSyncSignOut @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val clientProvider: SdkDriveClientProvider,
+    private val settings: KDriveSettings,
 ) {
+    /** Accounts whose sign-out has begun here; one is only still "signing out" while no such account is signed in. */
+    private val closed = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
     /** The ML sync runs executing in this process, at most one. */
     private val runs = MutableStateFlow<Set<Job>>(emptySet())
 
@@ -76,7 +79,8 @@ class MlSyncSignOut @Inject constructor(
     }
 
     /** Whether [userId] is signing out, or has signed out and not signed in again. */
-    suspend fun isSigningOut(userId: UserId): Boolean = clientProvider.isClosed(userId)
+    suspend fun isSigningOut(userId: UserId): Boolean =
+        userId.id in closed && settings.config.value?.account?.value != userId.id
 
     /**
      * Stops ML sync for [userId]'s sign-out: closes the account's Drive client to new calls, cancels the job,
@@ -84,7 +88,7 @@ class MlSyncSignOut @Inject constructor(
      * left running.
      */
     suspend fun stopFor(userId: UserId): Boolean {
-        clientProvider.close(userId)
+        closed += userId.id
         // Cancelled in WorkManager first, so the job is not started again once its run ends.
         try {
             withTimeoutOrNull(CANCEL_TIMEOUT_MS) {

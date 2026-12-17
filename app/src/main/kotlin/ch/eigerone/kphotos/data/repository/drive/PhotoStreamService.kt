@@ -71,7 +71,6 @@ import ch.eigerone.kphotos.data.db.entity.keepingGpsCheckOf
 import ch.eigerone.kphotos.data.db.entity.toCloudPhotos
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.sdk.toListedPhotoFacts
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.entity.DriveNotFoundException
 import ch.eigerone.kphotos.util.FreshQueryGate
@@ -279,9 +278,7 @@ internal fun isConnectionFailure(e: Throwable): Boolean =
     generateSequence(e) { it.cause?.takeIf { cause -> cause !== it } }.take(6).any { cause ->
         ch.eigerone.kphotos.util.isTransientApiError(cause) ||
             ch.eigerone.kphotos.util.isOfflineError(cause) ||
-            cause is java.io.IOException ||
-            cause is me.proton.drive.sdk.SdkHttpClientException.Connection ||
-            cause is me.proton.drive.sdk.SdkHttpClientException.Timeout
+            cause is java.io.IOException
     }
 
 /** What an incremental refresh does once its pass failed, decided by [eventFeedFailureAction]. */
@@ -572,9 +569,6 @@ class PhotoStreamService @Inject constructor(
     private val thumbnailHelpers: ThumbnailHelpers,
     private val recentUploadsTracker: RecentUploadsTracker,
     private val thumbnailDecryptScheduler: ThumbnailDecryptScheduler,
-    private val sdkRouting: ch.eigerone.kphotos.data.sdk.SdkRouting,
-    private val sdkEventOps: ch.eigerone.kphotos.data.sdk.SdkEventOps,
-    private val sdkListingOps: ch.eigerone.kphotos.data.sdk.SdkListingOps,
     @ApplicationContext private val context: Context,
     @ch.eigerone.kphotos.di.AppScope appScope: CoroutineScope,
     db: AppDatabase,
@@ -844,29 +838,6 @@ class PhotoStreamService @Inject constructor(
             }
         }
 
-    /**
-     * The whole timeline through the Drive SDK ([ch.eigerone.kphotos.data.sdk.SdkRoute.TIMELINE]), as the stubs the
-     * app's own walk collects. The ids, their order and the capture times come from the SDK. The name hash,
-     * content hash and tags, which the SDK's timeline does not carry, come from each photo's link through the
-     * app's own batch read, and a link that names another capture time fails the call. RelatedPhotos stays
-     * empty, as nothing reads it. The app's own page after the SDK's last photo must come back empty, so an
-     * SDK walk that stopped short fails instead of passing for the whole library. Any failure or gap fails
-     * the call, and the app's own walk lists the timeline instead.
-     */
-    internal suspend fun timelineViaSdk(userId: UserId, volumeId: String): List<PhotoLinkDto> {
-        val listed = sdkListingOps.timeline(userId, volumeId)
-        val facts = HashMap<String, ch.eigerone.kphotos.data.sdk.ListedPhotoFacts>(listed.size)
-        for (chunk in listed.chunked(REFRESH_BATCH)) {
-            linkDetailHelpers.batchFetchLinkDetails(userId, volumeId, chunk.map { it.linkId })
-                .forEach { (linkId, detail) -> facts[linkId] = detail.toListedPhotoFacts() }
-        }
-        val manager = apiProvider.get<DriveApiService>(userId)
-        val after = fetchPhotoPageWithRetry(manager, volumeId, listed.lastOrNull()?.linkId)
-        if (after.links.isNotEmpty()) {
-            throw ch.eigerone.kphotos.data.sdk.SdkListingException("the SDK timeline ended before the app's own listing")
-        }
-        return ch.eigerone.kphotos.data.sdk.timelineStubsOf(listed, facts)
-    }
 
     private suspend fun doRefreshCloudPhotos(userId: UserId, force: Boolean = false) {
         // Default to "incomplete" until the loop below proves the listing finished cleanly;
@@ -966,26 +937,7 @@ class PhotoStreamService @Inject constructor(
             // A walk that starts fresh may list the whole timeline through the Drive SDK instead. Null means
             // the app's own walk below runs, which is all that happens while the route is off.
             val listingStarted = System.nanoTime()
-            val sdkTimeline: List<PhotoLinkDto>? = sdkRouting.run(
-                ch.eigerone.kphotos.data.sdk.SdkRoute.TIMELINE,
-                viaSdk = { timelineViaSdk(userId, activeVolumeId) },
-                on = startedFresh,
-            ) { null }
-            if (sdkTimeline != null) {
-                try {
-                    streamLinks.addAll(sdkTimeline)
-                    // Unguarded like the per-page removal below: a failed write must leave the pass incomplete.
-                    sdkTimeline.map { it.linkId }.forEachSqlChunk {
-                        listingSweepSnapshotDao.deleteListed(userId.id, activeVolumeId, it)
-                    }
-                    paginationComplete = true
-                    ch.eigerone.kphotos.util.SyncDiagnostics.log("listing done through the SDK: ${streamLinks.size} links")
-                } catch (e: Exception) {
-                    if (e is kotlinx.coroutines.CancellationException) throw e
-                    ch.eigerone.kphotos.util.SyncDiagnostics.log("listing PAUSED (${listingErrorDetail(e)}) at ${streamLinks.size} links")
-                    Log.w(TAG, "refreshCloudPhotos: SDK listing not applied (${e.javaClass.simpleName}: ${e.message})")
-                }
-            } else try {
+            try {
                 var lastLinkId: String? = resumeCursor
                 // Raised only where the server answered with an empty page. A null lastLinkId is how
                 // the loop exits, but it is also how the stall exit bails out, so the two would be
@@ -1085,7 +1037,7 @@ class PhotoStreamService @Inject constructor(
                 Log.w(TAG, "refreshCloudPhotos: stream paused at saved cursor (${e.javaClass.simpleName}: ${e.message})")
             }
             Log.d(TAG, "refreshCloudPhotos: listing ${streamLinks.size} links through " +
-                "${if (sdkTimeline != null) "the SDK" else "the app"} in ${(System.nanoTime() - listingStarted) / 1_000_000} ms")
+                "the app in ${(System.nanoTime() - listingStarted) / 1_000_000} ms")
             listedLinks = streamLinks.size
 
             // The one sweep site. It runs the moment pagination ends, rather than after the much
@@ -1899,10 +1851,7 @@ class PhotoStreamService @Inject constructor(
      */
     private suspend fun armEventAnchor(userId: UserId, volumeId: String, anchorKey: Preferences.Key<String>) {
         try {
-            val latestAnchor = sdkRouting.run(
-                ch.eigerone.kphotos.data.sdk.SdkRoute.EVENTS,
-                viaSdk = { sdkEventOps.latestCursor(userId, volumeId) },
-            ) {
+            val latestAnchor = run {
                 val manager = apiProvider.get<DriveApiService>(userId)
                 semaphore.withPermit {
                     manager.invoke { getLatestEventAnchor(volumeId) }.valueOrThrow
@@ -2030,10 +1979,7 @@ class PhotoStreamService @Inject constructor(
             val thumbnailCacheDir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
             val manager = apiProvider.get<DriveApiService>(userId)
 
-            val batch = sdkRouting.run(
-                ch.eigerone.kphotos.data.sdk.SdkRoute.EVENTS,
-                viaSdk = { sdkEventOps.changesSince(userId, volumeId, storedAnchor) },
-            ) {
+            val batch = run {
                 var anchor: String = storedAnchor
                 var hasMore = true
                 val upserts = mutableListOf<String>()
@@ -2053,7 +1999,7 @@ class PhotoStreamService @Inject constructor(
                     anchor = eventsResp.eventId
                     hasMore = eventsResp.more != 0
                 }
-                ch.eigerone.kphotos.data.sdk.EventBatch(upserts, deletes, anchor)
+                EventBatch(upserts, deletes, anchor)
             }
             if (batch.continuityLost) {
                 // The server could not hand over the changes since the stored anchor: the same reset an
@@ -2280,3 +2226,11 @@ private const val FAVORITE_SYNC_MIN_GAP_MS = 20_000L
 
 /** A favourite listing longer than this many pages is left to the full listing. */
 private const val FAVORITE_SYNC_MAX_PAGES = 50
+
+/** The changes the event feed reported since the stored cursor, and the cursor to store once they are applied. */
+internal data class EventBatch(
+    val upserts: List<String>,
+    val deletes: List<String>,
+    val cursor: String,
+    val continuityLost: Boolean = false,
+)

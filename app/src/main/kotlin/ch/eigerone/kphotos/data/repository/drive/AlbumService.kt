@@ -44,6 +44,7 @@ import kotlinx.coroutines.withContext
 import me.proton.core.crypto.common.context.CryptoContext
 import me.proton.core.domain.entity.UserId
 import me.proton.core.network.data.ApiProvider
+import ch.eigerone.kphotos.data.api.dto.AlbumDto
 import ch.eigerone.kphotos.data.api.DriveApiService
 import ch.eigerone.kphotos.data.api.dto.AddAlbumMultipleEntry
 import ch.eigerone.kphotos.data.api.dto.AddAlbumMultipleRequest
@@ -66,13 +67,6 @@ import ch.eigerone.kphotos.data.preferences.settingsDataStore
 import ch.eigerone.kphotos.data.repository.VideoDurationBackfillScheduler
 import ch.eigerone.kphotos.domain.entity.Album
 import ch.eigerone.kphotos.domain.entity.AlbumChild
-import ch.eigerone.kphotos.data.sdk.ListedAlbum
-import ch.eigerone.kphotos.data.sdk.SdkAlbumOps
-import ch.eigerone.kphotos.data.sdk.SdkListingOps
-import ch.eigerone.kphotos.data.sdk.SdkRoute
-import ch.eigerone.kphotos.data.sdk.SdkRouting
-import ch.eigerone.kphotos.data.sdk.toAlbumChild
-import ch.eigerone.kphotos.data.sdk.toListedAlbum
 import ch.eigerone.kphotos.domain.entity.AlbumDeleteWouldLosePhotos
 import ch.eigerone.kphotos.domain.entity.AlbumNotFoundException
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
@@ -257,9 +251,6 @@ class AlbumService @Inject constructor(
     private val sharedAlbumKeyStore: SharedAlbumKeyStore,
     private val albumCacheCleanup: AlbumCacheCleanup,
     private val goneHiddenAlbums: ch.eigerone.kphotos.data.hidden.GoneHiddenAlbums,
-    private val sdkRouting: SdkRouting,
-    private val sdkAlbumOps: SdkAlbumOps,
-    private val sdkListingOps: SdkListingOps,
     @ApplicationContext private val context: Context,
 ) {
     private val semaphore get() = shareService.networkSemaphore
@@ -485,10 +476,7 @@ class AlbumService @Inject constructor(
         val thumbnailCacheDir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
         val listingStarted = System.nanoTime()
         var listedThroughSdk = false
-        val albumStubs: List<ListedAlbum> = sdkRouting.run(
-            SdkRoute.ALBUM_LIST,
-            viaSdk = { sdkListingOps.albums(userId, volumeId).also { listedThroughSdk = true } },
-        ) { albumListOwnPath(userId, volumeId) }
+        val albumStubs: List<ListedAlbum> = run { albumListOwnPath(userId, volumeId) }
         Log.d(TAG, "loadAlbums: listing ${albumStubs.size} albums through " +
             "${if (listedThroughSdk) "the SDK" else "the app"} in ${(System.nanoTime() - listingStarted) / 1_000_000} ms")
 
@@ -923,7 +911,7 @@ class AlbumService @Inject constructor(
     }
 
     suspend fun createDriveAlbum(userId: UserId, name: String): Album = withContext(Dispatchers.IO) {
-        val newLinkId = sdkRouting.run(SdkRoute.ALBUMS, viaSdk = { sdkAlbumOps.createAlbum(userId, name) }) {
+        val newLinkId = run {
             createDriveAlbumOwnPath(userId, name)
         }
         Log.d(TAG, "createDriveAlbum: created album linkId=$newLinkId name=$name")
@@ -1119,12 +1107,7 @@ class AlbumService @Inject constructor(
     internal suspend fun listAlbumChildren(userId: UserId, volumeId: String, albumLinkId: String): ListedAlbumChildren {
         val started = System.nanoTime()
         var throughSdk = false
-        val children = sdkRouting.run(
-            SdkRoute.ALBUM_PHOTOS,
-            viaSdk = {
-                sdkListingOps.albumPhotos(userId, volumeId, albumLinkId).map { it.toAlbumChild() }.also { throughSdk = true }
-            },
-        ) { albumChildrenOwnPath(userId, volumeId, albumLinkId) }
+        val children = run { albumChildrenOwnPath(userId, volumeId, albumLinkId) }
         Log.d(TAG, "album $albumLinkId: listing ${children.size} photos through " +
             "${if (throughSdk) "the SDK" else "the app"} in ${(System.nanoTime() - started) / 1_000_000} ms")
         return ListedAlbumChildren(children, throughSdk)
@@ -1565,20 +1548,7 @@ class AlbumService @Inject constructor(
         // Photos the SDK already added before it failed; the app's own request takes the rest.
         val doneBySdk = LinkedHashSet<String>()
         val alreadyBySdk = LinkedHashSet<String>()
-        val result = sdkRouting.run(
-            SdkRoute.ALBUMS,
-            viaSdk = {
-                val volumeId = shareService.getVolumeId(userId)
-                val refused = sdkAlbumOps.addPhotos(
-                    userId, volumeId, albumLinkId, photoLinkIds, onAlready = { alreadyBySdk += it },
-                ) { doneBySdk += it }
-                DrivePhotoRepository.AddPhotosToAlbumResult(
-                    photoLinkIds.filter { it !in refused },
-                    photoLinkIds.filter { it in refused },
-                    alreadyBySdk.toList(),
-                )
-            },
-        ) {
+        val result = run {
             val rest = photoLinkIds.filterNot { it in doneBySdk }
             if (rest.isEmpty()) {
                 DrivePhotoRepository.AddPhotosToAlbumResult(doneBySdk.toList(), emptyList(), alreadyBySdk.toList())
@@ -1890,10 +1860,7 @@ class AlbumService @Inject constructor(
             // DELETE /drive/photos/volumes/{volumeId}/albums/{albumLinkId}?DeleteAlbumPhotos=0
             // Photos inside the album are NOT deleted; only the album container is removed.
             // False when the album holds photos that exist nowhere else and deletePhotosToo is off.
-            val deleted = sdkRouting.run(
-                SdkRoute.ALBUMS,
-                viaSdk = { sdkAlbumOps.deleteAlbum(userId, volumeId, albumLinkId, deletePhotosToo) },
-            ) {
+            val deleted = run {
                 try {
                     semaphore.withPermit {
                         manager.invoke {
@@ -1977,17 +1944,7 @@ class AlbumService @Inject constructor(
         if (photoLinkIds.isEmpty()) return@withContext emptyList()
         // Photos the SDK already took out before it failed; the app's own request takes the rest.
         val doneBySdk = LinkedHashSet<String>()
-        val removed = sdkRouting.run(
-            SdkRoute.ALBUMS,
-            viaSdk = {
-                val volumeId = albumVolumeId ?: shareService.getVolumeId(userId)
-                val refused = sdkAlbumOps.removePhotos(userId, volumeId, albumLinkId, photoLinkIds) { doneBySdk += it }
-                if (refused.isNotEmpty()) {
-                    ch.eigerone.kphotos.util.SyncDiagnostics.log("album-remove: server refused ${refused.size} photo(s)")
-                }
-                doneBySdk.toList()
-            },
-        ) {
+        val removed = run {
             val rest = photoLinkIds.filterNot { it in doneBySdk }
             doneBySdk.toList() + if (rest.isEmpty()) emptyList() else removePhotosFromAlbumOwnPath(userId, albumLinkId, rest, albumVolumeId)
         }
@@ -2076,10 +2033,7 @@ class AlbumService @Inject constructor(
     suspend fun renameAlbum(userId: UserId, albumLinkId: String, newName: String): Unit = withContext(Dispatchers.IO) {
         val trimmed = newName.trim()
         require(trimmed.isNotEmpty()) { "renameAlbum: name must be non-empty" }
-        sdkRouting.run(
-            SdkRoute.ALBUMS,
-            viaSdk = { sdkAlbumOps.updateAlbum(userId, shareService.getVolumeId(userId), albumLinkId, name = trimmed) },
-        ) {
+        run {
             renameAlbumOwnPath(userId, albumLinkId, trimmed)
         }
         Log.d(TAG, "renameAlbum: renamed $albumLinkId to '$trimmed'")
@@ -2169,10 +2123,7 @@ class AlbumService @Inject constructor(
     suspend fun setAlbumCover(userId: UserId, albumLinkId: String, coverPhotoLinkId: String): Unit =
         withContext(Dispatchers.IO) {
             val volumeId = shareService.getVolumeId(userId)
-            sdkRouting.run(
-                SdkRoute.ALBUMS,
-                viaSdk = { sdkAlbumOps.updateAlbum(userId, volumeId, albumLinkId, coverLinkId = coverPhotoLinkId) },
-            ) {
+            run {
                 val manager = apiProvider.get<DriveApiService>(userId)
                 semaphore.withPermit {
                     manager.invoke {
@@ -2183,3 +2134,20 @@ class AlbumService @Inject constructor(
             Log.d(TAG, "setAlbumCover: set $coverPhotoLinkId as cover for $albumLinkId")
         }
 }
+
+/** One of this user's own albums, carrying exactly the fields of the album list the app reads. */
+internal data class ListedAlbum(
+    val linkId: String,
+    val photoCount: Int,
+    val coverLinkId: String?,
+    /** Epoch seconds, as the album list sends it. */
+    val lastActivityTime: Long?,
+)
+
+/** An entry of the app's own album list, cut to the fields it reads. */
+internal fun AlbumDto.toListedAlbum(): ListedAlbum = ListedAlbum(
+    linkId = linkId,
+    photoCount = photoCount,
+    coverLinkId = coverLinkId,
+    lastActivityTime = lastActivityTime,
+)

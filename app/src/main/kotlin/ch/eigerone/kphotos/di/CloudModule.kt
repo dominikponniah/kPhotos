@@ -26,19 +26,19 @@ import dagger.hilt.components.SingletonComponent
 import ch.eigerone.kphotos.data.cloud.CloudAccountSource
 import ch.eigerone.kphotos.data.cloud.CloudBackend
 import ch.eigerone.kphotos.data.cloud.ProtonCloudAccountSource
-import ch.eigerone.kphotos.data.cloud.ProtonCloudBackend
+import ch.eigerone.kphotos.data.cloud.kdrive.KDriveBackend
 import javax.inject.Singleton
 
 /**
- * Binds the one [CloudBackend] the app runs against. Today that is Proton, so behaviour is unchanged. The
- * kDrive implementation replaces these two bindings (or sits behind a switch) in a later phase.
+ * Binds the one [CloudBackend] the app runs against. That is kDrive. The account source still reads the
+ * Proton account list until the Proton accounts are removed.
  */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class CloudModule {
     @Binds
     @Singleton
-    abstract fun bindCloudBackend(impl: ProtonCloudBackend): CloudBackend
+    abstract fun bindCloudBackend(impl: KDriveBackend): CloudBackend
 
     @Binds
     @Singleton

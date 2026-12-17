@@ -364,3 +364,11 @@ Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand,
 - **Noch im Build (bewusst):**
   - Proton Drive SDK (`me.proton.drive`, 20 Dateien in `main`, 15 Testdateien): seit `SdkGate.isCapable = false` ohne Wirkung, aber die Aufrufe `sdkRouting.run(...)` stehen noch in `AlbumService`, `PhotoStreamService`, `PhotoUploadService`, `ThumbnailDecryptScheduler`, `MlDriveStore`, `UploadPendingUseCase`. Entfernen spart vermutlich viele MB nativer Bibliotheken. Nächster Schritt.
   - Proton Core (388 Importe in 157 Dateien): Konto, Netzwerk, Krypto, Datenbank-Schlüssel. Danach, in kleinen Schritten.
+
+## 26. Proton-Drive-SDK entfernt, App-Daten-Sync auf kDrive
+
+- Die Abhängigkeit `me.proton.drive:sdk` ist aus Build, Versionskatalog, `verification-metadata.xml`, Manifest und ProGuard entfernt. Alle `data/sdk/*`-Klassen (bis auf `SdkGate`), `ProtonCloudBackend`, die SDK-Einstellungen und der SDK-Hinweisdialog sind gelöscht.
+- `MlDriveStore` ist auf kDrive neu geschrieben (gleiche Schnittstelle, damit Gesichter, Suchindex, Labels, Versteckt, Einstellungen und Album-Reihenfolge unverändert darauf aufsetzen). Ablage: `.kphotos/<Bereich>` im Bibliotheksordner, Dateien per `conflict=version`.
+- `SdkGate.isCapable` ist jetzt `true`, weil kein natives SDK mehr nötig ist; die Sicherung erscheint in den Einstellungen.
+- Die alten Proton-eigenen Pfade (`AlbumService` & Co.) bleiben vorerst als totes Gerüst bestehen und gehen mit Proton Core weg.
+- Verifiziert: Build und Unit-Tests (66, ohne Robolectric/Proton-Core-Tests). Nicht verifiziert: der neue App-Daten-Sync gegen echtes kDrive und auf dem Gerät.

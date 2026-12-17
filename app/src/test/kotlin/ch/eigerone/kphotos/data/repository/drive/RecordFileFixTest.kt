@@ -74,8 +74,6 @@ class RecordFileFixTest {
         albumCryptoChain = mockk(relaxed = true),
         sharedAlbumKeyStore = mockk(relaxed = true),
         photoListingDao = listing,
-        sdkRouting = mockk(relaxed = true),
-        sdkPhotoDownloadOps = mockk(relaxed = true),
         photoLocationDao = locations,
         photoLocationResolver = resolver,
         context = context,

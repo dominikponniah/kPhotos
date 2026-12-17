@@ -50,11 +50,6 @@ import ch.eigerone.kphotos.data.localcrypto.CacheFiles
 import ch.eigerone.kphotos.data.ml.VideoPreviewStore
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.sdk.SdkListingException
-import ch.eigerone.kphotos.data.sdk.SdkThumbnailMissingException
-import ch.eigerone.kphotos.data.sdk.SdkListingOps
-import ch.eigerone.kphotos.data.sdk.SdkRoute
-import ch.eigerone.kphotos.data.sdk.SdkRouting
 import ch.eigerone.kphotos.util.DeviceHealthPolicy
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
@@ -62,7 +57,6 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import javax.inject.Singleton
-import me.proton.drive.sdk.entity.ThumbnailType
 
 private const val TAG = "ThumbDecryptSched"
 
@@ -124,8 +118,6 @@ class ThumbnailDecryptScheduler @Inject constructor(
     private val thumbnailUrlStore: ThumbnailUrlStore,
     @ApplicationContext private val context: Context,
     private val deviceHealth: DeviceHealthPolicy,
-    private val sdkRouting: SdkRouting,
-    private val sdkListingOps: SdkListingOps,
     private val videoPreviews: VideoPreviewStore,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -796,14 +788,7 @@ class ThumbnailDecryptScheduler @Inject constructor(
         val encNodeKey = photo.encNodeKey ?: return
         val encNodePass = photo.encNodePassphrase ?: return
         val parentLinkId = photo.parentLinkId ?: return
-        val sdkAnswers = sdkRouting.isOn(SdkRoute.THUMBNAILS) &&
-            photo.volumeId == shareService.volumeId() &&
-            !albumPhotoMembershipDao.isInAnyAlbum(linkId)
-        val fileUrl = sdkRouting.run(
-            SdkRoute.THUMBNAILS,
-            viaSdk = { thumbnailViaSdk(userId, photo.volumeId, linkId, ThumbnailType.THUMBNAIL, "thumb_${safeFileId(linkId)}.jpg") },
-            on = sdkAnswers,
-        ) { null } ?: decryptThumbnailToFile(
+        val fileUrl = decryptThumbnailToFile(
             userId = userId,
             linkId = linkId,
             volumeId = photo.volumeId,
@@ -957,16 +942,6 @@ class ThumbnailDecryptScheduler @Inject constructor(
         // With [SdkRoute.THUMBNAILS] on, a photo on this user's own photos volume takes the SDK's HD (Type 2)
         // thumbnail into the same file. A photo whose details list no HD thumbnail is answered as such; any
         // other SDK failure takes the path below.
-        if (volumeId == shareService.volumeId() && sdkRouting.isOn(SdkRoute.THUMBNAILS)) {
-            sdkRouting.run(
-                SdkRoute.THUMBNAILS,
-                viaSdk = {
-                    sdkThumbnailOrNone(HD_THUMBNAIL_TYPE, fetch = {
-                        thumbnailViaSdk(userId, volumeId, linkId, ThumbnailType.PREVIEW, "thumb_hd_${safeFileId(linkId)}.jpg")
-                    }) { listedThumbnails(linkDetailHelpers.batchFetchLinkDetails(userId, volumeId, listOf(linkId))[linkId]) }
-                },
-            ) { null }?.let { return@withPermit it.fileUrl }
-        }
         val cacheDir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
         val hdInfo = runCatching { fetchFreshThumbnailInfo(userId, linkId, volumeId, preferType = HD_THUMBNAIL_TYPE) }
             .getOrNull() ?: return@withPermit null
@@ -989,22 +964,6 @@ class ThumbnailDecryptScheduler @Inject constructor(
             cacheDir = cacheDir,
             fileName = "thumb_hd_${safeFileId(linkId)}.jpg",
         )
-    }
-
-    /**
-     * The decrypted [type] thumbnail of [linkId] through the Drive SDK, written to [fileName] in the thumbnail
-     * cache through a work temp, as a file:// url. A file already there answers without asking the SDK, as
-     * it does on the app's own path.
-     */
-    private suspend fun thumbnailViaSdk(
-        userId: UserId,
-        volumeId: String,
-        linkId: String,
-        type: ThumbnailType,
-        fileName: String,
-    ): String {
-        val cacheDir = File(context.cacheDir, "thumbnails").also { it.mkdirs() }
-        return cachedThumbnailFile(cacheDir, fileName, linkId) { sdkListingOps.thumbnail(userId, volumeId, linkId, type) }
     }
 
     /**
@@ -1175,27 +1134,6 @@ internal fun videoPreviewThumbnailUrl(
     return "file://${target.absolutePath}"
 }
 
-/** What the SDK answered for a thumbnail: the file:// url of the file it wrote, or null when Drive holds none. */
-class SdkThumbnailAnswer(val fileUrl: String?)
-
-/**
- * The SDK's thumbnail of type [type] through [fetch]. When the SDK gives none and the photo's details
- * ([listed]) list no thumbnail of that type, that is the answer, not a failure; when they list one, or
- * cannot be read, the SDK's failure stands, so the app's own path answers instead.
- */
-internal suspend fun sdkThumbnailOrNone(
-    type: Int,
-    fetch: suspend () -> String,
-    listed: suspend () -> List<ThumbnailEntryDto>?,
-): SdkThumbnailAnswer =
-    try {
-        SdkThumbnailAnswer(fetch())
-    } catch (missing: SdkThumbnailMissingException) {
-        val thumbnails = runCatching { listed() }.getOrNull()
-        if (thumbnails == null || thumbnails.any { it.type == type }) throw missing
-        SdkThumbnailAnswer(null)
-    }
-
 /**
  * The file:// url of [fileName] in [cacheDir], fetching its bytes with [fetch] only when the file is missing
  * or empty. The bytes are written encrypted through a `thumb_dec_` work temp, which the temp sweep covers, so a
@@ -1209,7 +1147,7 @@ internal suspend fun cachedThumbnailFile(cacheDir: File, fileName: String, linkI
         ch.eigerone.kphotos.data.localcrypto.CacheFiles.write(target, bytes, tempPrefix = "thumb_dec_${safeFileId(linkId)}_")
     } catch (e: java.io.IOException) {
         // Another writer of the same thumbnail may have published it first.
-        if (!(target.exists() && target.length() > 0)) throw SdkListingException("the thumbnail could not be written")
+        if (!(target.exists() && target.length() > 0)) throw e
     }
     return "file://${target.absolutePath}"
 }

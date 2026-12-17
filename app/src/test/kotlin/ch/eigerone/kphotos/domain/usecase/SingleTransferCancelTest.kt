@@ -365,8 +365,6 @@ class SingleTransferCancelTest {
             albumCryptoChain = mockk(relaxed = true),
             sharedAlbumKeyStore = mockk(relaxed = true),
             photoListingDao = mockk(relaxed = true),
-            sdkRouting = mockk(relaxed = true),
-            sdkPhotoDownloadOps = mockk(relaxed = true),
             photoLocationDao = mockk(relaxed = true),
             photoLocationResolver = mockk(relaxed = true),
             context = context,
