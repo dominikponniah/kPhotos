@@ -142,6 +142,12 @@ class KDriveAlbumService @Inject constructor(
         return removed
     }
 
+    /** The ids of the albums that exist, from this device's copy. */
+    suspend fun liveAlbumIds(userId: String): Set<String> = lock.withLock {
+        val cfg = config(userId) ?: return@withLock emptySet()
+        loadLocal(cfg).live().mapTo(HashSet()) { it.id }
+    }
+
     /** photo → the albums holding it. */
     suspend fun albumsByPhoto(userId: String): Map<String, Set<String>> = lock.withLock {
         val cfg = config(userId) ?: return@withLock emptyMap()
@@ -204,7 +210,8 @@ class KDriveAlbumService @Inject constructor(
 
     private fun localFile(cfg: KDriveConfig) = File(context.filesDir, "kdrive_albums_${cfg.driveId}.json")
 
-    private fun deviceId(): String {
+    /** This device's name in every file it writes to ".kphotos". */
+    fun deviceId(): String {
         val file = File(context.filesDir, "kdrive_device_id")
         file.takeIf { it.exists() }?.readText()?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
         return UUID.randomUUID().toString().also { file.writeText(it) }

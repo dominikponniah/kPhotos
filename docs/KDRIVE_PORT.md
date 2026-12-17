@@ -341,3 +341,10 @@ Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand,
 ## 22. Rückmeldung vom Gerät
 
 - Der Upload großer Dateien (Chunk-Upload, über 8 MB) funktioniert laut Test des Nutzers auf dem Gerät. Das war bisher nur gegen die Sandbox-Grenze (Proxy ohne Token für den Upload-Host) unklar. Nicht ausdrücklich geprüft: ob der kDrive-Hash solcher Dateien dem Hash der ganzen Datei entspricht, also ob die Duplikatsprüfung bei Videos greift.
+
+## 23. Album-Sortierung
+
+- Sortierwahl (Neueste/Älteste/Eigene) und die von Hand angeordnete Reihenfolge der Fotos eines Albums laufen über `.kphotos/order.<geräte-id>.json`. Format, Merge-Regel (je Album Modus und Reihenfolge einzeln, später Zeit gewinnt, bei Gleichstand die größere Geräte-ID) und Tabellen sind die schon vorhandene Album-Order-Synchronisation (`AlbumOrderCopyMerge`, `AlbumOrderRepository`); neu ist nur der kDrive-Transport (`KDriveAlbumOrderService`).
+- Läuft im Album-Sync nach der Timeline-Aktualisierung und beim Laden der Albenliste. Eine Änderung geht also beim nächsten Aktualisieren hinaus, nicht sofort.
+- Nicht synchronisiert: Sortierung von Geräteordnern (`folder:…`) und von nicht mehr vorhandenen Alben (sie fallen aus der eigenen Datei).
+- Ungetestet auf dem Gerät und gegen echtes kDrive; der Build läuft.

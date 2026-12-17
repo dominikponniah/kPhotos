@@ -54,6 +54,7 @@ class RoutingDrivePhotoRepository @Inject constructor(
     private val transfer: KDriveTransferService,
     private val albums: KDriveAlbumService,
     private val tagSync: KDriveTagService,
+    private val albumOrder: KDriveAlbumOrderService,
 ) : DrivePhotoRepository by proton {
 
     private fun UserId.isKDrive() = kdrive.configFor(id) != null
@@ -90,6 +91,7 @@ class RoutingDrivePhotoRepository @Inject constructor(
     private suspend fun syncAlbums(userId: UserId) {
         try {
             albums.sync(userId.id)
+            albumOrder.sync(userId.id)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
