@@ -372,3 +372,18 @@ Geprüft: Merge/Serialisierung per Unit-Test (5 Tests, Reihenfolge, Gleichstand,
 - `SdkGate.isCapable` ist jetzt `true`, weil kein natives SDK mehr nötig ist; die Sicherung erscheint in den Einstellungen.
 - Die alten Proton-eigenen Pfade (`AlbumService` & Co.) bleiben vorerst als totes Gerüst bestehen und gehen mit Proton Core weg.
 - Verifiziert: Build und Unit-Tests (66, ohne Robolectric/Proton-Core-Tests). Nicht verifiziert: der neue App-Daten-Sync gegen echtes kDrive und auf dem Gerät.
+
+## 27. Proton Core entfernen: Bestandsaufnahme und Plan (noch nichts gelöscht)
+
+Messung (Stand 4463d51):
+- 152 Quelldateien importieren `me.proton`; in 116 davon nur `UserId`. 36 Dateien (rund 29 000 Zeilen) nutzen echte Proton-APIs: `data/repository/drive/*` (ca. 16 000 Zeilen), `DriveCryptoHelper`, `DriveApiService`, `CryptoService(Client)`, `AppDatabase`/`DatabaseModule`, `CoreModule`/`NetworkModule`/`StubModule`, `MainHostActivity`, `AppAccounts`.
+- `RoutingDrivePhotoRepository` delegiert noch `by proton` für rund 45 Methoden. Davon sind etwa 20 reine Room-Lesezugriffe, die auch kDrive braucht (`observeCloudPhotos`, `observePhotosByLinkIds`, `cloudPhotosByLinkIds`, Backfills, Thumbnail-Cache). Etwa 25 sind Proton-spezifisch (Teilen, Einladungen, Share-Links, geteilte Alben).
+- `AppDatabase` enthält Proton-Core-Datenbanken (Account, User, Key, Auth, Telemetrie usw.). Sie zu entfernen heisst: neue Room-Version mit Migration und aktualisiertem `app/schemas`, ohne Fotodaten zu löschen.
+
+Reihenfolge:
+1. Room-Lesezugriffe aus `DrivePhotoRepositoryImpl` in ein eigenes `LocalCloudRepository` ziehen; `Routing…` delegiert daran statt an Proton.
+2. Proton-spezifische Methoden (Teilen, Einladungen, Share-Links) explizit als "nicht unterstützt" führen und die zugehörigen Bildschirme ausblenden.
+3. `data/repository/drive/*`, `DriveCryptoHelper`, `DriveApiService`, Crypto und Proton-Module löschen.
+4. Eigene `UserId` einführen (Wert-Klasse mit `id`) und die Imports in 128 Dateien mechanisch tauschen.
+5. Proton-Datenbanken aus `AppDatabase` entfernen (Migration, Schema, Test), danach die `libs.proton.*`-Abhängigkeiten aus Build und Verifikation.
+Jeder Schritt wird einzeln gebaut, getestet und gepusht.
