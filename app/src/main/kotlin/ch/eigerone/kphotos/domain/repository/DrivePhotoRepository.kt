@@ -286,6 +286,9 @@ interface DrivePhotoRepository {
      *
      * Returns the new linkId.
      */
+    /** Renames the cloud photo in place: its id, albums and bytes stay. Throws when the rename did not happen. */
+    suspend fun renameCloudPhoto(userId: UserId, photo: CloudPhoto, newName: String)
+
     suspend fun copyCloudPhotoAs(
         userId: UserId,
         photo: CloudPhoto,

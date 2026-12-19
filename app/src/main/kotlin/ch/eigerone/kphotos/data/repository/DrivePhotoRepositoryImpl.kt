@@ -344,6 +344,9 @@ class DrivePhotoRepositoryImpl @Inject constructor(
     override suspend fun retryPendingOrphanDeletes(userId: UserId) =
         uploadService.retryPendingOrphanDeletes(userId)
 
+    override suspend fun renameCloudPhoto(userId: UserId, photo: CloudPhoto, newName: String) =
+        cloudTrashService.renameCloudPhoto(userId, photo, newName)
+
     override suspend fun copyCloudPhotoAs(
         userId: UserId,
         photo: CloudPhoto,

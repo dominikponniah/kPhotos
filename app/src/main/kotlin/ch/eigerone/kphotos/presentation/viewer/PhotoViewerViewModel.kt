@@ -323,7 +323,6 @@ class PhotoViewerViewModel @Inject constructor(
     private val invalidateStrippedLocations: InvalidateStrippedLocationsUseCase,
     private val undoController: UndoController,
     private val thumbnailUrlStore: ch.eigerone.kphotos.data.repository.drive.ThumbnailUrlStore,
-    private val cloudTrashService: ch.eigerone.kphotos.data.repository.drive.CloudTrashService,
     private val moveController: MoveToFolderController,
     private val labelRepo: PhotoLabelRepository,
     private val outgoingUris: ch.eigerone.kphotos.util.OutgoingPhotoUris,
@@ -343,7 +342,7 @@ class PhotoViewerViewModel @Inject constructor(
         // TTL prune of the fullres cache, but only while online so going offline keeps cached
         // photos viewable until connectivity returns.
         runCatching {
-            ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService.pruneStaleFullResCache(
+            ch.eigerone.kphotos.data.repository.FullResCache.pruneStaleFullResCache(
                 context = context,
                 networkAvailable = networkObserver.isOnline.value,
             )
@@ -2118,7 +2117,7 @@ class PhotoViewerViewModel @Inject constructor(
             // there is no new link to file anywhere. A failure propagates to renameItem, which turns
             // it into RenameState.Failed and shows it in the rename sheet. Falling back to the copy
             // path on failure would hand the user the duplicate this call exists to avoid.
-            cloudTrashService.renameCloudPhoto(userId, photo, newName)
+            cloudRepo.renameCloudPhoto(userId, photo, newName)
             return
         }
         val newLinkId = cloudRepo.copyCloudPhotoAs(userId, photo, newName)
@@ -2142,7 +2141,7 @@ class PhotoViewerViewModel @Inject constructor(
             is GalleryItem.CloudOnly -> {
                 // Both the CDN thumbnail URL and the on-disk full-res file are cached under
                 // their own Coil keys; wipe whichever the viewer rendered.
-                val file = ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService
+                val file = ch.eigerone.kphotos.data.repository.FullResCache
                     .fullResFile(context, item.cloud)
                 file?.let { runCatching { it.delete() } }
                 val thumbUrl = item.cloud.thumbnailUrl ?: thumbnailUrlStore.urls.value[item.cloud.linkId]
@@ -2690,7 +2689,7 @@ class PhotoViewerViewModel @Inject constructor(
             val wifiOnlyFullres = context.settingsDataStore.data
                 .map { it[SettingsKeys.FULLRES_WIFI_ONLY] }
                 .first() != false
-            val alreadyCached = ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService
+            val alreadyCached = ch.eigerone.kphotos.data.repository.FullResCache
                 .isFullResCached(context, photo)
             if (wifiOnlyFullres && !networkObserver.isUnmetered.value && !alreadyCached) {
                 _fullResBlockedByMetered.value = true

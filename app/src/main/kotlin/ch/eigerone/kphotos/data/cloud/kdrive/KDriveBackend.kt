@@ -509,6 +509,19 @@ class KDriveBackend(
         requireSuccess(reply.result, reply.error, "favorite")
     }
 
+    /** Renames a file in place; the id, the folder and the bytes stay. */
+    suspend fun rename(account: CloudAccountId, scope: CloudScope, nodeId: String, newName: String) {
+        val s = KDriveScope.parse(scope)
+        val url = api.baseUrl.newBuilder().addPathSegments("2/drive/${s.driveId}/files/${nodeSegment(nodeId)}/rename").build()
+        val body = kotlinx.serialization.json.buildJsonObject {
+            put("name", kotlinx.serialization.json.JsonPrimitive(newName))
+        }.toString().toRequestBody(JSON)
+        val reply = api.send(account, KDriveRetry.REFUSED_ONLY, { Request.Builder().url(url).post(body).build() }) {
+            kDriveJson.decodeFromString<KEnvelope<kotlinx.serialization.json.JsonElement>>(it.text())
+        }
+        requireSuccess(reply.result, reply.error, "rename")
+    }
+
     /** The photos and videos in the drive's trash (kDrive's trash list is drive-wide, not per folder). */
     suspend fun listTrash(account: CloudAccountId, scope: CloudScope): List<KDriveListedFile> {
         val s = KDriveScope.parse(scope)

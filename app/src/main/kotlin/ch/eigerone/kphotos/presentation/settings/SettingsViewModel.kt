@@ -218,7 +218,7 @@ class SettingsViewModel @Inject constructor(
     private val localMediaRepo: LocalMediaRepository,
     private val cloudRepo: DrivePhotoRepository,
     private val photoListingDao: PhotoListingDao,
-    private val cloudTrashService: ch.eigerone.kphotos.data.repository.drive.CloudTrashService,
+    private val trashEvents: ch.eigerone.kphotos.data.repository.CloudTrashEvents,
     private val offlineStore: OfflineStorageManager,
     private val hiddenStorage: ch.eigerone.kphotos.data.hidden.HiddenStorageManager,
     private val hiddenVaultJournal: HiddenVaultJournal,
@@ -1070,7 +1070,7 @@ class SettingsViewModel @Inject constructor(
     /** Moves the cached Drive trash count by every trash, restore or permanent delete as it finishes. */
     private fun observeCloudTrashChanges() {
         viewModelScope.launch {
-            cloudTrashService.trashCountChanges.collect { delta ->
+            trashEvents.changes.collect { delta ->
                 _uiState.update { it.copy(cloudTrashCount = shiftedTrashCount(it.cloudTrashCount, delta)) }
             }
         }
@@ -1091,7 +1091,7 @@ class SettingsViewModel @Inject constructor(
             val last = _uiState.value.lastCloudTrashFetchMs
             if (last > 0L && (now - last) < CLOUD_TRASH_TTL_MS) return@launch
             val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-            val result = runCatching { cloudTrashService.getCloudTrash(userId) }
+            val result = runCatching { cloudRepo.getCloudTrash(userId) }
             _uiState.update {
                 it.copy(
                     cloudTrashCount = result.getOrNull()?.size ?: it.cloudTrashCount,

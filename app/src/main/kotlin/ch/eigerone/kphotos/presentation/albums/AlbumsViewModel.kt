@@ -193,7 +193,7 @@ class AlbumsViewModel @Inject constructor(
     private val folderAlbumBackfill: ch.eigerone.kphotos.domain.usecase.FolderAlbumBackfill,
     private val albumOrder: ch.eigerone.kphotos.data.albumorder.AlbumOrderRepository,
     private val sharedBackup: ch.eigerone.kphotos.data.sharedbackup.SharedBackupScheduler,
-    private val cloudTrash: ch.eigerone.kphotos.data.repository.drive.CloudTrashService,
+    private val trashEvents: ch.eigerone.kphotos.data.repository.CloudTrashEvents,
     private val galleryDownloads: ch.eigerone.kphotos.presentation.common.GalleryDownloads,
 ) : ViewModel() {
 
@@ -255,7 +255,7 @@ class AlbumsViewModel @Inject constructor(
         observeExcludedFromGrid()
         // Share changes and trash moves both re-fetch, so badges and counts follow without a pull.
         viewModelScope.launch {
-            albumGridReloads(albumListEvents.changes, cloudTrash.trashCountChanges).collect { loadAlbums() }
+            albumGridReloads(albumListEvents.changes, trashEvents.changes).collect { loadAlbums() }
         }
         // A rename made inside an album patches that card's name, so the grid never shows the old one.
         viewModelScope.launch {

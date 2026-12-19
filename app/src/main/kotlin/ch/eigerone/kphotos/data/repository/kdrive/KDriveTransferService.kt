@@ -60,6 +60,7 @@ class KDriveTransferService @Inject constructor(
     private val timeline: KDriveTimelineService,
     private val dao: PhotoListingDao,
     private val tagSync: KDriveTagService,
+    private val trashEvents: ch.eigerone.kphotos.data.repository.CloudTrashEvents,
     @ApplicationContext private val context: Context,
 ) {
     private val downloadLocks = ConcurrentHashMap<String, Mutex>()
@@ -159,6 +160,7 @@ class KDriveTransferService @Inject constructor(
         val done = LinkedHashSet<String>()
         val refused = backend.trash(config.account, config.scope, linkIds) { done += it }
         forget(userId, done)
+        trashEvents.moved(done.size)
         return CloudTrashOutcome(trashedLinkIds = done, failedLinkIds = refused)
     }
 
@@ -166,6 +168,7 @@ class KDriveTransferService @Inject constructor(
         val config = configOf(userId)
         val done = LinkedHashSet<String>()
         val refused = backend.deleteForever(config.account, config.scope, linkIds) { done += it }
+        trashEvents.moved(-done.size)
         return CloudDeleteOutcome(deletedLinkIds = done, failedLinkIds = refused)
     }
 
@@ -183,6 +186,7 @@ class KDriveTransferService @Inject constructor(
                 failed += id
             }
         }
+        trashEvents.moved(-restored.size)
         val refreshFailed = try {
             timeline.refresh(userId)
             false
@@ -192,6 +196,15 @@ class KDriveTransferService @Inject constructor(
             true
         }
         return CloudRestoreOutcome(restoredLinkIds = restored, failedLinkIds = failed, galleryRefreshFailed = refreshFailed)
+    }
+
+    /** Renames the file in place on kDrive; the row follows only once kDrive took it. */
+    suspend fun rename(userId: String, photo: CloudPhoto, newName: String) {
+        val trimmed = newName.trim()
+        require(trimmed.isNotEmpty()) { "Name cannot be empty" }
+        val config = configOf(userId)
+        backend.rename(config.account, config.scope, photo.linkId, trimmed)
+        dao.getByLinkId(photo.linkId)?.let { dao.upsertAll(listOf(it.copy(displayName = trimmed))) }
     }
 
     /** Clears a cached original left by a stopped download. */

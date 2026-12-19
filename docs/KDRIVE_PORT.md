@@ -410,3 +410,10 @@ Schritt 1 ist damit abgeschlossen, soweit er Proton-frei möglich ist: auch `obs
 - Das Sign-out-Aufräumen läuft jetzt über `LocalCloudRepository.clearCacheForSignOut` (Gesichter, Suchdaten, Labels, Listing, Alben, Offline-Pins, Tresor, Caches, Verlauf, Widget). Proton-Schlüssel und -Scheduler sind dort nicht mehr dabei.
 - `DrivePhotoRepositoryImpl` und die Proton-Dienste (`data/repository/drive/*`, `DriveCryptoHelper`, `DriveApiService`) sind damit von der App aus nicht mehr erreichbar, aber noch nicht gelöscht: rund 50 Dateien und 25 Tests verweisen noch auf sie (ViewModels, Use-Cases, Backfills, ML-Sync-Krypto). Sie werden in kleinen Teilen entfernt, jeder Teil einzeln gebaut.
 - Verifiziert: Build grün. Nicht auf dem Gerät getestet; vor allem Sign-out und Abmelden/Anmelden bitte einmal ausprobieren.
+
+## 31. Proton Core, Schritt 3b-1: erste Verbraucher vom Proton-Code gelöst
+
+- Neu: `FullResCache` (Volltext-Cache und Aufräumen, vorher im Companion von `PhotoDownloadService`) und `CloudTrashEvents` (Papierkorb-Zähler; `KDriveTransferService` meldet Verschieben/Wiederherstellen/endgültiges Löschen). `SettingsViewModel`, `AlbumsViewModel`, `TrashViewModel`, `FaceReapWorker` nutzen `DrivePhotoRepository` bzw. diese Klassen statt `CloudTrashService`.
+- Neu: `renameCloudPhoto` im `DrivePhotoRepository`; kDrive: `KDriveBackend.rename` (`POST 2/drive/{d}/files/{id}/rename`, Body `{"name":…}`). **Dieser Endpunkt ist nicht gegen echtes kDrive geprüft.** Betrachter und Tresor-Album nutzen ihn.
+- Verifiziert: Build grün, 59 Unit-Tests OK (JUnitCore). Nicht auf dem Gerät getestet.
+- Noch offen in 3b: `DriveDetailsViewModel`, `AlbumDetailViewModel`, `MemoriesViewModel`, `NavGraph`, `PhotoWidgetUpdater`, `MainHostActivity`, Backfill-Scheduler, Use-Cases und ca. 25 Tests; erst danach Löschen der Proton-Dienste.

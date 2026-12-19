@@ -465,7 +465,7 @@ class App : Application(), Configuration.Provider, ImageLoaderFactory {
         appScope.launch {
             delay(5_000L)
             runCatching {
-                ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService.pruneStaleFullResCache(
+                ch.eigerone.kphotos.data.repository.FullResCache.pruneStaleFullResCache(
                     context = this@App,
                     networkAvailable = networkObserver.isOnline.value,
                 )

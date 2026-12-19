@@ -339,6 +339,8 @@ internal class FakeDrivePhotoRepository : DrivePhotoRepository {
         onLinkIdsResolved: ((List<String>) -> Unit)?,
     ): List<CloudPhoto> = emptyList()
     override suspend fun loadAlbumPhotosCached(albumLinkId: String): List<CloudPhoto> = emptyList()
+    override suspend fun renameCloudPhoto(userId: UserId, photo: CloudPhoto, newName: String) = Unit
+
     override suspend fun copyCloudPhotoAs(
         userId: UserId,
         photo: CloudPhoto,

@@ -64,7 +64,7 @@ class FaceReapWorker @AssistedInject constructor(
     private val faceDao: FaceDao,
     private val facePhotoRemoval: FacePhotoRemoval,
     private val photoListingDao: PhotoListingDao,
-    private val cloudTrashService: CloudTrashService,
+    private val cloudRepo: ch.eigerone.kphotos.domain.repository.DrivePhotoRepository,
     private val localMediaRepo: LocalMediaRepository,
 ) : CoroutineWorker(context, params) {
 
@@ -106,7 +106,7 @@ class FaceReapWorker @AssistedInject constructor(
         if (signedInUserId != null) {
             runCatching {
                 liveCloudLinkIds = photoListingDao.getAllLinkIds(userKey).toSet()
-                cloudTrashLinkIds = cloudTrashService.getCloudTrash(signedInUserId).map { it.linkId }.toSet()
+                cloudTrashLinkIds = cloudRepo.getCloudTrash(signedInUserId).map { it.linkId }.toSet()
                 cloudTrustworthy = true
             }.onFailure { Log.w(TAG, "cloud sources unavailable, skipping cloud reap: ${it.message}") }
         }

@@ -94,6 +94,9 @@ class RoutingDrivePhotoRepository @Inject constructor(
 
     override suspend fun backfillSemantic(userId: UserId?) = local.backfillSemantic(userId)
 
+    override suspend fun renameCloudPhoto(userId: UserId, photo: CloudPhoto, newName: String) =
+        transfer.rename(userId.id, photo, newName)
+
     override suspend fun copyCloudPhotoAs(userId: UserId, photo: CloudPhoto, newName: String): String =
         transfer.copyAs(userId.id, photo, newName)
 

@@ -56,9 +56,7 @@ import javax.inject.Inject
 class TrashViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val localMediaRepo: LocalMediaRepository,
-    private val cloudTrashService: CloudTrashService,
     private val accountManager: AppAccounts,
-    private val thumbnailScheduler: ThumbnailDecryptScheduler,
     private val drivePhotoRepository: ch.eigerone.kphotos.domain.repository.DrivePhotoRepository,
 ) : ViewModel() {
 
@@ -205,7 +203,7 @@ class TrashViewModel @Inject constructor(
                 }
                 return@launch
             }
-            val result = runCatching { cloudTrashService.getCloudTrash(userId) }
+            val result = runCatching { drivePhotoRepository.getCloudTrash(userId) }
             result.fold(
                 onSuccess = { items ->
                     _uiState.update {
@@ -262,7 +260,7 @@ class TrashViewModel @Inject constructor(
         if (linkIds.isEmpty()) return
         viewModelScope.launch {
             val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-            val result = runCatching { cloudTrashService.restoreFromCloudTrash(userId, linkIds) }
+            val result = runCatching { drivePhotoRepository.restoreFromCloudTrash(userId, linkIds) }
             result.fold(
                 onSuccess = { outcome ->
                     // Drop only the links the server actually restored; keep rejected ones
@@ -313,7 +311,7 @@ class TrashViewModel @Inject constructor(
         if (linkIds.isEmpty()) return
         viewModelScope.launch {
             val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-            val result = runCatching { cloudTrashService.deleteFromCloudForever(userId, linkIds) }
+            val result = runCatching { drivePhotoRepository.deleteFromCloudForever(userId, linkIds) }
             result.fold(
                 onSuccess = { outcome ->
                     // Drop only the links the server actually removed; keep rejected ones
@@ -362,53 +360,18 @@ class TrashViewModel @Inject constructor(
         val state = _uiState.value.cloud
         if (state.decryptedThumbnails.containsKey(item.linkId)) return
         if (inFlightThumbnailJobs.containsKey(item.linkId)) return
-        if (item.thumbnailUrl == null && item.encNodeKey == null) {
-            // No server URL and no keys: not a Proton item. A backend that serves thumbnails by id (kDrive) can still answer.
-            inFlightThumbnailJobs[item.linkId] = viewModelScope.launch {
-                try {
-                    val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-                    val fileUrl = runCatching { drivePhotoRepository.trashThumbnailUri(userId, item.linkId) }.getOrNull() ?: return@launch
-                    _uiState.update { st ->
-                        st.copy(cloud = st.cloud.copy(decryptedThumbnails = st.cloud.decryptedThumbnails + (item.linkId to fileUrl)))
-                    }
-                } finally {
-                    inFlightThumbnailJobs.remove(item.linkId)
-                }
-            }
-            return
-        }
-        val serverUrl = item.thumbnailUrl ?: return
-        val ckp = item.contentKeyPacket ?: return
-        val encNodeKey = item.encNodeKey ?: return
-        val encNodePass = item.encNodePassphrase ?: return
-        val parentLinkId = item.parentLinkId ?: return
-        val volumeId = item.volumeId ?: return
-        val job = viewModelScope.launch {
+        // A backend that serves thumbnails by id (kDrive) answers from the id alone.
+        inFlightThumbnailJobs[item.linkId] = viewModelScope.launch {
             try {
                 val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-                val fileUrl = runCatching {
-                    thumbnailScheduler.decryptThumbnailToFileBounded(
-                        userId = userId,
-                        linkId = item.linkId,
-                        volumeId = volumeId,
-                        serverUrl = serverUrl,
-                        serverToken = item.thumbnailToken,
-                        contentKeyPacketBase64 = ckp,
-                        encNodeKey = encNodeKey,
-                        encNodePass = encNodePass,
-                        parentLinkId = parentLinkId,
-                    )
-                }.getOrNull() ?: return@launch
+                val fileUrl = runCatching { drivePhotoRepository.trashThumbnailUri(userId, item.linkId) }.getOrNull() ?: return@launch
                 _uiState.update { st ->
-                    st.copy(cloud = st.cloud.copy(
-                        decryptedThumbnails = st.cloud.decryptedThumbnails + (item.linkId to fileUrl),
-                    ))
+                    st.copy(cloud = st.cloud.copy(decryptedThumbnails = st.cloud.decryptedThumbnails + (item.linkId to fileUrl)))
                 }
             } finally {
                 inFlightThumbnailJobs.remove(item.linkId)
             }
         }
-        inFlightThumbnailJobs[item.linkId] = job
     }
 
     /** Cancel an in-flight cloud-trash thumbnail decrypt when its cell leaves the grid, so a fast

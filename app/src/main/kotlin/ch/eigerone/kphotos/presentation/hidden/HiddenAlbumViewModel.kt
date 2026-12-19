@@ -213,7 +213,6 @@ class HiddenAlbumViewModel @Inject constructor(
     private val favoriteWriter: FavoriteWriter,
     private val hiddenVaultEditor: ch.eigerone.kphotos.data.hidden.HiddenVaultEditor,
     private val hiddenCloudCarry: ch.eigerone.kphotos.data.hidden.HiddenCloudCarry,
-    private val cloudTrashService: ch.eigerone.kphotos.data.repository.drive.CloudTrashService,
     private val galleryDownloads: ch.eigerone.kphotos.presentation.common.GalleryDownloads,
     private val offlineStore: ch.eigerone.kphotos.data.offline.OfflineStorageManager,
     private val deletePhoto: ch.eigerone.kphotos.domain.usecase.DeletePhotoUseCase,
@@ -746,7 +745,7 @@ class HiddenAlbumViewModel @Inject constructor(
                         val userId = accountManager.getPrimaryUserId().first()
                             ?: error(context.getString(R.string.viewer_not_signed_in))
                         if (replaceOriginal) {
-                            cloudTrashService.renameCloudPhoto(userId, item.cloud, trimmed)
+                            driveRepo.renameCloudPhoto(userId, item.cloud, trimmed)
                         } else {
                             copyHidden(userId, item.cloud, trimmed)
                         }

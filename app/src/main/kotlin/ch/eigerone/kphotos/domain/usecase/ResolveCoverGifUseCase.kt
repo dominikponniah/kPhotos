@@ -32,7 +32,7 @@ import me.proton.core.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService
+import ch.eigerone.kphotos.data.repository.FullResCache
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.util.NetworkObserver
 import javax.inject.Inject
@@ -61,7 +61,7 @@ class ResolveCoverGifUseCase @Inject constructor(
                 if (!entity.mimeType.equals(GIF_MIME, ignoreCase = true)) return@runCatching null
                 val photo = entity.toDomain()
                 // Already on disk: reuse it, and skip the Wi-Fi gate since no metered bytes are spent.
-                val cached = PhotoDownloadService.fullResFile(context, photo)
+                val cached = FullResCache.fullResFile(context, photo)
                     ?.takeIf { it.exists() && it.length() > 0 }
                 if (cached != null) return@runCatching "file://${cached.absolutePath}"
                 // Not cached yet: fetch the full original only when the metered-network policy allows.

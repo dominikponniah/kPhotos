@@ -75,7 +75,7 @@ class CachePruneWorker @AssistedInject constructor(
         // The CONNECTED constraint below means we should normally have a network here
         // when this runs, but pass true explicitly because WorkManager only guarantees
         // *some* network type matches the constraint at start, not that it lasts.
-        ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService.pruneStaleFullResCache(
+        ch.eigerone.kphotos.data.repository.FullResCache.pruneStaleFullResCache(
             context,
             networkAvailable = true,
             // Off-main periodic pass, so also reclaim download-resume scratch (dec_*/.tmp)

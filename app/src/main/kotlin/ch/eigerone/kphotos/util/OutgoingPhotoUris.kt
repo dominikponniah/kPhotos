@@ -30,7 +30,7 @@ import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.hidden.HiddenStorageManager
 import ch.eigerone.kphotos.data.localcrypto.VaultReadProvider
 import ch.eigerone.kphotos.data.offline.OfflineStorageManager
-import ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService
+import ch.eigerone.kphotos.data.repository.FullResCache
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.entity.GalleryItem
 import ch.eigerone.kphotos.domain.entity.LocalMediaItem
@@ -78,7 +78,7 @@ class OutgoingPhotoUris @Inject constructor(
             offlineStore.findBlob(photo.linkId)
                 ?.takeIf { it.length() > 0 }
                 ?.let { blob ->
-                    PhotoDownloadService.fullResFile(context, photo)?.also { dest ->
+                    FullResCache.fullResFile(context, photo)?.also { dest ->
                         if (!dest.exists() || dest.length() == 0L) {
                             dest.parentFile?.mkdirs()
                             blob.copyTo(dest, overwrite = true)
