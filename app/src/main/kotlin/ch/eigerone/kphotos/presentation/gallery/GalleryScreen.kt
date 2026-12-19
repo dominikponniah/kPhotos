@@ -1325,7 +1325,7 @@ fun GalleryScreen(
                 onPeopleClick = onOpenPeople,
                 // Only cloud photos can be pinned for offline, so a guest has no tile for them.
                 onOfflineClick = if (state.isSignedIn) onOpenOffline else null,
-                onSharedClick = if (state.isSignedIn) onOpenShared else null,
+                onSharedClick = if (state.isSignedIn && !state.isKDrive) onOpenShared else null,
                 onHiddenClick = onHiddenAlbumClick,
                 sharedBadge = sharedUiState.pendingInvitations.isNotEmpty(),
                 createRequestSignal = albumCreateSignal,

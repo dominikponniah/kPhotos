@@ -684,6 +684,7 @@ fun PhotoViewerScreen(
     val isOffline by viewModel.isOffline.collectAsStateWithLifecycle()
     // Null userId is the local-only session; ANDed into the cloud-only viewer actions below.
     val isSignedIn by viewModel.isSignedIn.collectAsStateWithLifecycle()
+    val canShareWithOthers by viewModel.canShareWithOthers.collectAsStateWithLifecycle()
     val isMotionPhoto by viewModel.isMotionPhoto.collectAsStateWithLifecycle()
     val motionVideoFile by viewModel.motionVideoFile.collectAsStateWithLifecycle()
     val isExtractingMotion by viewModel.isExtractingMotion.collectAsStateWithLifecycle()
@@ -3643,8 +3644,8 @@ fun PhotoViewerScreen(
             // owner's call, and Drive refuses it from a guest. The album's own selection dock
             // draws the same line. A vaulted photo comes down to the same one row for a different
             // reason: both of the others upload it before they can share it at all.
-            showPublicLink = !isReadOnlyAlbum && outbound.publicLink && isSignedIn,
-            showShareWithPeople = !isReadOnlyAlbum && outbound.shareWithPeople && isSignedIn,
+            showPublicLink = !isReadOnlyAlbum && outbound.publicLink && isSignedIn && canShareWithOthers,
+            showShareWithPeople = !isReadOnlyAlbum && outbound.shareWithPeople && isSignedIn && canShareWithOthers,
             onDismiss = { showShareSheet = false },
             onSendToApp = {
                 showShareSheet = false

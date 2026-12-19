@@ -252,6 +252,54 @@ class KDriveTransferService @Inject constructor(
         }
     }
 
+    /**
+     * A second file with the bytes of [photo] under [newName] (the editor's "save as copy"): the original is
+     * downloaded, then uploaded under the new name. Returns the new kDrive file id; the row joins the timeline at once.
+     */
+    suspend fun copyAs(userId: String, photo: CloudPhoto, newName: String): String {
+        val config = configOf(userId)
+        val original = download(userId, photo, null)
+        val size = original.plainLength
+        val takenMs = photo.captureTimeMs.takeIf { it > 0 }
+        val result = withContext(Dispatchers.IO) {
+            original.withPlainFile(context) { plain ->
+                backend.upload(
+                    config.account,
+                    config.scope,
+                    CloudUploadRequest(
+                        uploadUri = Uri.fromFile(plain).toString(),
+                        name = newName,
+                        mediaType = photo.mimeType,
+                        fileSize = size,
+                        capturedAt = takenMs?.let { Instant.ofEpochMilli(it) },
+                        livePhotoMainNodeId = null,
+                        tagIds = emptyList(),
+                        extraMetadata = emptyMap(),
+                        thumbnails = emptyMap<CloudThumbnailSize, ByteArray>(),
+                        sha1 = ByteArray(0),
+                        onProgress = null,
+                    ),
+                )
+            }
+        }
+        dao.upsertAll(
+            listOf(
+                PhotoListingEntity(
+                    linkId = result.nodeId,
+                    shareId = config.driveId.toString(),
+                    volumeId = config.driveId.toString(),
+                    userId = userId,
+                    captureTime = (takenMs ?: System.currentTimeMillis()) / 1000,
+                    displayName = newName,
+                    mimeType = photo.mimeType,
+                    sizeBytes = size,
+                    revisionId = result.revisionId,
+                ),
+            ),
+        )
+        return result.nodeId
+    }
+
     /** The favorite goes to kDrive; the row follows only when kDrive took it. */
     suspend fun setFavorite(userId: String, photo: CloudPhoto, favorite: Boolean): Boolean {
         val config = configOf(userId)

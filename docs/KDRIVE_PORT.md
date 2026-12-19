@@ -395,3 +395,11 @@ Jeder Schritt wird einzeln gebaut, getestet und gepusht.
 Nachtrag: Auch die gecachten Album-Lesezugriffe (`loadAlbumsCached`, `observeAlbumsCached`, `loadSharedWithMeAlbumsCached`, `loadSharedAddableAlbumsCached`, `loadAlbumPhotosCached`, `getCachedAlbumIdsForPhoto`) laufen jetzt über `LocalCloudRepository`. Offen aus Schritt 1: `observeSharedByMePhotos`, Backfills, `clearCachedThumbnailUrls`, `cancelThumbnailDecrypt`, `clearCacheForSignOut`. Build grün, nicht auf dem Gerät getestet.
 
 Schritt 1 ist damit abgeschlossen, soweit er Proton-frei möglich ist: auch `observeSharedByMePhotos`, `clearCachedThumbnailUrls` und die Backfills (Exif, Gesichter, Suche) laufen über `LocalCloudRepository`. Bewusst bei Proton geblieben, weil sie Proton-Schlüssel und -Scheduler berühren und erst mit Schritt 3 verschwinden: `clearCacheForSignOut`, `cancelThumbnailDecrypt`, `startCloudGpsBackfill`, `backfillThumbnails`. Build grün, nicht auf dem Gerät getestet.
+
+## 29. Proton Core, Schritt 2: Teilen für kDrive ausdrücklich nicht unterstützt
+
+- `RoutingDrivePhotoRepository`: Share-Links, Einladungen, Mitglieder, geteilte Alben und Freigaben erreichen für ein kDrive-Konto den Proton-Code nicht mehr. Lesen liefert "nichts" (`getPhotoPublicLink` null, Einladungen und Mitglieder leer), Ändern wirft `UnsupportedOperationException`.
+- Ausgeblendet für kDrive: die Kachel "Geteilt" (Alben-Seite und Suche) sowie "Link erstellen" und "Mit Personen teilen" im Teilen-Menü des Betrachters. Alben-Teilen war schon für `kalbum-` aus.
+- Neu: `copyCloudPhotoAs` für kDrive ("Als Kopie speichern" im Editor): Original laden, unter neuem Namen hochladen. Vorher hätte der Aufruf den Proton-Code getroffen.
+- Nicht unterstützt (Liste für den Nutzer): Share-Links, Einladungen/Mitglieder, geteilte Alben, "In meine Bibliothek speichern" aus geteilten Alben.
+- Verifiziert: Build grün. Nicht auf dem Gerät und nicht gegen echtes kDrive getestet (auch die Kopie nicht).

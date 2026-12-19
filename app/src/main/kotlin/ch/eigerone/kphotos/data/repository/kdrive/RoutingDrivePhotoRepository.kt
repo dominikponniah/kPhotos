@@ -93,6 +93,68 @@ class RoutingDrivePhotoRepository @Inject constructor(
 
     override suspend fun backfillSemantic(userId: UserId?) = local.backfillSemantic(userId)
 
+    override suspend fun copyCloudPhotoAs(userId: UserId, photo: CloudPhoto, newName: String): String =
+        if (userId.isKDrive()) transfer.copyAs(userId.id, photo, newName) else proton.copyCloudPhotoAs(userId, photo, newName)
+
+    // kDrive has no counterpart for sharing, so these never reach the Proton code for a kDrive account: reads
+    // answer "none", changes are refused. The screens that would call them are hidden for kDrive.
+    private fun unsupported(what: String): Nothing =
+        throw UnsupportedOperationException("$what is not supported on kDrive")
+
+    override suspend fun createAlbumShareLink(userId: UserId, albumLinkId: String) =
+        if (userId.isKDrive()) unsupported("album share links") else proton.createAlbumShareLink(userId, albumLinkId)
+
+    override suspend fun createPhotoShareLink(userId: UserId, photoLinkId: String) =
+        if (userId.isKDrive()) unsupported("photo share links") else proton.createPhotoShareLink(userId, photoLinkId)
+
+    override suspend fun getPhotoPublicLink(userId: UserId, photoLinkId: String) =
+        if (userId.isKDrive()) null else proton.getPhotoPublicLink(userId, photoLinkId)
+
+    override suspend fun revokePhotoShareLink(userId: UserId, photoLinkId: String) =
+        if (userId.isKDrive()) unsupported("photo share links") else proton.revokePhotoShareLink(userId, photoLinkId)
+
+    override suspend fun setPhotoLinkPassword(userId: UserId, photoLinkId: String, password: String?) =
+        if (userId.isKDrive()) unsupported("share link passwords") else proton.setPhotoLinkPassword(userId, photoLinkId, password)
+
+    override suspend fun setPhotoLinkExpiration(userId: UserId, photoLinkId: String, expiresAt: Long?) =
+        if (userId.isKDrive()) unsupported("share link expiry") else proton.setPhotoLinkExpiration(userId, photoLinkId, expiresAt)
+
+    override suspend fun inviteToAlbum(userId: UserId, albumLinkId: String, email: String, permissions: Int) =
+        if (userId.isKDrive()) unsupported("album invitations") else proton.inviteToAlbum(userId, albumLinkId, email, permissions)
+
+    override suspend fun deleteShare(userId: UserId, shareId: String) =
+        if (userId.isKDrive()) unsupported("sharing") else proton.deleteShare(userId, shareId)
+
+    override suspend fun leaveSharedAlbum(userId: UserId, shareId: String, albumLinkId: String) =
+        if (userId.isKDrive()) unsupported("shared albums") else proton.leaveSharedAlbum(userId, shareId, albumLinkId)
+
+    override suspend fun revokeShareUrlOnly(userId: UserId, shareId: String) =
+        if (userId.isKDrive()) unsupported("share links") else proton.revokeShareUrlOnly(userId, shareId)
+
+    override suspend fun changeMemberPermission(userId: UserId, shareId: String, memberId: String, permissions: Int) =
+        if (userId.isKDrive()) unsupported("members") else proton.changeMemberPermission(userId, shareId, memberId, permissions)
+
+    override suspend fun changeInvitationPermission(userId: UserId, shareId: String, invitationId: String, permissions: Int) =
+        if (userId.isKDrive()) unsupported("invitations") else proton.changeInvitationPermission(userId, shareId, invitationId, permissions)
+
+    override suspend fun loadShareInvitations(userId: UserId, shareId: String) =
+        if (userId.isKDrive()) emptyList() else proton.loadShareInvitations(userId, shareId)
+
+    override suspend fun revokeShareInvitation(userId: UserId, shareId: String, invitationId: String) =
+        if (userId.isKDrive()) unsupported("invitations") else proton.revokeShareInvitation(userId, shareId, invitationId)
+
+    override suspend fun loadShareMembers(userId: UserId, shareId: String) =
+        if (userId.isKDrive()) emptyList() else proton.loadShareMembers(userId, shareId)
+
+    override suspend fun removeShareMember(userId: UserId, shareId: String, memberId: String) =
+        if (userId.isKDrive()) unsupported("members") else proton.removeShareMember(userId, shareId, memberId)
+
+    override suspend fun declineInvitation(userId: UserId, invitationId: String) =
+        if (userId.isKDrive()) unsupported("invitations") else proton.declineInvitation(userId, invitationId)
+
+    override suspend fun acceptInvitation(userId: UserId, invitationId: String) =
+        if (userId.isKDrive()) unsupported("invitations") else proton.acceptInvitation(userId, invitationId)
+
     private fun UserId.isKDrive() = kdrive.configFor(id) != null
 
     override suspend fun getVolumeId(userId: UserId): String =

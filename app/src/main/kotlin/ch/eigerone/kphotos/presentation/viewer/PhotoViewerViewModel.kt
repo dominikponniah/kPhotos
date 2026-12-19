@@ -704,6 +704,11 @@ class PhotoViewerViewModel @Inject constructor(
         .map { it != null }
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
+    /** kDrive has no public links and no invitations, so the viewer's share sheet offers neither. */
+    val canShareWithOthers: StateFlow<Boolean> = accountManager.getPrimaryUserId()
+        .map { it != null && !ch.eigerone.kphotos.data.cloud.kdrive.KDriveAccountIds.isKDrive(it.id) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
     private val openedAtCopySeq: Long = ch.eigerone.kphotos.presentation.editor.EditorSavedCopies.latestSeq()
 
     /** The copies editor saves made since this viewer opened, so it can page to an edit made from it. */

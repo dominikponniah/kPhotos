@@ -57,6 +57,8 @@ data class GalleryUiState(
      *  hides the cloud-account surfaces (avatar ring, Shared tab). Defaults true so a signed-in
      *  session renders every surface unchanged. */
     val isSignedIn: Boolean = true,
+    /** The signed-in account is a kDrive: it has no sharing, so the Shared tab stays hidden. */
+    val isKDrive: Boolean = false,
     val contentFilter: ContentFilter = ContentFilter(),
     val cloudUsedBytes: Long = 0L,
     val cloudMaxBytes: Long = 0L,

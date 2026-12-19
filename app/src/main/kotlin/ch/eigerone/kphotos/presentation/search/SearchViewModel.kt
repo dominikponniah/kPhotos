@@ -245,6 +245,11 @@ class SearchViewModel @Inject constructor(
         .map { it != null }
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
+    /** kDrive has no Shared page, so its tile is not offered as a destination. */
+    private val sharingAvailable: StateFlow<Boolean> = accountManager.getPrimaryUserId()
+        .map { it != null && !ch.eigerone.kphotos.data.cloud.kdrive.KDriveAccountIds.isKDrive(it.id) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
     /** The AI master + face toggles both on: this phone scans for faces, the gate of [faceEnabled]. */
     private val faceSwitchesOn: Flow<Boolean> = peopleVisibility.scanningHere()
 
@@ -713,11 +718,12 @@ class SearchViewModel @Inject constructor(
      *  by: its order, a tile the user hid stays out, People needs the people surfaces shown, and Shared and Offline
      *  need an account. Empty while the query is blank. */
     val destinations: StateFlow<List<LibraryTile>> =
-        combine(nameQuery, localizedText, tileSettings, isSignedIn, peopleVisibility.visible()) { q, text, settings, signedIn, peopleShown ->
+        combine(nameQuery, localizedText, tileSettings, combine(isSignedIn, sharingAvailable) { a, b -> a to b }, peopleVisibility.visible()) { q, text, settings, (signedIn, canShare), peopleShown ->
             val offered = resolveTileOrder(settings.order).filter { tile ->
                 tile.name !in settings.hidden && when (tile) {
                     LibraryTile.People -> peopleShown
-                    LibraryTile.Shared, LibraryTile.Offline -> signedIn
+                    LibraryTile.Shared -> signedIn && canShare
+                    LibraryTile.Offline -> signedIn
                     else -> true
                 }
             }

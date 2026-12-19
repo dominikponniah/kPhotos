@@ -705,7 +705,12 @@ class GalleryViewModel @Inject constructor(
         viewModelScope.launch {
             accountManager.getPrimaryUserId().collect { userId ->
                 primaryUserId = userId
-                _uiState.update { it.copy(isSignedIn = userId != null) }
+                _uiState.update {
+                    it.copy(
+                        isSignedIn = userId != null,
+                        isKDrive = userId != null && ch.eigerone.kphotos.data.cloud.kdrive.KDriveAccountIds.isKDrive(userId.id),
+                    )
+                }
             }
         }
     }
