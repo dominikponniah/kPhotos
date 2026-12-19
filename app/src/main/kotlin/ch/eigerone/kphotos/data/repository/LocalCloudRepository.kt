@@ -26,6 +26,12 @@ import ch.eigerone.kphotos.data.db.dao.AlbumPhotoMembershipDao
 import ch.eigerone.kphotos.data.db.dao.CloudAlbumDao
 import ch.eigerone.kphotos.data.db.entity.CloudAlbumEntity
 import ch.eigerone.kphotos.domain.entity.Album
+import ch.eigerone.kphotos.domain.entity.SharedPhoto
+import ch.eigerone.kphotos.data.repository.drive.ThumbnailUrlStore
+import ch.eigerone.kphotos.data.mlsync.MlDriveFileKind
+import ch.eigerone.kphotos.data.sharedbackup.FirstScanDriveGate
+import ch.eigerone.kphotos.data.face.FaceIndexingScheduler
+import ch.eigerone.kphotos.data.semantic.SemanticIndexingScheduler
 import ch.eigerone.kphotos.util.flatMapSqlChunks
 import ch.eigerone.kphotos.util.safeFileId
 import kotlinx.coroutines.Dispatchers
@@ -71,6 +77,12 @@ class LocalCloudRepository @Inject constructor(
     private val photoListingDao: PhotoListingDao,
     private val albumPhotoMembershipDao: AlbumPhotoMembershipDao,
     private val cloudAlbumDao: CloudAlbumDao,
+    private val thumbnailUrlStore: ThumbnailUrlStore,
+    private val videoDurationBackfillScheduler: VideoDurationBackfillScheduler,
+    private val localExifBackfillScheduler: LocalExifBackfillScheduler,
+    private val faceIndexingScheduler: FaceIndexingScheduler,
+    private val semanticIndexingScheduler: SemanticIndexingScheduler,
+    private val firstScanGate: dagger.Lazy<FirstScanDriveGate>,
 ) {
     private val photoOrder = compareByDescending<CloudPhoto> { it.captureTimeMs }.thenBy { it.linkId }
 
@@ -232,6 +244,45 @@ class LocalCloudRepository @Inject constructor(
             ?: File(thumbnailCacheDir, "thumb_${safeFileId(linkId)}.jpg")
                 .takeIf { it.exists() && it.length() > 0 }
                 ?.let { "file://${it.absolutePath}" }
+
+    /** The shared-by-me photos in the caller's order; rows the DB does not hold yet are dropped. */
+    fun observeSharedByMePhotos(linkIds: List<String>): Flow<List<SharedPhoto>> =
+        linkIds.combineSqlChunks(compareByDescending<PhotoListingDisplayRow> { it.captureTime }) { chunk ->
+            photoListingDao.observeDisplayRowsByLinkIds(chunk)
+        }.map { rows ->
+            val byId = rows.associateBy { it.linkId }
+            linkIds.mapNotNull { id ->
+                byId[id]?.let { row ->
+                    SharedPhoto(
+                        linkId = row.linkId,
+                        displayName = row.displayName,
+                        isVideo = row.mimeType.startsWith("video/"),
+                        thumbnailUrl = row.thumbnailUrl,
+                    )
+                }
+            }
+        }
+
+    /** Drops every cached thumbnail url, in the database and in memory, so cells decode again. */
+    suspend fun clearCachedThumbnailUrls() {
+        photoListingDao.clearCachedThumbnailUrls()
+        thumbnailUrlStore.clear()
+    }
+
+    suspend fun backfillVideoDurations(userId: UserId) = videoDurationBackfillScheduler.backfillAll(userId)
+
+    suspend fun backfillLocalExif(userId: UserId) = localExifBackfillScheduler.backfillAll(userId)
+
+    suspend fun backfillFaces(userId: UserId?) {
+        // A first scan waiting for the faces other devices saved starts the walk itself once they are in.
+        if (firstScanGate.get().holds(MlDriveFileKind.FACES)) return
+        faceIndexingScheduler.indexAll(userId)
+    }
+
+    suspend fun backfillSemantic(userId: UserId?) {
+        if (firstScanGate.get().holds(MlDriveFileKind.SEARCH)) return
+        semanticIndexingScheduler.indexAll(userId)
+    }
 
     private companion object {
         const val TAG = "LocalCloudRepository"
