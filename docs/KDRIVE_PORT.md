@@ -387,3 +387,7 @@ Reihenfolge:
 4. Eigene `UserId` einführen (Wert-Klasse mit `id`) und die Imports in 128 Dateien mechanisch tauschen.
 5. Proton-Datenbanken aus `AppDatabase` entfernen (Migration, Schema, Test), danach die `libs.proton.*`-Abhängigkeiten aus Build und Verifikation.
 Jeder Schritt wird einzeln gebaut, getestet und gepusht.
+
+## 28. Proton Core, Schritt 1 (teilweise)
+
+`LocalCloudRepository` (`data/repository/`) liest den lokalen Foto-Bestand ohne Proton: `observeCloudPhotos`, `cloudPhotosCaptured`, `cloudPhotosByLinkIds`, `observePhotosByLinkIds`, `observeHiddenAlbumMemberLinkIds`. `RoutingDrivePhotoRepository` nutzt es dafür statt `DrivePhotoRepositoryImpl`. Noch bei Proton und für Schritt 1 offen: die gecachten Album-Lesezugriffe (`loadAlbumsCached`, `observeAlbumsCached`, `loadAlbumPhotosCached`, `getCachedAlbumIdsForPhoto`, geteilte Alben; sie hängen an der Hydrierung in `AlbumService`), `observeSharedByMePhotos`, die Backfills und `clearCachedThumbnailUrls`. Verifiziert: Build grün; nicht auf dem Gerät getestet.

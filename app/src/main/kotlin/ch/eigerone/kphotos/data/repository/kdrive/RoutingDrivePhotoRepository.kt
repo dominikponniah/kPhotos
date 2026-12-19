@@ -50,6 +50,7 @@ import javax.inject.Singleton
 @Singleton
 class RoutingDrivePhotoRepository @Inject constructor(
     private val proton: DrivePhotoRepositoryImpl,
+    private val local: ch.eigerone.kphotos.data.repository.LocalCloudRepository,
     private val kdrive: KDriveTimelineService,
     private val transfer: KDriveTransferService,
     private val albums: KDriveAlbumService,
@@ -57,6 +58,18 @@ class RoutingDrivePhotoRepository @Inject constructor(
     private val albumOrder: KDriveAlbumOrderService,
     private val report: KDriveSyncReport,
 ) : DrivePhotoRepository by proton {
+
+    override fun observeCloudPhotos(userId: UserId) = local.observeCloudPhotos(userId)
+
+    override suspend fun cloudPhotosCaptured(userId: UserId, fromSec: Long, untilSec: Long) =
+        local.cloudPhotosCaptured(userId, fromSec, untilSec)
+
+    override suspend fun cloudPhotosByLinkIds(userId: UserId, linkIds: Collection<String>) =
+        local.cloudPhotosByLinkIds(userId, linkIds)
+
+    override fun observePhotosByLinkIds(linkIds: List<String>) = local.observePhotosByLinkIds(linkIds)
+
+    override fun observeHiddenAlbumMemberLinkIds() = local.observeHiddenAlbumMemberLinkIds()
 
     private fun UserId.isKDrive() = kdrive.configFor(id) != null
 
