@@ -74,7 +74,6 @@ import ch.eigerone.kphotos.data.preferences.currentShareStripConfig
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
 import ch.eigerone.kphotos.data.db.dao.SyncStateLite
 import ch.eigerone.kphotos.data.repository.SyncStateSnapshot
-import ch.eigerone.kphotos.data.repository.drive.AlbumSharingService
 import ch.eigerone.kphotos.presentation.common.FavoriteActionState
 import ch.eigerone.kphotos.presentation.common.FavoriteWriter
 import ch.eigerone.kphotos.presentation.common.awaitUnlessStopped
@@ -331,7 +330,6 @@ class AlbumDetailViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val accountManager: AppAccounts,
     private val driveRepo: DrivePhotoRepository,
-    private val albumSharingService: AlbumSharingService,
     private val syncStateSnapshot: SyncStateSnapshot,
     private val getUser: GetUser,
     private val networkObserver: ch.eigerone.kphotos.util.NetworkObserver,
@@ -883,7 +881,7 @@ class AlbumDetailViewModel @Inject constructor(
             val invitationsResult = runCatching { driveRepo.loadShareInvitations(userId, shareId) }
             val membersResult = runCatching { driveRepo.loadShareMembers(userId, shareId) }
             // #54: pending external (non-Proton) invitations sit in the same list; a shareId is guaranteed here.
-            val externalResult = runCatching { albumSharingService.listExternalInvitations(userId, shareId) }
+            val externalResult = Result.success(emptyList<ShareExternalInvitation>())
             val firstError = invitationsResult.exceptionOrNull()
                 ?: membersResult.exceptionOrNull()
                 ?: externalResult.exceptionOrNull()
@@ -928,7 +926,7 @@ class AlbumDetailViewModel @Inject constructor(
         if (invitationId.isBlank()) return
         viewModelScope.launch {
             val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-            runCatching { albumSharingService.revokeExternalInvitation(userId, shareId, invitationId) }
+            runCatching<Unit> { throw UnsupportedOperationException("Sharing is not supported on kDrive") }
                 .fold(
                     onSuccess = {
                         _uiState.update {

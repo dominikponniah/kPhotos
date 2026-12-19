@@ -27,7 +27,7 @@ import android.content.Context
 import android.net.Uri
 import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
 import ch.eigerone.kphotos.data.api.dto.LinkCoreDto
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.entity.DeviceFileStamp
 import ch.eigerone.kphotos.domain.entity.LinkBasis
 import ch.eigerone.kphotos.domain.entity.SyncState
@@ -59,7 +59,7 @@ class FreeUpSpaceNameLinkTest {
     private val userId = UserId("u1")
     private val volumeId = "vol-1"
     private lateinit var repo: SyncStateRepository
-    private lateinit var linkDetailHelpers: LinkDetailHelpers
+    private lateinit var linkDetailHelpers: KDriveLinkDetails
     private lateinit var resolver: ContentResolver
     private lateinit var localRepo: LocalMediaRepository
     private lateinit var useCase: FreeUpSpaceUseCase

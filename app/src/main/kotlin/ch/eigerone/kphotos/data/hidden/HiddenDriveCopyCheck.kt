@@ -22,13 +22,10 @@
 
 package ch.eigerone.kphotos.data.hidden
 
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
-import ch.eigerone.kphotos.data.repository.drive.PhotosShareService
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.util.SyncDiagnostics
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
-import me.proton.core.accountmanager.domain.AccountManager
 import me.proton.core.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -42,9 +39,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class HiddenDriveCopyCheck @Inject constructor(
-    private val accountManager: AccountManager,
-    private val shareService: PhotosShareService,
-    private val linkDetails: LinkDetailHelpers,
+    private val linkDetails: KDriveLinkDetails,
 ) {
 
     /**
@@ -57,16 +52,10 @@ class HiddenDriveCopyCheck @Inject constructor(
     suspend fun liveOf(userId: UserId?, linkIds: Collection<String>): Set<String> {
         if (userId == null || linkIds.isEmpty()) return emptySet()
         val live = try {
-            // A session the server ended cannot answer, and asking would only wait for the refusal.
-            if (accountManager.getAccount(userId).first()?.sessionId == null) {
-                emptySet()
-            } else {
-                withTimeoutOrNull(TIMEOUT_MS) {
-                    val volumeId = shareService.getVolumeId(userId)
-                    val details = linkDetails.batchFetchLinkDetails(userId, volumeId, linkIds.distinct(), strict = true)
-                    HiddenVaultDecisions.liveCloudIds(details.mapValues { it.value.link.state })
-                } ?: emptySet()
-            }
+            withTimeoutOrNull(TIMEOUT_MS) {
+                val details = linkDetails.batchFetchLinkDetails(userId, "", linkIds.distinct(), strict = true)
+                HiddenVaultDecisions.liveCloudIds(details.mapValues { it.value.link.state })
+            } ?: emptySet()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             emptySet()

@@ -82,7 +82,6 @@ import androidx.datastore.preferences.core.edit
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
 import ch.eigerone.kphotos.data.preferences.setContinueWithoutAccount
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
 import ch.eigerone.kphotos.data.repository.drive.ThumbnailUrlStore
 import ch.eigerone.kphotos.presentation.common.LocalViewerReturnKey
 import ch.eigerone.kphotos.presentation.common.ViewerReturnTarget
@@ -373,7 +372,6 @@ class NavViewModel @Inject constructor(
 @HiltViewModel
 class ThumbnailUrlsViewModel @Inject constructor(
     store: ThumbnailUrlStore,
-    private val thumbnailDecryptScheduler: ThumbnailDecryptScheduler,
     private val accountManager: AppAccounts,
     private val drivePhotoRepository: ch.eigerone.kphotos.domain.repository.DrivePhotoRepository,
 ) : ViewModel() {
@@ -392,7 +390,7 @@ class ThumbnailUrlsViewModel @Inject constructor(
     fun requestCover(linkId: String) {
         viewModelScope.launch {
             val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-            thumbnailDecryptScheduler.requestPinnedCover(userId, linkId)
+            drivePhotoRepository.requestThumbnailDecrypt(userId, linkId)
         }
     }
 }

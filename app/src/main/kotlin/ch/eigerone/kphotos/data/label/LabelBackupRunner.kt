@@ -25,7 +25,7 @@ package ch.eigerone.kphotos.data.label
 import android.content.Context
 import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
-import ch.eigerone.kphotos.data.mlsync.AddressKeyEnvelopeCrypto
+import ch.eigerone.kphotos.data.mlsync.PlainEnvelopeCrypto
 import ch.eigerone.kphotos.data.mlsync.DriveDataFolder
 import ch.eigerone.kphotos.data.mlsync.LabelDriveFile
 import ch.eigerone.kphotos.data.mlsync.LabelDriveNaming
@@ -56,7 +56,7 @@ import javax.inject.Inject
 class LabelBackupRunner @Inject constructor(
     @ApplicationContext private val context: Context,
     private val driveStore: MlDriveStore,
-    private val envelopeCrypto: AddressKeyEnvelopeCrypto,
+    private val envelopeCrypto: PlainEnvelopeCrypto,
     private val labels: PhotoLabelRepository,
     private val signOut: MlSyncSignOut,
 ) {

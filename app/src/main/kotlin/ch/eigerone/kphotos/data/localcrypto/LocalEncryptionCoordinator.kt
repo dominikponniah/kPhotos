@@ -30,7 +30,7 @@ import androidx.datastore.preferences.core.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ch.eigerone.kphotos.data.hidden.StoredVaultPassword
 import ch.eigerone.kphotos.data.hidden.VaultPasswordStore
-import ch.eigerone.kphotos.data.mlsync.AddressKeyEnvelopeCrypto
+import ch.eigerone.kphotos.data.mlsync.PlainEnvelopeCrypto
 import ch.eigerone.kphotos.data.mlsync.EnvelopeCrypto
 import ch.eigerone.kphotos.data.mlsync.EnvelopeOpenKeys
 import ch.eigerone.kphotos.data.mlsync.EnvelopeOpenResult
@@ -102,7 +102,7 @@ object LocalEncryptionEvents {
 class LocalEncryptionCoordinator @Inject constructor(
     @ApplicationContext private val context: Context,
     private val accountManager: AppAccounts,
-    private val envelopeCrypto: AddressKeyEnvelopeCrypto,
+    private val envelopeCrypto: PlainEnvelopeCrypto,
     private val passwordStore: VaultPasswordStore,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -504,7 +504,7 @@ internal class EnvelopeAccountSealer(
 
         /** Seals to the account's current address key and opens with every key of every address it has, the
          *  disabled ones and the old ones of a rotation included. [refresh] refetches the address list first. */
-        suspend fun open(crypto: AddressKeyEnvelopeCrypto, userId: UserId, refresh: Boolean = false): EnvelopeAccountSealer {
+        suspend fun open(crypto: PlainEnvelopeCrypto, userId: UserId, refresh: Boolean = false): EnvelopeAccountSealer {
             val seal = crypto.sealKeys(userId)
             val open = try {
                 crypto.openKeys(userId, refreshAddresses = refresh, includeDisabled = true)

@@ -40,7 +40,7 @@ import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
 import ch.eigerone.kphotos.data.repository.PhotoLocationResolver
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.data.transfer.ItemCancels
 import ch.eigerone.kphotos.data.transfer.ItemCommitPoint
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
@@ -76,7 +76,7 @@ class DownloadPhotosUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
     private val cloudRepo: DrivePhotoRepository,
     private val syncStateRepo: SyncStateRepository,
-    private val linkDetailHelpers: LinkDetailHelpers,
+    private val linkDetailHelpers: KDriveLinkDetails,
     private val locationResolver: PhotoLocationResolver,
 ) {
     /** [done] counts every finished photo (saved, skipped or failed); [total] leaves out the photos the

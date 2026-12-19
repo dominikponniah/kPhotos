@@ -101,7 +101,7 @@ class SemanticUnreadableActionsTest {
         scheduler = SemanticIndexingScheduler(
             context = context,
             imageEmbeddingDao = db.imageEmbeddingDao(),
-            thumbnailScheduler = mockk(relaxed = true),
+            kdriveTimeline = mockk(relaxed = true),
             photoDownloadService = mockk(relaxed = true),
             networkObserver = network,
             photoListingDao = db.photoListingDao(),

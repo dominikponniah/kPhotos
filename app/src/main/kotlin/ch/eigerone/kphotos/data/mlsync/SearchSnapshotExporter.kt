@@ -154,7 +154,7 @@ internal data class SearchSnapshotAuthor(val deviceId: String, val deviceLabel: 
 class SearchSnapshotExporter @Inject constructor(
     @ApplicationContext private val context: Context,
     private val imageEmbeddingDao: ImageEmbeddingDao,
-    private val envelopeCrypto: AddressKeyEnvelopeCrypto,
+    private val envelopeCrypto: PlainEnvelopeCrypto,
     private val mlDriveStore: MlDriveStore,
 ) {
     /**

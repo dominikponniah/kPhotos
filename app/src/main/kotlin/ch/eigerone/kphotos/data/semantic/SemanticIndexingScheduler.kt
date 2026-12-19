@@ -50,9 +50,7 @@ import ch.eigerone.kphotos.data.ocr.OcrModelManager
 import ch.eigerone.kphotos.data.ocr.OnnxTextRecognizer
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService
 import ch.eigerone.kphotos.BuildConfig
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.entity.GalleryItem
 import ch.eigerone.kphotos.domain.usecase.GetGalleryItemsUseCase
@@ -288,8 +286,8 @@ internal fun MutableSet<String>.applyRekeyPairs(pairs: List<Pair<String, String>
 class SemanticIndexingScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
     private val imageEmbeddingDao: ImageEmbeddingDao,
-    private val thumbnailScheduler: ThumbnailDecryptScheduler,
-    private val photoDownloadService: PhotoDownloadService,
+    private val kdriveTimeline: ch.eigerone.kphotos.data.repository.kdrive.KDriveTimelineService,
+    private val photoDownloadService: ch.eigerone.kphotos.data.repository.kdrive.KDriveTransferService,
     private val networkObserver: NetworkObserver,
     private val photoListingDao: PhotoListingDao,
     // A Provider for the same reason the face scheduler needs one: GetGalleryItemsUseCase depends on
@@ -1368,68 +1366,17 @@ class SemanticIndexingScheduler @Inject constructor(
             if (timedOut.get()) return null
         }
 
-        // The cipher material comes off the listing row, read before any budget is spent: a row still
-        // missing it (a later listing refresh fills it in) has nothing to decrypt, so it costs the pass
-        // no budget and waits out a backoff, still embedding off a warm Type 1 thumbnail meanwhile.
-        val entity = runCatching { photoListingDao.getByLinkId(linkId) }.getOrNull()
-        val contentKeyPacket = entity?.contentKeyPacket
-        val encNodeKey = entity?.encNodeKey
-        val encNodePass = entity?.encNodePassphrase
-        val parentLinkId = entity?.parentLinkId
-        if (entity == null || contentKeyPacket == null || encNodeKey == null || encNodePass == null || parentLinkId == null) {
-            val warmT1 = cloudThumbFile(linkId)
-            return if (warmT1.exists() && warmT1.length() > 0L) decodeWarmThumbnail(warmT1, timedOut) else null
-        }
-
-        if (!takeBudget(decryptBudget)) {
-            val warmT1 = cloudThumbFile(linkId)
-            return if (warmT1.exists() && warmT1.length() > 0L) {
-                decodeWarmThumbnail(warmT1, timedOut) ?: miss.giveUp(SourceMiss.OVER_BUDGET)
-            } else {
-                miss.giveUp(SourceMiss.OVER_BUDGET)
-            }
-        }
-
-        val hdProduced = boundedRun(DECRYPT_TIMEOUT_MS, Dispatchers.IO, timedOut) {
-            runCatching {
-                thumbnailScheduler.decryptHdThumbnailToFileBounded(
-                    userId = userId,
-                    linkId = linkId,
-                    volumeId = entity.volumeId,
-                    contentKeyPacketBase64 = contentKeyPacket,
-                    encNodeKey = encNodeKey,
-                    encNodePass = encNodePass,
-                    parentLinkId = parentLinkId,
-                )
-            }.getOrNull()
-        }
-        if (!hdProduced.isNullOrBlank()) {
-            decodeWarmThumbnail(cloudHdThumbFile(linkId), timedOut)?.let { return it }
-            if (timedOut.get()) return null
-        }
-
+        // kDrive keeps one thumbnail size: a warm file decodes straight off disk, else it is fetched once.
         val warmT1 = cloudThumbFile(linkId)
         if (warmT1.exists() && warmT1.length() > 0L) {
             decodeWarmThumbnail(warmT1, timedOut)?.let { return it }
             if (timedOut.get()) return null
         }
-        val serverUrl = entity.serverThumbnailUrl ?: return null
-        val produced = boundedRun(DECRYPT_TIMEOUT_MS, Dispatchers.IO, timedOut) {
-            runCatching {
-                thumbnailScheduler.decryptThumbnailToFileBounded(
-                    userId = userId,
-                    linkId = linkId,
-                    volumeId = entity.volumeId,
-                    serverUrl = serverUrl,
-                    serverToken = entity.serverThumbnailToken,
-                    contentKeyPacketBase64 = contentKeyPacket,
-                    encNodeKey = encNodeKey,
-                    encNodePass = encNodePass,
-                    parentLinkId = parentLinkId,
-                )
-            }.getOrNull()
+        if (!takeBudget(decryptBudget)) return miss.giveUp(SourceMiss.OVER_BUDGET)
+        boundedRun(DECRYPT_TIMEOUT_MS, Dispatchers.IO, timedOut) {
+            runCatching { kdriveTimeline.thumbnailNow(userId.id, linkId) }.getOrNull()
         } ?: return null
-        return if (produced.isNotBlank()) decodeWarmThumbnail(cloudThumbFile(linkId), timedOut) else null
+        return decodeWarmThumbnail(cloudThumbFile(linkId), timedOut)
     }
 
     /** Decodes a cached thumbnail, deleting it when the decoder read it and could make no image of it, so

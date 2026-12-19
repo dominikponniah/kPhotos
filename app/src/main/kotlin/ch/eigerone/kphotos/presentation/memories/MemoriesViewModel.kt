@@ -32,7 +32,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
 import ch.eigerone.kphotos.data.repository.drive.ThumbnailUrlStore
 import ch.eigerone.kphotos.domain.entity.GalleryItem
 import ch.eigerone.kphotos.domain.model.PersonSummary
@@ -102,7 +101,7 @@ class MemoriesViewModel @Inject constructor(
     observePlacesUseCase: ObservePlacesUseCase,
     private val themeIndex: ThemeIndex,
     accountManager: AppAccounts,
-    private val thumbnailDecryptScheduler: ThumbnailDecryptScheduler,
+    private val drivePhotoRepository: ch.eigerone.kphotos.domain.repository.DrivePhotoRepository,
     private val thumbnailUrlStore: ThumbnailUrlStore,
     private val peopleVisibility: PeopleVisibility,
     @ApplicationContext private val context: Context,
@@ -154,7 +153,7 @@ class MemoriesViewModel @Inject constructor(
                         val covers = coverLinkIds(state)
                         if (covers != lastPinnedCovers) {
                             lastPinnedCovers = covers
-                            thumbnailDecryptScheduler.pinCovers(userId, covers)
+                            drivePhotoRepository.requestThumbnailDecrypt(userId, covers.toList())
                         }
                     }
                     // The cards draw their cover imperatively (a bitmap built outside any Compose

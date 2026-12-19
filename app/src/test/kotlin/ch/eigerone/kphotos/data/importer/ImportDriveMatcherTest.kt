@@ -31,7 +31,7 @@ import ch.eigerone.kphotos.data.api.dto.LinkPhotoDto
 import ch.eigerone.kphotos.data.db.AppDatabase
 import ch.eigerone.kphotos.data.db.entity.ImportUploadedEntity
 import ch.eigerone.kphotos.data.db.entity.PhotoListingEntity
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.entity.compression.CompressionSettings
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import io.mockk.coEvery
@@ -60,7 +60,7 @@ import java.io.IOException
 class ImportDriveMatcherTest {
 
     private lateinit var db: AppDatabase
-    private lateinit var links: LinkDetailHelpers
+    private lateinit var links: KDriveLinkDetails
     private lateinit var repo: DrivePhotoRepository
     private lateinit var matcher: ImportDriveMatcher
     private val user = UserId("user-1")

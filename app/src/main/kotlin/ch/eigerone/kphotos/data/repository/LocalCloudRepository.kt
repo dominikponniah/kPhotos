@@ -86,12 +86,10 @@ class LocalCloudRepository @Inject constructor(
     private val albumPhotoMembershipDao: AlbumPhotoMembershipDao,
     private val cloudAlbumDao: CloudAlbumDao,
     private val thumbnailUrlStore: ThumbnailUrlStore,
-    private val videoDurationBackfillScheduler: VideoDurationBackfillScheduler,
     private val localExifBackfillScheduler: LocalExifBackfillScheduler,
     private val faceIndexingScheduler: FaceIndexingScheduler,
     private val semanticIndexingScheduler: SemanticIndexingScheduler,
     private val firstScanGate: dagger.Lazy<FirstScanDriveGate>,
-    private val cloudGpsBackfillScheduler: CloudGpsBackfillScheduler,
     private val faceDao: ch.eigerone.kphotos.data.db.dao.FaceDao,
     private val personDao: ch.eigerone.kphotos.data.db.dao.PersonDao,
     private val faceScanDao: ch.eigerone.kphotos.data.db.dao.FaceScanDao,
@@ -306,8 +304,6 @@ class LocalCloudRepository @Inject constructor(
         thumbnailUrlStore.clear()
     }
 
-    suspend fun backfillVideoDurations(userId: UserId) = videoDurationBackfillScheduler.backfillAll(userId)
-
     suspend fun backfillLocalExif(userId: UserId) = localExifBackfillScheduler.backfillAll(userId)
 
     suspend fun backfillFaces(userId: UserId?) {
@@ -330,7 +326,6 @@ class LocalCloudRepository @Inject constructor(
     suspend fun clearCacheForSignOut(userId: UserId, vault: VaultWipe, trashCopies: suspend (List<String>) -> Unit) {
         // First and awaited: an ML sync run writes the account's face data, which goes below.
         runCatching { mlSyncSignOut.stopFor(userId) }
-        runCatching { cloudGpsBackfillScheduler.stop() }
         runCatching { faceIndexingScheduler.reset() }
         runCatching { semanticIndexingScheduler.reset(userId) }
         runCatching { faceDao.clearForUser(userId.id) }

@@ -31,7 +31,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ch.eigerone.kphotos.data.details.DriveNodeFacts
 import ch.eigerone.kphotos.data.details.detailsJsonText
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -73,7 +73,7 @@ internal fun driveDetailsKey(volumeId: String, linkId: String): String = "$volum
 class DriveDetailsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val accountManager: AppAccounts,
-    private val linkDetails: LinkDetailHelpers,
+    private val linkDetails: KDriveLinkDetails,
 ) : ViewModel() {
     private val _state = MutableStateFlow<DriveDetailsState>(DriveDetailsState.None)
     val state: StateFlow<DriveDetailsState> = _state.asStateFlow()

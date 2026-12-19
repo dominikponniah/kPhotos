@@ -154,7 +154,7 @@ class SearchSnapshotImporter @Inject constructor(
     @ApplicationContext private val context: Context,
     private val appDatabase: AppDatabase,
     private val imageEmbeddingDao: ImageEmbeddingDao,
-    private val envelopeCrypto: AddressKeyEnvelopeCrypto,
+    private val envelopeCrypto: PlainEnvelopeCrypto,
 ) {
     /**
      * Imports the sealed snapshot [openSnapshot] opens into [userId]'s index under [mode]. [openSnapshot]

@@ -26,7 +26,6 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.room.withTransaction
 import dagger.hilt.android.qualifiers.ApplicationContext
-import ch.eigerone.kphotos.data.crypto.DriveCryptoHelper
 import ch.eigerone.kphotos.data.db.AppDatabase
 import ch.eigerone.kphotos.data.db.dao.FaceDao
 import ch.eigerone.kphotos.data.db.dao.FaceScanDao
@@ -430,7 +429,6 @@ internal fun FaceSnapshotImportResult.toFaceIndexImportOutcome(): FaceIndexImpor
 class ImportFaceIndexUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
     private val accountManager: AppAccounts,
-    private val cryptoHelper: DriveCryptoHelper,
     private val faceDao: FaceDao,
     private val faceScanDao: FaceScanDao,
     private val personManualPhotoDao: PersonManualPhotoDao,
@@ -452,35 +450,9 @@ class ImportFaceIndexUseCase @Inject constructor(
             return@withContext faceSnapshotImporter.import(userId, source, chosen).toFaceIndexImportOutcome()
         }
 
-        // The address key is needed only to open the encrypted body; unlock it up front and tolerate a
-        // failure, so a file whose key cannot be obtained falls through to the same "not this account"
-        // refusal as a foreign key rather than throwing.
-        val key = runCatching { cryptoHelper.getAddressSigningKey(userId) }.getOrNull()
-        // Verify against every enabled address key, not just the one resolved for signing, so a body this
-        // account legitimately signed still verifies after a primary-address change (matching how the app
-        // verifies its own uploaded content); fall back to the signing key's own public key.
-        val verifyKeys = runCatching { cryptoHelper.getOwnPublicKeysArmored(userId) }.getOrNull()
-            ?.takeIf { it.isNotEmpty() }
-            ?: key?.let { listOf(it.publicKeyArmored) }
-            ?: emptyList()
-        val decrypt: (String) -> FaceIndexDecrypt = { armored ->
-            val k = key
-            if (k == null) {
-                FaceIndexDecrypt.WrongKey
-            } else {
-                // The body is encrypted AND signed to the account's own address key on export, so a valid
-                // signature is required here: a body that opens but does not verify is refused rather than
-                // trusted, and one no key opens is the foreign-account refusal.
-                val opened = cryptoHelper.decryptAndVerifyData(
-                    armored, listOf(k.unlockedKeyBytes), verifyKeys,
-                )
-                when {
-                    opened == null -> FaceIndexDecrypt.WrongKey
-                    opened.verified -> FaceIndexDecrypt.Opened(opened.data)
-                    else -> FaceIndexDecrypt.Unsigned
-                }
-            }
-        }
+        // A face-index file with an encrypted body was sealed to a Proton address key; kDrive accounts have
+        // none, so such a body is refused as "not this account". Snapshot files above need no key.
+        val decrypt: (String) -> FaceIndexDecrypt = { FaceIndexDecrypt.WrongKey }
 
         DataInputStream(source).use { inp ->
             when (val read = readFaceIndex(

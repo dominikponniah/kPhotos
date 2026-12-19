@@ -37,7 +37,7 @@ import ch.eigerone.kphotos.data.importer.ImportDriveMatcher
 import ch.eigerone.kphotos.data.importer.ImportSource
 import ch.eigerone.kphotos.data.importer.TakeoutZipReader
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.data.upload.UploadCompressionStep
 import ch.eigerone.kphotos.domain.entity.LocalMediaItem
 import ch.eigerone.kphotos.domain.importer.ImportAlbumMode
@@ -89,7 +89,7 @@ class ImportLivePhotoUploadDbTest {
     private val sent = mutableListOf<Sent>()
     private val userId = UserId("user-1")
     private var failVideoUploads = 0
-    private val links = mockk<LinkDetailHelpers>()
+    private val links = mockk<KDriveLinkDetails>()
 
     @Before
     fun setUp() {

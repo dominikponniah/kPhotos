@@ -33,7 +33,6 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
-import ch.eigerone.kphotos.data.api.DriveApiService
 import ch.eigerone.kphotos.data.db.AppDatabase
 import ch.eigerone.kphotos.data.db.dao.AlbumPhotoMembershipDao
 import ch.eigerone.kphotos.data.db.dao.CloudAlbumDao
@@ -47,7 +46,6 @@ import ch.eigerone.kphotos.data.label.PhotoLabelRepository
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
 import ch.eigerone.kphotos.data.repository.LocalExifBackfillScheduler
-import ch.eigerone.kphotos.data.repository.drive.PhotosShareService
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.repository.LocalMediaRepository
 import ch.eigerone.kphotos.domain.usecase.ForceUploadLocalUrisUseCase
@@ -56,11 +54,9 @@ import ch.eigerone.kphotos.util.CaptureDateOverride
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import ch.eigerone.kphotos.data.account.AppAccounts
 import me.proton.core.domain.entity.UserId
-import me.proton.core.network.data.ApiProvider
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -136,8 +132,6 @@ interface TestStateDeps {
     fun localExifBackfill(): LocalExifBackfillScheduler
     fun forceUpload(): ForceUploadLocalUrisUseCase
     fun reconcile(): ReconcileSyncStateUseCase
-    fun shareService(): PhotosShareService
-    fun apiProvider(): ApiProvider
 }
 
 private const val TAG = "TestState"
@@ -361,21 +355,8 @@ private class TestStateReader(private val context: Context, private val req: Str
     }
 
     /** The link ids in the Drive trash, as its listing pages name them (no per-link hydration). */
-    private suspend fun driveTrashLinkIds(userId: UserId): Set<String> {
-        val volumeId = deps.shareService().getVolumeId(userId)
-        val manager = deps.apiProvider().get<DriveApiService>(userId)
-        val ids = HashSet<String>()
-        var page = 0
-        while (true) {
-            val groups = deps.shareService().networkSemaphore.withPermit {
-                manager.invoke { getVolumeTrash(volumeId, page) }.valueOrThrow.trash
-            }
-            if (groups.isEmpty()) break
-            groups.forEach { ids += it.linkIds }
-            page++
-        }
-        return ids
-    }
+    private suspend fun driveTrashLinkIds(userId: UserId): Set<String> =
+        deps.driveRepository().getCloudTrash(userId).map { it.linkId }.toSet()
 
     private suspend fun serverAlbum(userId: UserId, name: String): JSONObject {
         val album = deps.cloudAlbumDao().getOwned().filter { it.name == name }

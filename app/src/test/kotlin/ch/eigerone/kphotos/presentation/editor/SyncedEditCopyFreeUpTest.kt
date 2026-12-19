@@ -31,7 +31,7 @@ import ch.eigerone.kphotos.data.api.dto.LinkCoreDto
 import ch.eigerone.kphotos.data.api.dto.LinkPhotoDto
 import ch.eigerone.kphotos.data.db.dao.TestDatabase
 import ch.eigerone.kphotos.data.repository.SyncStateRepositoryImpl
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.entity.DeviceFileStamp
 import ch.eigerone.kphotos.domain.entity.LinkBasis
 import ch.eigerone.kphotos.domain.entity.LocalMediaItem
@@ -100,7 +100,7 @@ class SyncedEditCopyFreeUpTest {
         val cloudRepo = mockk<DrivePhotoRepository>(relaxed = true)
         coEvery { cloudRepo.getVolumeId(userId) } returns volumeId
         every { cloudRepo.cloudContentHash(any()) } answers { "drive-" + firstArg<String>() }
-        val links = mockk<LinkDetailHelpers>(relaxed = true)
+        val links = mockk<KDriveLinkDetails>(relaxed = true)
         // Drive holds exactly the bytes the editor uploaded, whole.
         coEvery { links.batchFetchLinkDetails(userId, volumeId, any(), strict = true) } returns mapOf(
             linkId to BatchLinkDto(

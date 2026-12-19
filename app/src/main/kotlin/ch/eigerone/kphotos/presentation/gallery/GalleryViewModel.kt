@@ -362,7 +362,6 @@ class GalleryViewModel @Inject constructor(
     private val newsRepository: ch.eigerone.kphotos.domain.repository.NewsRepository,
     private val publicLink: ch.eigerone.kphotos.presentation.common.PublicLinkController,
     private val favoriteWriter: FavoriteWriter,
-    private val cryptoServiceClient: ch.eigerone.kphotos.crypto.CryptoServiceClient,
     private val faceDao: ch.eigerone.kphotos.data.db.dao.FaceDao,
     private val observePeopleUseCase: ch.eigerone.kphotos.domain.usecase.ObservePeopleUseCase,
     private val moveToFolder: MoveToFolderUseCase,
@@ -1078,8 +1077,6 @@ class GalleryViewModel @Inject constructor(
             if (hasSeedRows) {
                 runCatching { photoListingDao.clearCachedThumbnailUrls() }
                 thumbnailUrlStore.clear()
-                // The forced re-decrypt of the whole visible set is a cold-open storm; damp it 1-wide.
-                cryptoServiceClient.armColdOpenDamping()
                 return
             }
         }

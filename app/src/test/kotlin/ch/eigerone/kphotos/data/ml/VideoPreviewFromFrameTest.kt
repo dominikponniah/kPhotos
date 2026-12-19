@@ -29,7 +29,7 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import ch.eigerone.kphotos.data.db.AppDatabase
 import ch.eigerone.kphotos.data.db.entity.PhotoListingEntity
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveTimelineService
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import io.mockk.mockk
 import io.mockk.slot
@@ -64,7 +64,7 @@ class VideoPreviewFromFrameTest {
     private lateinit var context: Context
     private lateinit var db: AppDatabase
     private lateinit var previews: VideoPreviewStore
-    private lateinit var thumbnails: ThumbnailDecryptScheduler
+    private lateinit var thumbnails: KDriveTimelineService
     private lateinit var originals: CloudVideoOriginals
 
     private fun video(revision: String = "rev1") = CloudPhoto(

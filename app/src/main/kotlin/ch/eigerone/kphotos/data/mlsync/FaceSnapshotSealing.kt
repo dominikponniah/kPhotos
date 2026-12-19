@@ -31,7 +31,7 @@ data class FaceSnapshotDevice(val id: String, val label: String)
 /**
  * What sealing and opening a face snapshot needs besides the database: the envelope crypto, the account's
  * keys for it, and this install's identity for the snapshot header. The app builds it from
- * [AddressKeyEnvelopeCrypto] and [MlDriveStore]; a test builds one around a fake crypto.
+ * [PlainEnvelopeCrypto] and [MlDriveStore]; a test builds one around a fake crypto.
  */
 class FaceSnapshotSealing(
     val crypto: EnvelopeCrypto,
@@ -40,7 +40,7 @@ class FaceSnapshotSealing(
     private val deviceFor: suspend () -> FaceSnapshotDevice,
 ) {
     @Inject
-    constructor(envelopeCrypto: AddressKeyEnvelopeCrypto, driveStore: MlDriveStore) : this(
+    constructor(envelopeCrypto: PlainEnvelopeCrypto, driveStore: MlDriveStore) : this(
         crypto = envelopeCrypto,
         sealKeysFor = { userId -> envelopeCrypto.sealKeys(userId) },
         openKeysFor = { userId, refresh -> envelopeCrypto.openKeys(userId, refreshAddresses = refresh) },

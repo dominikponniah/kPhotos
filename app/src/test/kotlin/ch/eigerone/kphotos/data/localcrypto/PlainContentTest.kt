@@ -26,7 +26,6 @@ import android.content.Context
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import ch.eigerone.kphotos.data.db.encryption.DatabaseKeyStoreTest.FakeWrapper
-import ch.eigerone.kphotos.data.repository.drive.isRetryableUploadFailure
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -95,13 +94,6 @@ class PlainContentTest {
             }
         }
         assertTrue("the source is kept", file.exists())
-    }
-
-    @Test
-    fun `a refusal is a final failure for that upload, never a retry`() {
-        assertFalse(isRetryableUploadFailure(EncryptedBytesException()))
-        assertFalse(isRetryableUploadFailure(IllegalStateException("upload", EncryptedBytesException())))
-        assertTrue("other read errors still retry", isRetryableUploadFailure(IOException("read error")))
     }
 
     @Test

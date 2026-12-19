@@ -22,7 +22,7 @@
 
 package ch.eigerone.kphotos.domain.usecase
 
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import javax.inject.Inject
 import me.proton.core.domain.entity.UserId
@@ -31,7 +31,7 @@ import me.proton.core.domain.entity.UserId
  *  deleted. Throws when Drive cannot be asked, so a caller never reads "gone" into a network failure. */
 class CloudLinkCheck @Inject constructor(
     private val cloudRepo: DrivePhotoRepository,
-    private val linkDetails: LinkDetailHelpers,
+    private val linkDetails: KDriveLinkDetails,
 ) {
     suspend fun isLive(userId: UserId, linkId: String): Boolean {
         val details = linkDetails.batchFetchLinkDetails(userId, cloudRepo.getVolumeId(userId), listOf(linkId), strict = true)

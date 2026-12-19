@@ -35,8 +35,7 @@ import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
 import ch.eigerone.kphotos.data.db.dao.FaceScanDao
 import ch.eigerone.kphotos.data.db.dao.ImageEmbeddingDao
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.data.repository.drive.listedSizeBytes
 import ch.eigerone.kphotos.data.repository.drive.listedThumbnails
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
@@ -75,12 +74,12 @@ class VideoProbe(val thumbnail: VideoThumbnailProbe, val sizeBytes: Long?, val f
 @Singleton
 class CloudVideoOriginals @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val linkDetailHelpers: LinkDetailHelpers,
+    private val linkDetailHelpers: KDriveLinkDetails,
     private val faceScanDao: FaceScanDao,
     private val imageEmbeddingDao: ImageEmbeddingDao,
     private val photoListingDao: PhotoListingDao,
     private val previews: VideoPreviewStore,
-    private val thumbnails: ThumbnailDecryptScheduler,
+    private val thumbnails: ch.eigerone.kphotos.data.repository.kdrive.KDriveTimelineService,
 ) {
     /** Held for a video original's whole download, frame grab and delete. */
     val originalLock = Mutex()

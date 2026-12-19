@@ -212,7 +212,6 @@ class GalleryViewModelStartTest {
             newsRepository = mockk(relaxed = true),
             publicLink = mockk(relaxed = true),
             favoriteWriter = mockk(relaxed = true),
-            cryptoServiceClient = mockk(relaxed = true),
             faceDao = mockk(relaxed = true),
             observePeopleUseCase = mockk(relaxed = true),
             moveToFolder = mockk(relaxed = true),

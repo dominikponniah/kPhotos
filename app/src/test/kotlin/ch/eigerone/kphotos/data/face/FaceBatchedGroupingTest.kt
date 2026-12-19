@@ -111,7 +111,7 @@ class FaceBatchedGroupingTest {
             personManualPhotoDao = mockk(relaxed = true),
             notPersonDao = mockk(relaxed = true),
             photoListingDao = mockk(relaxed = true),
-            thumbnailScheduler = mockk(relaxed = true),
+            kdriveTimeline = mockk(relaxed = true),
             photoDownloadService = mockk(relaxed = true),
             networkObserver = network,
             galleryItemsProvider = Provider { mockk(relaxed = true) },

@@ -103,8 +103,6 @@ import ch.eigerone.kphotos.data.db.entity.PersonManualPhotoEntity
 import ch.eigerone.kphotos.data.db.entity.PhotoLocationEntity
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.repository.drive.PhotoDownloadService
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.entity.GalleryItem
 import ch.eigerone.kphotos.domain.usecase.ClusterFacesUseCase
@@ -628,8 +626,8 @@ class FaceIndexingScheduler @Inject constructor(
     private val personManualPhotoDao: PersonManualPhotoDao,
     private val notPersonDao: NotPersonDao,
     private val photoListingDao: PhotoListingDao,
-    private val thumbnailScheduler: ThumbnailDecryptScheduler,
-    private val photoDownloadService: PhotoDownloadService,
+    private val kdriveTimeline: ch.eigerone.kphotos.data.repository.kdrive.KDriveTimelineService,
+    private val photoDownloadService: ch.eigerone.kphotos.data.repository.kdrive.KDriveTransferService,
     private val networkObserver: NetworkObserver,
     // Broken with a Provider: GetGalleryItemsUseCase depends on DrivePhotoRepository, which depends
     // on this scheduler, so a direct injection would be a construction cycle. The Provider defers the
@@ -2839,76 +2837,17 @@ class FaceIndexingScheduler @Inject constructor(
             if (timedOut.get()) return null
         }
 
-        // The cipher material comes off the listing row, read before any budget is spent: a row still
-        // missing it (a later listing refresh fills it in) has nothing to decrypt, so it costs the pass
-        // no budget and waits out a backoff, still indexing off a warm Type 1 thumbnail meanwhile.
-        val entity = runCatching { photoListingDao.getByLinkId(linkId) }.getOrNull()
-        val contentKeyPacket = entity?.contentKeyPacket
-        val encNodeKey = entity?.encNodeKey
-        val encNodePass = entity?.encNodePassphrase
-        val parentLinkId = entity?.parentLinkId
-        if (entity == null || contentKeyPacket == null || encNodeKey == null || encNodePass == null || parentLinkId == null) {
-            val warmT1 = cloudThumbFile(linkId)
-            return if (warmT1.exists() && warmT1.length() > 0L) decodeWarmThumbnail(warmT1, timedOut) else null
-        }
-
-        // Cold path is budgeted. Once the per-pass budget is spent, still index off a warm Type 1
-        // thumbnail the gallery already made (free), else leave the photo for a later pass.
-        if (!takeBudget(decryptBudget)) {
-            val warmT1 = cloudThumbFile(linkId)
-            return if (warmT1.exists() && warmT1.length() > 0L) {
-                decodeWarmThumbnail(warmT1, timedOut) ?: miss.giveUp(SourceMiss.OVER_BUDGET)
-            } else {
-                miss.giveUp(SourceMiss.OVER_BUDGET)
-            }
-        }
-
-        // Spend the budget unit on the HD decrypt (fresh Type 2 url + the shared node/session decrypt).
-        // Bounded like the rest of the load path: a decrypt that wedges frees the worker and flips
-        // [timedOut] rather than pinning it.
-        val hdProduced = boundedRun(DECRYPT_TIMEOUT_MS, Dispatchers.IO, timedOut) {
-            runCatching {
-                thumbnailScheduler.decryptHdThumbnailToFileBounded(
-                    userId = userId,
-                    linkId = linkId,
-                    volumeId = entity.volumeId,
-                    contentKeyPacketBase64 = contentKeyPacket,
-                    encNodeKey = encNodeKey,
-                    encNodePass = encNodePass,
-                    parentLinkId = parentLinkId,
-                )
-            }.getOrNull()
-        }
-        if (!hdProduced.isNullOrBlank()) {
-            decodeWarmThumbnail(cloudHdThumbFile(linkId), timedOut)?.let { return it }
-            if (timedOut.get()) return null
-        }
-
-        // No Type 2 thumbnail (older upload) or a transient HD failure: fall back to the Type 1 path so
-        // the photo still indexes. A warm Type 1 file decodes straight off disk; a cold one rides the
-        // gallery's bounded Type 1 decrypt.
+        // kDrive keeps one thumbnail size: a warm file decodes straight off disk, else it is fetched once.
         val warmT1 = cloudThumbFile(linkId)
         if (warmT1.exists() && warmT1.length() > 0L) {
             decodeWarmThumbnail(warmT1, timedOut)?.let { return it }
             if (timedOut.get()) return null
         }
-        val serverUrl = entity.serverThumbnailUrl ?: return null
-        val produced = boundedRun(DECRYPT_TIMEOUT_MS, Dispatchers.IO, timedOut) {
-            runCatching {
-                thumbnailScheduler.decryptThumbnailToFileBounded(
-                    userId = userId,
-                    linkId = linkId,
-                    volumeId = entity.volumeId,
-                    serverUrl = serverUrl,
-                    serverToken = entity.serverThumbnailToken,
-                    contentKeyPacketBase64 = contentKeyPacket,
-                    encNodeKey = encNodeKey,
-                    encNodePass = encNodePass,
-                    parentLinkId = parentLinkId,
-                )
-            }.getOrNull()
+        if (!takeBudget(decryptBudget)) return miss.giveUp(SourceMiss.OVER_BUDGET)
+        boundedRun(DECRYPT_TIMEOUT_MS, Dispatchers.IO, timedOut) {
+            runCatching { kdriveTimeline.thumbnailNow(userId.id, linkId) }.getOrNull()
         } ?: return null
-        return if (produced.isNotBlank()) decodeWarmThumbnail(cloudThumbFile(linkId), timedOut) else null
+        return decodeWarmThumbnail(cloudThumbFile(linkId), timedOut)
     }
 
     /** Decodes a cached thumbnail, deleting it when the decoder read it and could make no image of it, so

@@ -207,6 +207,17 @@ class KDriveTransferService @Inject constructor(
         dao.getByLinkId(photo.linkId)?.let { dao.upsertAll(listOf(it.copy(displayName = trimmed))) }
     }
 
+    /** The full-size file of [photo] for a background reader (face and search indexing). */
+    suspend fun downloadFullResPhoto(userId: me.proton.core.domain.entity.UserId, photo: CloudPhoto): CachedOriginal =
+        download(userId.id, photo, null)
+
+    /** As [discardPartialDownload], for a caller that holds only the id and type. */
+    fun discardPartialDownload(linkId: String, mimeType: String) {
+        val dir = File(context.cacheDir, "fullres")
+        if (downloadLocks[linkId]?.isLocked == true) return
+        File(dir, "${cachedBlobFile(dir, safeFileId(linkId), mimeType).name}.tmp").delete()
+    }
+
     /** Clears a cached original left by a stopped download. */
     fun discardPartialDownload(photo: CloudPhoto) {
         val dir = File(context.cacheDir, "fullres")

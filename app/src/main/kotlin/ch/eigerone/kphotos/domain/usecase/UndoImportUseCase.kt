@@ -28,7 +28,7 @@ import kotlinx.coroutines.withContext
 import me.proton.core.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.ImportUploadedDao
 import ch.eigerone.kphotos.data.db.entity.ImportUploadedEntity
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.util.ImportDiagnostics
 import ch.eigerone.kphotos.util.SyncDiagnostics
@@ -59,7 +59,7 @@ data class UndoResult(
 class UndoImportUseCase @Inject constructor(
     private val cloudRepo: DrivePhotoRepository,
     private val importUploadedDao: ImportUploadedDao,
-    private val linkDetailHelpers: LinkDetailHelpers,
+    private val linkDetailHelpers: KDriveLinkDetails,
 ) {
     suspend fun undo(userId: UserId, runId: String): UndoResult = withContext(Dispatchers.IO) {
         // Only the run's REAL uploads are undo candidates. A deduped row records a pre-existing Drive link

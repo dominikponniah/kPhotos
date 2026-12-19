@@ -47,7 +47,6 @@ import ch.eigerone.kphotos.data.db.dao.SyncStateDao
 import ch.eigerone.kphotos.data.db.entity.PhotoLocationEntity
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
 import ch.eigerone.kphotos.util.SQL_CHUNK_SIZE
 import java.io.File
 
@@ -75,7 +74,7 @@ object PhotoWidgetUpdater {
     @EntryPoint
     @InstallIn(SingletonComponent::class)
     interface CloudDeps {
-        fun thumbnailScheduler(): ThumbnailDecryptScheduler
+        fun drivePhotoRepository(): ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
         fun photoListingDao(): PhotoListingDao
         fun appAccounts(): AppAccounts
         fun albumPhotoMembershipDao(): AlbumPhotoMembershipDao
@@ -439,7 +438,7 @@ object PhotoWidgetUpdater {
                 ?: return null
             val photo = runCatching { deps.photoListingDao().getByLinkId(linkId) }.getOrNull()
                 ?: return null
-            deps.thumbnailScheduler().request(userId, photo)
+            deps.drivePhotoRepository().requestThumbnailDecrypt(userId, photo.linkId)
             withTimeoutOrNull(5_000L) {
                 while (!thumbnailFile.exists()) {
                     delay(100L)

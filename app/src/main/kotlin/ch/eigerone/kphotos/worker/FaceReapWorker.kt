@@ -38,7 +38,6 @@ import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.db.entity.PhotoLocationEntity
 import ch.eigerone.kphotos.data.face.FacePhotoRemoval
 import ch.eigerone.kphotos.data.face.FaceReaper
-import ch.eigerone.kphotos.data.repository.drive.CloudTrashService
 import ch.eigerone.kphotos.domain.repository.LocalMediaRepository
 import ch.eigerone.kphotos.util.DeviceHealthPolicy
 import kotlinx.coroutines.flow.first

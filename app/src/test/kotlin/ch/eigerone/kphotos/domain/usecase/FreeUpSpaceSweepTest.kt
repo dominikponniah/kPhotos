@@ -29,7 +29,7 @@ import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
 import ch.eigerone.kphotos.data.api.dto.LinkCoreDto
 import ch.eigerone.kphotos.data.api.dto.LinkFileActiveRevisionDto
 import ch.eigerone.kphotos.data.api.dto.LinkFilePropertiesDto
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.entity.SyncState
 import ch.eigerone.kphotos.domain.entity.SyncStatus
 import ch.eigerone.kphotos.data.api.dto.LinkPhotoDto
@@ -69,7 +69,7 @@ class FreeUpSpaceSweepTest {
     private val volumeId = "vol-1"
     private lateinit var repo: SyncStateRepository
     private lateinit var cloudRepo: DrivePhotoRepository
-    private lateinit var linkDetailHelpers: LinkDetailHelpers
+    private lateinit var linkDetailHelpers: KDriveLinkDetails
     private lateinit var resolver: ContentResolver
     private lateinit var localRepo: LocalMediaRepository
     private lateinit var useCase: FreeUpSpaceUseCase

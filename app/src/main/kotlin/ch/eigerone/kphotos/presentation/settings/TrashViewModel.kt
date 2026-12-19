@@ -45,8 +45,6 @@ import kotlinx.coroutines.launch
 import ch.eigerone.kphotos.data.account.AppAccounts
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.util.sanitizeErrorMessage
-import ch.eigerone.kphotos.data.repository.drive.CloudTrashService
-import ch.eigerone.kphotos.data.repository.drive.ThumbnailDecryptScheduler
 import ch.eigerone.kphotos.domain.entity.CloudTrashItem
 import ch.eigerone.kphotos.domain.entity.LocalMediaItem
 import ch.eigerone.kphotos.domain.repository.LocalMediaRepository

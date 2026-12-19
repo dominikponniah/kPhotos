@@ -69,11 +69,6 @@ class UploadSourceCheckTest {
     }
 
     @Test
-    fun `a changed source is never retried as it stands`() {
-        assertFalse(isRetryableUploadFailure(UploadSourceChangedException("changed")))
-    }
-
-    @Test
     fun `the counting stream counts and hashes every byte read, skipped ones included`() {
         val bytes = ByteArray(20_000) { (it * 31).toByte() }
         val stream = Sha1CountingInputStream(ByteArrayInputStream(bytes))

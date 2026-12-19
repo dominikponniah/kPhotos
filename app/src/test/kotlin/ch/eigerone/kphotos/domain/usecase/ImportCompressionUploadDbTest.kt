@@ -36,7 +36,7 @@ import ch.eigerone.kphotos.data.importer.ImportSource
 import ch.eigerone.kphotos.data.importer.TakeoutZipReader
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.data.upload.UploadCompressionStep
 import ch.eigerone.kphotos.data.upload.compression.VideoUploadCompression
 import ch.eigerone.kphotos.domain.entity.LocalMediaItem
@@ -81,7 +81,7 @@ class ImportCompressionUploadDbTest {
     private lateinit var ctx: Context
     private lateinit var db: AppDatabase
     private lateinit var step: UploadCompressionStep
-    private lateinit var links: LinkDetailHelpers
+    private lateinit var links: KDriveLinkDetails
     private lateinit var writer: WriteLocalPhotoMetadataUseCase
     private lateinit var useCase: ImportTakeoutUseCase
     private val sent = mutableListOf<Sent>()

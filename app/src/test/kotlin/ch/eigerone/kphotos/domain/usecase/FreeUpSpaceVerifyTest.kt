@@ -25,7 +25,7 @@ package ch.eigerone.kphotos.domain.usecase
 import android.content.Context
 import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
 import ch.eigerone.kphotos.data.api.dto.LinkCoreDto
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.entity.SyncState
 import ch.eigerone.kphotos.domain.entity.SyncStatus
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
@@ -59,7 +59,7 @@ class FreeUpSpaceVerifyTest {
     private val userId = UserId("u1")
     private val volumeId = "vol-1"
     private lateinit var cloudRepo: DrivePhotoRepository
-    private lateinit var linkDetailHelpers: LinkDetailHelpers
+    private lateinit var linkDetailHelpers: KDriveLinkDetails
     private lateinit var useCase: FreeUpSpaceUseCase
 
     /** A SYNCED, backed-up candidate carrying [linkId] as its cloud link (null = never paired). */

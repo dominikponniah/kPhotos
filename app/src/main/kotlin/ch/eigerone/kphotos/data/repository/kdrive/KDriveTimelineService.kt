@@ -149,6 +149,21 @@ class KDriveTimelineService @Inject constructor(
         }
     }
 
+    /** Writes [jpeg], the preview just made of video [linkId], as its thumbnail file and shows it at once. */
+    fun showVideoPreview(linkId: String, jpeg: ByteArray) {
+        appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val target = thumbnailFile(linkId)
+            runCatching {
+                target.parentFile?.mkdirs()
+                ch.eigerone.kphotos.data.localcrypto.CacheFiles.write(target, jpeg, tempPrefix = "thumb_dec_${safeFileId(linkId)}_")
+            }.onSuccess { thumbnailUrls.persist(linkId, "file://${target.absolutePath}") }
+                .onFailure { Log.w(TAG, "video preview $linkId not written: ${it.message}") }
+        }
+    }
+
+    /** The thumbnail of [linkId] as a file now, fetched once and then kept; null when kDrive has none. */
+    suspend fun thumbnailNow(userId: String, linkId: String): String? = trashThumbnail(userId, linkId)
+
     /** A thumbnail for a trashed file, kept as a file; null when kDrive has none. Not tied to a timeline row. */
     suspend fun trashThumbnail(userId: String, linkId: String): String? {
         val config = configFor(userId) ?: return null

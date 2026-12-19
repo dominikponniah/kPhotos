@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.data.importer
 
 import ch.eigerone.kphotos.data.db.dao.ImportUploadedDao
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.entity.compression.CompressionSettings
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.usecase.UploadFormatNaming
@@ -60,7 +60,7 @@ class ImportDriveMatcher @Inject constructor(
     private val drivePhotoRepository: DrivePhotoRepository,
     private val photoListingDao: PhotoListingDao,
     private val importUploadedDao: ImportUploadedDao,
-    private val linkDetailHelpers: LinkDetailHelpers,
+    private val linkDetailHelpers: KDriveLinkDetails,
 ) {
 
     /**

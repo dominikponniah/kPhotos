@@ -48,7 +48,7 @@ import ch.eigerone.kphotos.data.label.LabelSnapshotCodec
 import ch.eigerone.kphotos.data.label.LabelSnapshotOpened
 import ch.eigerone.kphotos.data.label.LabelSnapshotSealing
 import ch.eigerone.kphotos.data.label.PhotoLabelRepository
-import ch.eigerone.kphotos.data.mlsync.AddressKeyEnvelopeCrypto
+import ch.eigerone.kphotos.data.mlsync.PlainEnvelopeCrypto
 import ch.eigerone.kphotos.data.mlsync.AlbumOrderDriveNaming
 import ch.eigerone.kphotos.data.mlsync.DriveDataFolder
 import ch.eigerone.kphotos.data.mlsync.HiddenDriveNaming
@@ -153,7 +153,7 @@ internal fun newerCopies(
 class SharedBackupRunner @Inject constructor(
     @ApplicationContext private val context: Context,
     private val driveStore: MlDriveStore,
-    private val envelopeCrypto: AddressKeyEnvelopeCrypto,
+    private val envelopeCrypto: PlainEnvelopeCrypto,
     private val labels: PhotoLabelRepository,
     private val hidden: HiddenSyncStore,
     private val settings: SettingsSyncStore,

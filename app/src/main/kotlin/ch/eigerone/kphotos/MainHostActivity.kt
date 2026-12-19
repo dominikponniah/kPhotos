@@ -122,7 +122,6 @@ import ch.eigerone.kphotos.presentation.util.ClockFormatState
 import ch.eigerone.kphotos.presentation.util.LocalIs24Hour
 import ch.eigerone.kphotos.presentation.util.LocaleOverride
 import ch.eigerone.kphotos.presentation.util.phoneUses24Hour
-import ch.eigerone.kphotos.data.repository.drive.PhotoStreamService
 import ch.eigerone.kphotos.util.DeviceHealthPolicy
 import ch.eigerone.kphotos.util.NetworkObserver
 import ch.eigerone.kphotos.util.isBatteryLow
@@ -206,7 +205,6 @@ class MainHostActivity : AppCompatActivity() {
     @Inject lateinit var lockSession: AppLockSession
     @Inject lateinit var accountManager: AccountManager
     @Inject lateinit var driveRepo: DrivePhotoRepository
-    @Inject lateinit var photoStreamService: PhotoStreamService
     @Inject lateinit var networkObserver: NetworkObserver
     @Inject lateinit var deviceHealth: DeviceHealthPolicy
     @Inject lateinit var reconcile: ReconcileSyncStateUseCase
@@ -502,7 +500,7 @@ class MainHostActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             // Gentle while the first screen loads; the release lifts it on every start screen.
-            startupWorkGate.holdUntilRelease(photoStreamService::setGentleSync)
+            startupWorkGate.holdUntilRelease { }
             val userId = accountManager.getPrimaryUserId().first() ?: return@launch
             val prefs = settingsDataStore.data.first()
             val autoSync = prefs[SettingsKeys.AUTO_SYNC] != false

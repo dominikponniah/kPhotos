@@ -84,7 +84,7 @@ class DownloadRelinkTest {
         coEvery { syncRepo.upsert(any(), any()) } answers { upserts += firstArg<SyncState>() }
         coEvery { syncRepo.setOriginalHash(any(), any()) } answers { originals[firstArg()] = secondArg() }
         coEvery { syncRepo.getByCloudId(any()) } returns null
-        val linkDetails = mockk<ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers>()
+        val linkDetails = mockk<ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails>()
         coEvery { linkDetails.batchFetchLinkDetails(any(), any(), any()) } returns emptyMap()
         useCase = DownloadPhotosUseCase(
             context = context,

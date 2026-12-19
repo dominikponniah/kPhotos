@@ -100,7 +100,7 @@ class FaceUnreadableActionsTest {
             personManualPhotoDao = db.personManualPhotoDao(),
             notPersonDao = db.notPersonDao(),
             photoListingDao = db.photoListingDao(),
-            thumbnailScheduler = mockk(relaxed = true),
+            kdriveTimeline = mockk(relaxed = true),
             photoDownloadService = mockk(relaxed = true),
             networkObserver = network,
             galleryItemsProvider = Provider { mockk(relaxed = true) },

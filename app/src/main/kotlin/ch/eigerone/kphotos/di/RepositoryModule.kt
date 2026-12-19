@@ -29,8 +29,8 @@ import dagger.hilt.components.SingletonComponent
 import ch.eigerone.kphotos.data.offline.ReplaceFollowSource
 import ch.eigerone.kphotos.data.preferences.FreeUpUncheckedStoreImpl
 import ch.eigerone.kphotos.data.preferences.ShortCloudCopyStoreImpl
-import ch.eigerone.kphotos.data.repository.XAttrClaimedSizeReader
-import ch.eigerone.kphotos.data.repository.DriveReplaceFollowSource
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveClaimedSize
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveReplaceFollowSource
 import ch.eigerone.kphotos.data.repository.LocalMediaRepositoryImpl
 import ch.eigerone.kphotos.data.repository.SyncStateRepositoryImpl
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
@@ -79,9 +79,9 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindDriveCopyClaimedSize(impl: XAttrClaimedSizeReader): DriveCopyClaimedSize
+    abstract fun bindDriveCopyClaimedSize(impl: KDriveClaimedSize): DriveCopyClaimedSize
 
     @Binds
     @Singleton
-    abstract fun bindReplaceFollowSource(impl: DriveReplaceFollowSource): ReplaceFollowSource
+    abstract fun bindReplaceFollowSource(impl: KDriveReplaceFollowSource): ReplaceFollowSource
 }

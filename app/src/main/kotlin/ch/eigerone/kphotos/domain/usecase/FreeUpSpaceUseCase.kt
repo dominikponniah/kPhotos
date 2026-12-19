@@ -32,7 +32,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.proton.core.domain.entity.UserId
 import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
-import ch.eigerone.kphotos.data.repository.drive.LinkDetailHelpers
+import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.entity.LinkBasis
 import ch.eigerone.kphotos.domain.entity.SyncState
 import ch.eigerone.kphotos.domain.entity.SyncStatus
@@ -50,7 +50,7 @@ class FreeUpSpaceUseCase @Inject constructor(
     @ApplicationContext private val context: Context,
     private val syncStateRepo: SyncStateRepository,
     private val cloudRepo: DrivePhotoRepository,
-    private val linkDetailHelpers: LinkDetailHelpers,
+    private val linkDetailHelpers: KDriveLinkDetails,
     private val localRepo: LocalMediaRepository,
     private val uncheckedStore: FreeUpUncheckedStore,
     private val shortCopies: ShortCloudCopyStore = ShortCloudCopyStoreImpl(context),
