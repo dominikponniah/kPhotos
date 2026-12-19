@@ -23,6 +23,15 @@ import android.content.Context
 import android.util.Log
 import ch.eigerone.kphotos.data.db.AppDatabase
 import ch.eigerone.kphotos.data.db.dao.AlbumPhotoMembershipDao
+import ch.eigerone.kphotos.data.db.dao.CloudAlbumDao
+import ch.eigerone.kphotos.data.db.entity.CloudAlbumEntity
+import ch.eigerone.kphotos.domain.entity.Album
+import ch.eigerone.kphotos.util.flatMapSqlChunks
+import ch.eigerone.kphotos.util.safeFileId
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+import java.io.File
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.db.entity.PhotoListingDisplayRow
 import ch.eigerone.kphotos.data.db.entity.toCloudPhotos
@@ -61,7 +70,10 @@ class LocalCloudRepository @Inject constructor(
     readHold: StartupReadHold,
     private val photoListingDao: PhotoListingDao,
     private val albumPhotoMembershipDao: AlbumPhotoMembershipDao,
+    private val cloudAlbumDao: CloudAlbumDao,
 ) {
+    private val photoOrder = compareByDescending<CloudPhoto> { it.captureTimeMs }.thenBy { it.linkId }
+
     /** The own-stream listing per user, read once per settled change and shared by every collector. */
     private val cloudListing = CloudListingSource(
         scope = appScope,
@@ -112,6 +124,114 @@ class LocalCloudRepository @Inject constructor(
             .distinctUntilChanged()
             .catch { emit(emptySet()) }
     }
+
+
+    /** The cached owned albums with covers rehydrated from the local DB and the on-disk thumbnail cache. */
+    suspend fun loadAlbumsCached(): List<Album> = withContext(Dispatchers.IO) {
+        runCatching { hydrateOwnedAlbums(cloudAlbumDao.getOwned()) }.getOrElse { e ->
+            Log.w(TAG, "loadAlbumsCached: failed (${e.message}), returning empty")
+            emptyList()
+        }
+    }
+
+    /** Live version of [loadAlbumsCached]. */
+    fun observeAlbumsCached(): Flow<List<Album>> = cloudAlbumDao.observeOwned()
+        .map { entities ->
+            withContext(Dispatchers.IO) {
+                runCatching { hydrateOwnedAlbums(entities) }.getOrElse { e ->
+                    Log.w(TAG, "observeAlbumsCached: failed (${e.message}), returning empty")
+                    emptyList()
+                }
+            }
+        }
+        .distinctUntilChanged()
+
+    private suspend fun hydrateOwnedAlbums(entities: List<CloudAlbumEntity>): List<Album> {
+        val thumbnailCacheDir = File(context.cacheDir, "thumbnails")
+        val hiddenAlbumIds = runCatching { context.settingsDataStore.data.first()[SettingsKeys.HIDDEN_ALBUM_IDS] }.getOrNull().orEmpty()
+        val hiddenCoverIds = runCatching { observeHiddenAlbumMemberLinkIds().first() }.getOrNull().orEmpty()
+        return entities.map { entity ->
+            val domain = entity.toDomain()
+            val coverUrl = resolveVisibleCoverThumbnail(domain.linkId, domain.coverLinkId, domain.linkId in hiddenAlbumIds, hiddenCoverIds, thumbnailCacheDir)
+            domain.copy(coverThumbnailUrl = coverUrl)
+        }
+    }
+
+    /** Every cached album someone else shared with this user, read from the cache with no network call. */
+    suspend fun loadSharedWithMeAlbumsCached(): List<Album> = withContext(Dispatchers.IO) {
+        runCatching {
+            val thumbnailCacheDir = File(context.cacheDir, "thumbnails")
+            val hiddenCoverIds = runCatching { observeHiddenAlbumMemberLinkIds().first() }.getOrNull().orEmpty()
+            cloudAlbumDao.getSharedWithMe()
+                .map { it.toDomain() }
+                .map { album ->
+                    album.copy(
+                        coverThumbnailUrl = resolveVisibleCoverThumbnail(
+                            album.linkId, album.coverLinkId, false, hiddenCoverIds, thumbnailCacheDir,
+                        )
+                    )
+                }
+        }.getOrElse { e ->
+            Log.w(TAG, "loadSharedWithMeAlbumsCached: failed (${e.message}), returning empty")
+            emptyList()
+        }
+    }
+
+    suspend fun loadSharedAddableAlbumsCached(): List<Album> =
+        loadSharedWithMeAlbumsCached().filter { it.canAddPhotos }
+
+    suspend fun getCachedAlbumIdsForPhoto(photoLinkId: String): Set<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            albumPhotoMembershipDao.observeAlbumIdsForPhotos(setOf(photoLinkId)).first()
+                .mapTo(HashSet()) { it.albumLinkId }
+        }.getOrDefault(emptySet())
+    }
+
+    /** The cached photos of an album through the membership table, newest first. */
+    suspend fun loadAlbumPhotosCached(albumLinkId: String): List<CloudPhoto> = withContext(Dispatchers.IO) {
+        val photoLinkIds = albumPhotoMembershipDao.getPhotoLinkIds(albumLinkId)
+        if (photoLinkIds.isEmpty()) return@withContext emptyList()
+        val rowsByLinkId = photoLinkIds.flatMapSqlChunks { photoListingDao.getByLinkIds(it) }
+            .associateBy { it.linkId }
+        val thumbnailCacheDir = File(context.cacheDir, "thumbnails")
+        photoLinkIds.mapNotNull { linkId ->
+            val entity = rowsByLinkId[linkId] ?: return@mapNotNull null
+            val photo = entity.toDomain()
+            val cachedJpg = File(thumbnailCacheDir, "thumb_${safeFileId(photo.linkId)}.jpg")
+            val diskHit = cachedJpg.exists() && cachedJpg.length() > 0L
+            val currentUrl = photo.thumbnailUrl
+            val resolvedUrl = when {
+                diskHit -> "file://${cachedJpg.absolutePath}"
+                currentUrl != null && !currentUrl.startsWith("file://") -> currentUrl
+                else -> null
+            }
+            if (resolvedUrl == currentUrl) photo else photo.copy(thumbnailUrl = resolvedUrl)
+        }.sortedWith(photoOrder)
+    }
+
+    /** The server cover unless that photo is hidden; then the first visible member with a thumbnail. */
+    private suspend fun resolveVisibleCoverThumbnail(
+        albumLinkId: String,
+        coverLinkId: String?,
+        albumIsHidden: Boolean,
+        hiddenIds: Set<String>,
+        thumbnailCacheDir: File,
+    ): String? {
+        if (coverLinkId == null) return null
+        if (albumIsHidden) return thumbnailUrlForLink(coverLinkId, thumbnailCacheDir)
+        if (coverLinkId !in hiddenIds) return thumbnailUrlForLink(coverLinkId, thumbnailCacheDir)
+        for (memberLinkId in runCatching { albumPhotoMembershipDao.getPhotoLinkIds(albumLinkId) }.getOrNull().orEmpty()) {
+            if (memberLinkId in hiddenIds) continue
+            thumbnailUrlForLink(memberLinkId, thumbnailCacheDir)?.let { return it }
+        }
+        return null
+    }
+
+    private suspend fun thumbnailUrlForLink(linkId: String, thumbnailCacheDir: File): String? =
+        photoListingDao.getByLinkId(linkId)?.thumbnailUrl
+            ?: File(thumbnailCacheDir, "thumb_${safeFileId(linkId)}.jpg")
+                .takeIf { it.exists() && it.length() > 0 }
+                ?.let { "file://${it.absolutePath}" }
 
     private companion object {
         const val TAG = "LocalCloudRepository"

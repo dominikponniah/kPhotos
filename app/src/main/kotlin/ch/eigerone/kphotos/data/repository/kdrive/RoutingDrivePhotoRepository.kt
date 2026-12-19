@@ -71,6 +71,18 @@ class RoutingDrivePhotoRepository @Inject constructor(
 
     override fun observeHiddenAlbumMemberLinkIds() = local.observeHiddenAlbumMemberLinkIds()
 
+    override suspend fun loadAlbumsCached() = local.loadAlbumsCached()
+
+    override fun observeAlbumsCached() = local.observeAlbumsCached()
+
+    override suspend fun loadSharedWithMeAlbumsCached() = local.loadSharedWithMeAlbumsCached()
+
+    override suspend fun loadSharedAddableAlbumsCached() = local.loadSharedAddableAlbumsCached()
+
+    override suspend fun loadAlbumPhotosCached(albumLinkId: String) = local.loadAlbumPhotosCached(albumLinkId)
+
+    override suspend fun getCachedAlbumIdsForPhoto(photoLinkId: String) = local.getCachedAlbumIdsForPhoto(photoLinkId)
+
     private fun UserId.isKDrive() = kdrive.configFor(id) != null
 
     override suspend fun getVolumeId(userId: UserId): String =
