@@ -20,7 +20,6 @@
 
 package ch.eigerone.kphotos.data.repository.kdrive
 
-import ch.eigerone.kphotos.data.repository.DrivePhotoRepositoryImpl
 import ch.eigerone.kphotos.data.repository.drive.CloudDeleteOutcome
 import ch.eigerone.kphotos.data.repository.drive.CloudRestoreOutcome
 import ch.eigerone.kphotos.data.repository.drive.CloudTrashOutcome
@@ -29,6 +28,9 @@ import ch.eigerone.kphotos.data.repository.drive.UploadXAttrMetadata
 import ch.eigerone.kphotos.data.localcrypto.CachedOriginal
 import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
+import ch.eigerone.kphotos.domain.entity.ShareInvitation
+import ch.eigerone.kphotos.domain.entity.ShareMember
+import ch.eigerone.kphotos.domain.repository.VaultWipe
 import ch.eigerone.kphotos.domain.entity.LocalMediaItem
 import ch.eigerone.kphotos.domain.entity.Album
 import ch.eigerone.kphotos.domain.entity.AlbumChild
@@ -49,7 +51,6 @@ import javax.inject.Singleton
  */
 @Singleton
 class RoutingDrivePhotoRepository @Inject constructor(
-    private val proton: DrivePhotoRepositoryImpl,
     private val local: ch.eigerone.kphotos.data.repository.LocalCloudRepository,
     private val kdrive: KDriveTimelineService,
     private val transfer: KDriveTransferService,
@@ -57,7 +58,7 @@ class RoutingDrivePhotoRepository @Inject constructor(
     private val tagSync: KDriveTagService,
     private val albumOrder: KDriveAlbumOrderService,
     private val report: KDriveSyncReport,
-) : DrivePhotoRepository by proton {
+) : DrivePhotoRepository {
 
     override fun observeCloudPhotos(userId: UserId) = local.observeCloudPhotos(userId)
 
@@ -94,7 +95,7 @@ class RoutingDrivePhotoRepository @Inject constructor(
     override suspend fun backfillSemantic(userId: UserId?) = local.backfillSemantic(userId)
 
     override suspend fun copyCloudPhotoAs(userId: UserId, photo: CloudPhoto, newName: String): String =
-        if (userId.isKDrive()) transfer.copyAs(userId.id, photo, newName) else proton.copyCloudPhotoAs(userId, photo, newName)
+        transfer.copyAs(userId.id, photo, newName)
 
     // kDrive has no counterpart for sharing, so these never reach the Proton code for a kDrive account: reads
     // answer "none", changes are refused. The screens that would call them are hidden for kDrive.
@@ -102,74 +103,72 @@ class RoutingDrivePhotoRepository @Inject constructor(
         throw UnsupportedOperationException("$what is not supported on kDrive")
 
     override suspend fun createAlbumShareLink(userId: UserId, albumLinkId: String) =
-        if (userId.isKDrive()) unsupported("album share links") else proton.createAlbumShareLink(userId, albumLinkId)
+        unsupported("album share links")
 
     override suspend fun createPhotoShareLink(userId: UserId, photoLinkId: String) =
-        if (userId.isKDrive()) unsupported("photo share links") else proton.createPhotoShareLink(userId, photoLinkId)
+        unsupported("photo share links")
 
     override suspend fun getPhotoPublicLink(userId: UserId, photoLinkId: String) =
-        if (userId.isKDrive()) null else proton.getPhotoPublicLink(userId, photoLinkId)
+        null
 
     override suspend fun revokePhotoShareLink(userId: UserId, photoLinkId: String) =
-        if (userId.isKDrive()) unsupported("photo share links") else proton.revokePhotoShareLink(userId, photoLinkId)
+        unsupported("photo share links")
 
     override suspend fun setPhotoLinkPassword(userId: UserId, photoLinkId: String, password: String?) =
-        if (userId.isKDrive()) unsupported("share link passwords") else proton.setPhotoLinkPassword(userId, photoLinkId, password)
+        unsupported("share link passwords")
 
     override suspend fun setPhotoLinkExpiration(userId: UserId, photoLinkId: String, expiresAt: Long?) =
-        if (userId.isKDrive()) unsupported("share link expiry") else proton.setPhotoLinkExpiration(userId, photoLinkId, expiresAt)
+        unsupported("share link expiry")
 
     override suspend fun inviteToAlbum(userId: UserId, albumLinkId: String, email: String, permissions: Int) =
-        if (userId.isKDrive()) unsupported("album invitations") else proton.inviteToAlbum(userId, albumLinkId, email, permissions)
+        unsupported("album invitations")
 
     override suspend fun deleteShare(userId: UserId, shareId: String) =
-        if (userId.isKDrive()) unsupported("sharing") else proton.deleteShare(userId, shareId)
+        unsupported("sharing")
 
     override suspend fun leaveSharedAlbum(userId: UserId, shareId: String, albumLinkId: String) =
-        if (userId.isKDrive()) unsupported("shared albums") else proton.leaveSharedAlbum(userId, shareId, albumLinkId)
+        unsupported("shared albums")
 
     override suspend fun revokeShareUrlOnly(userId: UserId, shareId: String) =
-        if (userId.isKDrive()) unsupported("share links") else proton.revokeShareUrlOnly(userId, shareId)
+        unsupported("share links")
 
     override suspend fun changeMemberPermission(userId: UserId, shareId: String, memberId: String, permissions: Int) =
-        if (userId.isKDrive()) unsupported("members") else proton.changeMemberPermission(userId, shareId, memberId, permissions)
+        unsupported("members")
 
     override suspend fun changeInvitationPermission(userId: UserId, shareId: String, invitationId: String, permissions: Int) =
-        if (userId.isKDrive()) unsupported("invitations") else proton.changeInvitationPermission(userId, shareId, invitationId, permissions)
+        unsupported("invitations")
 
-    override suspend fun loadShareInvitations(userId: UserId, shareId: String) =
-        if (userId.isKDrive()) emptyList() else proton.loadShareInvitations(userId, shareId)
+    override suspend fun loadShareInvitations(userId: UserId, shareId: String): List<ShareInvitation> =
+        emptyList()
 
     override suspend fun revokeShareInvitation(userId: UserId, shareId: String, invitationId: String) =
-        if (userId.isKDrive()) unsupported("invitations") else proton.revokeShareInvitation(userId, shareId, invitationId)
+        unsupported("invitations")
 
-    override suspend fun loadShareMembers(userId: UserId, shareId: String) =
-        if (userId.isKDrive()) emptyList() else proton.loadShareMembers(userId, shareId)
+    override suspend fun loadShareMembers(userId: UserId, shareId: String): List<ShareMember> =
+        emptyList()
 
     override suspend fun removeShareMember(userId: UserId, shareId: String, memberId: String) =
-        if (userId.isKDrive()) unsupported("members") else proton.removeShareMember(userId, shareId, memberId)
+        unsupported("members")
 
     override suspend fun declineInvitation(userId: UserId, invitationId: String) =
-        if (userId.isKDrive()) unsupported("invitations") else proton.declineInvitation(userId, invitationId)
+        unsupported("invitations")
 
     override suspend fun acceptInvitation(userId: UserId, invitationId: String) =
-        if (userId.isKDrive()) unsupported("invitations") else proton.acceptInvitation(userId, invitationId)
-
-    private fun UserId.isKDrive() = kdrive.configFor(id) != null
+        unsupported("invitations")
 
     override suspend fun getVolumeId(userId: UserId): String =
-        kdrive.configFor(userId.id)?.driveId?.toString() ?: proton.getVolumeId(userId)
+        kdrive.configFor(userId.id)?.driveId?.toString() ?: error("kDrive is not signed in")
 
     override suspend fun getShareId(userId: UserId, volumeId: String): String =
-        if (userId.isKDrive()) volumeId else proton.getShareId(userId, volumeId)
+        volumeId
 
     override suspend fun refreshCloudPhotos(userId: UserId, force: Boolean) {
-        if (userId.isKDrive()) refreshKDrive(userId) else proton.refreshCloudPhotos(userId, force)
+        refreshKDrive(userId)
     }
 
     override suspend fun refreshCloudPhotosIncremental(userId: UserId) {
         // kDrive has no cheap cursor in this slice, so an incremental refresh is a full listing.
-        if (userId.isKDrive()) refreshKDrive(userId) else proton.refreshCloudPhotosIncremental(userId)
+        refreshKDrive(userId)
     }
 
     /**
@@ -188,66 +187,57 @@ class RoutingDrivePhotoRepository @Inject constructor(
     }
 
     override fun requestThumbnailDecrypt(userId: UserId, linkId: String) {
-        if (userId.isKDrive()) kdrive.requestThumbnail(userId.id, linkId) else proton.requestThumbnailDecrypt(userId, linkId)
+        kdrive.requestThumbnail(userId.id, linkId)
     }
 
     override fun requestThumbnailDecrypt(userId: UserId, linkIds: List<String>) {
-        if (userId.isKDrive()) kdrive.requestThumbnails(userId.id, linkIds) else proton.requestThumbnailDecrypt(userId, linkIds)
+        kdrive.requestThumbnails(userId.id, linkIds)
     }
 
     override fun prefetchThumbnailDecrypt(userId: UserId, linkIds: List<String>) {
-        if (userId.isKDrive()) kdrive.requestThumbnails(userId.id, linkIds) else proton.prefetchThumbnailDecrypt(userId, linkIds)
+        kdrive.requestThumbnails(userId.id, linkIds)
     }
 
     override fun backfillThumbnails(userId: UserId) {
-        if (userId.isKDrive()) kdrive.backfillThumbnails(userId.id) else proton.backfillThumbnails(userId)
+        kdrive.backfillThumbnails(userId.id)
     }
 
-    // Proton-only background work: nothing to do for kDrive.
-    override fun startCloudGpsBackfill(userId: UserId, respectHealthGate: Boolean) {
-        if (!userId.isKDrive()) proton.startCloudGpsBackfill(userId, respectHealthGate)
-    }
+    // The map's GPS walk reads Proton photo details; kDrive has none, so there is nothing to start.
+    override fun startCloudGpsBackfill(userId: UserId, respectHealthGate: Boolean) = Unit
 
-    override suspend fun backfillVideoDurations(userId: UserId) {
-        if (!userId.isKDrive()) proton.backfillVideoDurations(userId)
-    }
+    override suspend fun backfillVideoDurations(userId: UserId) = Unit
 
-    override suspend fun retryPendingOrphanDeletes(userId: UserId) {
-        if (!userId.isKDrive()) proton.retryPendingOrphanDeletes(userId)
-    }
+    override suspend fun retryPendingOrphanDeletes(userId: UserId) = Unit
 
     // Albums are the app's own (see KDriveAlbumService); sharing and invitations have no kDrive counterpart and stay empty.
     override suspend fun loadAlbums(userId: UserId): List<Album> {
-        if (!userId.isKDrive()) return proton.loadAlbums(userId)
         syncAlbums(userId)
-        return proton.loadAlbumsCached()
+        return local.loadAlbumsCached()
     }
 
     override suspend fun createDriveAlbum(userId: UserId, name: String): Album =
-        if (userId.isKDrive()) albums.createAlbum(userId.id, name) else proton.createDriveAlbum(userId, name)
+        albums.createAlbum(userId.id, name)
 
     override suspend fun renameAlbum(userId: UserId, albumLinkId: String, newName: String) {
-        if (userId.isKDrive()) albums.renameAlbum(userId.id, albumLinkId, newName) else proton.renameAlbum(userId, albumLinkId, newName)
+        albums.renameAlbum(userId.id, albumLinkId, newName)
     }
 
     override suspend fun setAlbumCover(userId: UserId, albumLinkId: String, coverPhotoLinkId: String) {
-        if (userId.isKDrive()) albums.setCover(userId.id, albumLinkId, coverPhotoLinkId) else proton.setAlbumCover(userId, albumLinkId, coverPhotoLinkId)
+        albums.setCover(userId.id, albumLinkId, coverPhotoLinkId)
     }
 
     override suspend fun deleteAlbum(userId: UserId, albumLinkId: String, deletePhotosToo: Boolean) {
-        if (!userId.isKDrive()) return proton.deleteAlbum(userId, albumLinkId, deletePhotosToo)
         val held = albums.deleteAlbum(userId.id, albumLinkId)
         if (deletePhotosToo && held.isNotEmpty()) transfer.trash(userId.id, held.toList())
     }
 
     override suspend fun addPhotosToAlbum(userId: UserId, albumLinkId: String, photoLinkIds: List<String>): DrivePhotoRepository.AddPhotosToAlbumResult =
-        if (userId.isKDrive()) albums.addPhotos(userId.id, albumLinkId, photoLinkIds) else proton.addPhotosToAlbum(userId, albumLinkId, photoLinkIds)
+        albums.addPhotos(userId.id, albumLinkId, photoLinkIds)
 
     override suspend fun removePhotosFromAlbum(userId: UserId, albumLinkId: String, photoLinkIds: List<String>): List<String> =
-        if (userId.isKDrive()) albums.removePhotos(userId.id, albumLinkId, photoLinkIds) else proton.removePhotosFromAlbum(userId, albumLinkId, photoLinkIds)
+        albums.removePhotos(userId.id, albumLinkId, photoLinkIds)
 
     override suspend fun loadAlbumChildren(userId: UserId, albumLinkId: String): List<AlbumChild> {
-        if (!userId.isKDrive()) return proton.loadAlbumChildren(userId, albumLinkId)
         return loadAlbumPhotos(userId, albumLinkId).map { AlbumChild(linkId = it.linkId, captureTime = it.captureTime, addedTime = null) }
     }
 
@@ -258,49 +248,42 @@ class RoutingDrivePhotoRepository @Inject constructor(
         sharingShareId: String?,
         onLinkIdsResolved: ((List<String>) -> Unit)?,
     ): List<CloudPhoto> {
-        if (!userId.isKDrive()) return proton.loadAlbumPhotos(userId, albumLinkId, volumeId, sharingShareId, onLinkIdsResolved)
         onLinkIdsResolved?.invoke(albums.photoIds(userId.id, albumLinkId).toList())
-        return proton.loadAlbumPhotosCached(albumLinkId)
+        return local.loadAlbumPhotosCached(albumLinkId)
     }
 
     override suspend fun loadSharedWithMeAlbums(userId: UserId): List<Album> =
-        if (userId.isKDrive()) emptyList() else proton.loadSharedWithMeAlbums(userId)
+        emptyList()
 
     override suspend fun loadSharedByMePhotos(userId: UserId): List<SharedPhoto> =
-        if (userId.isKDrive()) emptyList() else proton.loadSharedByMePhotos(userId)
+        emptyList()
 
     override suspend fun loadPendingInvitations(userId: UserId): List<PendingInvitation> =
-        if (userId.isKDrive()) emptyList() else proton.loadPendingInvitations(userId)
+        emptyList()
 
     override suspend fun getAlbumMemberships(userId: UserId): Map<String, String> =
-        if (userId.isKDrive()) albums.primaryAlbumNames(userId.id) else proton.getAlbumMemberships(userId)
+        albums.primaryAlbumNames(userId.id)
 
     override suspend fun getAlbumIdsByPhoto(userId: UserId): Map<String, Set<String>> =
-        if (userId.isKDrive()) albums.albumsByPhoto(userId.id) else proton.getAlbumIdsByPhoto(userId)
+        albums.albumsByPhoto(userId.id)
 
     override suspend fun getVerifiedAlbumIdsByPhoto(userId: UserId): Map<String, Set<String>> =
-        if (userId.isKDrive()) albums.albumsByPhoto(userId.id) else proton.getVerifiedAlbumIdsByPhoto(userId)
+        albums.albumsByPhoto(userId.id)
 
-    override suspend fun prefetchAlbumsMembership(userId: UserId, albums: List<Album>) {
-        if (!userId.isKDrive()) proton.prefetchAlbumsMembership(userId, albums)
-    }
+    override suspend fun prefetchAlbumsMembership(userId: UserId, albums: List<Album>) = Unit
 
-    override suspend fun prefetchSharedAlbumsMembership(userId: UserId, albums: List<Album>) {
-        if (!userId.isKDrive()) proton.prefetchSharedAlbumsMembership(userId, albums)
-    }
+    override suspend fun prefetchSharedAlbumsMembership(userId: UserId, albums: List<Album>) = Unit
 
-    override suspend fun prefetchSharedAlbumCovers(userId: UserId, albums: List<Album>) {
-        if (!userId.isKDrive()) proton.prefetchSharedAlbumCovers(userId, albums)
-    }
+    override suspend fun prefetchSharedAlbumCovers(userId: UserId, albums: List<Album>) = Unit
 
     override suspend fun getCloudTrash(userId: UserId): List<CloudTrashItem> =
-        if (userId.isKDrive()) transfer.trashItems(userId.id) else proton.getCloudTrash(userId)
+        transfer.trashItems(userId.id)
 
     override suspend fun setCloudFavorite(userId: UserId, photo: CloudPhoto, favorite: Boolean): Boolean =
-        if (userId.isKDrive()) transfer.setFavorite(userId.id, photo, favorite) else proton.setCloudFavorite(userId, photo, favorite)
+        transfer.setFavorite(userId.id, photo, favorite)
 
     override suspend fun setCloudTag(userId: UserId, photo: CloudPhoto, tagId: Int, add: Boolean): Boolean =
-        if (userId.isKDrive()) transfer.setTag(userId.id, photo, tagId, add) else proton.setCloudTag(userId, photo, tagId, add)
+        transfer.setTag(userId.id, photo, tagId, add)
 
     override suspend fun downloadFullResPhoto(
         userId: UserId,
@@ -308,11 +291,9 @@ class RoutingDrivePhotoRepository @Inject constructor(
         preResolvedLinkDetail: BatchLinkDto?,
         onProgress: ((doneBytes: Long, totalBytes: Long) -> Unit)?,
     ): CachedOriginal =
-        if (userId.isKDrive()) transfer.download(userId.id, photo, onProgress)
-        else proton.downloadFullResPhoto(userId, photo, preResolvedLinkDetail, onProgress)
+        transfer.download(userId.id, photo, onProgress)
 
     override fun discardPartialDownload(photo: CloudPhoto) {
-        proton.discardPartialDownload(photo)
         transfer.discardPartialDownload(photo)
     }
 
@@ -325,12 +306,8 @@ class RoutingDrivePhotoRepository @Inject constructor(
         xAttrMetadata: UploadXAttrMetadata,
         onProgress: ((phase: UploadPhase, doneBytes: Long, totalBytes: Long) -> Unit)?,
     ): String =
-        if (userId.isKDrive()) {
-            transfer.upload(userId.id, item, sha1HexContentDigest, uploadUri) { done, total ->
-                onProgress?.invoke(UploadPhase.Uploading, done, total)
-            }
-        } else {
-            proton.uploadFile(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, onProgress)
+        transfer.upload(userId.id, item, sha1HexContentDigest, uploadUri) { done, total ->
+            onProgress?.invoke(UploadPhase.Uploading, done, total)
         }
 
     override suspend fun uploadFileLinked(
@@ -343,25 +320,56 @@ class RoutingDrivePhotoRepository @Inject constructor(
         extraTags: Set<Int>,
         onProgress: ((phase: UploadPhase, doneBytes: Long, totalBytes: Long) -> Unit)?,
     ): String =
-        if (userId.isKDrive()) {
-            uploadFile(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, onProgress)
-        } else {
-            proton.uploadFileLinked(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, mainPhotoLinkId, extraTags, onProgress)
-        }
+        uploadFile(userId, item, sha1HexContentDigest, uploadUri, xAttrMetadata, onProgress)
 
     override suspend fun trashThumbnailUri(userId: UserId, linkId: String): String? =
-        if (userId.isKDrive()) kdrive.trashThumbnail(userId.id, linkId) else proton.trashThumbnailUri(userId, linkId)
+        kdrive.trashThumbnail(userId.id, linkId)
 
     override suspend fun findUploadedByContent(userId: UserId, name: String, sizeBytes: Long, localUri: String): String? =
-        if (userId.isKDrive()) transfer.findByContent(userId.id, sizeBytes, localUri)
-        else proton.findUploadedByContent(userId, name, sizeBytes, localUri)
+        transfer.findByContent(userId.id, sizeBytes, localUri)
 
     override suspend fun deleteFiles(userId: UserId, linkIds: List<String>): CloudTrashOutcome =
-        if (userId.isKDrive()) transfer.trash(userId.id, linkIds) else proton.deleteFiles(userId, linkIds)
+        transfer.trash(userId.id, linkIds)
 
     override suspend fun deleteFromCloudForever(userId: UserId, linkIds: List<String>): CloudDeleteOutcome =
-        if (userId.isKDrive()) transfer.deleteForever(userId.id, linkIds) else proton.deleteFromCloudForever(userId, linkIds)
+        transfer.deleteForever(userId.id, linkIds)
 
     override suspend fun restoreFromCloudTrash(userId: UserId, linkIds: List<String>): CloudRestoreOutcome =
-        if (userId.isKDrive()) transfer.restore(userId.id, linkIds) else proton.restoreFromCloudTrash(userId, linkIds)
+        transfer.restore(userId.id, linkIds)
+
+    // Members kDrive has no counterpart for, or that need nothing: stated here instead of reaching other code.
+    override suspend fun recordFileLocation(userId: UserId, photo: CloudPhoto, fileUri: String) = Unit
+
+    override suspend fun fileMayFillPlace(userId: UserId, photo: CloudPhoto): Boolean = false
+
+    override fun cloudContentHash(localSha1Hex: String): String? = null
+
+    override suspend fun clearCacheForSignOut(userId: UserId, vault: VaultWipe) =
+        local.clearCacheForSignOut(userId, vault) { ids -> transfer.trash(userId.id, ids) }
+
+    override fun cancelThumbnailDecrypt(linkId: String) = Unit
+
+    // Shared albums do not exist on kDrive, so nothing is ever saved from one.
+    override suspend fun saveSharedAlbumToOwnLibrary(
+        userId: UserId,
+        sharingShareId: String,
+        sourceAlbumLinkId: String,
+        sourceAlbumDecryptedName: String,
+        sourceVolumeId: String,
+    ): DrivePhotoRepository.SaveSharedAlbumOutcome = unsupported("saving shared albums")
+
+    override fun startSaveSharedAlbumToOwnLibrary(
+        userId: UserId,
+        sharingShareId: String,
+        sourceAlbumLinkId: String,
+        sourceAlbumDecryptedName: String,
+        sourceVolumeId: String,
+    ) = unsupported("saving shared albums")
+
+    override val saveSharedAlbumState: kotlinx.coroutines.flow.StateFlow<DrivePhotoRepository.SaveSharedAlbumProgress> =
+        kotlinx.coroutines.flow.MutableStateFlow(DrivePhotoRepository.SaveSharedAlbumProgress.Idle)
+
+    override fun acknowledgeSaveSharedAlbumResult() = Unit
+
+    override fun cancelSaveSharedAlbumToOwnLibrary() = Unit
 }

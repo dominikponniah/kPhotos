@@ -22,6 +22,14 @@ package ch.eigerone.kphotos.data.repository
 import android.content.Context
 import android.util.Log
 import ch.eigerone.kphotos.data.db.AppDatabase
+import ch.eigerone.kphotos.data.db.dao.DayMetaDao
+import ch.eigerone.kphotos.data.db.dao.ListingSweepSnapshotDao
+import ch.eigerone.kphotos.data.db.dao.PerceptualHashDao
+import ch.eigerone.kphotos.data.db.dao.SyncStateDao
+import ch.eigerone.kphotos.data.db.entity.sentCopiesBesideOriginals
+import ch.eigerone.kphotos.data.hidden.HiddenStorageManager
+import ch.eigerone.kphotos.data.offline.OfflineStorageManager
+import ch.eigerone.kphotos.domain.repository.VaultWipe
 import ch.eigerone.kphotos.data.db.dao.AlbumPhotoMembershipDao
 import ch.eigerone.kphotos.data.db.dao.CloudAlbumDao
 import ch.eigerone.kphotos.data.db.entity.CloudAlbumEntity
@@ -83,6 +91,35 @@ class LocalCloudRepository @Inject constructor(
     private val faceIndexingScheduler: FaceIndexingScheduler,
     private val semanticIndexingScheduler: SemanticIndexingScheduler,
     private val firstScanGate: dagger.Lazy<FirstScanDriveGate>,
+    private val cloudGpsBackfillScheduler: CloudGpsBackfillScheduler,
+    private val faceDao: ch.eigerone.kphotos.data.db.dao.FaceDao,
+    private val personDao: ch.eigerone.kphotos.data.db.dao.PersonDao,
+    private val faceScanDao: ch.eigerone.kphotos.data.db.dao.FaceScanDao,
+    private val notPersonDao: ch.eigerone.kphotos.data.db.dao.NotPersonDao,
+    private val personCoverDao: ch.eigerone.kphotos.data.db.dao.PersonCoverDao,
+    private val personManualPhotoDao: ch.eigerone.kphotos.data.db.dao.PersonManualPhotoDao,
+    private val clusterSummaryDao: ch.eigerone.kphotos.data.db.dao.ClusterSummaryDao,
+    private val personNameDao: ch.eigerone.kphotos.data.db.dao.PersonNameDao,
+    private val personHiddenDao: ch.eigerone.kphotos.data.db.dao.PersonHiddenDao,
+    private val albumOrderDao: ch.eigerone.kphotos.data.db.dao.AlbumOrderDao,
+    private val faceCurationTimeDao: ch.eigerone.kphotos.data.db.dao.FaceCurationTimeDao,
+    private val photoLabels: ch.eigerone.kphotos.data.label.PhotoLabelRepository,
+    private val listingSweepSnapshotDao: ListingSweepSnapshotDao,
+    private val syncStateDao: SyncStateDao,
+    private val dayMetaDao: DayMetaDao,
+    private val perceptualHashDao: PerceptualHashDao,
+    private val offlineStore: OfflineStorageManager,
+    private val hiddenStore: HiddenStorageManager,
+    private val transferCenter: ch.eigerone.kphotos.data.transfer.TransferCenter,
+    private val widgetSignOut: ch.eigerone.kphotos.widget.PhotoWidgetSignOut,
+    private val mlSyncSignOut: ch.eigerone.kphotos.data.mlsync.MlSyncSignOut,
+    private val driveFolderMemory: ch.eigerone.kphotos.data.mlsync.DriveFolderMemory,
+    private val pendingMetadataEditDao: ch.eigerone.kphotos.data.db.dao.PendingMetadataEditDao,
+    private val importStagedDao: ch.eigerone.kphotos.data.db.dao.ImportStagedDao,
+    private val importHistoryDao: ch.eigerone.kphotos.data.db.dao.ImportHistoryDao,
+    private val importUploadedDao: ch.eigerone.kphotos.data.db.dao.ImportUploadedDao,
+    private val importAlbumMemberDao: ch.eigerone.kphotos.data.db.dao.ImportAlbumMemberDao,
+    private val photoLocationDao: ch.eigerone.kphotos.data.db.dao.PhotoLocationDao,
 ) {
     private val photoOrder = compareByDescending<CloudPhoto> { it.captureTimeMs }.thenBy { it.linkId }
 
@@ -282,6 +319,76 @@ class LocalCloudRepository @Inject constructor(
     suspend fun backfillSemantic(userId: UserId?) {
         if (firstScanGate.get().holds(MlDriveFileKind.SEARCH)) return
         semanticIndexingScheduler.indexAll(userId)
+    }
+
+    /**
+     * Everything a sign-out removes from this phone for [userId]: the ML sync run, face and search data, labels,
+     * cached listing rows, albums, offline pins, the hidden vault files [vault] names, decrypted caches and
+     * transfer history. [trashCopies] is handed the ids of corrected edit copies still queued whose originals
+     * are still in the cloud, so the caller can send them to the cloud trash.
+     */
+    suspend fun clearCacheForSignOut(userId: UserId, vault: VaultWipe, trashCopies: suspend (List<String>) -> Unit) {
+        // First and awaited: an ML sync run writes the account's face data, which goes below.
+        runCatching { mlSyncSignOut.stopFor(userId) }
+        runCatching { cloudGpsBackfillScheduler.stop() }
+        runCatching { faceIndexingScheduler.reset() }
+        runCatching { semanticIndexingScheduler.reset(userId) }
+        runCatching { faceDao.clearForUser(userId.id) }
+        runCatching { personDao.clearForUser(userId.id) }
+        runCatching { faceScanDao.clearForUser(userId.id) }
+        runCatching { notPersonDao.clearForUser(userId.id) }
+        runCatching { personCoverDao.clearForUser(userId.id) }
+        runCatching { personManualPhotoDao.clearForUser(userId.id) }
+        runCatching { clusterSummaryDao.clearForUser(userId.id) }
+        runCatching { personNameDao.clearStates(userId.id) }
+        runCatching { personNameDao.clearChanges(userId.id) }
+        runCatching { personHiddenDao.clearForUser(userId.id) }
+        runCatching { albumOrderDao.deleteForUser(userId.id) }
+        runCatching { faceCurationTimeDao.clearForUser(userId.id) }
+        runCatching { photoLabels.clearForUser(userId) }
+        runCatching { driveFolderMemory.clearUser(userId.id) }
+        runCatching {
+            val rows = pendingMetadataEditDao.getAll().filter { it.userId == userId.id && it.newLinkId != null }
+            if (rows.isNotEmpty()) {
+                val listed = rows.map { it.linkId }.flatMapSqlChunks { photoListingDao.listedLinkIds(userId.id, it) }.toSet()
+                val copies = sentCopiesBesideOriginals(rows, userId.id, listed)
+                if (copies.isNotEmpty()) trashCopies(copies)
+            }
+        }
+        runCatching { pendingMetadataEditDao.clear() }
+        runCatching { importStagedDao.deleteAll() }
+        runCatching { importHistoryDao.deleteAll() }
+        runCatching { importUploadedDao.deleteAll() }
+        runCatching { importAlbumMemberDao.deleteAll() }
+        runCatching { mlSyncSignOut.wipePlaintext() }
+        runCatching { thumbnailUrlStore.clear() }
+        runCatching { photoListingDao.deleteAll(userId.id) }
+        runCatching { listingSweepSnapshotDao.clearForUser(userId.id) }
+        runCatching { syncStateDao.deleteAll(userId.id) }
+        runCatching { dayMetaDao.deleteAll(userId.id) }
+        runCatching { photoLocationDao.deleteForUser(userId.id) }
+        runCatching { cloudAlbumDao.clearAll() }
+        runCatching { albumPhotoMembershipDao.clearAll() }
+        runCatching { offlineStore.clearAllAndUnpin() }
+        runCatching {
+            when (vault) {
+                VaultWipe.None -> Unit
+                is VaultWipe.Only -> hiddenStore.deleteVaultFiles(vault.uris)
+            }
+        }
+        runCatching { perceptualHashDao.clearAll() }
+        // Decrypted image caches and the upload resume dirs hold plaintext and are not partitioned by user.
+        listOf("fullres", "fullres-session", "thumbnails", "import_thumbs", "coil_cache").forEach {
+            runCatching { File(context.cacheDir, it).deleteRecursively() }
+        }
+        runCatching { ch.eigerone.kphotos.data.ml.VideoPreviewStore.dirOf(context).deleteRecursively() }
+        runCatching {
+            context.cacheDir.listFiles()
+                ?.filter { it.isDirectory && it.name.startsWith("upload_") }
+                ?.forEach { it.deleteRecursively() }
+        }
+        runCatching { transferCenter.clearHistory() }
+        runCatching { widgetSignOut.clear(userId) }
     }
 
     private companion object {

@@ -403,3 +403,10 @@ Schritt 1 ist damit abgeschlossen, soweit er Proton-frei möglich ist: auch `obs
 - Neu: `copyCloudPhotoAs` für kDrive ("Als Kopie speichern" im Editor): Original laden, unter neuem Namen hochladen. Vorher hätte der Aufruf den Proton-Code getroffen.
 - Nicht unterstützt (Liste für den Nutzer): Share-Links, Einladungen/Mitglieder, geteilte Alben, "In meine Bibliothek speichern" aus geteilten Alben.
 - Verifiziert: Build grün. Nicht auf dem Gerät und nicht gegen echtes kDrive getestet (auch die Kopie nicht).
+
+## 30. Proton Core, Schritt 3a: die Weiche ist kDrive-only
+
+- `RoutingDrivePhotoRepository` hat keine Proton-Implementierung mehr (`by proton` und alle `else proton.…` sind weg). Jede Methode ist kDrive, "nichts" oder ausdrücklich nicht unterstützt.
+- Das Sign-out-Aufräumen läuft jetzt über `LocalCloudRepository.clearCacheForSignOut` (Gesichter, Suchdaten, Labels, Listing, Alben, Offline-Pins, Tresor, Caches, Verlauf, Widget). Proton-Schlüssel und -Scheduler sind dort nicht mehr dabei.
+- `DrivePhotoRepositoryImpl` und die Proton-Dienste (`data/repository/drive/*`, `DriveCryptoHelper`, `DriveApiService`) sind damit von der App aus nicht mehr erreichbar, aber noch nicht gelöscht: rund 50 Dateien und 25 Tests verweisen noch auf sie (ViewModels, Use-Cases, Backfills, ML-Sync-Krypto). Sie werden in kleinen Teilen entfernt, jeder Teil einzeln gebaut.
+- Verifiziert: Build grün. Nicht auf dem Gerät getestet; vor allem Sign-out und Abmelden/Anmelden bitte einmal ausprobieren.
