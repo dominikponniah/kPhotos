@@ -24,8 +24,6 @@ package ch.eigerone.kphotos.util
 
 import ch.eigerone.kphotos.data.repository.drive.CdnBlockHttpException
 import ch.eigerone.kphotos.data.repository.drive.PhotoUnavailableException
-import me.proton.core.network.domain.ApiException
-import me.proton.core.network.domain.ApiResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -130,11 +128,6 @@ fun retryCauseForFailure(error: Throwable?, timedOut: Boolean = false): RetryCau
         if (current is IOException && isNetworkIo(current)) return RetryCause.CONNECTION
         if (current is kotlinx.coroutines.TimeoutCancellationException) return RetryCause.CONNECTION
         if (current is CdnBlockHttpException && isConnectionStatus(current.httpCode)) return RetryCause.CONNECTION
-        when (val apiError = (current as? ApiException)?.error) {
-            is ApiResult.Error.Http -> if (isConnectionStatus(apiError.httpCode)) return RetryCause.CONNECTION
-            is ApiResult.Error.Connection, is ApiResult.Error.Timeout -> return RetryCause.CONNECTION
-            else -> Unit
-        }
         if (CRYPTO_TEXT.containsMatchIn("${current::class.java.simpleName} ${current.message.orEmpty()}")) {
             return RetryCause.UNDECODABLE
         }

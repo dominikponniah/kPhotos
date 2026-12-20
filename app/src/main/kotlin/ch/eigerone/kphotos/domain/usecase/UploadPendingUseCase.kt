@@ -112,15 +112,10 @@ internal enum class UploadFailureKind {
     REFUSED,
 }
 
-/** Proton body codes that refuse the request as built from this one file: its requirements or a value in it. */
-private val PER_FILE_REFUSAL_CODES = setOf(2000, 2001)
-
 /**
  * Sorts an upload failure. An empty file, and a file holding this app's own encrypted bytes, are
- * [UploadFailureKind.UNUPLOADABLE]. A 400 or 422 carrying a body code from [PER_FILE_REFUSAL_CODES] is
- * [UploadFailureKind.REFUSED]: an allow-list, so a quota, permission, missing-folder, app-version or
- * verification answer, which would meet every file alike, never counts against one. Anything else
- * retries.
+ * [UploadFailureKind.UNUPLOADABLE]. Anything else retries (kDrive sends no per-file refusal
+ * code, so nothing is sorted as [UploadFailureKind.REFUSED] here).
  */
 internal fun uploadFailureKind(e: Throwable): UploadFailureKind {
     val chain = generateSequence(e) { it.cause?.takeIf { cause -> cause !== it } }.take(6).toList()
@@ -131,16 +126,7 @@ internal fun uploadFailureKind(e: Throwable): UploadFailureKind {
     ) {
         return UploadFailureKind.UNUPLOADABLE
     }
-    val refused = chain.any { cause ->
-        val (status, code) = when (cause) {
-            is me.proton.core.network.domain.ApiException ->
-                (cause.error as? me.proton.core.network.domain.ApiResult.Error.Http)
-                    ?.let { it.httpCode to it.proton?.code } ?: return@any false
-            else -> return@any false
-        }
-        (status == 400 || status == 422) && code != null && code in PER_FILE_REFUSAL_CODES
-    }
-    return if (refused) UploadFailureKind.REFUSED else UploadFailureKind.RETRY
+    return UploadFailureKind.RETRY
 }
 
 @Singleton

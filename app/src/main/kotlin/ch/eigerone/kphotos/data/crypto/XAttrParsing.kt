@@ -25,17 +25,6 @@ package ch.eigerone.kphotos.data.crypto
 import android.util.Base64
 import android.util.Log
 import ch.eigerone.kphotos.util.toLowerHex
-import me.proton.core.crypto.common.context.CryptoContext
-import me.proton.core.crypto.common.pgp.PGPHeader
-import me.proton.core.crypto.common.pgp.PacketType
-import me.proton.core.crypto.common.pgp.SessionKey
-import me.proton.core.crypto.common.pgp.SignatureContext
-import me.proton.core.crypto.common.pgp.VerificationStatus
-import ch.eigerone.kphotos.domain.entity.UserId
-import me.proton.core.key.domain.decryptData
-import me.proton.core.key.domain.decryptSessionKey
-import me.proton.core.key.domain.useKeys
-import me.proton.core.user.domain.repository.UserAddressRepository
 import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
@@ -43,18 +32,6 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.withLock
 import javax.inject.Inject
 import javax.inject.Singleton
-
-/**
- * Drive signature contexts the server checks against (mirror of android-drive's SignatureContexts).
- * All critical. The SDK exposes contexts ONLY for share-member ops — NodePassphrase, Manifest,
- * ContentKeyPacket, Name and Block sign without one, so we deliberately don't add notations there
- * (doing so produces signatures the server/web client refuse to verify).
- */
-internal object DriveSignatureContexts {
-    val INVITER = SignatureContext(value = "drive.share-member.inviter", isCritical = true)
-    val MEMBER  = SignatureContext(value = "drive.share-member.member", isCritical = true)
-    val EXTERNAL = SignatureContext(value = "drive.share-member.external-invitation", isCritical = true)
-}
 
 private const val TAG = "DriveCrypto"
 
@@ -229,32 +206,4 @@ private fun jsonEscape(s: String): String = buildString {
         '\t' -> append("\\t")
         else -> if (c < ' ') append("\\u%04x".format(c.code)) else append(c)
     }
-}
-
-data class NodeKeyMaterial(
-    val armoredPrivateKey: String,
-    val passphraseBytes: ByteArray,
-    val publicKeyArmored: String,
-    val unlockedKeyBytes: ByteArray,
-)
-
-data class AddressSigningKey(
-    val email: String,
-    val addressId: String,
-    val unlockedKeyBytes: ByteArray,
-    /** Armored public key of the primary address. Used when we need to encrypt to ourselves. */
-    val publicKeyArmored: String,
-    /**
-     * Server-side ID of the key whose private half is [unlockedKeyBytes]. Required by
-     * `POST /drive/photos/volumes` (the `AddressKeyID` field) to tag the new Photos share with the
-     * key that signed its passphrase.
-     */
-    val addressKeyId: String,
-)
-
-/** Result of a decrypt-and-verify operation: plaintext bytes plus whether the signature matched. */
-data class VerifiedBytes(val data: ByteArray, val verified: Boolean) {
-    override fun equals(other: Any?): Boolean = other is VerifiedBytes &&
-        data.contentEquals(other.data) && verified == other.verified
-    override fun hashCode(): Int = 31 * data.contentHashCode() + verified.hashCode()
 }

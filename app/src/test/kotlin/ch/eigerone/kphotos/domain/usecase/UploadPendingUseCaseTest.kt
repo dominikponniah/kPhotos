@@ -544,39 +544,6 @@ class UploadPendingUseCaseTest {
     }
 
     @Test
-    fun `a file Drive refuses in three batches where another photo uploads leaves the queue`() = runTest {
-        every { syncStateRepo.observeAll(userId) } returns flowOf(
-            listOf(syncState("uri://bad", SyncStatus.LOCAL_ONLY), syncState("uri://good", SyncStatus.LOCAL_ONLY)),
-        )
-        coEvery { localRepo.queryByUri("uri://bad") } returns localItem("uri://bad")
-        coEvery { localRepo.queryByUri("uri://good") } returns localItem("uri://good")
-        coEvery { cloudRepo.uploadFile(userId, match { it.uri == "uri://bad" }, any(), any(), any(), any()) } throws
-            perFileRefusal()
-        coEvery { cloudRepo.uploadFile(userId, match { it.uri == "uri://good" }, any(), any(), any(), any()) } returns "cloud-good"
-
-        useCase(userId)
-        useCase(userId)
-        coVerify(exactly = 0) { syncStateRepo.markUnuploadable("uri://bad", any()) }
-        useCase(userId)
-
-        coVerify(exactly = 1) { syncStateRepo.markUnuploadable("uri://bad", any()) }
-    }
-
-    @Test
-    fun `a refusal no photo of the batch gets past never takes a file off the queue`() = runTest {
-        every { syncStateRepo.observeAll(userId) } returns flowOf(listOf(syncState("uri://bad", SyncStatus.LOCAL_ONLY)))
-        coEvery { localRepo.queryByUri("uri://bad") } returns localItem("uri://bad")
-        coEvery { cloudRepo.uploadFile(userId, any(), any(), any(), any(), any()) } throws perFileRefusal()
-
-        repeat(4) { useCase(userId) }
-        val result = useCase(userId)
-
-        coVerify(exactly = 0) { syncStateRepo.markUnuploadable(any(), any()) }
-        assertTrue(result.allFailed)
-        assertFalse(result.retryWorthwhile)
-    }
-
-    @Test
     fun `a batch that failed for any other reason is worth retrying`() = runTest {
         every { syncStateRepo.observeAll(userId) } returns flowOf(listOf(syncState("uri://1", SyncStatus.LOCAL_ONLY)))
         coEvery { localRepo.queryByUri("uri://1") } returns localItem("uri://1")

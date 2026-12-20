@@ -24,8 +24,6 @@ package ch.eigerone.kphotos.util
 
 import ch.eigerone.kphotos.data.repository.drive.CdnBlockHttpException
 import ch.eigerone.kphotos.data.repository.drive.PhotoUnavailableException
-import me.proton.core.network.domain.ApiException
-import me.proton.core.network.domain.ApiResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -197,8 +195,6 @@ class MlSourceRetryTest {
         // did not verify) says nothing certain about the photo, so it is retried.
         assertEquals(SourceMiss.TRANSIENT, sourceMissForDownloadFailure(IllegalStateException("Cannot decrypt root link key")))
         assertEquals(SourceMiss.TRANSIENT, sourceMissForDownloadFailure(IOException("reset")))
-        assertEquals(SourceMiss.TRANSIENT, sourceMissForDownloadFailure(ApiException(ApiResult.Error.NoInternet())))
-        assertEquals(SourceMiss.TRANSIENT, sourceMissForDownloadFailure(ApiException(ApiResult.Error.Http(503, "unavailable"))))
         assertEquals(SourceMiss.TRANSIENT, sourceMissForDownloadFailure(null))
     }
 
@@ -311,18 +307,11 @@ class MlSourceRetryTest {
     @Test
     fun `a request timeout waits for the connection`() {
         assertEquals(RetryCause.CONNECTION, retryCauseForFailure(httpError(408)))
-        assertEquals(RetryCause.CONNECTION, retryCauseForFailure(ApiException(ApiResult.Error.Timeout(false))))
         assertEquals(RetryCause.CONNECTION, retryCauseForFailure(null, timedOut = true))
     }
 
     @Test
-    fun `a dropped connection waits for the connection`() {
-        assertEquals(RetryCause.CONNECTION, retryCauseForFailure(ApiException(ApiResult.Error.Connection(false))))
-    }
-
-    @Test
     fun `no internet waits for the connection`() {
-        assertEquals(RetryCause.CONNECTION, retryCauseForFailure(ApiException(ApiResult.Error.NoInternet())))
         assertEquals(RetryCause.CONNECTION, retryCauseForFailure(UnknownHostException("no address")))
     }
 
@@ -436,5 +425,5 @@ class MlSourceRetryTest {
         assertEquals(1, tally.overBudget)
     }
 
-    private fun httpError(code: Int) = ApiException(ApiResult.Error.Http(code, "http $code"))
+    private fun httpError(code: Int) = ch.eigerone.kphotos.data.repository.drive.CdnBlockHttpException(code, "http $code")
 }

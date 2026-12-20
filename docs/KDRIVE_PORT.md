@@ -457,3 +457,11 @@ Reihenfolge (jeder Teil einzeln bauen, testen, committen, APK schicken):
 - **5e Abhängigkeiten:** `libs.proton.*`, `android-golib`, Katalog, `verification-metadata.xml`, ProGuard-Regeln `me.proton.core.**`/`gopenpgp`. Risiko: Ressourcen/Themes aus Proton-Bibliotheken (Manifest-Merge, Styles) können beim Entfernen fehlen; das zeigt der Build. Danach `toProton()/toApp()` und `ProtonUserIds.kt` löschen.
 
 Nicht Teil von Schritt 5, aber offen: drei schon vorher fehlschlagende Tests (`AppIconManifestTest`, `ExternalEditSchemeTest`, `ShareImageStripTest`), fehlendes `guava-parent` in `verification-metadata.xml`, Zertifikats-Pinning für Infomaniak, ungeprüfter Umbenennen-Endpunkt von kDrive.
+
+## 35. Proton Core, Schritt 5a: Totes entfernt
+
+- Gelöscht: `CryptoService` (Prozess `:crypto`) samt Manifest-Eintrag; die PGP-gebundenen Teile von `XAttrParsing.kt` (Signatur-Kontexte, Schlüsselklassen). Geblieben sind die reinen Parser und `photoXAttrJson`.
+- `ApiException`/`ApiResult` (Proton) sind aus `RetryWithBackoff`, `MlSourceRetry` und `UploadPendingUseCase` raus. Folge: `retryWithBackoff` wiederholt jetzt bei `IOException` und, als letzter Rückfall, bei "429/502/503/504" im Meldungstext; ein Proton-Retry-After gibt es nicht mehr. Ein Upload wird nicht mehr als `REFUSED` (Proton-Body-Codes 2000/2001) eingestuft, sondern wiederholt (`RETRY`); `isNotExistsApiError` entfällt. kDrive-Fehler (HTTP 429/5xx) werden hier **nicht** gesondert erkannt; falls kDrive-Aufrufe über diesen Retry laufen und 429 liefern, wird nur nach Meldungstext wiederholt. Ob das reicht, ist ungeprüft.
+- **Nicht entfernt:** `PhotosApiClient` und `NetworkModule` (`ApiClient`). Die Proton-Bibliotheken verlangen dieses Binding, solange sie im Build sind; es fällt mit 5e weg.
+- Tests: Tests, die nur die Proton-Fehlerlogik prüften, sind entfernt oder auf `IOException`/`CdnBlockHttpException` umgestellt (`RetryWithBackoffTest`, `MlSourceRetryTest`, `UploadFailureKindTest`, `UploadPendingUseCaseTest`).
+- Verifiziert: Build grün; `testDebugUnitTest` grün bis auf die drei schon vorher fehlschlagenden (`AppIconManifestTest`, `ExternalEditSchemeTest`, `ShareImageStripTest`). Nicht auf dem Gerät getestet.

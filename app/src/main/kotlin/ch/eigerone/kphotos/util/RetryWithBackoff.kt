@@ -24,8 +24,6 @@ package ch.eigerone.kphotos.util
 
 import android.util.Log
 import kotlinx.coroutines.delay
-import me.proton.core.network.domain.ApiException
-import me.proton.core.network.domain.ApiResult
 import okhttp3.Response
 import java.io.IOException
 import java.net.UnknownHostException
@@ -69,15 +67,13 @@ suspend fun <T> retryWithBackoff(
             // shorter generic maxBackoffMs, so the app waits the full server-requested window; the
             // cap only defends against a hostile / absurd value. The generic exponential path keeps
             // maxBackoffMs.
-            val serverWait = e.retryAfterMsOrNull()?.coerceAtMost(maxServerRetryAfterMs)
+            val serverWait: Long? = null
             val wait = serverWait ?: (expBackoff + jitter)
             Log.w(TAG, "attempt ${attempt + 1}/$maxAttempts failed (${e.javaClass.simpleName}: $msg), retrying in ${wait}ms")
             // Survives the release log strip so a rate-limited / flaky upload shows the real cause
             // (error type + any server Retry-After) and the backoff cost in the in-app diagnostics.
-            val httpCode = ((e as? ApiException)?.error as? ApiResult.Error.Http)?.httpCode
             SyncDiagnostics.log(
                 "retry ${attempt + 1}/$maxAttempts ${e.javaClass.simpleName}" +
-                    (httpCode?.let { " http=$it" } ?: "") +
                     (serverWait?.let { " (server Retry-After ${it}ms)" } ?: "") +
                     " -> backoff ${wait}ms" +
                     (msg.take(70).let { if (it.isNotBlank()) " [$it]" else "" })
@@ -86,17 +82,6 @@ suspend fun <T> retryWithBackoff(
         }
     }
     throw lastError ?: IllegalStateException("retryWithBackoff exhausted")
-}
-
-/**
- * The `Retry-After` a ProtonCore 429 [ApiException] carries (in [ApiResult.Error.Http.retryAfter],
- * a [kotlin.time.Duration]), in milliseconds, or null when absent / not an HTTP error. Lets the
- * backoff respect a server-specified wait instead of guessing.
- */
-private fun Throwable.retryAfterMsOrNull(): Long? {
-    val http = (this as? ApiException)?.error as? ApiResult.Error.Http ?: return null
-    val ms = http.retryAfter?.inWholeMilliseconds ?: return null
-    return if (ms > 0L) ms else null
 }
 
 /**
@@ -124,24 +109,6 @@ fun isTransientApiError(e: Throwable): Boolean {
     // Genuinely transient server errors (429 / 5xx / timeout / connection reset) still retry.
     if (e is UnknownHostException) return false
     if (e is IOException) return true
-    val apiError = (e as? ApiException)?.error
-    if (apiError != null) {
-        when (apiError) {
-            is ApiResult.Error.Http ->
-                if (apiError.httpCode == 429 || apiError.httpCode in 500..599) return true
-            // NoInternet is a SUBTYPE of Connection, so it must be matched first: an explicit
-            // "no internet" is offline and fails fast, while a generic Connection blip can recover.
-            is ApiResult.Error.NoInternet -> return false
-            // ProtonCore wraps a host-resolution failure as Connection(cause = UnknownHostException):
-            // that is "no network route right now", not a transient blip, so fail fast. A plain
-            // connection reset (any other cause) can still recover, so retry that.
-            is ApiResult.Error.Connection -> return apiError.cause !is UnknownHostException
-            is ApiResult.Error.Timeout -> return true
-            else -> Unit
-        }
-        val cause = apiError.cause
-        if (cause is IOException && cause !is UnknownHostException) return true
-    }
     val msg = e.message ?: ""
     return msg.contains("429") || msg.contains("503") || msg.contains("502") || msg.contains("504")
 }
@@ -159,28 +126,7 @@ fun isTransientApiError(e: Throwable): Boolean {
  */
 fun isOfflineError(e: Throwable): Boolean {
     if (e is UnknownHostException) return true
-    val apiError = (e as? ApiException)?.error ?: return false
-    return when (apiError) {
-        // NoInternet is a subtype of Connection, so match it first.
-        is ApiResult.Error.NoInternet -> true
-        is ApiResult.Error.Connection -> apiError.cause is UnknownHostException
-        else -> false
-    }
-}
-
-/** Proton's body code for "the item asked for does not exist". */
-private const val NOT_EXISTS_CODE = 2501
-
-/**
- * Whether [e] is the server's own answer that what was asked for does not exist (Proton body code 2501),
- * as opposed to a failure to answer at all. Read from the body code rather than the HTTP status, which is
- * an ordinary 4xx that unrelated validation failures also produce. A caller that takes a missing item as
- * gone for good accepts only this refusal as proof: being offline, signed out, or rate-limited says
- * nothing about the item.
- */
-fun isNotExistsApiError(e: Throwable): Boolean {
-    val http = (e as? ApiException)?.error as? ApiResult.Error.Http ?: return false
-    return http.proton?.code == NOT_EXISTS_CODE
+    return false
 }
 
 /**

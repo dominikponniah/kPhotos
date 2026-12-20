@@ -674,16 +674,6 @@
                 android:value="screenshot_overlay" />
         </service>
 
-        <!-- Drive thumbnail decryption isolated into its own process. The native
-             OpenPGP runtime can abort its host process under Android-16 GC when
-             ProtonCore's key-unlock crypto races the bulk thumbnail decrypts; running
-             those decrypts here keeps a residual SIGABRT off the main UI process. The
-             client falls back to in-process decrypt if this service can't bind. -->
-        <service
-            android:name=".crypto.CryptoService"
-            android:process=":crypto"
-            android:exported="false" />
-
     </application>
 
 </manifest>

@@ -77,12 +77,6 @@ class UploadFailureKindTest {
     }
 
     @Test
-    fun `Drive refusing the request built from the file is a refusal`() {
-        assertEquals(UploadFailureKind.REFUSED, uploadFailureKind(protonError(422, 2000)))
-        assertEquals(UploadFailureKind.REFUSED, uploadFailureKind(protonError(400, 2001)))
-    }
-
-    @Test
     fun `an answer that would meet every file alike retries`() {
         assertEquals(UploadFailureKind.RETRY, uploadFailureKind(protonError(422, 200002)))
         assertEquals(UploadFailureKind.RETRY, uploadFailureKind(protonError(422, 2501)))
