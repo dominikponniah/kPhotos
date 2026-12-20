@@ -175,77 +175,6 @@ dependencies {
         implementation(libs.guava)
     }
 
-    // Proton Core
-    implementation(libs.proton.auth)
-    implementation(libs.proton.auth.presentation)
-    implementation(libs.proton.account)
-    implementation(libs.proton.account.manager)
-    implementation(libs.proton.account.manager.presentation.compose)
-    implementation(libs.proton.crypto)
-    implementation(libs.proton.crypto.android)
-    implementation(libs.proton.key)
-    implementation(libs.proton.key.domain)
-    implementation(libs.proton.network)
-    implementation(libs.proton.network.data)
-    implementation(libs.proton.user)
-    implementation(libs.proton.user.domain)
-    implementation(libs.proton.user.data)
-    implementation(libs.proton.human.verification)
-    implementation(libs.proton.human.verification.presentation)
-    implementation(libs.proton.plan)
-    implementation(libs.proton.presentation)
-    implementation(libs.proton.presentation.compose)
-    implementation(libs.proton.feature.flag)
-    implementation(libs.proton.account.data)
-    implementation(libs.proton.auth.data)
-    implementation(libs.proton.key.data)
-    implementation(libs.proton.challenge.data)
-    implementation(libs.proton.notification.data)
-    implementation(libs.proton.payment.presentation)
-    implementation(libs.proton.util.android.datetime)
-    implementation(libs.proton.util.kotlin)
-    implementation(libs.proton.data.room)
-    implementation(libs.proton.user.settings.data)
-    implementation(libs.proton.observability.data)
-    implementation(libs.proton.telemetry.data)
-    implementation(libs.proton.event.manager.data)
-    implementation(libs.proton.account.recovery.data)
-    implementation(libs.proton.country.data)
-    implementation(libs.proton.push.data)
-
-    // Override the transitively-pulled gopenpgp JNI artifact to the latest stable
-    // build on Maven Central. ProtonCore 36.6.0 pins `me.proton.crypto:android-golib`
-    // at the 2.9.0-2 build, whose gopenpgp Go runtime defaults to SHA-256 for the
-    // self-cert and subkey-binding signatures emitted by `generateNewPrivateKey`.
-    // Drive web's recipient-side `openpgp.js` rejects SHA-256 binding signatures,
-    // which makes every NodeKey we generate fail subkey verification for share
-    // members ("Failed to decrypt node ..."). `2.10.0-2` defaults to SHA-512
-    // (matching the hashAlgo=10 on Drive-web-generated album NodeKeys), so this
-    // strict version constraint is load-bearing for cross-client album sharing.
-    implementation("me.proton.crypto:android-golib") {
-        version { strictly("2.10.0-2") }
-    }
-
-    // Proton Core dagger/hilt bindings
-    implementation(libs.proton.network.dagger)
-    implementation(libs.proton.auth.dagger)
-    implementation(libs.proton.account.manager.dagger)
-    implementation(libs.proton.user.settings.dagger)
-    implementation(libs.proton.crypto.validator.dagger)
-    implementation(libs.proton.feature.flag.dagger)
-    implementation(libs.proton.human.verification.dagger)
-    implementation(libs.proton.key.dagger)
-    implementation(libs.proton.plan.dagger)
-    implementation(libs.proton.observability.dagger)
-    implementation(libs.proton.telemetry.dagger)
-    implementation(libs.proton.event.manager.dagger)
-    implementation(libs.proton.account.recovery.dagger)
-    implementation(libs.proton.challenge.dagger)
-    implementation(libs.proton.pass.validator.dagger)
-    implementation(libs.proton.device.migration.dagger)
-    implementation(libs.proton.notification.dagger)
-    implementation(libs.proton.util.android.dagger)
-
     // Hilt — KSP
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
@@ -308,7 +237,7 @@ dependencies {
     implementation(libs.zip4j)
 
     // Biometric authentication (hidden album)
-    implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.biometric:biometric:1.2.0-alpha05")
 
     // Glance — home screen widgets
     implementation(libs.glance.appwidget)

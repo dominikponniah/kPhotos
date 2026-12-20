@@ -2000,4 +2000,35 @@ class AppDatabaseMigrationTest {
                 assertTrue("thumbnailUrl NULL preserved", cur.isNull(2))
             }
     }
+
+    @Test
+    fun migrate_v63_to_v64_dropsOnlyTheProtonTables_keepsPhotoRows() {
+        db.execSQL(
+            "INSERT INTO photo_listing (linkId, shareId, volumeId, userId, captureTime, displayName, mimeType, sizeBytes, revisionId) " +
+                "VALUES ('l1','s1','v1','u1',1000,'a.jpg','image/jpeg',1024,'r1')"
+        )
+        for (t in Migrations.PROTON_TABLES) db.execSQL("CREATE TABLE `$t` (id TEXT NOT NULL PRIMARY KEY)")
+
+        Migrations.MIGRATION_63_64.migrate(db)
+
+        for (t in Migrations.PROTON_TABLES) {
+            db.query("SELECT name FROM sqlite_master WHERE type='table' AND name='$t'").use { assertFalse(t, it.moveToFirst()) }
+        }
+        db.query("SELECT displayName FROM photo_listing WHERE linkId = 'l1'").use {
+            assertTrue(it.moveToFirst())
+            assertEquals("a.jpg", it.getString(0))
+        }
+    }
+
+    /** The dropped tables are exactly the ones the exported schemas lose between 63 and 64. */
+    @Test
+    fun protonTableList_matchesTheExportedSchemas() {
+        fun tables(v: Int): Set<String> {
+            val f = java.io.File("schemas/ch.eigerone.kphotos.data.db.AppDatabase/$v.json")
+            val entities = org.json.JSONObject(f.readText()).getJSONObject("database").getJSONArray("entities")
+            return (0 until entities.length()).map { entities.getJSONObject(it).getString("tableName") }.toSet()
+        }
+        assertEquals(tables(63) - tables(64), Migrations.PROTON_TABLES.toSet())
+        assertTrue(tables(64).containsAll(tables(63).filter { it !in Migrations.PROTON_TABLES }))
+    }
 }

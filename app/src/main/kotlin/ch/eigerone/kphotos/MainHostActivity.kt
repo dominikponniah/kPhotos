@@ -71,7 +71,6 @@ import java.util.Locale
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import ch.eigerone.kphotos.data.api.FORCE_UPDATE_REQUIRED
 import ch.eigerone.kphotos.data.preferences.LanguagePrefsBoot
 import ch.eigerone.kphotos.data.updater.InstallOutcome
 import ch.eigerone.kphotos.data.updater.InstallSessionEvents
@@ -567,13 +566,7 @@ class MainHostActivity : AppCompatActivity() {
                       LocalLiquidGlass provides liquidGlass,
                       LocalSeasonalLogo provides seasonalLogo,
                   ) {
-                    val forceUpdateFlow = remember {
-                        settingsDataStore.data.map { it[FORCE_UPDATE_REQUIRED] == true }
-                    }
-                    val forceUpdate by forceUpdateFlow.collectAsState(initial = false)
-
                     when {
-                        forceUpdate -> ForceUpdateDialog()
                         else -> {
                             // The lock gate keeps the nav graph composed under the lock rather than
                             // swapping it out: out of composition it would lose its NavController and
@@ -753,27 +746,6 @@ class MainHostActivity : AppCompatActivity() {
                 UpdateOrchestrator.ManualCheckOutcome.NewVersionShown,
                 UpdateOrchestrator.ManualCheckOutcome.InProgress -> Unit
             }
-        }
-    }
-
-    @androidx.compose.runtime.Composable
-    private fun ForceUpdateDialog() {
-        Box(Modifier.fillMaxSize()) {
-            ConfirmDialog(
-                title = androidx.compose.ui.res.stringResource(ch.eigerone.kphotos.R.string.force_update_title),
-                message = androidx.compose.ui.res.stringResource(ch.eigerone.kphotos.R.string.force_update_body),
-                confirmLabel = androidx.compose.ui.res.stringResource(ch.eigerone.kphotos.R.string.force_update_action),
-                dismissLabel = null,
-                onConfirm = {
-                    val intent = android.content.Intent(
-                        android.content.Intent.ACTION_VIEW,
-                        "market://details?id=$packageName".toUri(),
-                    )
-                    runCatching { startActivity(intent) }
-                    finish()
-                },
-                onDismiss = { /* non-dismissible */ },
-            )
         }
     }
 

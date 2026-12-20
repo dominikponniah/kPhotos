@@ -474,3 +474,12 @@ Nicht Teil von Schritt 5, aber offen: drei schon vorher fehlschlagende Tests (`A
 - Fünf Proton-Login-Activities aus dem Manifest entfernt; `onStartLogin` aus `NavGraph` entfernt (war ungenutzt).
 - `GalleryViewModel`, `SettingsViewModel`, `AlbumDetailViewModel`: kein `GetUser`/`ObserveUser`/`IsTelemetryEnabled` mehr. Konto zeigt «kDrive», keine E-Mail, Speicherbalken 0 (kDrive-Kontingent noch nicht angebunden), Telemetrie immer «Aus». Der Besitzer-E-Mail-Eintrag im Album-Teilen-Dialog entfällt.
 - Build und Tests grün bis auf die drei bekannten Fehler (`AppIconManifestTest`, `ExternalEditSchemeTest`, `ShareImageStripTest`). Nicht auf dem Gerät geprüft: Abmelden → Aufräumen, Konto-Seite.
+
+## 37. Schritt 5c–5e: Datenbank 64 und Proton Core entfernt
+
+- **Datenbank:** `AppDatabase` ist ein normales `RoomDatabase`, Version 64, ohne die 26 Proton-Tabellen (Konto, Sitzung, Benutzer, Schlüssel, Adressen, Feature-Flags usw.). `MIGRATION_63_64` löscht nur diese Tabellen (`Migrations.PROTON_TABLES`); die 37 eigenen Tabellen bleiben unverändert (`app/schemas/.../64.json`, per Test gegen 63.json geprüft). Keine Nutzerdaten gehen verloren.
+- **Tests:** `AppDatabaseMigrationTest` prüft 63→64 mit Zeilen in `photo_listing`, und dass die Tabellenliste genau der Differenz der beiden Schemas entspricht. `AppOwnedTablesTest` prüft nur noch die eigene Liste.
+- **Abhängigkeiten:** alle `libs.proton.*`, die Hilt-Module der Bibliothek und `me.proton.crypto:android-golib` aus `app/build.gradle.kts`, den Versionskatalog, `verification-metadata.xml` und die Proguard-Regeln entfernt. `androidx.biometric` steht jetzt explizit auf `1.2.0-alpha05` (kam vorher indirekt; die Debug-Hilfe braucht diese Version).
+- **Gelöscht:** `StubModule`, `NetworkModule`, `PhotosApiClient` (+Test), `ProtonUserIds`, Proton-Teile von `CoreModule`, Proton-Bindings in `DatabaseModule`, `AppOwnedTables.PROTON_CORE`, der Force-Update-Dialog (wurde nur vom Proton-API-Client ausgelöst), das Login-Theme. Das App-Theme heisst jetzt `Theme.KPhotos` (Basis `Theme.AppCompat.DayNight.NoActionBar`, vorher `ProtonTheme`).
+- **Nicht geprüft:** Start mit einer bestehenden Datenbank 63 auf dem Gerät (Migration), Aussehen der Fenster nach dem Theme-Wechsel. Zertifikat-Pinning für Infomaniak fehlt weiterhin.
+- Proton-Verweise in `main`/`test` ausserhalb von Lizenzköpfen: keine.

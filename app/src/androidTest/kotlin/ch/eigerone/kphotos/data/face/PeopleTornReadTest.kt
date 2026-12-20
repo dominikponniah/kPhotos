@@ -205,7 +205,7 @@ class PeopleTornReadTest {
                 }
             }
             val start = android.os.SystemClock.elapsedRealtime()
-            val looked = cluster.recountPhotoCounts(me.proton.core.domain.entity.UserId(account))
+            val looked = cluster.recountPhotoCounts(ch.eigerone.kphotos.domain.entity.UserId(account))
             val took = android.os.SystemClock.elapsedRealtime() - start
             delay(1_000)
             stream.cancelAndJoin()

@@ -4,7 +4,6 @@ agp = "9.5.1"
 kotlin = "2.4.21"
 ksp = "2.3.14"
 hilt = "2.60.1"
-protonCore = "36.8.1"
 room = "2.8.5"
 lifecycle = "2.8.3"
 navigation = "2.8.4"
@@ -37,66 +36,7 @@ androidx-sqlite = "2.7.0"
 
 [libraries]
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
-# Proton Core
-proton-auth = { module = "me.proton.core:auth", version.ref = "protonCore" }
-proton-auth-presentation = { module = "me.proton.core:auth-presentation", version.ref = "protonCore" }
-proton-account = { module = "me.proton.core:account", version.ref = "protonCore" }
-proton-account-manager = { module = "me.proton.core:account-manager", version.ref = "protonCore" }
-proton-account-manager-presentation-compose = { module = "me.proton.core:account-manager-presentation-compose", version.ref = "protonCore" }
-proton-crypto = { module = "me.proton.core:crypto", version.ref = "protonCore" }
-proton-crypto-android = { module = "me.proton.core:crypto-android", version.ref = "protonCore" }
-proton-key = { module = "me.proton.core:key", version.ref = "protonCore" }
-proton-key-domain = { module = "me.proton.core:key-domain", version.ref = "protonCore" }
-proton-network = { module = "me.proton.core:network", version.ref = "protonCore" }
-proton-network-data = { module = "me.proton.core:network-data", version.ref = "protonCore" }
-proton-user = { module = "me.proton.core:user", version.ref = "protonCore" }
-proton-user-domain = { module = "me.proton.core:user-domain", version.ref = "protonCore" }
-proton-user-data = { module = "me.proton.core:user-data", version.ref = "protonCore" }
-proton-human-verification = { module = "me.proton.core:human-verification", version.ref = "protonCore" }
-proton-human-verification-presentation = { module = "me.proton.core:human-verification-presentation", version.ref = "protonCore" }
-proton-plan = { module = "me.proton.core:plan", version.ref = "protonCore" }
-proton-presentation = { module = "me.proton.core:presentation", version.ref = "protonCore" }
-proton-presentation-compose = { module = "me.proton.core:presentation-compose", version.ref = "protonCore" }
-proton-feature-flag = { module = "me.proton.core:feature-flag", version.ref = "protonCore" }
 
-# Proton Core dagger/hilt modules (auto-install Hilt bindings)
-proton-network-dagger = { module = "me.proton.core:network-dagger", version.ref = "protonCore" }
-proton-auth-dagger = { module = "me.proton.core:auth-dagger", version.ref = "protonCore" }
-proton-account-manager-dagger = { module = "me.proton.core:account-manager-dagger", version.ref = "protonCore" }
-proton-user-settings-dagger = { module = "me.proton.core:user-settings-dagger", version.ref = "protonCore" }
-proton-crypto-validator-dagger = { module = "me.proton.core:crypto-validator-dagger", version.ref = "protonCore" }
-proton-feature-flag-dagger = { module = "me.proton.core:feature-flag-dagger", version.ref = "protonCore" }
-proton-human-verification-dagger = { module = "me.proton.core:human-verification-dagger", version.ref = "protonCore" }
-proton-key-dagger = { module = "me.proton.core:key-dagger", version.ref = "protonCore" }
-proton-plan-dagger = { module = "me.proton.core:plan-dagger", version.ref = "protonCore" }
-proton-observability-dagger = { module = "me.proton.core:observability-dagger", version.ref = "protonCore" }
-proton-telemetry-dagger = { module = "me.proton.core:telemetry-dagger", version.ref = "protonCore" }
-proton-event-manager-dagger = { module = "me.proton.core:event-manager-dagger", version.ref = "protonCore" }
-proton-account-recovery-dagger = { module = "me.proton.core:account-recovery-dagger", version.ref = "protonCore" }
-proton-challenge-dagger = { module = "me.proton.core:challenge-dagger", version.ref = "protonCore" }
-proton-country-dagger = { module = "me.proton.core:country-dagger", version.ref = "protonCore" }
-proton-push-dagger = { module = "me.proton.core:push-dagger", version.ref = "protonCore" }
-proton-pass-validator-dagger = { module = "me.proton.core:pass-validator-dagger", version.ref = "protonCore" }
-proton-device-migration-dagger = { module = "me.proton.core:device-migration-dagger", version.ref = "protonCore" }
-proton-notification-dagger = { module = "me.proton.core:notification-dagger", version.ref = "protonCore" }
-proton-user-recovery-dagger = { module = "me.proton.core:user-recovery-dagger", version.ref = "protonCore" }
-proton-util-android-dagger = { module = "me.proton.core:util-android-dagger", version.ref = "protonCore" }
-proton-account-data = { module = "me.proton.core:account-data", version.ref = "protonCore" }
-proton-auth-data = { module = "me.proton.core:auth-data", version.ref = "protonCore" }
-proton-key-data = { module = "me.proton.core:key-data", version.ref = "protonCore" }
-proton-challenge-data = { module = "me.proton.core:challenge-data", version.ref = "protonCore" }
-proton-notification-data = { module = "me.proton.core:notification-data", version.ref = "protonCore" }
-proton-payment-presentation = { module = "me.proton.core:payment-presentation", version.ref = "protonCore" }
-proton-util-android-datetime = { module = "me.proton.core:util-android-datetime", version.ref = "protonCore" }
-proton-util-kotlin = { module = "me.proton.core:util-kotlin", version.ref = "protonCore" }
-proton-data-room = { module = "me.proton.core:data-room", version.ref = "protonCore" }
-proton-user-settings-data = { module = "me.proton.core:user-settings-data", version.ref = "protonCore" }
-proton-observability-data = { module = "me.proton.core:observability-data", version.ref = "protonCore" }
-proton-telemetry-data = { module = "me.proton.core:telemetry-data", version.ref = "protonCore" }
-proton-event-manager-data = { module = "me.proton.core:event-manager-data", version.ref = "protonCore" }
-proton-account-recovery-data = { module = "me.proton.core:account-recovery-data", version.ref = "protonCore" }
-proton-country-data = { module = "me.proton.core:country-data", version.ref = "protonCore" }
-proton-push-data = { module = "me.proton.core:push-data", version.ref = "protonCore" }
 
 # Hilt
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }

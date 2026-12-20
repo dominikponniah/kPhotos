@@ -35,7 +35,7 @@ private const val TAG = "RetryBackoff"
  * Runs [block] up to [maxAttempts] times with jittered exponential backoff between attempts.
  *
  * Retries are triggered by:
- *   • [isTransientApiError] (network [IOException], a 429 / 5xx [me.proton.core.network.domain.ApiException], a connectivity error)
+ *   • [isTransientApiError] (network [IOException], a 429 / 5xx error, a connectivity error)
  *   • A custom [shouldRetry] predicate evaluated on the thrown exception
  *
  * Backoff: `min(baseMs * 2^attempt, maxBackoffMs)` + random 0..baseMs jitter, but when the failure

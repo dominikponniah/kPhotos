@@ -27,7 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Every table of the newest exported schema is either the app's own (restored after a key loss) or Proton core. */
+/** Every table of the newest exported schema is one the app owns (restored after a key loss). */
 class AppOwnedTablesTest {
 
     private fun newestSchema(): File {
@@ -41,12 +41,10 @@ class AppOwnedTablesTest {
         Regex("\"tableName\"\\s*:\\s*\"([^\"]+)\"").findAll(schema.readText()).map { it.groupValues[1] }.toSet()
 
     @Test
-    fun `each table is on exactly one side`() {
+    fun `every table of the schema is listed, and no other`() {
         val tables = tablesOf(newestSchema())
         assertTrue(tables.isNotEmpty())
-        val sides = AppOwnedTables.NAMES.toSet() + AppOwnedTables.PROTON_CORE.toSet()
-        assertEquals("tables on no side", emptySet<String>(), tables - sides)
-        assertEquals("listed tables the schema lacks", emptySet<String>(), sides - tables)
-        assertEquals(emptySet<String>(), AppOwnedTables.NAMES.toSet() intersect AppOwnedTables.PROTON_CORE.toSet())
+        assertEquals("tables not listed", emptySet<String>(), tables - AppOwnedTables.NAMES.toSet())
+        assertEquals("listed tables the schema lacks", emptySet<String>(), AppOwnedTables.NAMES.toSet() - tables)
     }
 }

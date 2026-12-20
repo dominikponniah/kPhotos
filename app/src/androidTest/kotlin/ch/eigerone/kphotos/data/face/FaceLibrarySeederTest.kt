@@ -382,7 +382,7 @@ class FaceLibrarySeederTest {
                 db.personCoverDao(), db.clusterSummaryDao(), db,
             )
             val startMs = android.os.SystemClock.elapsedRealtime()
-            val looked = cluster.recountPhotoCounts(me.proton.core.domain.entity.UserId(account))
+            val looked = cluster.recountPhotoCounts(ch.eigerone.kphotos.domain.entity.UserId(account))
             val tookMs = android.os.SystemClock.elapsedRealtime() - startMs
             val wrong = db.openHelper.readableDatabase.query(
                 "SELECT COUNT(*) FROM person p WHERE p.userId = ? AND p.faceCount != " +

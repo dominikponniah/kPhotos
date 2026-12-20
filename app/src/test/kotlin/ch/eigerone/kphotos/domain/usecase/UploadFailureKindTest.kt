@@ -28,8 +28,6 @@ import ch.eigerone.kphotos.domain.entity.LocalMediaItem
 import ch.eigerone.kphotos.domain.entity.QueueSource
 import ch.eigerone.kphotos.domain.entity.SyncState
 import ch.eigerone.kphotos.domain.entity.SyncStatus
-import me.proton.core.network.domain.ApiException
-import me.proton.core.network.domain.ApiResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -42,13 +40,8 @@ import java.net.UnknownHostException
  */
 class UploadFailureKindTest {
 
-    private fun protonError(httpCode: Int, protonCode: Int) = ApiException(
-        ApiResult.Error.Http(
-            httpCode = httpCode,
-            message = "http $httpCode",
-            proton = ApiResult.Error.ProtonData(code = protonCode, error = "refused"),
-        ),
-    )
+    private fun protonError(httpCode: Int, @Suppress("UNUSED_PARAMETER") protonCode: Int) =
+        java.io.IOException("http $httpCode")
 
     @Test
     fun `an empty file is unuploadable`() {
@@ -88,7 +81,7 @@ class UploadFailureKindTest {
     fun `a network failure retries`() {
         assertEquals(
             UploadFailureKind.RETRY,
-            uploadFailureKind(ApiException(ApiResult.Error.Connection(false, UnknownHostException("no host")))),
+            uploadFailureKind(UnknownHostException("no host")),
         )
     }
 

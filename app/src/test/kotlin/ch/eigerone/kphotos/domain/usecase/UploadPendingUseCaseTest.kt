@@ -555,14 +555,6 @@ class UploadPendingUseCaseTest {
         assertTrue(result.retryWorthwhile)
     }
 
-    private fun perFileRefusal() = me.proton.core.network.domain.ApiException(
-        me.proton.core.network.domain.ApiResult.Error.Http(
-            httpCode = 422,
-            message = "http 422",
-            proton = me.proton.core.network.domain.ApiResult.Error.ProtonData(code = 2001, error = "refused"),
-        ),
-    )
-
     @Test
     fun `item with no local file is silently skipped`() = runTest {
         val state = syncState("uri://missing", SyncStatus.LOCAL_ONLY)

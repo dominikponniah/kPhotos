@@ -39,18 +39,6 @@
 -dontwarn org.openjsse.**
 -dontwarn okhttp3.internal.platform.**
 
-# ── ProtonCore — auth, crypto, network ────────────────────────────────────
-# ProtonCore uses heavy reflection for DI module wiring and crypto key
-# resolution. Keep all public surface; the obfuscator would otherwise rename
-# methods that ProtonCore's own JNI / kotlin-reflect calls expect by name.
--keep class me.proton.core.** { *; }
--keep interface me.proton.core.** { *; }
--dontwarn me.proton.core.**
-
-# ── GoOpenPGP / gopenpgp (the underlying crypto JNI) ──────────────────────
--keep class com.proton.gopenpgp.** { *; }
--dontwarn com.proton.gopenpgp.**
-
 # ── Hilt — generated code expects original class names ────────────────────
 -keep class * extends dagger.hilt.android.internal.managers.ViewComponentManager$ViewWithFragmentComponentManagerHolder
 -keep class * extends androidx.lifecycle.ViewModel { <init>(...); }

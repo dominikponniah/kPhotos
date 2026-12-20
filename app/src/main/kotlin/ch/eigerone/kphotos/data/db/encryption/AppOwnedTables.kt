@@ -23,12 +23,10 @@
 package ch.eigerone.kphotos.data.db.encryption
 
 /**
- * The database tables that belong to the app itself, as opposed to the Proton core tables beside them (account,
- * session, keys, ...). Restoring a set-aside database copies only these: the core tables stay from the sign-in that
- * came after the loss, because the old ones hold a session and key passphrases sealed by the lost Keystore key.
+ * The database tables that belong to the app itself. Restoring a set-aside database copies these.
  *
- * A unit test checks this list and [PROTON_CORE] against the newest exported Room schema, so a new table cannot be
- * added without deciding which side it is on.
+ * A unit test checks this list against the newest exported Room schema, so a new table cannot be added without
+ * being listed here.
  */
 object AppOwnedTables {
     val NAMES: List<String> = listOf(
@@ -106,34 +104,4 @@ object AppOwnedTables {
             "sync_state" to "SELECT count(*) FROM sync_state WHERE queued = 1 OR lastSyncSuccessMs IS NOT NULL " +
                 "OR (status = 'HIDDEN' AND localUri NOT LIKE '%/files/hidden/%')"
             )
-
-    /** The Proton core tables, never restored from a set-aside database. */
-    val PROTON_CORE: List<String> = listOf(
-        "AccountEntity",
-        "AccountMetadataEntity",
-        "SessionEntity",
-        "SessionDetailsEntity",
-        "UserEntity",
-        "UserKeyEntity",
-        "AddressEntity",
-        "AddressKeyEntity",
-        "KeySaltEntity",
-        "PublicAddressEntity",
-        "PublicAddressInfoEntity",
-        "PublicAddressKeyDataEntity",
-        "PublicAddressKeyEntity",
-        "HumanVerificationEntity",
-        "FeatureFlagEntity",
-        "AuthDeviceEntity",
-        "DeviceSecretEntity",
-        "MemberDeviceEntity",
-        "ChallengeFrameEntity",
-        "NotificationEntity",
-        "UserSettingsEntity",
-        "OrganizationEntity",
-        "OrganizationKeysEntity",
-        "EventMetadataEntity",
-        "ObservabilityEventEntity",
-        "TelemetryEventEntity",
-    )
 }
