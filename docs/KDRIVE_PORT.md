@@ -437,3 +437,23 @@ Schritt 1 ist damit abgeschlossen, soweit er Proton-frei möglich ist: auch `obs
 - Verifiziert: Build grün. `testDebugUnitTest`: alle Tests grün ausser drei, die schon vor diesem Schritt (Stand `c0dfc4a`) fehlschlugen: `AppIconManifestTest` (fehlender fr-String `app_icon_disguise_hint`), `ExternalEditSchemeTest` (eigene Authority mit Port/Gross-/Kleinschreibung), `ShareImageStripTest`. Sie sind nicht behoben. `PersonHideDbTest` schlug einmal fehl und lief einzeln grün (flackert).
 - Nicht auf dem Gerät getestet.
 - Beim Prüfen gesehen: Proton Core ist noch deutlich grösser als Datenbanken und `libs.proton.*`: Auth-, Zahlungs-, Push-, Telemetrie- und Kontoverwaltungs-Code steckt noch in `MainHostActivity`, `StubModule`, `AppDatabase` und in DI-Modulen. Schritt 5 ist deshalb mehr als ein Aufräumen der Abhängigkeiten.
+
+## 34. Proton Core, Schritt 5: Bestandsaufnahme und Plan
+
+Stand (gemessen, nicht geschätzt): 20 Dateien in `main` und 4 in `test` importieren noch `me.proton`; `app/build.gradle.kts` hat rund 70 `libs.proton.*`-Zeilen plus `me.proton.crypto:android-golib`; `AppDatabase` (Version 63, `app/schemas` bis 63) erbt von `BaseDatabase` und implementiert 15 Proton-Datenbank-Schnittstellen mit rund 35 Entitäten; das Manifest hat 5 Proton-Login-Activities und den Prozess `:crypto`.
+
+Was wofür noch gebraucht wird:
+- **Login/Konten:** `MainHostActivity` (AccountManager-Beobachter, `AuthOrchestrator`), `ProtonAppAccounts` (Delegat in `SwitchingAppAccounts`), `AccountChoiceStash` (`AccountState`), Doku-Verweis in `DrivePhotoRepository`. kDrive meldet sich über das eigene Token-Login an; dieser Code ist für kDrive tot.
+- **Benutzer/Telemetrie:** `GetUser`/`ObserveUser`/`IsTelemetryEnabled` in `GalleryViewModel`, `SettingsViewModel`, `AlbumDetailViewModel` (E-Mail/Name für Anzeige). Ersatz: Angaben aus den kDrive-Einstellungen (falls gespeichert) oder weglassen.
+- **Netzwerkfehler:** `ApiException`/`ApiResult` in `RetryWithBackoff`, `MlSourceRetry`, `UploadPendingUseCase`; `PhotosApiClient` + `NetworkModule` (`ApiClient`). Ersatz: eigene Fehlerklassifikation für kDrive-Fehler (HTTP-Code, `IOException`).
+- **Krypto:** `CryptoService` (Prozess `:crypto`, nur noch über den gelöschten Client erreichbar → tot), PGP-Typen in `XAttrParsing.kt` (die reinen Parser bleiben, die PGP-gebundenen Teile entfallen).
+- **DI:** `CoreModule`, `StubModule`, `DatabaseModule`, `NetworkModule` verdrahten nur Proton.
+- **Datenbank:** siehe oben.
+
+Reihenfolge (jeder Teil einzeln bauen, testen, committen, APK schicken):
+- **5a Totes zuerst:** `CryptoService` samt Manifest-Eintrag, PGP-Teile in `XAttrParsing`, `PhotosApiClient`/`NetworkModule`; `ApiException`/`ApiResult` durch eigene Prüfung ersetzen. Risiko niedrig.
+- **5b Konto und Anzeige:** `ProtonAppAccounts`, `AccountChoiceStash`, Login-Beobachter in `MainHostActivity`, 5 Login-Activities im Manifest, `GetUser`/`ObserveUser`/Telemetrie in den drei ViewModels. Risiko mittel: berührt Anmelden/Abmelden und die Anzeige von Konto-Name/E-Mail; bitte nach diesem Teil Login, Logout, Konto-Seite auf dem Gerät testen.
+- **5c/5d DI und Datenbank:** `CoreModule`, `StubModule`, `DatabaseModule` entfernen; `AppDatabase` auf `RoomDatabase`, Proton-Entitäten und -Schnittstellen raus, Version 64 mit Migration, die nur die Proton-Tabellen löscht (Fotodaten, Alben, Labels bleiben), `app/schemas/64.json`. Test: Migration 63→64 mit vorhandenen Daten. Risiko mittel-hoch (Datenbank).
+- **5e Abhängigkeiten:** `libs.proton.*`, `android-golib`, Katalog, `verification-metadata.xml`, ProGuard-Regeln `me.proton.core.**`/`gopenpgp`. Risiko: Ressourcen/Themes aus Proton-Bibliotheken (Manifest-Merge, Styles) können beim Entfernen fehlen; das zeigt der Build. Danach `toProton()/toApp()` und `ProtonUserIds.kt` löschen.
+
+Nicht Teil von Schritt 5, aber offen: drei schon vorher fehlschlagende Tests (`AppIconManifestTest`, `ExternalEditSchemeTest`, `ShareImageStripTest`), fehlendes `guava-parent` in `verification-metadata.xml`, Zertifikats-Pinning für Infomaniak, ungeprüfter Umbenennen-Endpunkt von kDrive.
