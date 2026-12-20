@@ -23,8 +23,6 @@ package ch.eigerone.kphotos.data.account
 import ch.eigerone.kphotos.data.cloud.kdrive.KDriveAccountIds
 import ch.eigerone.kphotos.data.cloud.kdrive.KDriveSettings
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
@@ -39,22 +37,5 @@ class KDriveAppAccounts @Inject constructor(
 
     override suspend fun disableAccount(userId: UserId) {
         if (settings.config.value?.account?.value == userId.id) settings.signOut()
-    }
-}
-
-/**
- * What the app sees while both clouds exist: a signed-in kDrive wins, otherwise the Proton account. Signing out
- * goes to the cloud the account belongs to. Proton is removed in a later phase, then this collapses to kDrive.
- */
-@Singleton
-class SwitchingAppAccounts @Inject constructor(
-    private val proton: ProtonAppAccounts,
-    private val kdrive: KDriveAppAccounts,
-) : AppAccounts {
-    override fun getPrimaryUserId(): Flow<UserId?> =
-        combine(kdrive.getPrimaryUserId(), proton.getPrimaryUserId()) { k, p -> k ?: p }.distinctUntilChanged()
-
-    override suspend fun disableAccount(userId: UserId) {
-        if (KDriveAccountIds.isKDrive(userId.id)) kdrive.disableAccount(userId) else proton.disableAccount(userId)
     }
 }

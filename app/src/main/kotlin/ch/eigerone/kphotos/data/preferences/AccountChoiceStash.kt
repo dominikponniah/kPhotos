@@ -22,7 +22,7 @@
 
 package ch.eigerone.kphotos.data.preferences
 
-import ch.eigerone.kphotos.data.account.toApp
+import ch.eigerone.kphotos.data.account.AppAccounts
 import android.content.Context
 import android.util.Log
 import androidx.datastore.preferences.core.MutablePreferences
@@ -46,8 +46,6 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.intOrNull
-import me.proton.core.account.domain.entity.AccountState
-import me.proton.core.accountmanager.domain.AccountManager
 import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -184,7 +182,7 @@ internal object AccountChoiceStash {
 @Singleton
 class AccountChoiceRestore @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val accountManager: AccountManager,
+    private val accountManager: AppAccounts,
     @AppScope private val appScope: CoroutineScope,
 ) {
     /** Called once, from the main process. */
@@ -194,9 +192,7 @@ class AccountChoiceRestore @Inject constructor(
             accountManager.getPrimaryUserId().distinctUntilChanged().collectLatest { userId ->
                 if (userId == null) return@collectLatest
                 try {
-                    // A sign-in that gives up before it is ready must not consume the choices.
-                    accountManager.getAccount(userId).first { it?.state == AccountState.Ready }
-                    takeBack(userId.toApp())
+                    takeBack(userId)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {

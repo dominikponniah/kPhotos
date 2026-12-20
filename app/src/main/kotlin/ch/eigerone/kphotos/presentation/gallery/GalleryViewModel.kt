@@ -24,7 +24,6 @@
 
 package ch.eigerone.kphotos.presentation.gallery
 
-import ch.eigerone.kphotos.data.account.toProton
 import ch.eigerone.kphotos.presentation.common.FavoriteActionState
 import ch.eigerone.kphotos.presentation.common.FavoriteWriter
 import ch.eigerone.kphotos.presentation.common.StripOutcome
@@ -78,7 +77,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import androidx.datastore.preferences.core.edit
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.user.domain.usecase.ObserveUser
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.hidden.HiddenCloudPhotos
 import ch.eigerone.kphotos.data.hidden.HiddenSyncTimes
@@ -341,7 +339,6 @@ class GalleryViewModel @Inject constructor(
     private val thumbnailUrlStore: ch.eigerone.kphotos.data.repository.drive.ThumbnailUrlStore,
     private val localRepo: LocalMediaRepository,
     private val accountManager: AppAccounts,
-    private val observeUser: ObserveUser,
     private val deletePhotoUseCase: DeletePhotoUseCase,
     private val galleryDownloads: GalleryDownloads,
     private val reconcile: ReconcileSyncStateUseCase,
@@ -1037,26 +1034,9 @@ class GalleryViewModel @Inject constructor(
         val denseWarningDismissed: Boolean,
     )
 
+    /** kDrive has no profile name here, so the avatar shows a fixed letter; the usage stays unknown (0). */
     private fun observeUserInitial() {
-        viewModelScope.launch {
-            accountManager.getPrimaryUserId()
-                .flatMapLatest { userId ->
-                    if (userId != null) observeUser(userId.toProton()) else flowOf(null)
-                }
-                .collectLatest { user ->
-                    val initial = (user?.displayName?.takeIf { it.isNotBlank() }
-                        ?: user?.name?.takeIf { it.isNotBlank() }
-                        ?: user?.email?.takeIf { it.isNotBlank() }
-                        ?: "?").first().uppercaseChar().toString()
-                    _uiState.update {
-                        it.copy(
-                            userInitial     = initial,
-                            cloudUsedBytes  = user?.usedDriveSpace ?: user?.usedSpace ?: 0L,
-                            cloudMaxBytes   = user?.maxDriveSpace  ?: user?.maxSpace  ?: 0L,
-                        )
-                    }
-                }
-        }
+        _uiState.update { it.copy(userInitial = "k", cloudUsedBytes = 0L, cloudMaxBytes = 0L) }
     }
 
     /**

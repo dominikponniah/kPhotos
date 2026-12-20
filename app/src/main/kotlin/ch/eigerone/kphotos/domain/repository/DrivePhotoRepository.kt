@@ -561,7 +561,7 @@ interface DrivePhotoRepository {
      * Wipes the signed-out user's state so a re-login (same or different account) starts clean:
      * every plaintext crypto secret in memory (share key, root link key, node hash key) PLUS the
      * cached cloud rows for this user (photo_listing, sync_state, day_meta, albums). Call before
-     * [me.proton.core.accountmanager.domain.AccountManager.disableAccount]. Decrypted disk caches,
+     * [ch.eigerone.kphotos.data.account.AppAccounts.disableAccount]. Decrypted disk caches,
      * Coil caches, and the per-user DataStore anchors are cleared by the caller (it owns the
      * Context + WorkManager). Leaving the cloud rows behind caused stale photos to reappear with
      * black thumbnails and an occasional 404 on re-login (the events anchor pointed at old state).

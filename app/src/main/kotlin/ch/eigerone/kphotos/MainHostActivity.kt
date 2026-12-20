@@ -22,8 +22,7 @@
 
 package ch.eigerone.kphotos
 
-import ch.eigerone.kphotos.data.account.toApp
-import ch.eigerone.kphotos.data.account.toProton
+import ch.eigerone.kphotos.data.account.AppAccounts
 import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
@@ -72,19 +71,6 @@ import java.util.Locale
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import me.proton.core.accountmanager.domain.AccountManager
-import me.proton.core.accountmanager.presentation.observe
-import me.proton.core.accountmanager.presentation.onAccountCreateAddressFailed
-import me.proton.core.accountmanager.presentation.onAccountCreateAddressNeeded
-import me.proton.core.accountmanager.presentation.onAccountDisabled
-import me.proton.core.accountmanager.presentation.onAccountTwoPassModeFailed
-import me.proton.core.accountmanager.presentation.onAccountTwoPassModeNeeded
-import me.proton.core.accountmanager.presentation.onSessionForceLogout
-import me.proton.core.accountmanager.presentation.onSessionSecondFactorFailed
-import me.proton.core.accountmanager.presentation.onSessionSecondFactorNeeded
-import me.proton.core.accountmanager.presentation.onUserAddressKeyCheckFailed
-import me.proton.core.accountmanager.presentation.onUserKeyCheckFailed
-import me.proton.core.auth.presentation.AuthOrchestrator
 import ch.eigerone.kphotos.data.api.FORCE_UPDATE_REQUIRED
 import ch.eigerone.kphotos.data.preferences.LanguagePrefsBoot
 import ch.eigerone.kphotos.data.updater.InstallOutcome
@@ -202,10 +188,9 @@ internal fun externalEditRequestOf(
 @AndroidEntryPoint
 class MainHostActivity : AppCompatActivity() {
 
-    @Inject lateinit var authOrchestrator: AuthOrchestrator
     @Inject lateinit var workManager: WorkManager
     @Inject lateinit var lockSession: AppLockSession
-    @Inject lateinit var accountManager: AccountManager
+    @Inject lateinit var accountManager: AppAccounts
     @Inject lateinit var driveRepo: DrivePhotoRepository
     @Inject lateinit var networkObserver: NetworkObserver
     @Inject lateinit var deviceHealth: DeviceHealthPolicy
@@ -231,13 +216,6 @@ class MainHostActivity : AppCompatActivity() {
             rescue = { userId, busy -> restorer.rescueDeviceOnly(userId = UserId(userId), busy = busy) },
             notify = { notice -> notifier.notify(notice) },
         )
-    }
-
-    /** Disables an account whose sign-in gave up before it made a session; the vault stays. */
-    private suspend fun disableUnfinishedSignIn(userId: UserId) {
-        vaultSignOut.markUnfinishedSignIn(userId.id)
-        ch.eigerone.kphotos.util.SignOutCleanup.noteUnfinishedSignIn(userId.id)
-        accountManager.disableAccount(userId.toProton())
     }
 
     /**
@@ -336,12 +314,7 @@ class MainHostActivity : AppCompatActivity() {
             return
         }
         if (pending.isEmpty()) return
-        val enabled = accountManager.getAccounts().first()
-            .filter {
-                it.state != me.proton.core.account.domain.entity.AccountState.Disabled &&
-                    it.state != me.proton.core.account.domain.entity.AccountState.Removed
-            }
-            .mapTo(HashSet()) { it.userId.id }
+        val enabled = listOfNotNull(accountManager.getPrimaryUserId().first()?.id).toHashSet()
         for ((userId, step) in cleanup.userSignOutReplayPlan(pending, enabled, cleanup.userSignOutsRunningNow())) {
             when (step) {
                 ch.eigerone.kphotos.util.UserSignOutReplay.FINISH -> {
@@ -350,7 +323,7 @@ class MainHostActivity : AppCompatActivity() {
                         signOutStep {
                             ch.eigerone.kphotos.util.SyncDiagnostics.log("sign-out: by user, finished after a restart, vault left as it was")
                             ch.eigerone.kphotos.data.hidden.UserSignOut.mark(userId)
-                            accountManager.disableAccount(UserId(userId).toProton())
+                            accountManager.disableAccount(UserId(userId))
                             cleanup.clearUserSignOutPending(app, userId)
                         }
                     } finally {
@@ -373,10 +346,6 @@ class MainHostActivity : AppCompatActivity() {
         val pending = cleanup.pending(app)
         if (pending.isEmpty()) return
         val present = accountManager.getPrimaryUserId().first()?.id
-            ?: accountManager.getAccounts().first().firstOrNull {
-                it.state != me.proton.core.account.domain.entity.AccountState.Disabled &&
-                    it.state != me.proton.core.account.domain.entity.AccountState.Removed
-            }?.userId?.id
             ?: ch.eigerone.kphotos.data.db.entity.PhotoLocationEntity.LOCAL_USER
                 .takeIf { app.continueWithoutAccount.first() }
         for ((userId, step) in cleanup.replayPlan(pending, present, cleanup.runningNow())) {
@@ -410,7 +379,6 @@ class MainHostActivity : AppCompatActivity() {
         // override only affects MainHostActivity, whose every surface is themed by Compose.
         delegate.setLocalNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         super.onCreate(savedInstanceState)
-        authOrchestrator.register(this)
         enableEdgeToEdge()
 
         // Widget-tap URI from the launching intent (mirrored in onNewIntent for a foregrounded re-tap).
@@ -418,47 +386,24 @@ class MainHostActivity : AppCompatActivity() {
         externalEditRequest = parseExternalEditRequest(intent)
         externalPickRequest = parseExternalPickRequest(intent)
 
-        // ProtonCore account-state handler. Without it, 2FA / two-pass accounts stall after the
-        // password: LoginActivity closes on first-factor success but nothing observes the resulting
-        // SecondFactorNeeded / TwoPassModeNeeded state. These observers open the right workflow.
         val app = applicationContext
         val policy = vaultSignOut
-        accountManager.observe(this.lifecycle, Lifecycle.State.CREATED)
-            .onAccountTwoPassModeNeeded { authOrchestrator.startTwoPassModeWorkflow(it) }
-            .onAccountTwoPassModeFailed {
-                lifecycleScope.launch { disableUnfinishedSignIn(it.userId.toApp()) }
+        // Every sign-out path (Settings, a rejected token) ends with the primary account going away, and
+        // that runs the cleanup. The first value is only the state at launch, so it never counts: a
+        // replayed state would land on whoever is signed in by then (see replayUnfinishedSignOutCleanups).
+        lifecycleScope.launch {
+            var previous: UserId? = null
+            var first = true
+            accountManager.getPrimaryUserId().collect { now ->
+                val left = previous
+                if (!first && left != null && now != left) {
+                    val persist = !ch.eigerone.kphotos.util.SignOutCleanup.consumeUnfinishedSignIn(left.id)
+                    appScope.launch { cleanUpAfterSignOut(app, policy, left, persist) }
+                }
+                first = false
+                previous = now
             }
-            .onAccountCreateAddressNeeded { authOrchestrator.startChooseAddressWorkflow(it) }
-            .onAccountCreateAddressFailed {
-                lifecycleScope.launch { disableUnfinishedSignIn(it.userId.toApp()) }
-            }
-            .onSessionSecondFactorNeeded { authOrchestrator.startSecondFactorWorkflow(it) }
-            .onSessionSecondFactorFailed {
-                lifecycleScope.launch { disableUnfinishedSignIn(it.userId.toApp()) }
-            }
-            .onSessionForceLogout {
-                lifecycleScope.launch { accountManager.disableAccount(it.userId) }
-            }
-            // initialState = false is load-bearing. The default replays the state on every
-            // subscription, and the app only ever disables an account rather than removing it, so the
-            // disabled row lives on and this block ran again on each Activity creation: a cold start,
-            // a process death, or the system flipping to dark mode. Almost nothing below is scoped to
-            // the account named here, so those repeats landed on whoever was signed in by then, down
-            // to emptying the hidden area, whose copy is the only one a device-only photo has.
-            .onAccountDisabled(initialState = false) {
-                // Every sign-out path converges here (explicit sign-out, force-logout, 2FA /
-                // key-check failures). Wipe this account's cached rows, plaintext key material and
-                // decrypted thumbnails so a revoked or re-authed session leaves nothing resident.
-                // NavGraph already routes to login once isLoggedIn = false.
-                // The stored state goes with them. The comment above is right that every path
-                // converges here, but only the cached rows and key material were being cleared: the
-                // folder selection, album mapping, hidden folder names and queued Drive cleanups are
-                // preferences, and they stayed for whoever signed in next.
-                val persist = !ch.eigerone.kphotos.util.SignOutCleanup.consumeUnfinishedSignIn(it.userId.id)
-                appScope.launch { cleanUpAfterSignOut(app, policy, it.userId.toApp(), persist) }
-            }
-            .onUserKeyCheckFailed { /* corrupt user key - best to just disable and re-login */ }
-            .onUserAddressKeyCheckFailed { /* same */ }
+        }
 
         appScope.launch {
             // A sign-out from Settings first, since finishing it disables the account and starts its cleanup.
@@ -510,7 +455,7 @@ class MainHostActivity : AppCompatActivity() {
             if (isBatteryLow()) return@launch
             val wifiOnly = prefs[SettingsKeys.SYNC_WIFI_ONLY] != false
             if (wifiOnly && !networkObserver.isUnmetered.value) return@launch
-            runCatching { driveRepo.refreshCloudPhotos(userId.toApp()) }
+            runCatching { driveRepo.refreshCloudPhotos(userId) }
         }
 
         // The lock settings settle a cold start here, and every later change; returns from the background
@@ -655,7 +600,6 @@ class MainHostActivity : AppCompatActivity() {
                               Box(Modifier.fillMaxSize().glassSource(rootGlass)) {
                               CompositionLocalProvider(LocalRootGlass provides rootGlass) {
                                 NavGraph(
-                                    onStartLogin = { authOrchestrator.startLoginWorkflow(null) },
                                     onCheckForUpdates = { runManualUpdateCheck() },
                                     widgetPhotoUri = widgetPhotoUri,
                                     onWidgetPhotoConsumed = { widgetPhotoUri = null },
@@ -955,8 +899,8 @@ class MainHostActivity : AppCompatActivity() {
                 val userId = accountManager.getPrimaryUserId().first() ?: return@launch
                 val wifiOnly = prefs[SettingsKeys.SYNC_WIFI_ONLY] != false
                 // Lightweight pair: events-based Drive delta, then one SyncState pass.
-                driveRepo.refreshCloudPhotosIncremental(userId.toApp())
-                reconcile(userId.toApp()).collect {}
+                driveRepo.refreshCloudPhotosIncremental(userId)
+                reconcile(userId).collect {}
                 // OneTime sync if backup is effectively on - picks up LOCAL_ONLY entries reconcile
                 // just flagged. Skipped when no folder is selected (nothing would upload).
                 if (syncEffectivelyEnabled(this@MainHostActivity)) SyncWorker.runNow(this@MainHostActivity, wifiOnly)

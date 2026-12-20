@@ -24,7 +24,6 @@
 
 package ch.eigerone.kphotos.presentation.settings
 
-import ch.eigerone.kphotos.data.account.toProton
 import android.content.Context
 import android.os.Environment
 import android.os.StatFs
@@ -63,9 +62,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.launch
 import ch.eigerone.kphotos.util.SignOutCleanup
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.telemetry.domain.usecase.IsTelemetryEnabled
-import me.proton.core.user.domain.usecase.GetUser
-import me.proton.core.user.domain.usecase.ObserveUser
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.db.dao.FaceDao
 import ch.eigerone.kphotos.data.db.dao.ImageEmbeddingDao
@@ -211,9 +207,6 @@ class SettingsViewModel @Inject constructor(
     private val accountManager: AppAccounts,
     private val reconcile: ReconcileSyncStateUseCase,
     private val upload: UploadPendingUseCase,
-    private val observeUser: ObserveUser,
-    private val getUser: GetUser,
-    private val isTelemetryEnabled: IsTelemetryEnabled,
     private val syncStateRepo: SyncStateRepository,
     private val appLockManager: AppLockManager,
     private val localMediaRepo: LocalMediaRepository,
@@ -734,16 +727,6 @@ class SettingsViewModel @Inject constructor(
      */
     fun refresh() {
         refreshLocalStorage()
-        viewModelScope.launch {
-            val userId = accountManager.getPrimaryUserId().firstOrNull() ?: return@launch
-            try {
-                getUser(userId.toProton(), refresh = true)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                android.util.Log.w("SettingsViewModel", "refresh: getUser failed", e)
-            }
-        }
     }
 
     /**
@@ -921,79 +904,24 @@ class SettingsViewModel @Inject constructor(
 
     private fun observeCurrentUser() {
         viewModelScope.launch {
-            accountManager.getPrimaryUserId()
-                .flatMapLatest { userId ->
-                    val userFlow = if (userId != null) observeUser(userId.toProton()) else flowOf(null)
-                    userFlow.map { user -> userId to user }
+            accountManager.getPrimaryUserId().collectLatest { userId ->
+                _uiState.update {
+                    it.copy(
+                        isSignedIn = userId != null,
+                        userDisplayName = if (userId != null) "kDrive" else "",
+                        userEmail = "",
+                        cloudUsedBytes = 0L,
+                        cloudMaxBytes = 0L,
+                        accountLoading = false,
+                    )
                 }
-                .collectLatest { (userId, user) ->
-                    _uiState.update {
-                        it.copy(
-                            isSignedIn = userId != null,
-                            userDisplayName = user?.displayName?.takeIf { n -> n.isNotBlank() }
-                                ?: user?.name?.takeIf { n -> n.isNotBlank() }
-                                ?: "",
-                            userEmail = user?.email ?: "",
-                            cloudUsedBytes = user?.usedDriveSpace ?: user?.usedSpace ?: 0L,
-                            cloudMaxBytes = user?.maxDriveSpace ?: user?.maxSpace ?: 0L,
-                            // First emission resolves the account skeleton, even if the value
-                            // is empty (genuinely signed-out / nameless), so the shimmer ends.
-                            accountLoading = false,
-                        )
-                    }
-                }
-        }
-        // One-shot refresh on entry so the Storage card reflects current Drive usage rather
-        // than the cached value from app cold-start. ObserveUser auto-emits once GetUser
-        // updates the local cache, so we don't need to feed the result back manually.
-        viewModelScope.launch {
-            val userId = accountManager.getPrimaryUserId().firstOrNull() ?: return@launch
-            try {
-                getUser(userId.toProton(), refresh = true)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                android.util.Log.w("SettingsViewModel", "observeCurrentUser: getUser failed (offline ok)", e)
             }
         }
     }
 
-    /**
-     * Mirrors the ProtonCore telemetry preference into [SettingsUiState.telemetryEnabled] for the
-     * read-only Privacy row. [IsTelemetryEnabled] suspends on the account settings (network / DB),
-     * so it resolves off the render path and the row shows a neutral placeholder until it lands.
-     * The value re-resolves per primary user, and an account switch drops back to the placeholder
-     * rather than carrying the previous account's answer over.
-     *
-     * A failure keeps `null` (placeholder), never `false`: [IsTelemetryEnabled] itself falls back
-     * to enabled when it cannot read the setting, so rendering "Off" would assure the user of a
-     * privacy state they do not actually have. A null primary user is different: with no session
-     * nothing is emitted at all, so it renders a definite "Off" rather than the placeholder.
-     */
+    /** The app sends no telemetry, so the read-only Privacy row always shows "Off". */
     private fun observeTelemetryEnabled() {
-        viewModelScope.launch {
-            accountManager.getPrimaryUserId()
-                .distinctUntilChanged()
-                .collectLatest { userId ->
-                    // No signed-in user means no session and nothing emitted, so "Off" is accurate
-                    // rather than a false assurance. (IsTelemetryEnabled short-circuits a null user to
-                    // enabled=true, which surfaced as a misleading "On" in local-only mode.)
-                    if (userId == null) {
-                        _uiState.update { it.copy(telemetryEnabled = false) }
-                        return@collectLatest
-                    }
-                    _uiState.update { it.copy(telemetryEnabled = null) }
-                    val enabled = try {
-                        isTelemetryEnabled(userId?.toProton())
-                    } catch (e: kotlinx.coroutines.CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        android.util.Log.w("SettingsViewModel", "observeTelemetryEnabled: resolve failed", e)
-                        null
-                    }
-                    _uiState.update { it.copy(telemetryEnabled = enabled) }
-                }
-        }
+        _uiState.update { it.copy(telemetryEnabled = false) }
     }
 
     /**
@@ -1308,15 +1236,6 @@ class SettingsViewModel @Inject constructor(
                 val now = System.currentTimeMillis()
                 context.settingsDataStore.edit { it[SettingsKeys.LAST_SYNC_MS] = now }
                 _uiState.update { it.copy(lastSyncMs = now) }
-                // 3. Force-refresh user data so storage bar reflects the new usage.
-                //    ObserveUser emits automatically once GetUser updates the local cache.
-                try {
-                    getUser(userId.toProton(), refresh = true)
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    android.util.Log.w("SettingsViewModel", "syncNow: post-sync getUser failed", e)
-                }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {

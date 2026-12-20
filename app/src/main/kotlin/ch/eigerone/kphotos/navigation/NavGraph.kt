@@ -418,7 +418,6 @@ private sealed interface GifMakerSource {
 
 @Composable
 fun NavGraph(
-    onStartLogin: () -> Unit = {},
     /** Set by MainHostActivity when the user taps the home-screen photo widget. The Gallery
      *  composable receives this and (once the items flow has populated) navigates straight
      *  to the viewer for the matching photo. Null on regular cold starts. */

@@ -22,7 +22,6 @@
 
 package ch.eigerone.kphotos.presentation.albums
 
-import ch.eigerone.kphotos.data.account.toProton
 import ch.eigerone.kphotos.util.safeFileId
 import android.content.Context
 import android.content.Intent
@@ -62,7 +61,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.datastore.preferences.core.edit
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.user.domain.usecase.GetUser
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.hidden.HiddenCloudPhotos
 import ch.eigerone.kphotos.data.hidden.HiddenFolderRecords
@@ -332,7 +330,6 @@ class AlbumDetailViewModel @Inject constructor(
     private val accountManager: AppAccounts,
     private val driveRepo: DrivePhotoRepository,
     private val syncStateSnapshot: SyncStateSnapshot,
-    private val getUser: GetUser,
     private val networkObserver: ch.eigerone.kphotos.util.NetworkObserver,
     private val albumListEvents: ch.eigerone.kphotos.util.AlbumListEventBus,
     private val deletePhotoUseCase: ch.eigerone.kphotos.domain.usecase.DeletePhotoUseCase,
@@ -613,12 +610,6 @@ class AlbumDetailViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .catch { emit(false) }
                 .collect { excluded -> _uiState.update { it.copy(isExcludedFromGrid = excluded) } }
-        }
-        // Resolve the owner email once for the share-sheet "owner" row; failures are silent.
-        viewModelScope.launch {
-            val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-            val email = runCatching { getUser(userId.toProton(), refresh = false).email }.getOrNull().orEmpty()
-            _uiState.update { it.copy(ownerEmail = email) }
         }
         // Re-pull when photos change elsewhere (e.g. gallery "Add to album"), else the grid stays stale.
         // Skip while a local remove is in flight: that path re-binds the observe to the surviving ids

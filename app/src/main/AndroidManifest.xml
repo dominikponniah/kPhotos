@@ -407,28 +407,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Dark theme override for ProtonCore auth screens -->
-        <activity
-            android:name="me.proton.core.auth.presentation.ui.LoginActivity"
-            android:theme="@style/Theme.ProtonPhotos.Auth"
-            tools:replace="android:theme" />
-        <activity
-            android:name="me.proton.core.auth.presentation.ui.LoginTwoStepActivity"
-            android:theme="@style/Theme.ProtonPhotos.Auth"
-            tools:replace="android:theme" />
-        <activity
-            android:name="me.proton.core.auth.presentation.ui.SecondFactorActivity"
-            android:theme="@style/Theme.ProtonPhotos.Auth"
-            tools:replace="android:theme" />
-        <activity
-            android:name="me.proton.core.auth.presentation.ui.AddAccountActivity"
-            android:theme="@style/Theme.ProtonPhotos.Auth"
-            tools:replace="android:theme" />
-        <activity
-            android:name="me.proton.core.auth.presentation.ui.TwoPassModeActivity"
-            android:theme="@style/Theme.ProtonPhotos.Auth"
-            tools:replace="android:theme" />
-
         <!--
             Re-arms the SyncWorker MediaStore content-URI trigger after device reboot, so
             users who reboot and never re-open the app still get auto-upload within seconds

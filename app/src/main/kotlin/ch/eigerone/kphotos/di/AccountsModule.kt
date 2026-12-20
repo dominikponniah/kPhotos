@@ -24,14 +24,14 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import ch.eigerone.kphotos.data.account.AppAccounts
-import ch.eigerone.kphotos.data.account.SwitchingAppAccounts
+import ch.eigerone.kphotos.data.account.KDriveAppAccounts
 import javax.inject.Singleton
 
-/** Binds the account view the app uses: a signed-in kDrive wins, otherwise the Proton account. */
+/** Binds the account view the app uses: the kDrive account. */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class AccountsModule {
     @Binds
     @Singleton
-    abstract fun bindAppAccounts(impl: SwitchingAppAccounts): AppAccounts
+    abstract fun bindAppAccounts(impl: KDriveAppAccounts): AppAccounts
 }

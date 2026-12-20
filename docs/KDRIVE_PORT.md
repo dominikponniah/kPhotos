@@ -465,3 +465,12 @@ Nicht Teil von Schritt 5, aber offen: drei schon vorher fehlschlagende Tests (`A
 - **Nicht entfernt:** `PhotosApiClient` und `NetworkModule` (`ApiClient`). Die Proton-Bibliotheken verlangen dieses Binding, solange sie im Build sind; es fällt mit 5e weg.
 - Tests: Tests, die nur die Proton-Fehlerlogik prüften, sind entfernt oder auf `IOException`/`CdnBlockHttpException` umgestellt (`RetryWithBackoffTest`, `MlSourceRetryTest`, `UploadFailureKindTest`, `UploadPendingUseCaseTest`).
 - Verifiziert: Build grün; `testDebugUnitTest` grün bis auf die drei schon vorher fehlschlagenden (`AppIconManifestTest`, `ExternalEditSchemeTest`, `ShareImageStripTest`). Nicht auf dem Gerät getestet.
+
+## 36. Schritt 5b: Konto und Anzeige
+
+- `AppAccounts` ist nur noch kDrive (`KDriveAppAccounts`); `ProtonAppAccounts` und `SwitchingAppAccounts` (samt Test) sind gelöscht.
+- `MainHostActivity`: alle Proton-Beobachter (`AccountManager`, `AuthOrchestrator`, 2FA, Force-Logout) entfernt. Die Aufräumroutine `cleanUpAfterSignOut` läuft jetzt, wenn das primäre Konto von `AppAccounts` verschwindet oder wechselt (der erste Wert beim Start zählt nicht, wie vorher `initialState = false`). Die Wiederholung unfertiger Abmeldungen nutzt `AppAccounts` statt der Proton-Kontenliste.
+- `AccountChoiceRestore` wartet nicht mehr auf `AccountState.Ready`.
+- Fünf Proton-Login-Activities aus dem Manifest entfernt; `onStartLogin` aus `NavGraph` entfernt (war ungenutzt).
+- `GalleryViewModel`, `SettingsViewModel`, `AlbumDetailViewModel`: kein `GetUser`/`ObserveUser`/`IsTelemetryEnabled` mehr. Konto zeigt «kDrive», keine E-Mail, Speicherbalken 0 (kDrive-Kontingent noch nicht angebunden), Telemetrie immer «Aus». Der Besitzer-E-Mail-Eintrag im Album-Teilen-Dialog entfällt.
+- Build und Tests grün bis auf die drei bekannten Fehler (`AppIconManifestTest`, `ExternalEditSchemeTest`, `ShareImageStripTest`). Nicht auf dem Gerät geprüft: Abmelden → Aufräumen, Konto-Seite.

@@ -190,7 +190,6 @@ class GalleryViewModelStartTest {
             thumbnailUrlStore = mockk(relaxed = true),
             localRepo = mockk(relaxed = true),
             accountManager = accounts,
-            observeUser = mockk(relaxed = true),
             deletePhotoUseCase = mockk(relaxed = true),
             galleryDownloads = mockk(relaxed = true),
             reconcile = mockk(relaxed = true),
