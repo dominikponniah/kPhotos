@@ -38,7 +38,7 @@ import ch.eigerone.kphotos.domain.entity.CloudTrashItem
 import ch.eigerone.kphotos.domain.entity.PendingInvitation
 import ch.eigerone.kphotos.domain.entity.SharedPhoto
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 

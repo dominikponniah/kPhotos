@@ -43,7 +43,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.LocalExifCheckDao
 import ch.eigerone.kphotos.data.db.dao.PhotoLocationDao
 import ch.eigerone.kphotos.data.db.entity.LocalExifCheckEntity

@@ -24,6 +24,7 @@
 
 package ch.eigerone.kphotos.presentation.gallery
 
+import ch.eigerone.kphotos.data.account.toProton
 import ch.eigerone.kphotos.presentation.common.FavoriteActionState
 import ch.eigerone.kphotos.presentation.common.FavoriteWriter
 import ch.eigerone.kphotos.presentation.common.StripOutcome
@@ -294,7 +295,7 @@ internal fun syncedCloudIdsOnDevice(sync: SyncStateSnapshot.Rows, sides: LinkSid
  */
 internal suspend fun wakeSyncIfUploadQueued(
     syncStateRepo: SyncStateRepository,
-    userId: me.proton.core.domain.entity.UserId,
+    userId: ch.eigerone.kphotos.domain.entity.UserId,
     wake: suspend () -> Unit,
 ): Boolean {
     if (syncStateRepo.countPendingUploads(userId).first() <= 0) return false
@@ -548,7 +549,7 @@ class GalleryViewModel @Inject constructor(
      * lands. In that window the cells just won't request thumbnails (the next
      * recomposition triggered by the userId update will queue them).
      */
-    @Volatile private var primaryUserId: me.proton.core.domain.entity.UserId? = null
+    @Volatile private var primaryUserId: ch.eigerone.kphotos.domain.entity.UserId? = null
 
     // The avatar's UP arrow has two independent sources: the backup pipeline (upload.progress) and
     // any TransferCenter UPLOAD transfer (an editor edit-upload). Each is tracked separately and the
@@ -1040,7 +1041,7 @@ class GalleryViewModel @Inject constructor(
         viewModelScope.launch {
             accountManager.getPrimaryUserId()
                 .flatMapLatest { userId ->
-                    if (userId != null) observeUser(userId) else flowOf(null)
+                    if (userId != null) observeUser(userId.toProton()) else flowOf(null)
                 }
                 .collectLatest { user ->
                     val initial = (user?.displayName?.takeIf { it.isNotBlank() }
@@ -1068,7 +1069,7 @@ class GalleryViewModel @Inject constructor(
      * seed). Every stale cell then falls back to null and re-decrypts lazily on scroll. A normal launch
      * with a populated cache takes neither branch, so seeding runs as before.
      */
-    private suspend fun reconcileThumbnailCacheThenSeed(userId: me.proton.core.domain.entity.UserId) {
+    private suspend fun reconcileThumbnailCacheThenSeed(userId: ch.eigerone.kphotos.domain.entity.UserId) {
         val thumbsDir = java.io.File(context.cacheDir, "thumbnails")
         val cacheEmpty = !holdsCachedThumbnail(thumbsDir)
         if (cacheEmpty) {
@@ -1084,14 +1085,14 @@ class GalleryViewModel @Inject constructor(
     }
 
     /** The key the timeline's kept screen is read and written under; null when the media access is unknown. */
-    private suspend fun screenKey(userId: me.proton.core.domain.entity.UserId?): String? {
+    private suspend fun screenKey(userId: ch.eigerone.kphotos.domain.entity.UserId?): String? {
         val environment = localRepo.currentMediaEnvironment() ?: return null
         val settings = runCatching { context.settingsDataStore.data.first() }.getOrNull() ?: return null
         return timelineScreenKey(userId?.id, environment, settings.asMap().mapKeys { it.key.name })
     }
 
     /** Paints the screen kept by the last run until the first real list replaces it; once per screen. */
-    private suspend fun showKeptScreen(userId: me.proton.core.domain.entity.UserId?) {
+    private suspend fun showKeptScreen(userId: ch.eigerone.kphotos.domain.entity.UserId?) {
         if (!screenCacheTried.compareAndSet(false, true)) return
         val screen = withContext(Dispatchers.IO) {
             screenKey(userId)?.let(screenCache::read)?.also { screen ->
@@ -1127,7 +1128,7 @@ class GalleryViewModel @Inject constructor(
     }
 
     /** Keeps the top of the full timeline for the next cold start: at once when a photo left it, else at most every few seconds. */
-    private fun keepScreen(userId: me.proton.core.domain.entity.UserId?, computed: GalleryComputed, sources: GallerySources) {
+    private fun keepScreen(userId: ch.eigerone.kphotos.domain.entity.UserId?, computed: GalleryComputed, sources: GallerySources) {
         val state = _uiState.value
         if (state.selectedFilter != GalleryFilter.All || state.contentFilter != ContentFilter() || state.selectedPersonId != null) return
         val head = computed.filtered.take(TIMELINE_SCREEN_ITEMS)
@@ -1161,7 +1162,7 @@ class GalleryViewModel @Inject constructor(
         }
     }
 
-    private class KeptScreen(val userId: me.proton.core.domain.entity.UserId?, val screen: TimelineScreen)
+    private class KeptScreen(val userId: ch.eigerone.kphotos.domain.entity.UserId?, val screen: TimelineScreen)
 
     private suspend fun writePendingScreen() {
         screenWriter.flush()?.let { keptScreenItems = it.screen.items }
@@ -1173,7 +1174,7 @@ class GalleryViewModel @Inject constructor(
             // signed-in user emits one stable id (the pipeline below is unchanged), but a no-account
             // session starts null and a later sign-in swaps the feed in place. collectLatest cancels the
             // previous run and rebuilds against the new id.
-            var shownUser: me.proton.core.domain.entity.UserId? = null
+            var shownUser: ch.eigerone.kphotos.domain.entity.UserId? = null
             accountManager.getPrimaryUserId().distinctUntilChanged().collectLatest { userId ->
                 // A screen kept for one account never shows after its sign-out or for another one.
                 if (shownUser != null && userId != shownUser) withContext(Dispatchers.IO) { screenCache.drop() }
@@ -1183,7 +1184,7 @@ class GalleryViewModel @Inject constructor(
         }
     }
 
-    private suspend fun observeGalleryForUser(userId: me.proton.core.domain.entity.UserId?) = coroutineScope {
+    private suspend fun observeGalleryForUser(userId: ch.eigerone.kphotos.domain.entity.UserId?) = coroutineScope {
         launch { showKeptScreen(userId) }
         // Prime the thumbnail-URL store from the DB once, off the Main thread, so cells decrypted in
         // a previous session paint immediately (the timeline projection no longer carries the URL).
@@ -1463,7 +1464,7 @@ class GalleryViewModel @Inject constructor(
 
     /** Re-run the full reconcile + upload cycle. Safe to call multiple times — concurrent calls
      *  are de-duped via [syncInFlight]. */
-    private suspend fun doSync(userId: me.proton.core.domain.entity.UserId) {
+    private suspend fun doSync(userId: ch.eigerone.kphotos.domain.entity.UserId) {
         if (!networkObserver.isOnline.value) return
         if (!syncInFlight.compareAndSet(false, true)) return
         // The avatar sync ring reflects real upload activity only (driven by
@@ -2886,7 +2887,7 @@ class GalleryViewModel @Inject constructor(
      *  [AddToAlbumState.Done.localMoved] so the UI can show an "added now, more after backup"
      *  snackbar. */
     private suspend fun runAddToAlbum(
-        userId: me.proton.core.domain.entity.UserId?,
+        userId: ch.eigerone.kphotos.domain.entity.UserId?,
         albumLinkId: String,
         albumName: String,
         cloudLinkIds: List<String>,
@@ -2930,7 +2931,7 @@ class GalleryViewModel @Inject constructor(
      * file to the album once its cloud id is known. Returns the number queued.
      */
     private suspend fun queueLocalAddsToAlbum(
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         albumLinkId: String,
         localUris: List<String>,
     ): Int = forceUploadLocalUris.queueForAlbum(userId, albumLinkId, localUris)

@@ -31,7 +31,7 @@ import ch.eigerone.kphotos.data.preferences.settingsDataStore
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.UploadAlbumTargetDao
 import ch.eigerone.kphotos.data.db.entity.UploadAlbumTargetEntity
 

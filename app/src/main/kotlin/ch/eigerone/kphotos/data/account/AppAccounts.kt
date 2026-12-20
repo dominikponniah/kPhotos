@@ -20,8 +20,9 @@
 package ch.eigerone.kphotos.data.account
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import me.proton.core.accountmanager.domain.AccountManager
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -46,9 +47,9 @@ interface AppAccounts {
 class ProtonAppAccounts @Inject constructor(
     private val accountManager: AccountManager,
 ) : AppAccounts {
-    override fun getPrimaryUserId(): Flow<UserId?> = accountManager.getPrimaryUserId()
+    override fun getPrimaryUserId(): Flow<UserId?> = accountManager.getPrimaryUserId().map { it?.let { id -> UserId(id.id) } }
 
     override suspend fun disableAccount(userId: UserId) {
-        accountManager.disableAccount(userId)
+        accountManager.disableAccount(me.proton.core.domain.entity.UserId(userId.id))
     }
 }

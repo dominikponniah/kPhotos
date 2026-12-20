@@ -22,6 +22,7 @@
 
 package ch.eigerone.kphotos.data.preferences
 
+import ch.eigerone.kphotos.data.account.toApp
 import android.content.Context
 import android.util.Log
 import androidx.datastore.preferences.core.MutablePreferences
@@ -47,7 +48,7 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.intOrNull
 import me.proton.core.account.domain.entity.AccountState
 import me.proton.core.accountmanager.domain.AccountManager
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -195,7 +196,7 @@ class AccountChoiceRestore @Inject constructor(
                 try {
                     // A sign-in that gives up before it is ready must not consume the choices.
                     accountManager.getAccount(userId).first { it?.state == AccountState.Ready }
-                    takeBack(userId)
+                    takeBack(userId.toApp())
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {

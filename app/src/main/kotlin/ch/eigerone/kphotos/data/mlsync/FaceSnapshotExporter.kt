@@ -50,7 +50,7 @@ import ch.eigerone.kphotos.widget.widgetHiddenSets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileInputStream

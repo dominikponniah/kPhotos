@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.last
 import kotlinx.coroutines.test.runTest
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.AppDatabase
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.db.dao.PhotoPairingRow

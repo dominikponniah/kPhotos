@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.domain.repository
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.domain.entity.SyncState
 import ch.eigerone.kphotos.domain.entity.SyncStatus
 

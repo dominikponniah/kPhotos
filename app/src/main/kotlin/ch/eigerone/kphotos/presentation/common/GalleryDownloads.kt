@@ -67,7 +67,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /**
  * Every download a screen starts: saving photos to the device, pinning them for offline viewing and

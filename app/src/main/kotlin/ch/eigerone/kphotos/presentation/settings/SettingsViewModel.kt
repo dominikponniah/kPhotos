@@ -24,6 +24,7 @@
 
 package ch.eigerone.kphotos.presentation.settings
 
+import ch.eigerone.kphotos.data.account.toProton
 import android.content.Context
 import android.os.Environment
 import android.os.StatFs
@@ -296,7 +297,7 @@ class SettingsViewModel @Inject constructor(
     val mlActiveRail: StateFlow<MlRail?> = mlWalkGate.activeRail
 
     /** [count] for the signed-in account, or the guest, run again each time the walk's [progress] moves; 0 when it fails. */
-    private fun waitingRetryCount(progress: Flow<*>, count: suspend (me.proton.core.domain.entity.UserId?) -> Int): StateFlow<Int> =
+    private fun waitingRetryCount(progress: Flow<*>, count: suspend (ch.eigerone.kphotos.domain.entity.UserId?) -> Int): StateFlow<Int> =
         accountManager.getPrimaryUserId()
             .distinctUntilChanged()
             .flatMapLatest { userId ->
@@ -736,7 +737,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             val userId = accountManager.getPrimaryUserId().firstOrNull() ?: return@launch
             try {
-                getUser(userId, refresh = true)
+                getUser(userId.toProton(), refresh = true)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -922,7 +923,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             accountManager.getPrimaryUserId()
                 .flatMapLatest { userId ->
-                    val userFlow = if (userId != null) observeUser(userId) else flowOf(null)
+                    val userFlow = if (userId != null) observeUser(userId.toProton()) else flowOf(null)
                     userFlow.map { user -> userId to user }
                 }
                 .collectLatest { (userId, user) ->
@@ -948,7 +949,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             val userId = accountManager.getPrimaryUserId().firstOrNull() ?: return@launch
             try {
-                getUser(userId, refresh = true)
+                getUser(userId.toProton(), refresh = true)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -983,7 +984,7 @@ class SettingsViewModel @Inject constructor(
                     }
                     _uiState.update { it.copy(telemetryEnabled = null) }
                     val enabled = try {
-                        isTelemetryEnabled(userId)
+                        isTelemetryEnabled(userId?.toProton())
                     } catch (e: kotlinx.coroutines.CancellationException) {
                         throw e
                     } catch (e: Exception) {
@@ -1310,7 +1311,7 @@ class SettingsViewModel @Inject constructor(
                 // 3. Force-refresh user data so storage bar reflects the new usage.
                 //    ObserveUser emits automatically once GetUser updates the local cache.
                 try {
-                    getUser(userId, refresh = true)
+                    getUser(userId.toProton(), refresh = true)
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -2306,7 +2307,7 @@ class SettingsViewModel @Inject constructor(
 
     @OptIn(coil.annotation.ExperimentalCoilApi::class)
     private suspend fun runUserSignOut(
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         vault: ch.eigerone.kphotos.data.hidden.SignOutVaultChoice,
         confirmedVault: Set<String>,
     ) {

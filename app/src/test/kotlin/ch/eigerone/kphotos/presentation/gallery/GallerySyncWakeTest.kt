@@ -31,7 +31,7 @@ import ch.eigerone.kphotos.domain.entity.QueueSource
 import ch.eigerone.kphotos.domain.entity.SyncState
 import ch.eigerone.kphotos.domain.entity.SyncStatus
 import kotlinx.coroutines.test.runTest
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

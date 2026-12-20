@@ -38,7 +38,7 @@ import ch.eigerone.kphotos.data.face.FaceEditCounter
 import ch.eigerone.kphotos.data.face.FaceIndexingScheduler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 
 /**

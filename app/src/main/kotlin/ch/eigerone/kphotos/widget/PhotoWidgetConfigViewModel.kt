@@ -47,7 +47,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.CloudAlbumDao
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.db.entity.CloudAlbumEntity

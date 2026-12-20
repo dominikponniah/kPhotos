@@ -22,6 +22,7 @@
 
 package ch.eigerone.kphotos.presentation.albums
 
+import ch.eigerone.kphotos.data.account.toProton
 import ch.eigerone.kphotos.util.safeFileId
 import android.content.Context
 import android.content.Intent
@@ -394,7 +395,7 @@ class AlbumDetailViewModel @Inject constructor(
     val moveResult: SharedFlow<MoveToAlbumResult> = _moveResult.asSharedFlow()
 
     /** Cached primary userId — same rationale as GalleryViewModel.primaryUserId. */
-    @Volatile private var primaryUserId: me.proton.core.domain.entity.UserId? = null
+    @Volatile private var primaryUserId: ch.eigerone.kphotos.domain.entity.UserId? = null
 
     /** The order this album lists its members in: its mode and, for a custom one, the hand-made
      *  order. Every place that builds the member list reads it: the list is rebuilt from a cache
@@ -616,7 +617,7 @@ class AlbumDetailViewModel @Inject constructor(
         // Resolve the owner email once for the share-sheet "owner" row; failures are silent.
         viewModelScope.launch {
             val userId = accountManager.getPrimaryUserId().first() ?: return@launch
-            val email = runCatching { getUser(userId, refresh = false).email }.getOrNull().orEmpty()
+            val email = runCatching { getUser(userId.toProton(), refresh = false).email }.getOrNull().orEmpty()
             _uiState.update { it.copy(ownerEmail = email) }
         }
         // Re-pull when photos change elsewhere (e.g. gallery "Add to album"), else the grid stays stale.
@@ -1648,7 +1649,7 @@ class AlbumDetailViewModel @Inject constructor(
     }
 
     private suspend fun performMoveToAlbum(
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         sourceLinkId: String,
         targetLinkId: String,
         targetName: String,

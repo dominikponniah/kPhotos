@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.data.repository
 
 import ch.eigerone.kphotos.data.db.dao.PhotoLocationDao
 import ch.eigerone.kphotos.data.db.entity.PhotoLocationEntity
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 

@@ -24,7 +24,7 @@ import ch.eigerone.kphotos.data.api.dto.BatchLinkDto
 import ch.eigerone.kphotos.data.api.dto.LinkCoreDto
 import ch.eigerone.kphotos.data.api.dto.LinkPhotoDto
 import ch.eigerone.kphotos.data.cloud.kdrive.KDriveBackend
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 

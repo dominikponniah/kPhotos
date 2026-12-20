@@ -25,7 +25,7 @@ package ch.eigerone.kphotos.domain.usecase
 import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import javax.inject.Inject
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /** Asks Drive itself whether a photo link is live: present and in the active state, so neither trashed nor
  *  deleted. Throws when Drive cannot be asked, so a caller never reads "gone" into a network failure. */

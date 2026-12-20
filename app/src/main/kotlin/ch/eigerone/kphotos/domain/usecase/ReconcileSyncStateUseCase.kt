@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.db.dao.PhotoPairingRow
 import ch.eigerone.kphotos.data.preferences.BackupScope

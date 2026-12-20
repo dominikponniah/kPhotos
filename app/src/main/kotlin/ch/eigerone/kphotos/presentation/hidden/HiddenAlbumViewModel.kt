@@ -61,7 +61,7 @@ import ch.eigerone.kphotos.presentation.common.withFavoriteSettled
 import ch.eigerone.kphotos.domain.entity.SyncStatus
 import kotlinx.coroutines.launch
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.db.dao.SyncStateLite
 import ch.eigerone.kphotos.data.hidden.HiddenFolderProgress

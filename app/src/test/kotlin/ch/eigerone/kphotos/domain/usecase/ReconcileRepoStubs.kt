@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.domain.usecase
 
 import io.mockk.coEvery
 import kotlinx.coroutines.flow.first
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.domain.entity.SyncStatus
 import ch.eigerone.kphotos.domain.repository.SyncStatePage
 import ch.eigerone.kphotos.domain.repository.SyncStateRepository
@@ -38,20 +38,34 @@ import ch.eigerone.kphotos.domain.repository.SyncStateRepository
 internal fun SyncStateRepository.answerReadsFromObserveAll() {
     val repo = this
     coEvery { repo.pageByStatus(any(), any(), any(), any()) } coAnswers {
-        val rows = repo.observeAll(firstArg<UserId>()).first().filter { it.status == secondArg<SyncStatus>() }
+        val rows = repo.observeAll(firstUser()).first().filter { it.status == secondArg<SyncStatus>() }
         val from = thirdArg<Long>().coerceIn(0L, rows.size.toLong())
         val page = rows.drop(from.toInt()).take(arg<Int>(3))
         SyncStatePage(page, from + page.size)
     }
     coEvery { repo.getOwnByUris(any(), any()) } coAnswers {
         val wanted = secondArg<List<String>>().toHashSet()
-        repo.observeAll(firstArg<UserId>()).first().filter { it.localUri in wanted }
+        repo.observeAll(firstUser()).first().filter { it.localUri in wanted }
     }
     coEvery { repo.syncedCloudIdsAmong(any(), any()) } coAnswers {
         val wanted = secondArg<Collection<String>>()
-        repo.observeAll(firstArg<UserId>()).first()
+        repo.observeAll(firstUser()).first()
             .filter { it.status == SyncStatus.SYNCED }
             .mapNotNull { it.cloudFileId }
             .filterTo(HashSet()) { it in wanted }
     }
 }
+
+/** The first argument of a stubbed call as a [UserId]: the mock library hands an inline value class over as its raw String. */
+internal fun io.mockk.MockKAnswerScope<*, *>.firstUser(): UserId =
+    when (val raw = firstArg<Any>()) {
+        is UserId -> raw
+        else -> UserId(raw as String)
+    }
+
+/** The second argument of a stubbed call as a [UserId]; see [firstUser]. */
+internal fun io.mockk.MockKAnswerScope<*, *>.secondUser(): UserId =
+    when (val raw = secondArg<Any>()) {
+        is UserId -> raw
+        else -> UserId(raw as String)
+    }

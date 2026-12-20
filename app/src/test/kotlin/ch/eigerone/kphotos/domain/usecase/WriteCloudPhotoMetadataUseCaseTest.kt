@@ -31,7 +31,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.TestDatabase
 import ch.eigerone.kphotos.data.label.PhotoLabelRepository
 import ch.eigerone.kphotos.data.repository.drive.UploadXAttrMetadata

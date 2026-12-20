@@ -31,7 +31,7 @@ import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.repository.SyncStateRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**

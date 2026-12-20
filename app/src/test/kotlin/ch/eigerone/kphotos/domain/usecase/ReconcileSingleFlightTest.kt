@@ -43,7 +43,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore

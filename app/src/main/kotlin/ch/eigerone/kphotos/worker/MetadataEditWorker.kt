@@ -66,7 +66,7 @@ import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.usecase.CloudSavePhase
 import ch.eigerone.kphotos.domain.usecase.WriteCloudPhotoMetadataUseCase
 import ch.eigerone.kphotos.domain.usecase.WriteSyncedPhotoMetadataUseCase
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /** What the drain should do with a row whose use case reported a failure. */
 enum class MetadataDrainDecision { DELETE_PERMANENT, KEEP_AND_RETRY, GIVE_UP_AFTER_MAX }

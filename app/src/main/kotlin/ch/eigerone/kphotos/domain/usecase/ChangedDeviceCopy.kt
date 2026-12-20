@@ -29,7 +29,7 @@ import ch.eigerone.kphotos.domain.entity.SyncStatus
 import ch.eigerone.kphotos.domain.repository.ChangedCopyReplaceStore
 import ch.eigerone.kphotos.domain.repository.PendingChangedCopy
 import ch.eigerone.kphotos.domain.repository.SyncStateRepository
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /**
  * Takes [row]'s backup stamp and Drive pairing off and queues its device file to be backed up again,

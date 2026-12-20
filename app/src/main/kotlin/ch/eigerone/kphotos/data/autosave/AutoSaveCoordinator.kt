@@ -228,7 +228,7 @@ class AutoSaveCoordinator @Inject constructor(
     }
 
     private suspend fun startSave(kind: AutoSaveKind, userId: String): String {
-        val account = me.proton.core.domain.entity.UserId(userId)
+        val account = ch.eigerone.kphotos.domain.entity.UserId(userId)
         return when (kind) {
             AutoSaveKind.ML -> when (mlSyncController.save(account, createFolderConfirmed = true)) {
                 MlSyncStart.STARTED -> "save started"

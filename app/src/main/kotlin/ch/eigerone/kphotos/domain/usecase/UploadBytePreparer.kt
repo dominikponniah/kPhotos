@@ -41,7 +41,7 @@ import ch.eigerone.kphotos.util.MetadataStripConfig
 import ch.eigerone.kphotos.util.Mp4CreationTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Semaphore
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
 

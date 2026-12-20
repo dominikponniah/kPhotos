@@ -3293,7 +3293,7 @@ class PhotoEditorViewModel @Inject constructor(
     /** Gives the Drive copy [copyLinkId] the albums, favourite and labels of [original], and tells the user when
      *  it stays out of an album. [labels] is false when they went onto the device copy already. */
     private suspend fun carryToDriveCopy(
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         original: CloudPhoto,
         copyLinkId: String,
         labels: Boolean = true,
@@ -3356,7 +3356,7 @@ class PhotoEditorViewModel @Inject constructor(
         /** The original photo's capture time (ms). A Copy inherits it so the edit sorts next to the
          *  original; the SAME value drives the device copy's DATE_TAKEN so both land on one second. */
         originalCaptureMs: Long,
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         /** The device original's content URI, whose EXIF (GPS/camera) is mirrored into the xAttr so
          *  Proton keeps the map location + camera info. */
         originalSourceUri: String,
@@ -3577,7 +3577,7 @@ class PhotoEditorViewModel @Inject constructor(
      * and labels yet gets them now, and the user is told the original was kept.
      */
     private suspend fun originalKept(
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         original: CloudPhoto,
         copyLinkId: String,
         carriedOver: Boolean,

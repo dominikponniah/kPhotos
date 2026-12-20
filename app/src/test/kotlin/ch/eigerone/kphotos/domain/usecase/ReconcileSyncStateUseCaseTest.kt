@@ -45,7 +45,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.db.dao.PhotoPairingRow
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
@@ -102,7 +102,7 @@ class ReconcileSyncStateUseCaseTest {
             for (uri in firstArg<List<String>>()) syncStateRepo.clearQueuedForSynced(uri)
         }
         coEvery { syncStateRepo.updateDomainColumnsIfNotSyncedWithCloudAll(any(), any()) } coAnswers {
-            firstArg<List<SyncState>>().filter { syncStateRepo.updateDomainColumnsIfNotSyncedWithCloud(it, secondArg()) == 0 }
+            firstArg<List<SyncState>>().filter { syncStateRepo.updateDomainColumnsIfNotSyncedWithCloud(it, secondUser()) == 0 }
                 .mapTo(HashSet()) { it.localUri }
         }
         syncStateRepo.answerReadsFromObserveAll()

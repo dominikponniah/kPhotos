@@ -30,7 +30,7 @@ import android.provider.MediaStore
 import android.util.Log
 import androidx.datastore.preferences.core.edit
 import dagger.hilt.android.qualifiers.ApplicationContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.entity.GalleryItem
 import ch.eigerone.kphotos.domain.entity.SyncState

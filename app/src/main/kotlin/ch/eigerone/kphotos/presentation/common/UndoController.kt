@@ -41,7 +41,7 @@ import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.repository.SyncStateRepository
 import ch.eigerone.kphotos.domain.usecase.HidePersonUseCase
 import ch.eigerone.kphotos.domain.usecase.ShowPersonUseCase
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

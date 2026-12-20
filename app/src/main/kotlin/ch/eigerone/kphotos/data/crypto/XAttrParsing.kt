@@ -31,7 +31,7 @@ import me.proton.core.crypto.common.pgp.PacketType
 import me.proton.core.crypto.common.pgp.SessionKey
 import me.proton.core.crypto.common.pgp.SignatureContext
 import me.proton.core.crypto.common.pgp.VerificationStatus
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import me.proton.core.key.domain.decryptData
 import me.proton.core.key.domain.decryptSessionKey
 import me.proton.core.key.domain.useKeys

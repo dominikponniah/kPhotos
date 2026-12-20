@@ -60,7 +60,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.util.Calendar
 import javax.inject.Inject
 import ch.eigerone.kphotos.presentation.people.PeopleVisibility

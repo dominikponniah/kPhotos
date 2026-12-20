@@ -377,7 +377,7 @@ class ThumbnailUrlsViewModel @Inject constructor(
 ) : ViewModel() {
     val urls: StateFlow<Map<String, String>> = store.urls
 
-    private val signedInUser: StateFlow<me.proton.core.domain.entity.UserId?> =
+    private val signedInUser: StateFlow<ch.eigerone.kphotos.domain.entity.UserId?> =
         accountManager.getPrimaryUserId().stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** The timeline's own request path, for the grids that have no view model wired to it. Nothing for a guest. */

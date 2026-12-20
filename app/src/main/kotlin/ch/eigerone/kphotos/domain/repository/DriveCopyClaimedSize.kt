@@ -22,7 +22,7 @@
 
 package ch.eigerone.kphotos.domain.repository
 
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /**
  * The plaintext size a Drive photo's upload declared for its file (its XAttr's Common.Size, the claimed size).

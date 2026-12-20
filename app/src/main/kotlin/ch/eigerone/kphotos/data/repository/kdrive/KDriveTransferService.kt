@@ -208,7 +208,7 @@ class KDriveTransferService @Inject constructor(
     }
 
     /** The full-size file of [photo] for a background reader (face and search indexing). */
-    suspend fun downloadFullResPhoto(userId: me.proton.core.domain.entity.UserId, photo: CloudPhoto): CachedOriginal =
+    suspend fun downloadFullResPhoto(userId: ch.eigerone.kphotos.domain.entity.UserId, photo: CloudPhoto): CachedOriginal =
         download(userId.id, photo, null)
 
     /** As [discardPartialDownload], for a caller that holds only the id and type. */

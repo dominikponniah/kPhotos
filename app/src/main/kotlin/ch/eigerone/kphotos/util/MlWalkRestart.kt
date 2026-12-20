@@ -22,7 +22,7 @@
 
 package ch.eigerone.kphotos.util
 
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**

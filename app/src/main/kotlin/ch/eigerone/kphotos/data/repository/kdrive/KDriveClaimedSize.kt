@@ -22,7 +22,7 @@ package ch.eigerone.kphotos.data.repository.kdrive
 
 import ch.eigerone.kphotos.domain.repository.DriveCopyClaimedSize
 import ch.eigerone.kphotos.domain.repository.DriveCopyXAttr
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 

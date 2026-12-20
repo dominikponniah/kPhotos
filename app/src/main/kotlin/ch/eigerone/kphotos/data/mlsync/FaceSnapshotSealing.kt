@@ -22,7 +22,7 @@
 
 package ch.eigerone.kphotos.data.mlsync
 
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 
 /** The writing install as a snapshot header names it: its sync id and a label another device shows. */

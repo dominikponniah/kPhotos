@@ -26,7 +26,7 @@ import ch.eigerone.kphotos.data.db.dao.PhotoListingDao
 import ch.eigerone.kphotos.data.db.entity.LinkIdName
 import ch.eigerone.kphotos.domain.repository.SyncStateRepository
 import ch.eigerone.kphotos.util.flatMapSqlChunks
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 
 /** Two capture times this far apart are not the same photo, whatever their names. */

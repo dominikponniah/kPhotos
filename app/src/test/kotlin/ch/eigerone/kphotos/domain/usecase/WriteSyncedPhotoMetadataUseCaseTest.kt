@@ -36,7 +36,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.repository.drive.UploadXAttrMetadata
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.entity.LinkBasis

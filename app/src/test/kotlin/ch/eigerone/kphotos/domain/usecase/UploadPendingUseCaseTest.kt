@@ -51,7 +51,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.test.runTest
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.UploadAlbumTargetDao
 import ch.eigerone.kphotos.data.preferences.SettingsKeys
 import ch.eigerone.kphotos.data.preferences.settingsDataStore
@@ -112,7 +112,7 @@ class UploadPendingUseCaseTest {
         // The pass reads only its candidate rows; answered from each test's observeAll fixture with the
         // repository contract (queued, or owed to an album), so every fixture keeps meaning the whole table.
         coEvery { syncStateRepo.getQueuedOrIn(any(), any()) } coAnswers {
-            syncStateRepo.observeAll(firstArg()).first().filter { it.queued || it.localUri in secondArg<Set<String>>() }
+            syncStateRepo.observeAll(firstUser()).first().filter { it.queued || it.localUri in secondArg<Set<String>>() }
         }
         localRepo = mockk()
         cloudRepo = mockk(relaxed = true)

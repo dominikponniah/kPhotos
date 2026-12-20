@@ -88,7 +88,7 @@ class AlbumPhotoPickerViewModel @Inject constructor(
     private val albumBrowseSource: AlbumBrowseSource,
 ) : ViewModel() {
 
-    @Volatile private var primaryUserId: me.proton.core.domain.entity.UserId? = null
+    @Volatile private var primaryUserId: ch.eigerone.kphotos.domain.entity.UserId? = null
 
     /** The full merged library, shared with the timeline so the picker adds no extra DB work. Null until
      *  the library's first emission, so a load in progress never reads as an empty library. */

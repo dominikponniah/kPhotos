@@ -428,3 +428,12 @@ Schritt 1 ist damit abgeschlossen, soweit er Proton-frei möglich ist: auch `obs
 - Entfernt wurden auch Tests, die nur die gelöschten Proton-Klassen prüften (rund 50 Dateien, darunter Album-/Ereignis-/Listing-Logik, Namens-Hash, `CryptoPipe`).
 - Verifiziert: `assembleDebug` und `compileDebugUnitTestKotlin` grün; 65 Unit-Tests über JUnitCore und 98 über `testDebugUnitTest` (u. a. Robolectric) ohne Fehler. Nicht auf dem Gerät und nicht gegen echtes kDrive getestet.
 - Noch offen: Schritt 4 (eigenes `UserId`) und Schritt 5 (Proton-Datenbanken, `libs.proton.*`).
+
+## 33. Proton Core, Schritt 4: eigenes `UserId`
+
+- Neu: `ch.eigerone.kphotos.domain.entity.UserId` (Value-Klasse mit `id`). Alle Dateien in `main`, `debug` und `test` nutzen es statt `me.proton.core.domain.entity.UserId`.
+- Nur noch an den Stellen, an denen die Proton-Core-Bibliotheken ihre eigene Id verlangen (Kontoverwaltung, `getUser`/`observeUser`, Telemetrie, Zahlungs-/Push-Stubs), wird mit `toProton()`/`toApp()` (`data/account/ProtonUserIds.kt`) umgewandelt. Diese Umwandler fallen mit Schritt 5 weg.
+- Test-Hilfen: `mockk` reicht eine Value-Klasse in `answers`-Blöcken als rohen String durch; `firstUser()`/`secondUser()` in `ReconcileRepoStubs.kt` machen daraus wieder eine `UserId`. Das betrifft nur Tests.
+- Verifiziert: Build grün. `testDebugUnitTest`: alle Tests grün ausser drei, die schon vor diesem Schritt (Stand `c0dfc4a`) fehlschlugen: `AppIconManifestTest` (fehlender fr-String `app_icon_disguise_hint`), `ExternalEditSchemeTest` (eigene Authority mit Port/Gross-/Kleinschreibung), `ShareImageStripTest`. Sie sind nicht behoben. `PersonHideDbTest` schlug einmal fehl und lief einzeln grün (flackert).
+- Nicht auf dem Gerät getestet.
+- Beim Prüfen gesehen: Proton Core ist noch deutlich grösser als Datenbanken und `libs.proton.*`: Auth-, Zahlungs-, Push-, Telemetrie- und Kontoverwaltungs-Code steckt noch in `MainHostActivity`, `StubModule`, `AppDatabase` und in DI-Modulen. Schritt 5 ist deshalb mehr als ein Aufräumen der Abhängigkeiten.

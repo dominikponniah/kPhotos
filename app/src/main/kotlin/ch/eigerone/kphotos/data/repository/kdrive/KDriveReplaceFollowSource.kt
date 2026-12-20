@@ -25,7 +25,7 @@ import ch.eigerone.kphotos.data.offline.ReplaceFollowSource
 import ch.eigerone.kphotos.data.offline.ReplaceLinkFacts
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.util.flatMapSqlChunks
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 

@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.domain.usecase
 
 import ch.eigerone.kphotos.domain.repository.DriveCopyClaimedSize
 import ch.eigerone.kphotos.domain.repository.DriveCopyXAttr
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /** A [DriveCopyClaimedSize] answering from [sizes] by link id (absent = unreadable), recording each ask. */
 internal class FakeClaimedSizes(val sizes: MutableMap<String, Long> = mutableMapOf()) : DriveCopyClaimedSize {

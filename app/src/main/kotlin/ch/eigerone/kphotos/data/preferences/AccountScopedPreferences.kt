@@ -27,7 +27,7 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import ch.eigerone.kphotos.data.hidden.HiddenFolderRecords
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /**
  * Everything stored about the account that is signing out, in one place both ways out of a session

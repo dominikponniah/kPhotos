@@ -41,7 +41,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
 import java.io.File
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.notification.NotificationIds
 import ch.eigerone.kphotos.data.notification.ensureNotificationChannel

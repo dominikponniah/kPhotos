@@ -38,7 +38,7 @@ import ch.eigerone.kphotos.util.ExifHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.io.File
 import javax.inject.Inject
 

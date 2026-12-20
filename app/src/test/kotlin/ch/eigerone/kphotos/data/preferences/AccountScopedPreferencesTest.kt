@@ -23,7 +23,7 @@
 package ch.eigerone.kphotos.data.preferences
 
 import androidx.datastore.preferences.core.mutablePreferencesOf
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

@@ -30,7 +30,7 @@ import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.repository.ShortCloudCopyStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 

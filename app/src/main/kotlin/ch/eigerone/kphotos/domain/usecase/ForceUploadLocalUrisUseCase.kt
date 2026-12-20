@@ -25,7 +25,7 @@ package ch.eigerone.kphotos.domain.usecase
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.UploadAlbumTargetDao
 import ch.eigerone.kphotos.data.db.entity.UploadAlbumTargetEntity
 import ch.eigerone.kphotos.data.preferences.SettingsKeys

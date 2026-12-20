@@ -453,7 +453,7 @@ class SyncStateDaoTest {
         lastSyncAttemptMs = 50L, lastSyncSuccessMs = 50L, backedUpAtMs = 50L, sizeBytes = 2048L, linkBasis = 0,
     )
 
-    private val user1 = me.proton.core.domain.entity.UserId("user1")
+    private val user1 = ch.eigerone.kphotos.domain.entity.UserId("user1")
 
     @Test
     fun `an unpaired idle row an update left behind is linked`() = runTest {
@@ -775,7 +775,7 @@ class SyncStateDaoTest {
     fun `the repository candidate read matches the full read on both sides of the bind limit`() = runTest {
         seedCandidates()
         val repo = ch.eigerone.kphotos.data.repository.SyncStateRepositoryImpl(dao)
-        val user = me.proton.core.domain.entity.UserId("user1")
+        val user = ch.eigerone.kphotos.domain.entity.UserId("user1")
         val full = dao.observeAll("user1").first()
 
         val few = setOf("uri://4")
@@ -807,7 +807,7 @@ class SyncStateDaoTest {
     @Test
     fun `a domain row written back never writes an original hash it carries`() = runTest {
         val repo = ch.eigerone.kphotos.data.repository.SyncStateRepositoryImpl(dao)
-        val user = me.proton.core.domain.entity.UserId("user1")
+        val user = ch.eigerone.kphotos.domain.entity.UserId("user1")
         // A copy of a row read before, carrying a hash that belonged to an older backup.
         repo.upsert(backedUp("uri://1").toDomain().copy(originalHash = "stale"), user)
 

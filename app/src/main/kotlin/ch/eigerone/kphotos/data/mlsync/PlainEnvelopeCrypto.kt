@@ -20,7 +20,7 @@
 
 package ch.eigerone.kphotos.data.mlsync
 
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.security.MessageDigest
 import javax.inject.Inject
 

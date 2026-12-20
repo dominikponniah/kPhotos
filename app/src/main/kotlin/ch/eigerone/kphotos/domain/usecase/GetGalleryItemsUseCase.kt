@@ -50,7 +50,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.shareIn
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.repository.SyncStateSnapshot
 import ch.eigerone.kphotos.di.AppScope
 import ch.eigerone.kphotos.util.ON_THIS_DAY_MAX_WINDOW_DAYS

@@ -32,7 +32,7 @@ import ch.eigerone.kphotos.di.AppScope
 import ch.eigerone.kphotos.util.SyncDiagnostics
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 
 /**

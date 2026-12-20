@@ -30,7 +30,7 @@ import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.usecase.UploadFormatNaming
 import ch.eigerone.kphotos.domain.usecase.uploadRewritesBytes
 import kotlinx.coroutines.CancellationException
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 import javax.inject.Singleton
 

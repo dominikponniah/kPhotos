@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.withContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.FaceDao
 import ch.eigerone.kphotos.data.db.dao.FaceOnPhoto
 import ch.eigerone.kphotos.data.db.dao.PersonDao

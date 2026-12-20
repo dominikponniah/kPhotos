@@ -51,7 +51,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.hidden.HiddenCloudPhotos
 import ch.eigerone.kphotos.data.hidden.HiddenFolderRecords

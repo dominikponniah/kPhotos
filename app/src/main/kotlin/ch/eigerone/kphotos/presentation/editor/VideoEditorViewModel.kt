@@ -2294,7 +2294,7 @@ class VideoEditorViewModel @Inject constructor(
         tempFile: File,
         // Bare sha1 of [tempFile], computed once by the caller and reused for the device row too.
         contentSha1: String,
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
     ): String = withContext(Dispatchers.IO) {
         val displayName = stampedEditName(cloud.displayName, editTimestampMs)
         val outMime = if (s.mimeType.startsWith("video/")) s.mimeType else "video/mp4"
@@ -2421,7 +2421,7 @@ class VideoEditorViewModel @Inject constructor(
     /** Gives the Drive copy [copyLinkId] the albums, favourite and labels of [original], and tells the user when
      *  it stays out of an album. [labels] is false when they went onto the device copy already. */
     private suspend fun carryToDriveCopy(
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         original: CloudPhoto,
         copyLinkId: String,
         labels: Boolean = true,
@@ -2437,7 +2437,7 @@ class VideoEditorViewModel @Inject constructor(
      * and labels yet gets them now, and the user is told the original was kept.
      */
     private suspend fun originalKept(
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
         original: CloudPhoto,
         copyLinkId: String,
         carriedOver: Boolean,
@@ -2458,7 +2458,7 @@ class VideoEditorViewModel @Inject constructor(
         cloudPhoto: CloudPhoto,
         captureTimestampMs: Long,
         tempFile: File,
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
     ) = withContext(Dispatchers.IO) {
         val prepare = ch.eigerone.kphotos.domain.usecase.CloudPhotoReplacement.Prepare { _ ->
             val (uploadFile, captureMs) = stripCopyForCloudUpload(tempFile, captureTimestampMs)
@@ -2639,7 +2639,7 @@ class VideoEditorViewModel @Inject constructor(
          *  [editTimestampMs] is used only for the distinct edited file name. */
         captureTimestampMs: Long,
         tempFile: File,
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
     ): String = withContext(Dispatchers.IO) {
         val displayName = stampedEditName(cloudPhoto.displayName, editTimestampMs)
         val outMime = if (s.mimeType.startsWith("video/")) s.mimeType else "video/mp4"

@@ -28,7 +28,7 @@ import ch.eigerone.kphotos.domain.entity.SyncStatus
 import ch.eigerone.kphotos.domain.repository.SyncStateRepository
 import ch.eigerone.kphotos.domain.usecase.StaleUploadClaims
 import kotlinx.coroutines.CancellationException
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 
 /**
  * The UPLOADING row an editor save holds on the device copy of a backed-up photo while the editor

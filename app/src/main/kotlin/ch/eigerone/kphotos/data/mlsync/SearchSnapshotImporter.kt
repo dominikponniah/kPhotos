@@ -34,7 +34,7 @@ import ch.eigerone.kphotos.util.SourceSkipReason
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream

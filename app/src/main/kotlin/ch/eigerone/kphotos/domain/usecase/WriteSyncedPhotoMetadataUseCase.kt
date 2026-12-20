@@ -37,7 +37,7 @@ import ch.eigerone.kphotos.domain.repository.SyncStateRepository
 import ch.eigerone.kphotos.util.isTransientApiError
 import ch.eigerone.kphotos.data.hidden.CopyNotHiddenException
 import ch.eigerone.kphotos.data.repository.drive.UploadXAttrMetadata
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable

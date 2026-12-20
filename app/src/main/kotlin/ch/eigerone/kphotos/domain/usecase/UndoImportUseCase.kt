@@ -25,7 +25,7 @@ package ch.eigerone.kphotos.domain.usecase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.ImportUploadedDao
 import ch.eigerone.kphotos.data.db.entity.ImportUploadedEntity
 import ch.eigerone.kphotos.data.repository.kdrive.KDriveLinkDetails

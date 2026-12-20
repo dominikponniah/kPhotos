@@ -231,7 +231,7 @@ class GifExporter @Inject constructor(
         encoded: GifEncodeOutput,
         displayName: String,
         dateTakenMs: Long,
-        userId: me.proton.core.domain.entity.UserId,
+        userId: ch.eigerone.kphotos.domain.entity.UserId,
     ): String {
         val uploadUri = Uri.fromFile(encoded.file).toString()
         val base = displayName.substringBeforeLast('.', displayName).ifBlank { "video" }

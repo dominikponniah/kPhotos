@@ -1039,7 +1039,7 @@ class PhotoViewerViewModel @Inject constructor(
      *  scan it on demand first so a face can still be found. */
     private suspend fun resolvePeople(
         item: GalleryItem,
-        userId: me.proton.core.domain.entity.UserId?,
+        userId: ch.eigerone.kphotos.domain.entity.UserId?,
         detectIfEmpty: Boolean,
     ): List<ViewerPerson> {
         val account = userId?.id ?: PhotoLocationEntity.LOCAL_USER
@@ -1230,7 +1230,7 @@ class PhotoViewerViewModel @Inject constructor(
 
     /** [loadMetadata] for a cloud photo's downloaded or pinned file, leaving out a place its Drive attributes
      *  were saved without on purpose, the same rule the map follows. */
-    private fun loadCloudMetadata(userId: me.proton.core.domain.entity.UserId, photo: CloudPhoto, uri: String) {
+    private fun loadCloudMetadata(userId: ch.eigerone.kphotos.domain.entity.UserId, photo: CloudPhoto, uri: String) {
         val token = detailsLoadStarted(DetailsInput.FILE, photo.linkId)
         viewModelScope.launch(Dispatchers.IO) {
             val meta = ExifHelper.readMetadata(context, uri)

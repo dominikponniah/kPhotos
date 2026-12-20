@@ -32,7 +32,7 @@ import ch.eigerone.kphotos.data.offline.OfflinePinMover
 import ch.eigerone.kphotos.domain.entity.CloudPhoto
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import kotlinx.coroutines.CancellationException
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import javax.inject.Inject
 
 private const val TAG = "CarryOverToReplacement"

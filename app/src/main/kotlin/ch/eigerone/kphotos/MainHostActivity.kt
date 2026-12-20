@@ -22,6 +22,8 @@
 
 package ch.eigerone.kphotos
 
+import ch.eigerone.kphotos.data.account.toApp
+import ch.eigerone.kphotos.data.account.toProton
 import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
@@ -99,7 +101,7 @@ import ch.eigerone.kphotos.data.hidden.VaultRescueNotifier
 import ch.eigerone.kphotos.data.hidden.VaultSignOutPolicy
 import ch.eigerone.kphotos.domain.repository.DrivePhotoRepository
 import ch.eigerone.kphotos.domain.repository.NewsRepository
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.domain.usecase.PendingDeleteNotificationUseCase
 import ch.eigerone.kphotos.presentation.common.ConfirmDialog
 import ch.eigerone.kphotos.presentation.settings.FreeUpInterval
@@ -235,7 +237,7 @@ class MainHostActivity : AppCompatActivity() {
     private suspend fun disableUnfinishedSignIn(userId: UserId) {
         vaultSignOut.markUnfinishedSignIn(userId.id)
         ch.eigerone.kphotos.util.SignOutCleanup.noteUnfinishedSignIn(userId.id)
-        accountManager.disableAccount(userId)
+        accountManager.disableAccount(userId.toProton())
     }
 
     /**
@@ -348,7 +350,7 @@ class MainHostActivity : AppCompatActivity() {
                         signOutStep {
                             ch.eigerone.kphotos.util.SyncDiagnostics.log("sign-out: by user, finished after a restart, vault left as it was")
                             ch.eigerone.kphotos.data.hidden.UserSignOut.mark(userId)
-                            accountManager.disableAccount(UserId(userId))
+                            accountManager.disableAccount(UserId(userId).toProton())
                             cleanup.clearUserSignOutPending(app, userId)
                         }
                     } finally {
@@ -424,15 +426,15 @@ class MainHostActivity : AppCompatActivity() {
         accountManager.observe(this.lifecycle, Lifecycle.State.CREATED)
             .onAccountTwoPassModeNeeded { authOrchestrator.startTwoPassModeWorkflow(it) }
             .onAccountTwoPassModeFailed {
-                lifecycleScope.launch { disableUnfinishedSignIn(it.userId) }
+                lifecycleScope.launch { disableUnfinishedSignIn(it.userId.toApp()) }
             }
             .onAccountCreateAddressNeeded { authOrchestrator.startChooseAddressWorkflow(it) }
             .onAccountCreateAddressFailed {
-                lifecycleScope.launch { disableUnfinishedSignIn(it.userId) }
+                lifecycleScope.launch { disableUnfinishedSignIn(it.userId.toApp()) }
             }
             .onSessionSecondFactorNeeded { authOrchestrator.startSecondFactorWorkflow(it) }
             .onSessionSecondFactorFailed {
-                lifecycleScope.launch { disableUnfinishedSignIn(it.userId) }
+                lifecycleScope.launch { disableUnfinishedSignIn(it.userId.toApp()) }
             }
             .onSessionForceLogout {
                 lifecycleScope.launch { accountManager.disableAccount(it.userId) }
@@ -453,7 +455,7 @@ class MainHostActivity : AppCompatActivity() {
                 // folder selection, album mapping, hidden folder names and queued Drive cleanups are
                 // preferences, and they stayed for whoever signed in next.
                 val persist = !ch.eigerone.kphotos.util.SignOutCleanup.consumeUnfinishedSignIn(it.userId.id)
-                appScope.launch { cleanUpAfterSignOut(app, policy, it.userId, persist) }
+                appScope.launch { cleanUpAfterSignOut(app, policy, it.userId.toApp(), persist) }
             }
             .onUserKeyCheckFailed { /* corrupt user key - best to just disable and re-login */ }
             .onUserAddressKeyCheckFailed { /* same */ }
@@ -508,7 +510,7 @@ class MainHostActivity : AppCompatActivity() {
             if (isBatteryLow()) return@launch
             val wifiOnly = prefs[SettingsKeys.SYNC_WIFI_ONLY] != false
             if (wifiOnly && !networkObserver.isUnmetered.value) return@launch
-            runCatching { driveRepo.refreshCloudPhotos(userId) }
+            runCatching { driveRepo.refreshCloudPhotos(userId.toApp()) }
         }
 
         // The lock settings settle a cold start here, and every later change; returns from the background
@@ -953,8 +955,8 @@ class MainHostActivity : AppCompatActivity() {
                 val userId = accountManager.getPrimaryUserId().first() ?: return@launch
                 val wifiOnly = prefs[SettingsKeys.SYNC_WIFI_ONLY] != false
                 // Lightweight pair: events-based Drive delta, then one SyncState pass.
-                driveRepo.refreshCloudPhotosIncremental(userId)
-                reconcile(userId).collect {}
+                driveRepo.refreshCloudPhotosIncremental(userId.toApp())
+                reconcile(userId.toApp()).collect {}
                 // OneTime sync if backup is effectively on - picks up LOCAL_ONLY entries reconcile
                 // just flagged. Skipped when no folder is selected (nothing would upload).
                 if (syncEffectivelyEnabled(this@MainHostActivity)) SyncWorker.runNow(this@MainHostActivity, wifiOnly)

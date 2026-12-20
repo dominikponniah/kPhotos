@@ -118,7 +118,7 @@ internal fun editorCopyVerdict(row: SyncState, claimedBytes: Long?, deviceSha1: 
  */
 internal suspend fun ShortCloudCopyStore.recordShortAndRequeue(
     repo: SyncStateRepository,
-    userId: me.proton.core.domain.entity.UserId,
+    userId: ch.eigerone.kphotos.domain.entity.UserId,
     row: SyncState,
 ) {
     val linkId = row.cloudFileId ?: return
@@ -132,7 +132,7 @@ internal suspend fun ShortCloudCopyStore.recordShortAndRequeue(
  * up again whole. The device file is never touched, and the short copy stays on Drive. The row keeps its hash,
  * which still names the device bytes; the short copy is kept out of every match by its link id.
  */
-internal suspend fun SyncStateRepository.requeueAfterShortCopy(userId: me.proton.core.domain.entity.UserId, row: SyncState) {
+internal suspend fun SyncStateRepository.requeueAfterShortCopy(userId: ch.eigerone.kphotos.domain.entity.UserId, row: SyncState) {
     upsert(
         row.copy(
             status = SyncStatus.LOCAL_ONLY,

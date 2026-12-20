@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.presentation.editor
 
 import ch.eigerone.kphotos.domain.entity.SyncState
 import ch.eigerone.kphotos.domain.repository.SyncStateRepository
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import java.io.File
 
 /** The size and SHA-1 an edit's upload carries, both read from the finished file. */

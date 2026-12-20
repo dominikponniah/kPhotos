@@ -201,7 +201,7 @@ class UnreadableFilesViewModel @Inject constructor(
         runCatching { search.retryUnreadable(userId, file.photoKey) }
     }
 
-    private fun act(block: suspend (me.proton.core.domain.entity.UserId?) -> Unit) {
+    private fun act(block: suspend (ch.eigerone.kphotos.domain.entity.UserId?) -> Unit) {
         viewModelScope.launch {
             val userId = runCatching { accountManager.getPrimaryUserId().first() }.getOrElse { return@launch }
             block(userId)

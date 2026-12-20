@@ -52,7 +52,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.account.AppAccounts
 import ch.eigerone.kphotos.R
 import ch.eigerone.kphotos.data.notification.NotificationIds

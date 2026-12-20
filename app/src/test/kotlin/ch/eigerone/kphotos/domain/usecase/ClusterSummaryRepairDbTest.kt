@@ -33,7 +33,7 @@ import ch.eigerone.kphotos.data.db.entity.ClusterSummaryEntity
 import ch.eigerone.kphotos.data.db.entity.FaceEntity
 import ch.eigerone.kphotos.data.db.entity.PersonEntity
 import kotlinx.coroutines.runBlocking
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

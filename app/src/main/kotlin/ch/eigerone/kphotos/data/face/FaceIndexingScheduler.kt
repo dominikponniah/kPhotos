@@ -86,7 +86,7 @@ import ch.eigerone.kphotos.util.flatMapSqlChunks
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import ch.eigerone.kphotos.data.account.AppAccounts
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.crypto.DecryptPriority
 import ch.eigerone.kphotos.crypto.DecryptPriorityContext
 import ch.eigerone.kphotos.data.db.AppDatabase

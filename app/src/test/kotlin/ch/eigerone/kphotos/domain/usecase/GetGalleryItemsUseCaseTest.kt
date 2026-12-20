@@ -39,7 +39,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withTimeout
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.SyncStateLite
 import ch.eigerone.kphotos.data.repository.SyncStateSnapshot
 import ch.eigerone.kphotos.domain.entity.CloudPhoto

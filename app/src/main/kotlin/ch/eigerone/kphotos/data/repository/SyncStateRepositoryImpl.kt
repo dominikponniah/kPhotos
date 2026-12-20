@@ -24,7 +24,7 @@ package ch.eigerone.kphotos.data.repository
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.dao.SyncStateDao
 import ch.eigerone.kphotos.data.db.entity.toEntity
 import ch.eigerone.kphotos.domain.entity.SyncState

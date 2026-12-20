@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.repository.drive.CloudTrashOutcome
 import ch.eigerone.kphotos.data.repository.drive.UploadPhase
 import ch.eigerone.kphotos.data.repository.drive.UploadXAttrMetadata

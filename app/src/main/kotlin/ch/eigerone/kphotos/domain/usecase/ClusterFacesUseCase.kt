@@ -33,7 +33,7 @@ import kotlin.coroutines.coroutineContext
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import ch.eigerone.kphotos.util.SyncDiagnostics
-import me.proton.core.domain.entity.UserId
+import ch.eigerone.kphotos.domain.entity.UserId
 import ch.eigerone.kphotos.data.db.AppDatabase
 import ch.eigerone.kphotos.data.db.dao.ClusterSummaryDao
 import ch.eigerone.kphotos.data.db.dao.FaceDao

@@ -258,7 +258,7 @@ class ModelDownloadService : Service() {
         }
 
     /** Turn the feature on and kick its indexer, so a verified download flows straight into use. */
-    private suspend fun enableAndTrigger(kind: ModelDownloadKind, userId: me.proton.core.domain.entity.UserId?) {
+    private suspend fun enableAndTrigger(kind: ModelDownloadKind, userId: ch.eigerone.kphotos.domain.entity.UserId?) {
         when (kind) {
             ModelDownloadKind.FACE -> {
                 runCatching { settingsDataStore.edit { it[SettingsKeys.FACE_ENABLED] = true } }
