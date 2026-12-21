@@ -77,7 +77,7 @@ class ExternalEditSchemeTest {
     @Test
     fun `an own authority with a port or other casing is rejected`() {
         assertFalse(isAcceptableExternalEditUri("content", "ch.eigerone.kphotos.share.fileprovider:80", pkg))
-        assertFalse(isAcceptableExternalEditUri("content", "EU.Akoos.Photos.share.fileprovider", pkg))
+        assertFalse(isAcceptableExternalEditUri("content", "CH.Eigerone.KPhotos.share.fileprovider", pkg))
         assertFalse(isAcceptableExternalEditUri("content", " ch.eigerone.kphotos.share.fileprovider", pkg))
     }
 

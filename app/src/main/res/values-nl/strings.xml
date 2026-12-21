@@ -2660,6 +2660,7 @@
     <string name="app_icon_disguise_intro">Ziet eruit als een gewone app. Ook de naam op het startscherm verandert.</string>
     <string name="app_icon_cut_entries">Deel- en kiezerinvoer verbergen</string>
     <string name="app_icon_cut_entries_desc">Als je een van de drie vermommingspictogrammen kiest, worden de deelinvoer Back-up naar Drive en de invoer van de externe fotokiezer uitgezet. Bij elk ander pictogram gaan ze weer aan.</string>
+    <string name="app_icon_disguise_hint">Alleen het pictogram en de naam op je startscherm veranderen. Meldingen, de Android-instellingen en het menu Openen met tonen nog steeds kPhotos, en de app-vergrendeling vraagt nog steeds eerst.</string>
     <string name="app_icon_variants_hint">De launcher kan enkele seconden nodig hebben om een nieuw pictogram te tonen en mogelijk moet je het opnieuw aan het startscherm toevoegen. Bij thema-pictogrammen op Android 13 of nieuwer zien alle kleuren er hetzelfde uit.</string>
     <string name="app_icon_default">Standaard</string>
     <string name="app_icon_black">Zwart</string>

@@ -2635,6 +2635,7 @@
     <string name="app_icon_disguise_intro">Hétköznapi appnak látszik. A kezdőképernyőn a név is megváltozik.</string>
     <string name="app_icon_cut_entries">Megosztás és választó elrejtése</string>
     <string name="app_icon_cut_entries_desc">Ha a három álcázó ikon valamelyikét választod, kikapcsol a Mentés a Drive-ra megosztási bejegyzés és a külső fotóválasztó bejegyzése. Bármelyik másik ikonnál újra bekapcsolnak.</string>
+    <string name="app_icon_disguise_hint">Csak az ikon és a név változik a kezdőképernyőn. Az értesítések, az Android beállításai és a Megnyitás ezzel menü továbbra is a kPhotos nevet mutatja, és az alkalmazászár továbbra is először kérdez.</string>
     <string name="app_icon_variants_hint">Az indítónak eltelhet néhány másodperc, mire az új ikont mutatja, és lehet, hogy újra fel kell tenned a kezdőképernyőre. Az Android 13-as vagy újabb témázott ikonjainál minden szín egyformán néz ki.</string>
     <string name="app_icon_default">Eredeti</string>
     <string name="app_icon_black">Fekete</string>

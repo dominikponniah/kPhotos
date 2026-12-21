@@ -2639,6 +2639,7 @@
     <string name="app_icon_disguise_intro">Ressemble à une app courante. Le nom sur l\'écran d\'accueil change aussi.</string>
     <string name="app_icon_cut_entries">Masquer les entrées de partage et de sélection</string>
     <string name="app_icon_cut_entries_desc">Choisir l\'une des trois icônes de déguisement désactive l\'entrée de partage Sauvegarder sur Drive et l\'entrée du sélecteur de photos externe. Choisir toute autre icône les réactive.</string>
+    <string name="app_icon_disguise_hint">Seuls l\'icône et le nom sur l\'écran d\'accueil changent. Les notifications, les réglages Android et le menu Ouvrir avec affichent toujours kPhotos, et le verrouillage de l\'app demande toujours d\'abord.</string>
     <string name="app_icon_variants_hint">Le lanceur peut mettre quelques secondes à afficher une nouvelle icône, et il faudra peut-être la rajouter à l\'écran d\'accueil. Avec les icônes thématiques d\'Android 13 ou plus récent, toutes les couleurs se ressemblent.</string>
     <string name="app_icon_default">Par défaut</string>
     <string name="app_icon_black">Noir</string>

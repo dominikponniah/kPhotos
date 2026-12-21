@@ -2789,6 +2789,7 @@
     <string name="app_icon_disguise_intro">Aplikace bude vypadat jako běžná. Změní se i název na domovské obrazovce.</string>
     <string name="app_icon_cut_entries">Skrýt položky sdílení a výběru</string>
     <string name="app_icon_cut_entries_desc">Zvolíte-li jednu ze tří ikon převleku, vypne se položka sdílení Zálohovat na Drive a položka externího výběru fotek. Při volbě jakékoli jiné ikony se znovu zapnou.</string>
+    <string name="app_icon_disguise_hint">Mění se jen ikona a název na domovské obrazovce. Oznámení, nastavení Androidu a nabídka Otevřít v dál ukazují kPhotos a zámek aplikace se stále ptá jako první.</string>
     <string name="app_icon_variants_hint">Spouštěč může zobrazit novou ikonu až za několik sekund a možná ji bude třeba znovu přidat na domovskou obrazovku. U tematických ikon v Androidu 13 a novějším vypadají všechny barvy stejně.</string>
     <string name="app_icon_default">Výchozí</string>
     <string name="app_icon_black">Černá</string>

@@ -2679,6 +2679,7 @@
     <string name="app_icon_disguise_intro">Parece una app cotidiana. El nombre en la pantalla de inicio también cambia.</string>
     <string name="app_icon_cut_entries">Ocultar las entradas de compartir y de selector</string>
     <string name="app_icon_cut_entries_desc">Al elegir uno de los tres iconos de disfraz se desactivan la entrada de compartir Respaldar en Drive y la del selector externo de fotos. Al elegir cualquier otro icono se vuelven a activar.</string>
+    <string name="app_icon_disguise_hint">Solo cambian el icono y el nombre en la pantalla de inicio. Las notificaciones, los ajustes de Android y el menú Abrir con siguen mostrando kPhotos, y el bloqueo de la app sigue preguntando primero.</string>
     <string name="app_icon_variants_hint">El lanzador puede tardar unos segundos en mostrar un icono nuevo, y puede que tengas que volver a añadirlo a la pantalla de inicio. Con iconos temáticos en Android 13 o posterior, todos los colores se ven igual.</string>
     <string name="app_icon_default">Original</string>
     <string name="app_icon_black">Negro</string>

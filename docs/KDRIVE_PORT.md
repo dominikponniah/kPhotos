@@ -483,3 +483,10 @@ Nicht Teil von Schritt 5, aber offen: drei schon vorher fehlschlagende Tests (`A
 - **Gelöscht:** `StubModule`, `NetworkModule`, `PhotosApiClient` (+Test), `ProtonUserIds`, Proton-Teile von `CoreModule`, Proton-Bindings in `DatabaseModule`, `AppOwnedTables.PROTON_CORE`, der Force-Update-Dialog (wurde nur vom Proton-API-Client ausgelöst), das Login-Theme. Das App-Theme heisst jetzt `Theme.KPhotos` (Basis `Theme.AppCompat.DayNight.NoActionBar`, vorher `ProtonTheme`).
 - **Nicht geprüft:** Start mit einer bestehenden Datenbank 63 auf dem Gerät (Migration), Aussehen der Fenster nach dem Theme-Wechsel. Zertifikat-Pinning für Infomaniak fehlt weiterhin.
 - Proton-Verweise in `main`/`test` ausserhalb von Lizenzköpfen: keine.
+
+## 38. Die drei alten Testfehler
+
+- `AppIconManifestTest`: `app_icon_disguise_hint` fehlte in zehn Sprachen (fr, cs, es, hu, it, nl, pl, sk, sl, tr); ergänzt. Die Übersetzungen sind von mir, bitte von Muttersprachlern gegenlesen lassen.
+- `ExternalEditSchemeTest`: der Test prüfte die Gross-/Kleinschreibung mit dem alten Paketnamen; er nutzt jetzt `CH.Eigerone.KPhotos…`. Der Code war richtig.
+- `ShareImageStripTest`: der Test erwartet, dass 4 Müll-Bytes nicht dekodierbar sind. Robolectrics Standard-Grafikmodus «legacy» dekodiert aber alles, also entstand ein JPEG. Die Klasse läuft jetzt mit `GraphicsMode.NATIVE`.
+- Alle Unit-Tests sind grün.

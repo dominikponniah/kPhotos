@@ -2552,6 +2552,7 @@
     <string name="app_icon_disguise_intro">Sıradan bir uygulama gibi görünür. Ana ekrandaki ad da değişir.</string>
     <string name="app_icon_cut_entries">Paylaşım ve seçici girişlerini gizle</string>
     <string name="app_icon_cut_entries_desc">Üç kılık değiştirme simgesinden birini seçmek, Drive\'a yedekle paylaşım girişini ve harici fotoğraf seçici girişini kapatır. Başka herhangi bir simge seçmek bunları yeniden açar.</string>
+    <string name="app_icon_disguise_hint">Yalnızca ana ekrandaki simge ve ad değişir. Bildirimler, Android ayarları ve Birlikte aç menüsü yine kPhotos\'u gösterir ve uygulama kilidi yine ilk önce sorar.</string>
     <string name="app_icon_variants_hint">Başlatıcının yeni simgeyi göstermesi birkaç saniye sürebilir ve simgeyi ana ekrana yeniden eklemen gerekebilir. Android 13 ve üstünde temalı simgelerde tüm renkler aynı görünür.</string>
     <string name="app_icon_default">Varsayılan</string>
     <string name="app_icon_black">Siyah</string>

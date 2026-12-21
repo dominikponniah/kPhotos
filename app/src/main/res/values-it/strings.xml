@@ -2678,6 +2678,7 @@
     <string name="app_icon_disguise_intro">Sembra un\'app di uso comune. Cambia anche il nome nella schermata Home.</string>
     <string name="app_icon_cut_entries">Nascondi le voci di condivisione e di selezione</string>
     <string name="app_icon_cut_entries_desc">Scegliendo una delle tre icone di camuffamento si disattivano la voce di condivisione Salva su Drive e la voce del selettore foto esterno. Scegliendo qualsiasi altra icona si riattivano.</string>
+    <string name="app_icon_disguise_hint">Cambiano solo l\'icona e il nome nella schermata iniziale. Le notifiche, le impostazioni di Android e il menu Apri con mostrano ancora kPhotos, e il blocco dell\'app chiede ancora per primo.</string>
     <string name="app_icon_variants_hint">Il launcher può impiegare qualche secondo a mostrare una nuova icona e potresti doverla aggiungere di nuovo alla schermata Home. Con le icone a tema di Android 13 o successivo, tutti i colori appaiono uguali.</string>
     <string name="app_icon_default">Predefinita</string>
     <string name="app_icon_black">Nero</string>
